@@ -1,61 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.231.58
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.231.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795929795;
-	b=E2y+jwM88kJTsddYgsFEuxBX/3lskMU/E3hD+YVkpM7aMWSAxnB1mHYqB53kmGhPi+x4
-	 YvYalUXKyodW9842b8yMsZ7nnPfc91ZdqbaLyvvRHXsCwFodkoM3dkXW5t+iVdStI7umT
-	 f7ueqcuX5NU6wOToxLMzy21OwF12s/IM7QWFwXGhcMIM0mjkhTViUGCPuoMPX5DB5IYQD
-	 dp4HwDUFU3gOU0ZkZ+WcN1yPs5vN8hisnfWECihZ4G1w7aVekZvdLqTIcGTemBWrzr9LZ
-	 BDZaj1E1F4tRSDctNUKpkelDOdHXP2anJ4hu+ZkCzxrdtGqyBur0yHCDNkFzELK6lUA==
+	t=1795933930;
+	b=NkThq2OM8+DfBB5nne4LAY7F0LDUFn9eIeLw6AzoSeNGiJMmTW7s+Kl+rcyMT4uwBUi5
+	 efLt93IZksoG4E6f1NS1jP+TVryzk2Lx3zT16zWlAOI2aQKG5yxlLYkuQ4FgtI6EhaPyg
+	 2kuFRq/LXsMrZHY1xQx5KXo1KyaNu82B26EVy5GYNnggKdf9SVL8OFAKuGidcb8uwtuyy
+	 Ca6UJtPPsYm+n3JJsk3IuyHpzG8NUFN5zVOKgUiF62eaa5BcrYY+Yx4fLzdkMzF74hDQU
+	 p5YSv1UW7fg0rObFuHBNMOSfCxVL5CrAPIzsNUBZGbCPsXyoEphUVl5gvDqhnMEOcgg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795929795;
-	h=DMARC-Filter:DKIM-Signature:Cc:Message-Id:Content-Transfer-Encoding:
-	 X-Lms-Return-Path:X-Original-From:Subject:In-Reply-To:Reply-To:Date:
-	 Mime-Version:Content-Type:To:From:User-Agent:Received:References;
-	bh=zA/3VUS7dUFb8+nulEdiwj86vnohFXrprw6bK7nWDlE=;
-	b=RqmhuK1RjfzCFduFZnTNfMqFgx8TDotBG3/QlNwOrNZCunMk08ZkHJLxZHtbNiZX2wZA
-	 y2TnTUZglJx3MCzWc+mYFGDKG3BJ+IdPGkRfz2KwSpO5F09DDhVCPXZn6kzeXu8ateFkS
-	 MG0RC+QML2hmYruOv2y50gdK0IMrwH9auhZlezrrse6OT2q5GoinESq6IHQwzcbwZt40W
-	 qtWbPvCXy/7OP4mCBgIYbA6A/GZznJDR1pxopEEesur+A/sa/59Z79e940/OzNaycFix2
-	 vRgsH8OiFT3xJ28Ckzq+GFXISiIDHWnDUNLTjqqK2E/b/vCBWN7hotgbtj18WOZpRJw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795933930;
+	h=DMARC-Filter:DKIM-Signature:In-Reply-To:References:Mime-Version:From:
+	 Subject:Content-Transfer-Encoding:X-Original-From:User-Agent:To:
+	 Reply-To:Date:Message-Id:X-Lms-Return-Path:Received:Content-Type:Cc;
+	bh=49tt9cwHA+aMn0E466FM7zSk6VgZY8D45CdxsxkH2yk=;
+	b=ZgLyCT75Jc3wwOd/W8vXWGuVHOoCb/2aWap+vKWfHyhTo7yN56G/5Q5RHTLOAob/qdpq
+	 l9RTZrGpwLxC+B8gWu7DC8y8/GlL/Nkcno67QyHqJ2NMxrfaytrcjtEDc4ZUJVEJXmuv4
+	 7xXnP7n5WUGJMTP5UL53TT8+GeGExh52uNU6OgQ77cvcfLQrIrar8oSsffUVcYtmXHQrw
+	 hmoBipIYRHrmPkhAEATWjA1M0Ot7HrkEW3qVtZ8/Jmg6WYJcTPy92APCHThaMI6QowSuo
+	 2l9ndaF3oStarDtPDT8Gwte6hUZDjrg6I9mnVjQq/gmv/LYX8e4TgofQVGlNqDpQ+PQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=fygo.io;
 	spf=pass smtp.mailfrom=fygo.io;
-	dkim=pass header.d=fygo-io.20200929.dkim.larksuite.com header.i=@fygo-io.20200929.dkim.larksuite.com header.a=rsa-sha256 header.s=s1 header.b=bDXFzWD5;
-	arc=none smtp.remote-ip=209.127.231.58
-Received: from va-2-58.ptr.blmpb.com (va-2-58.ptr.blmpb.com [209.127.231.58])
+	dkim=pass header.d=fygo-io.20200929.dkim.larksuite.com header.i=@fygo-io.20200929.dkim.larksuite.com header.a=rsa-sha256 header.s=s1 header.b=j+WK63XH;
+	arc=none smtp.remote-ip=209.127.231.41
+Received: from va-2-41.ptr.blmpb.com (va-2-41.ptr.blmpb.com [209.127.231.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30336606A323
-	for <linux-raid@vger.kernel.org>; Sun, 29 Nov 2026 05:23:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 30336606A323
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26F06606A31C
+	for <linux-raid@vger.kernel.org>; Sun, 29 Nov 2026 06:32:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 26F06606A31C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=fygo.io
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fygo.io
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=fygo-io.20200929.dkim.larksuite.com header.i=@fygo-io.20200929.dkim.larksuite.com header.a=rsa-sha256 header.s=s1 header.b=bDXFzWD5
+	dkim=pass (2048-bit key, unprotected) header.d=fygo-io.20200929.dkim.larksuite.com header.i=@fygo-io.20200929.dkim.larksuite.com header.a=rsa-sha256 header.s=s1 header.b=j+WK63XH
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- s=s1; d=fygo-io.20200929.dkim.larksuite.com; t=1795929789;
+ s=s1; d=fygo-io.20200929.dkim.larksuite.com; t=1795933921;
   h=from:subject:mime-version:from:date:message-id:subject:to:cc:
  reply-to:content-type:mime-version:in-reply-to:message-id;
- bh=zA/3VUS7dUFb8+nulEdiwj86vnohFXrprw6bK7nWDlE=;
- b=bDXFzWD57iUC9MNZ/30P2y+gFPsenKmXtP/b35klM5v2H2Nnsja/c6IO7TwaWDTcLRbUNe
- yB0UraSml1eVmdZapPK+agEe5bljT1fByQSv7XM37nK+f1ZWB4IGeKVN1jBf3w9LvjL/3z
- UkqJZx8kUAKk0iYTL9b96gUz7GBuT6YlyBSKswBWXC2gfEU/zj4ygU7k+oEapu+I1J9q3G
- NINHmhoAFgybKx3+yvY4+ID12DWjkWSsuQBQZCAphBXRHkJOJs3qEur1CyttM0qv/vOgd5
- ku6klGWAZjbl2y1jR8s832j1ZYb15/Qwue3my99vWqJZrv62Hc0m3YdiM2Hhig==
-Cc: <magiclinan@didiglobal.com>, <xiao@kernel.org>, 
-	<linux-raid@vger.kernel.org>, <dm-devel@lists.linux.dev>, 
-	<linux-kernel@vger.kernel.org>, 
-	<syzbot+a53c2918175b36cfd601@syzkaller.appspotmail.com>, 
-	<liyouhong@kylinos.cn>
-Message-Id: <08b4204b-6468-4a28-994b-26a325735930@fygo.io>
-Content-Transfer-Encoding: quoted-printable
-X-Lms-Return-Path: <lba+26b0bb6bc+2d0733+vger.kernel.org+yukuai@fygo.io>
-X-Original-From: yu kuai <yukuai@fygo.io>
-Subject: Re: [PATCH v7 0/2] md: fix sync_work vs array teardown races
-In-Reply-To: <20261126083210.210866-1-dayou5941@163.com>
-Reply-To: yukuai@fygo.io
-Date: Sun, 29 Nov 2026 13:23:04 +0800
+ bh=49tt9cwHA+aMn0E466FM7zSk6VgZY8D45CdxsxkH2yk=;
+ b=j+WK63XHzlt1ltGWL7sS/2sgCwd7G+jXowMNTebpWxtkAKFmqOtdgG0xXktAUJtOAERk7W
+ MVacpvgfM4hzECZcsW3gebVPeHB+yXn2nAO5uqUr/HO8lZeeeJUooQsMRLcjOn0fmeZd5w
+ 3YH4vuCS4RSUnJ3mhNuKb10fxgoB6SrMbJHTAbYnnJrEuYj34sCDX3XWXS9Zl/dATbCTa7
+ vOWJF+moUjf8iJxITvQCiDyieZ99rYnl3FtOzHR8xm5pTcwGTylw99OWNqWgTeioCdbZDH
+ CiBEuNE0wGSllZwjTRdsXObl85NxDBskcHxu0/fq3dQch5aTrxAYy0HU0ztBNw==
+In-Reply-To: <20261127003231.1180197-4-mc@raidlab.org>
+References: <20261127003231.1180197-1-mc@raidlab.org> <20261127003231.1180197-4-mc@raidlab.org>
 X-Mailing-List: linux-raid@vger.kernel.org
 List-Id: <linux-raid.vger.kernel.org>
 List-Post: <mailto:linux-raid@vger.kernel.org>
@@ -65,91 +54,105 @@ List-Unsubscribe: <mailto:linux-raid+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-raid+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-To: "Li Youhong" <dayou5941@163.com>, <song@kernel.org>, <agk@redhat.com>, 
-	<snitzer@kernel.org>, <mpatocka@redhat.com>, <bmarzins@redhat.com>, 
-	"yu kuai" <yukuai@fygo.io>
 From: "yu kuai" <yukuai@fygo.io>
+Subject: Re: [PATCH 3/8] md/raid1,raid10: fail writes that waited while the array failed
+Content-Transfer-Encoding: quoted-printable
+X-Original-From: yu kuai <yukuai@fygo.io>
 User-Agent: Mozilla Thunderbird
-Received: from [192.168.1.104] ([39.182.0.140]) by smtp.larksuite.com with ESMTPS; Sun, 29 Nov 2026 05:23:07 +0000
-References: <20261126083210.210866-1-dayou5941@163.com>
+To: "Miroslav Cimerman" <mc@raidlab.org>, "Song Liu" <song@kernel.org>, 
+	"yu kuai" <yukuai@fygo.io>
+Reply-To: yukuai@fygo.io
+Date: Sun, 29 Nov 2026 14:31:56 +0800
+Message-Id: <a3e8546d-f540-4506-90e8-dc163ab4f7c6@fygo.io>
+X-Lms-Return-Path: <lba+26b0bc6e0+fc321c+vger.kernel.org+yukuai@fygo.io>
+Received: from [192.168.1.104] ([39.182.0.140]) by smtp.larksuite.com with ESMTPS; Sun, 29 Nov 2026 06:31:59 +0000
+Content-Type: text/plain; charset=UTF-8
+Cc: "Li Nan" <magiclinan@didiglobal.com>, "Xiao Ni" <xiao@kernel.org>, 
+	"NeilBrown" <neil@brown.name>, "Mariusz Tkaczyk" <mtkaczyk@kernel.org>, 
+	"Kenta Akagi" <k@mgml.me>, <linux-raid@vger.kernel.org>, 
+	<linux-kernel@vger.kernel.org>
 
-=E5=9C=A8 2026/11/26 16:32, Li Youhong =E5=86=99=E9=81=93:
+Hi,
 
-> From: Li Youhong <liyouhong@kylinos.cn>
+=E5=9C=A8 2026/11/27 8:32, Miroslav Cimerman =E5=86=99=E9=81=93:
+> md_submit_bio() fails new writes once MD_BROKEN is set. A write that
+> arrives while a failed device is being recorded passes that check and
+> waits for the superblock update. If the update fails on the last
+> working device, MD_BROKEN is set during the wait. The write then
+> continues, reaches only the remaining device and completes with
+> success. After a restart, both devices assemble as in sync, and reads
+> can return the old data.
 >
-> dm-raid tears down arrays via md_stop(), which cleared mddev->pers
-> without waiting for previously queued sync_work. That work could
-> then call remove_spares() with pers =3D=3D NULL, or keep using mddev
-> after raid_dtr() frees it.
+> Check MD_BROKEN again after the wait, and fail the write. dm-raid does
+> not go through md_submit_bio(), so leave it unchanged. Large raid10
+> discards go through raid10_handle_discard() and are left as they are.
 >
-> do_md_stop()/md_stop_writes() already call stop_sync_thread() before
-> teardown. md_stop() needs the same wait, plus a few related holes
-> around work_busy(), MD_RECOVERY_FROZEN on the read-only path, and
-> event_work on the raid_ctr() error path.
->
-> This series splits the previous combined fix so the work_pending ->
-> work_busy change can land on its own.
->
-> Li Youhong (2):
->    md: use work_busy() to flush sync_work in stop_sync_thread()
->    md: fix sync_work vs array teardown races
->
->   drivers/md/dm-raid.c |  7 +++++++
->   drivers/md/md.c      | 39 +++++++++++++++++++++++++++++----------
->   2 files changed, 36 insertions(+), 10 deletions(-)
-Applied
->
+> Fixes: 9631abdbf406 ("md: Set MD_BROKEN for RAID1 and RAID10")
+> Cc: stable@vger.kernel.org
+
+I don't think this can fix any problem thoroughly. On the one hand, array c=
+an
+be broken at any time, just after the new checking. On the other hand, this=
+ extreme
+case does not make much sense in real world, if array is broken, user data =
+is already
+lost for this array.
+
+No need to add workload for stable backport for this.
+
+> Signed-off-by: Miroslav Cimerman <mc@raidlab.org>
 > ---
-> v7:
-> - Resend v6; the previous v6 mails were not posted as one continuous
->    dependent series. Please ignore that v6 and use this one instead.
-> - No code change since v6.
-> - v6: https://lore.kernel.org/linux-raid/20261126080821.144057-1-dayou594=
-1@163.com/
+>   drivers/md/raid1.c  | 12 ++++++++++++
+>   drivers/md/raid10.c | 11 +++++++++++
+>   2 files changed, 23 insertions(+)
 >
-> v6:
-> - Split into two patches per review:
->    1/2: only replace work_pending() with work_busy() when flushing
->         sync_work in stop_sync_thread(); Fixes: f52f5c71f3d4.
->    2/2: remaining changes (md_stop wait, idle early-return gated by
->         work_busy(), INTR only when RUNNING, RO FROZEN check,
->         flush event_work on raid_ctr() error path).
-> - Keep if (work_busy()) flush_work() in 2/2; do not turn it into an
->    unconditional flush (that would make 1/2 pointless).
-> - v5: https://lore.kernel.org/linux-raid/20261112013523.120428-1-dayou594=
-1@163.com/
->
-> v5:
-> - Restore idle early-return in stop_sync_thread() gated by work_busy(),
->    so locked callers keep reconfig_mutex and do not race with do_md_run()=
-.
-> - Flush event_work before raid_set_free() on the raid_ctr error path
->    (md_stop() may drop the mutex and let md_reap queue it).
-> - v4: https://lore.kernel.org/linux-raid/20261111015027.4029184-1-dayou59=
-41@163.com
->
-> v4:
-> - Always flush_work(&sync_work) in stop_sync_thread(); do not delay
->    clearing MD_RECOVERY_RUNNING (that can drop MD_RECOVERY_NEEDED via
->    md_check_recovery, and does not cover the successful sync_thread
->    registration path).
-> - v3: https://lore.kernel.org/linux-raid/20261110063045.912703-1-dayou594=
-1@163.com
->
-> v3:
-> - Honour MD_RECOVERY_FROZEN before queueing sync_work on the
->    read-only md_check_recovery() path.
-> - (superseded) delayed MD_RECOVERY_RUNNING clear on not_running.
-> - v2: https://lore.kernel.org/linux-raid/20261109023055.2164333-1-dayou59=
-41@163.com
->
-> v2:
-> - Drop the pers NULL check in md_start_sync().
-> - Call stop_sync_thread() from md_stop() before clearing pers,
->    matching do_md_stop()/md_stop_writes().
-> - v1: https://lore.kernel.org/linux-raid/20261106083543.249267-1-dayou594=
-1@163.com
+> diff --git a/drivers/md/raid1.c b/drivers/md/raid1.c
+> index 37d120a63778..88bbe81c7798 100644
+> --- a/drivers/md/raid1.c
+> +++ b/drivers/md/raid1.c
+> @@ -1489,6 +1489,18 @@ static bool raid1_write_request(struct mddev *mdde=
+v, struct bio *bio,
+>  =20
+>   	wait_blocked_rdev(mddev, bio);
+>  =20
+> +	/*
+> +	 * If the array failed while this write waited, the failed device
+> +	 * might not be recorded. Fail the write, as md_submit_bio() does,
+> +	 * except for dm-raid.
+> +	 */
+> +	if (unlikely(!mddev_is_dm(mddev) &&
+> +		     test_bit(MD_BROKEN, &mddev->flags))) {
+> +		bio_io_error(bio);
+> +		allow_barrier(conf, sector);
+> +		return false;
+> +	}
+> +
+>   	r1_bio =3D alloc_r1bio(mddev, bio);
+>   	r1_bio->sectors =3D max_sectors;
+>  =20
+> diff --git a/drivers/md/raid10.c b/drivers/md/raid10.c
+> index a97831823c68..a38b95585e35 100644
+> --- a/drivers/md/raid10.c
+> +++ b/drivers/md/raid10.c
+> @@ -1378,6 +1378,17 @@ static bool raid10_write_request(struct mddev *mdd=
+ev, struct bio *bio,
+>  =20
+>   	wait_blocked_dev(mddev, r10_bio);
+>  =20
+> +	/*
+> +	 * If the array failed while this write waited, the failed device
+> +	 * might not be recorded. Fail the write, as md_submit_bio() does,
+> +	 * except for dm-raid.
+> +	 */
+> +	if (unlikely(!mddev_is_dm(mddev) &&
+> +		     test_bit(MD_BROKEN, &mddev->flags))) {
+> +		raid_end_bio_io(r10_bio);
+> +		return false;
+> +	}
+> +
+>   	max_sectors =3D r10_bio->sectors;
+>  =20
+>   	for (i =3D 0;  i < conf->copies; i++) {
 
 --=20
 Thanks,
