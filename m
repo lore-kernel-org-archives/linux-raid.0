@@ -1,102 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.174
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.49
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1795966662;
-	b=0a32gW4WJAvw7f2olEfkkngo437kBuPmHZ/py3EzMJg+I63ssnFX/9sbCkTNKyQpVBWT
-	 gccXJZ0FDlfNGJxR0/HR/fMiMnQvEajsFBKIXxx0TKszZpAhIP6AJv37CILQat9/LIjIM
-	 bHH7OHXU2wvbYSiSCl7I/oZno7rZp6/9KQeh0x/xfv/aW/Kk9DhuhXrXJp15miZHBGeJG
-	 qMIHMR3Dj4MQOZZ1y+fc42sy0q0Z0WMuo/yCPre6SLp4A66lVA3EGack/wg691eDXD1d0
-	 B44fjG23LKGmoxkykN2KueDzS7XMvEjzSvmGwY2DDlkgX0dAt/M1VEaJRGe4X1QWz2g==
+	t=1795982411;
+	b=OsFT3tFsG1kXG9nrdaUUCuzNfGKY8daLGbhIN7NtXeTkly5int2bfmPV+XBhy+fu1fhE
+	 F9be40lE+Mf50QB1p2w5M4EveT/x/D/TOxklFpZga1QcnMR0s/ZU8VPs0xGSi9jDXRHCm
+	 bCZt6br9ghcsTt+Qi8OKf23ptWLQ339pyZHjnyASj+1khimx2lobQbzsAG7FQ6gpH/4ON
+	 TEhEMEBH8lKRlIoAgqS8ZTubh5mXSIlgxZrPeONp9ydCUX4orpHJjVMMkiPGEmDFxxbES
+	 iqmGyqA0Bat1DolTDCgRhchEwQHFRUHDpEXz8v8mtJF1oCX8Rc1UxWscKkIxElp3w+A==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795966662;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795982411;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 MIME-Version:From:In-Reply-To:References:Date:X-Gm-Features:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
 	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=BhAkXuj9laPqPB48q86zjIK9Xa97IKoG7aVrX3Jgeos=;
-	b=ck52MCc7uy0ahi8O0RZGDb+LYkgGVcndniTAjJ0a+spC0gy39Ijf4da7Bbmcc/9pg+9m
-	 LLmi5c5uO6l0NgK3HVAqEws1hvCwBGAeYEFKAmhY0FIHbeIW8mICn8xw/8TECi5niVH9k
-	 Gw3NqPlktbq2zBrCruv2oPe6smEPkdFhn6kbd88IU1q7u4b9mejUD8+7JpKKKdOAMknyt
-	 aiD3VPtiDDMxd1hEQMd/s5pENPLxATj6Tbv2Ry7PsdhJ2898NgBDsRCcgYxGgXp5IKjNh
-	 Kk7V3oOTmA/l0MVY2mQPByU89YLQtQXmLe5Er+zRU5tnnSppS3JHakqhuXbYJcXW5ZA==
+	bh=pRmjCZNnAPmddwYHSvQwz7S1O955copwesYka+5WOCo=;
+	b=sBFfS0Zuh467FnvTngs6XwjvFZxondsQKHhZkuApIaSopVSdN1OIUpw6suNlNMYxYGbD
+	 FkyOx8GhQELCq3YY38I3lkfeqH0zo/iBbvskRBNsfK7Bx8nMui4E3pvE9o4upo+W608iZ
+	 TSQUDh+/yjPj1PUt9hRx8G+2nbkwJw5m3+FEB5uIwsFcVM5NhnPxoh7JBr5zKPC67X2W6
+	 +kAPIkx2QmA0zKdl0ffMuhCkV0Aq36JYL48oGitmdZb+6FoDG912eegwN81ze02eeCMrI
+	 jNfVTI/ZTSGxjDjHxuLU1/RSikX860xEvM6UvcVmf4FTkYATG//fk/tDXZOAX2sFtLA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UZIXzu71;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.174
-Received: from mail-qt1-f174.google.com (mail-qt1-f174.google.com [209.85.160.174])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xE2TN2dX;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.49
+Received: from mail-ed1-f49.google.com (mail-ed1-f49.google.com [209.85.208.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 048D7606A323
-	for <linux-raid@vger.kernel.org>; Sun, 29 Nov 2026 15:37:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 048D7606A323
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E1B2606A323
+	for <linux-raid@vger.kernel.org>; Sun, 29 Nov 2026 20:00:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4E1B2606A323
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UZIXzu71
-Received: by mail-qt1-f174.google.com with SMTP id d75a77b69052e-55d6deecef6so98293761cf.2
-        for <linux-raid@vger.kernel.org>; Sun, 29 Nov 2026 07:37:40 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1795966660; cv=none;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xE2TN2dX
+Received: by mail-ed1-f49.google.com with SMTP id 4fb4d7f45d1cf-6b87a240de3so12194166a12.1
+        for <linux-raid@vger.kernel.org>; Sun, 29 Nov 2026 12:00:10 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1795982409; cv=none;
         d=google.com; s=arc-20260327;
-        b=sxR9nZ3T1cjYgNmcVnPDSEew+yZNQ6jps5vt3wt+uKwcmCycFF6PO+prlGTiemWjAq
-         1uUtjtWHe0tz/svpFvLhyGHj4BgVSfi8MOAxeLNUPPNYxc1z/fFWnbKZKd+BQLHuPIf9
-         05NZXi5q9rxQmUWuTmN+LcYXFWyxUfqnxp3RXjenfzzgtLwAT91VHZwGlX4mC33ngS0U
-         7yWvmBg94z/pwqOAKblpUma+PmyY5yBv71jiq/Qd+aRTerri/j2jA57R1DNJk26RJzOx
-         fN6vGDZGpRtvBhuDgJ6wGCJXruHn3q4eJFQmWO32kK7Om6wIWRNPpQn+1nWdhKXpD+XJ
-         5OcA==
+        b=TA1Tfv0+Na2pEHicp4PI2g+1HMH92pwZHZesVhqd1bI4+9FK2pDWfEN9m4QQsE9JtG
+         E0ULwiMHH0O65QYKIGHIEFJ+M/iU5NBSYgpogsMuJK1v/ybFy2CCF7ENYQBKnU/sziN3
+         MQmSZblOUhw19Izg0MrGpKPeaqeBjOe8T8eWRAoRRSoU/rZ7Z1ERY0ASFu3RZjUw/Qi0
+         hZhBR7YhMyNb9+cNUoyCrzUs4GT6P38UGCg56S+PCpxNk0PDgm1GfNir6k/Vk8syTCK/
+         aNBanhLRlaHK06Y0qfpkyzvjUmZ2QpvgDMjhi8pkvnEM9+RWnAEv6gB+B+MSr39y5O8C
+         zF9Q==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:references
-         :in-reply-to:from:mime-version:dkim-signature;
-        bh=BhAkXuj9laPqPB48q86zjIK9Xa97IKoG7aVrX3Jgeos=;
-        fh=nueMVUeRsQr21+hFvMkyVmmJHG6pnRHnZaf8ngBfn00=;
-        b=l1vhSwmCAe63e0YkTnKhfWHSlTnV2wrhDapaoWwskv8xQXKwYyetA7RDn+6tQ35HWo
-         oQZN8SVcALB+Bb1ixvR8LNcNhMbjNwl6f3hOUqRuJY8fTNfhoF4/syfqIDidVgWBs7VD
-         lsnqNHJhVqKYI9fIYvMwfK9Ku5c2V4xFuCLPgbVuXkWRNcEkPtoofxVzaN4LX7YcM3Z9
-         y2TZDSQIiIx3yNVmEkM5BrdWq1OjkzLfmXfw6fG6S58y0+1GWSuuao5R+VpPBMrjexjI
-         xE5j0czMvbX86JeIEeeHLjFfjUeX7ras7kKwDYTiMASUbkeKxahprLYP496b6LoTbwvZ
-         8meA==;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=pRmjCZNnAPmddwYHSvQwz7S1O955copwesYka+5WOCo=;
+        fh=XYdnSWdmGDQMj103INWX0mrYKAid1HqnP7z+0n3LSAw=;
+        b=eSAwjS7ivH2X320+d8uPaQceX4VFg3lqR6zyb9Almm69kA47LYt4Ac0OPAdFrFaFHE
+         EUUpjMjbAjnwNH/xeGEd0v7FPrzueKZXnMidnADeCPh5olk8eYH7XQKsnHJ49zvkqRmU
+         EL5/m/eOwtTGel1XEOFtC/nsJD3Xw3BhkZu3NuIcAVLgr2O3tPM2rK0bbZaFjlzDBfbG
+         67ufECRTipfUGH5HPbmMnTuFY/cvEh1QwzQVIimQamOnDZOJfUlVHtT4qVpnSyZ3EaDl
+         04Prv607IOGEnPwr83aVv3URdTYuUB4DfhI0YBQPBWB0Y39Q9epi5gGxsOzUezg/heqx
+         FEUA==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795966660; x=1796571460; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1795982409; x=1796587209; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:references:in-reply-to:from:mime-version:from:to:cc:subject
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=BhAkXuj9laPqPB48q86zjIK9Xa97IKoG7aVrX3Jgeos=;
-        b=UZIXzu71EvRm4VHI1UqyrtmoTS1zB6+keKKjBlPsOHsSi8TGF4J38u13K/otcqHmAZ
-         aNbFa3YOsd4YYQPpB8vDX+NXDGJiMpWDn7/3NSXjHJFc6PPoK5B39uw7QZhEGxQG9SY6
-         hFbZGcdy0uLpORdh4KpSv0wHinUflFnvFe4D5Zuv6iw/JYrmoIn8IOcM8vC+CvOmRwE/
-         wUAVzL5csZ81B3MchH/7xqq4ixyyZAjg4ZJxNcedt6qMqCMS2RLUBnWlHcAFwEwxP8BV
-         QZ9fRyAqjVPwZP3LzdxBZWrnXMvQKfULOUmNp1VWMGq6H1XP56FEZl7qIVtzBXSxUCW4
-         7zkw==
+        bh=pRmjCZNnAPmddwYHSvQwz7S1O955copwesYka+5WOCo=;
+        b=xE2TN2dX1wvY8j3mibRcE28xn+fN6XMwLV2UsGQo/3y3TV39qd637wT3sMADVI3ZIN
+         Q9raruYAHWOpCRDLREtTCvsklC8AocbtlpQlQDaHb510tcd3+A6oHFnNSMn2AHa5VJmO
+         Dl9ZlCY9ArmM3fCBPa39CIBdQXZjUgAS1Z6+29ZywAjKahya6yzNVBN64jOrkh4Autsn
+         bEZa6ln1+TdVZtLYbNZCei3X/9CboOc0O7h4EEGHl5ebCVMQ7hab4/cYbx519v2FRd2H
+         CEdIND81dIGTbz9mKG0uDclVn/l5yM1y1D0zZnjsfS0PF3HKCo9Wjmqp1972S9RH6awh
+         XjWw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795966660; x=1796571460;
+        d=1e100.net; s=20260707; t=1795982409; x=1796587209;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:references:in-reply-to:from:mime-version:x-gm-gg
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=BhAkXuj9laPqPB48q86zjIK9Xa97IKoG7aVrX3Jgeos=;
-        b=UY3oaoLmBQ94bazFZ9d7dLWIXReGonURnjd8ov0TZgnVn85b1KQcSwcjcB28WIIsTA
-         DCf47BSrzSMC2eFwMMOgfOg5HcTfB4abtdz3nZ7modrDn+64P8dC4k3x5UTPXbKgOc1K
-         K9KiG8Hotu9JW5wAnwxO4hWYU36j7HONivYU8cYiV29e5A0J4xUIkto4U9p4j7IceiZm
-         vIKGDivpBbI/Ti06huufFjBlcqgdq5GJ//5qlk3VRs49VRytW1O9NMLAuj1f1/vmc4zF
-         JqcFpBchQaaQqQhDhpXB4oNjF7VEFbB9JAwUyF3aKmXTSk5oFHZ9JTAnms+HZe+MQWsP
-         D9qw==
-X-Forwarded-Encrypted: i=1; AL+hErGEs3AZmj7EiRGrwGbgx5WnhWEBXNSyUq+iA7ZR0SXyPv/MUzCX6jZoWlI9KGQySUFofHuj9m4T9ELg@vger.kernel.org
-X-Gm-Message-State: APuU4Z9RuZDCpEwGguMkkLz7YNLhTN8i4WAeDR7E6/Wvr3Dh/z4mXzz9
-	h/bBHsr7OhteH+jN0vfhXdwbp0YKbUYnfDJFMgTXPc3UMSTZWvWwSJBPL+fGULqCD5S6ppRA3Xe
-	iOLbWjkxOPBHF0X6XcAW8a/aBmdtNx4s=
-X-Gm-Gg: AZFdTZd6F5I7P7X6pQCyciZ9da2D90U/B2x4NN9Vq3vq+lsw0fHqQdvsWeQK1ZLHqh6
-	UcHwTrIea/L1tlO7XMP/T6SgPpJuStMbKZRV0Fam0C0bOTGRmkbx3ZMQW81wxLaNmfrCTOZb3sa
-	A23kwzSF1KgoFBOqeGr/EwCOEQSqNBSQVC5AO5fETfI3dyMiiW536Cs1f7O/yrlRrBYS+uhEXqo
-	OYlS9Owe07Fw25prv8WAEdgTfwabesnVUyyWweatapL+Zud+KmXgGYklJqCVg+zuj0+f+mS79tD
-	o6fPJ3jei9ouFIfLcUzjsKcNN4uNmyogHzK7vZrU166GXRPBf8Wwwydi4ECLUDjDkKfZDbOS9Xg
-	hJ6rynA3R6E5GV5MXpQL8UwQ1DkOedDOOuXk=
-X-Received: by 2002:ac8:5fd1:0:b0:535:70b4:3f7c with SMTP id
- d75a77b69052e-55d76ac5d1emr558112211cf.66.1795966658971; Sun, 29 Nov 2026
- 07:37:38 -0800 (PST)
-Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
- Sun, 29 Nov 2026 10:37:38 -0500
+        bh=pRmjCZNnAPmddwYHSvQwz7S1O955copwesYka+5WOCo=;
+        b=1o++PBfEpqXQZsTFP+Wuv11Pcaq7vM7QwOVyQ2Yc/k6VlBzCCYroYD++mPWC0F14tj
+         g7ci01QiKbbdB75Qb/Avttr99U1Ia/yt/mVXZLro2pLCxZ1J03jDkBM/uVA8NqTrg6fC
+         4RJNPhYwPbMvodCXU8bWMhMnhWkeT+N/dLdSnw2iS1Ryh8FctzK70Fjo1e4PXp37pRkx
+         BUwx2MI9f7GNEnk4yOkqPJFxS/mcj2pbXHhJt8WbufkJJ6vx0PCf0/hRV2RxacZvSz/g
+         xqjvoFOs3hif87L21iE7jB8ySF8TfvTKBHNlaCVwVmlFfRUUoKZSanehXKedDdor8xrF
+         VSPg==
+X-Forwarded-Encrypted: i=1; AL+hErHQYxB0lVOgdCQpkDS+SEdpwT0Zfpc7hi68BIEvfZZnFmYTyp44B/qPt1VM7P3z8mE9wqhxpWR7ZoTN@vger.kernel.org
+X-Gm-Message-State: APuU4Z8YCXNQ7D1rbXuTQXXk7riQuJLMV7LLo5oIXafibWSOwTWuS3N2
+	Hb2RQBzBK5LfkVSs50MR5aFssdRUAyYtTnzq/8sd+Vg+0AQIltFdBVIqBBl8UZU7YRxddO78z7z
+	vUk3XTZDKdXFUf/PwG0MLFitSzdDpZNA=
+X-Gm-Gg: AZFdTZckMCSg24JFXT/On2hEjF40BFcrHjAL9snRc1Sl3qZzUHPLypWfFWoDnM+o05S
+	28dXs1vPIwVpIyo7Tb3VO7YA7ZfRsyFVhO1anZtVLHUfK4IdA5zWDvZrr2uY59hOawDXHOrrF5H
+	obo8DE2PVAbF7QOPHX8+R18M/afo+SGHLoaZs2mqGjyyaKkNC8uWfNmo+aRX17VuaYGydXqxuZv
+	HV4VuBI+JxONTybm75bUmdtKxqcdlfPNXIBYsyZaMFPQ9hHhl7XXCmDYBi52phSolGnuB+XQmWA
+	54jxogxf9ZYxvHfC2a1+v1vyeRvU/UXIPpvAwDSUInU5GDkvskVhfQrCvZAnEJ2lVj8+NE/BLWs
+	5TE4UQ4rYkYT46TkSdQezntWTsbaUtqZqr4kO7c9WSzpjD+Rv8KXV9sYrX9x6X/UvGxo48qWbP0
+	ttUS7NLpPOWEBGLIfOxEL7EEl3dMZ3PweRzEbxBS89V8V2Xadw
+X-Received: by 2002:aa7:c710:0:b0:6b8:e848:d004 with SMTP id
+ 4fb4d7f45d1cf-6ba37e8dec5mr16696906a12.29.1795982408458; Sun, 29 Nov 2026
+ 12:00:08 -0800 (PST)
 X-Mailing-List: linux-raid@vger.kernel.org
 List-Id: <linux-raid.vger.kernel.org>
 List-Post: <mailto:linux-raid@vger.kernel.org>
@@ -106,160 +105,308 @@ List-Unsubscribe: <mailto:linux-raid+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-raid+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: nenkov2004@gmail.com
-In-Reply-To: <38e795e8-9c96-43b0-b1c7-d473f6519b83@fygo.io>
-References: <4d13edef-f454-437b-8910-3a905697303e@fygo.io> <20261120111757.4705-1-nenkov2004@gmail.com>
- <20261120111757.4705-2-nenkov2004@gmail.com> <38e795e8-9c96-43b0-b1c7-d473f6519b83@fygo.io>
-Date: Sun, 29 Nov 2026 10:37:38 -0500
-X-Gm-Features: Aa3M54pE_ewnQ1mMwB4ZHTHUhiSCabxjsWtA2-6NgJwB6onmkfAoM9Q4AKPFT58
-Message-ID: <CAO7_G+xnh4AGdYNM-a7dyYh6LmRtBoSGvgo_pKiZ76cDbP2ddA@mail.gmail.com>
-Subject: [PATCH v3] dm raid: Clear MD_RECOVERY_WAIT on reshape setup failure
-To: yukuai@fygo.io, linux-raid@vger.kernel.org, song@kernel.org
-Cc: dm-devel@lists.linux.dev, linux-kernel@vger.kernel.org, 
-	magiclinan@didiglobal.com, xiao@kernel.org, neil@brown.name, agk@redhat.com, 
-	snitzer@kernel.org, mpatocka@redhat.com, bmarzins@redhat.com, 
-	syzbot+8b22a0459202f76b4096@syzkaller.appspotmail.com
+References: <CAMnMt5bHeL-yk4hHmUYDC0yq6V5mxj8smkCPyGqjV-YnUBQ-xA@mail.gmail.com>
+ <b7ddf341-a25b-487e-9d20-1092b6ea8d7a@fygo.io>
+In-Reply-To: <b7ddf341-a25b-487e-9d20-1092b6ea8d7a@fygo.io>
+From: Herman Semenoff <germanaizek0@gmail.com>
+Date: Sun, 29 Nov 2026 23:00:28 +0300
+X-Gm-Features: Aa3M54qw5431is0gzFC38nfhLPGpp6pcb89EUPlDDbsvUYvp0Pg2ZEbi7iKMmvI
+Message-ID: <CAMnMt5YyTEPpSwWBSE_hvD5oq=o7hOuCc19Msk3F6UMHATd5+Q@mail.gmail.com>
+Subject: Re: [PATCH v2] md/raid0: optimize stripe mapping with bitwise shifts
+ for power-of-2 devices
+To: yukuai@fygo.io
+Cc: Song Liu <song@kernel.org>, Li Nan <magiclinan@didiglobal.com>, 
+	Xiao Ni <xiao@kernel.org>, linux-raid@vger.kernel.org, linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-From: Hristos Nenkov <nenkov2004@gmail.com>
+From 450ebc4be1d31f25855c6771e67d27718ab6540f Mon Sep 17 00:00:00 2001
+From: Herman Semenoff <GermanAizek@yandex.ru>
+Date: Sun, 8 Nov 2026 22:43:29 +0300
+Subject: [PATCH v3] md/raid0: use shifts for power-of-2 stripe mapping
 
-rs_start_reshape() sets MD_RECOVERY_WAIT to keep the sync thread
-from running before the table reload. If setup, check_reshape() or
-start_reshape() fails, raid_preresume() logs the error and continues
-without a reshape. There is no reshape-related table reload to wait for.
+map_sector() does two 64-bit divisions (sector_div) for every bio:
+the chunk offset on the member device, and the member disk index.
+On low-latency NVMe, those divisions stall the submission path.
 
-Clear MD_RECOVERY_WAIT on those error paths. Keep the bit set when
-reshape setup succeeds.
+When a strip zone has a power-of-two device count and the chunk
+size is a power of two, replace both divisions with a shift and a
+mask. Store ilog2(nb_dev) in strip_zone->nb_dev_shift, or -1 when
+nb_dev is not a power of two. Other layouts keep sector_div().
 
-Fixes: 644e2537fdc7 ("dm raid: fix stripe adding reshape deadlock")
-Suggested-by: Yu Kuai <yukuai@fygo.io>
-Link: https://lore.kernel.org/r/4d13edef-f454-437b-8910-3a905697303e@fygo.i=
-o
-Reviewed-by: Yu Kuai <yukuai@fygo.io>
-Signed-off-by: Hristos Nenkov <nenkov2004@gmail.com>
+Also mark the bio split in raid0_make_request() unlikely(). The
+usual path already splits bios in md_submit_bio().
+
+Tested on an 8-disk Intel Optane Memory M10 RAID0 array:
+  Random 4K read QD1 latency: 22.06 us -> 21.10 us (-4.4%)
+  Random 4K read QD1 IOPS:    42.6k -> 44.6k (+4.7%)
+  Random 4K read QD32x8 IOPS: 1.11M -> 1.72M (+54.5%)
+Non-power-of-2 arrays use the same fallback path as before.
+
+Signed-off-by: Herman Semenoff <GermanAizek@yandex.ru>
+Signed-off-by: Herman Semenoff <GermanAizek@aizekgroup.ru>
 ---
-Changes in v3:
-- Add the Fixes and Reviewed-by trailers from Yu Kuai's review.
-- Resend only the dm-raid patch. Yu Kuai has applied the RAID10 patch.
+v3:
+- Shorten the subject and rewrap the message at 72 columns.
+- Keep diff lines short so a mailer cannot split hunk headers.
 
- drivers/md/dm-raid.c | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+ drivers/md/raid0.c | 27 ++++++++++++++++++++-------
+ drivers/md/raid0.h |  1 +
+ 2 files changed, 21 insertions(+), 7 deletions(-)
 
-diff --git a/drivers/md/dm-raid.c b/drivers/md/dm-raid.c
-index ac019a0f5..e132951f3 100644
---- a/drivers/md/dm-raid.c
-+++ b/drivers/md/dm-raid.c
-@@ -4004,7 +4004,7 @@ static int rs_start_reshape(struct raid_set *rs)
+diff --git a/drivers/md/raid0.c b/drivers/md/raid0.c
+index 35e103f0c2c3..f0d650f8f44e 100644
+--- a/drivers/md/raid0.c
++++ b/drivers/md/raid0.c
+@@ -207,6 +207,8 @@
+  }
+  zone->nb_dev =3D cnt;
+  zone->zone_end =3D smallest->sectors * cnt;
++ zone->nb_dev_shift =3D is_power_of_2(zone->nb_dev) ?
++     ilog2(zone->nb_dev) : -1;
 
- 	r =3D rs_setup_reshape(rs);
- 	if (r)
--		return r;
-+		goto clear_recovery_wait;
+  curr_zone_end =3D zone->zone_end;
 
- 	/*
- 	 * Check any reshape constraints enforced by the personalility
-@@ -4014,7 +4014,7 @@ static int rs_start_reshape(struct raid_set *rs)
- 	r =3D pers->check_reshape(mddev);
- 	if (r) {
- 		rs->ti->error =3D "pers->check_reshape() failed";
--		return r;
-+		goto clear_recovery_wait;
- 	}
+@@ -246,6 +248,8 @@
+  }
 
- 	/*
-@@ -4025,7 +4025,7 @@ static int rs_start_reshape(struct raid_set *rs)
- 		r =3D pers->start_reshape(mddev);
- 		if (r) {
- 			rs->ti->error =3D "pers->start_reshape() failed";
--			return r;
-+			goto clear_recovery_wait;
- 		}
- 	}
+  zone->nb_dev =3D c;
++ zone->nb_dev_shift =3D is_power_of_2(zone->nb_dev) ?
++     ilog2(zone->nb_dev) : -1;
+  sectors =3D (smallest->sectors - zone->dev_start) * c;
+  pr_debug("md/raid0:%s: zone->nb_dev: %d, sectors: %llu\n",
+  mdname(mddev),
+@@ -330,6 +334,7 @@
+  struct r0conf *conf =3D mddev->private;
+  int raid_disks =3D conf->strip_zone[0].nb_dev;
+  unsigned int chunk_sects =3D mddev->chunk_sectors;
++ unsigned int disk_idx;
 
-@@ -4037,6 +4037,10 @@ static int rs_start_reshape(struct raid_set *rs)
- 	rs_update_sbs(rs);
-
- 	return 0;
-+
-+clear_recovery_wait:
-+	clear_bit(MD_RECOVERY_WAIT, &mddev->recovery);
-+	return r;
+  if (is_power_of_2(chunk_sects)) {
+  int chunksect_bits =3D ffz(~chunk_sects);
+@@ -338,20 +343,28 @@
+  sector >>=3D chunksect_bits;
+  /* chunk in zone */
+  chunk =3D *sector_offset;
+- /* quotient is the chunk in real device*/
+- sector_div(chunk, zone->nb_dev << chunksect_bits);
+- } else{
++ if (zone->nb_dev_shift >=3D 0) {
++ chunk >>=3D (zone->nb_dev_shift + chunksect_bits);
++ disk_idx =3D sector & (zone->nb_dev - 1);
++ } else {
++ /* quotient is the chunk in real device*/
++ sector_div(chunk, zone->nb_dev << chunksect_bits);
++ disk_idx =3D sector_div(sector, zone->nb_dev);
++ }
++ *sector_offset =3D (chunk << chunksect_bits) + sect_in_chunk;
++ } else {
+  sect_in_chunk =3D sector_div(sector, chunk_sects);
+  chunk =3D *sector_offset;
+  sector_div(chunk, chunk_sects * zone->nb_dev);
++ disk_idx =3D sector_div(sector, zone->nb_dev);
++ *sector_offset =3D (chunk * chunk_sects) + sect_in_chunk;
+  }
+  /*
+  *  position the bio over the real device
+  *  real sector =3D chunk in device + starting of zone
+  * + the position in the chunk
+  */
+- *sector_offset =3D (chunk * chunk_sects) + sect_in_chunk;
+- return conf->devlist[(zone - conf->strip_zone)*raid_disks
+-     + sector_div(sector, zone->nb_dev)];
++ return conf->devlist[(zone - conf->strip_zone) * raid_disks +
++     disk_idx];
  }
 
- static int raid_preresume(struct dm_target *ti)
+@@ -616,7 +629,7 @@
+  ? (sector & (chunk_sects-1))
+  : sector_div(sector, chunk_sects));
 
+- if (sectors < bio_sectors(bio)) {
++ if (unlikely(sectors < bio_sectors(bio))) {
+  bio =3D bio_submit_split_bioset(bio, sectors,
+       &mddev->bio_set);
+  if (!bio)
+diff --git a/drivers/md/raid0.h b/drivers/md/raid0.h
+index 8cc761ca7423..70b73511fb14 100644
+--- a/drivers/md/raid0.h
++++ b/drivers/md/raid0.h
+@@ -7,6 +7,7 @@
+  sector_t dev_start; /* Zone offset in real dev (in sectors) */
+  int nb_dev; /* # of devices attached to the zone */
+  int disk_shift; /* start disk for the original layout */
++ int nb_dev_shift; /* log2(nb_dev) if power of 2, else -1 */
+ };
 
-On Sun, 29 Nov 2026 15:15:54 +0800, yu kuai <yukuai@fygo.io> wrote:
-> =E5=9C=A8 2026/11/20 19:17, nenkov2004@gmail.com =E5=86=99=E9=81=93:
+ /* Linux 3.14 (20d0189b101) made an unintended change to
+--=20
+2.55.0
+
+base-commit: af5f12805e5cefa4fe68d6127c7e1fb78cd5535c
+
+=D0=B2=D1=81, 29 =D0=BD=D0=BE=D1=8F=D0=B1. 2026=E2=80=AF=D0=B3. =D0=B2 05:5=
+5, yu kuai <yukuai@fygo.io>:
 >
-> > From: Hristos Nenkov <nenkov2004@gmail.com>
+> Hi,
+>
+> =E5=9C=A8 2026/11/22 1:25, Herman Semenoff =E5=86=99=E9=81=93:
+> >  From 450ebc4be1d31f25855c6771e67d27718ab6540f Mon Sep 17 00:00:00 2001
+> > From: Herman Semenoff <GermanAizek@yandex.ru>
+> > Date: Sun, 8 Nov 2026 22:43:29 +0300
+> > Subject: [PATCH v2] md/raid0: optimize stripe mapping with bitwise
+> > shifts for power-of-2 devices
 > >
-> > rs_start_reshape() sets MD_RECOVERY_WAIT to keep the sync thread
-> > from running before the table reload. If setup, check_reshape() or
-> > start_reshape() fails, raid_preresume() logs the error and continues
-> > without a reshape. There is no reshape-related table reload to wait for=
+> > In drivers/md/raid0.c, map_sector() performs two 64-bit integer divisio=
+ns
+> > (sector_div) on every submitted bio:
+> >    1. sector_div(chunk, zone->nb_dev << chunksect_bits) to compute the =
+chunk
+> >       offset within the member device.
+> >    2. sector_div(sector, zone->nb_dev) to select the target member disk=
 .
 > >
-> > Clear MD_RECOVERY_WAIT on those error paths. Keep the bit set when
-> > reshape setup succeeds.
+> > For ultra-low latency solid-state storage devices, such as Intel Optane
+> > (3D XPoint NVMe SSDs) capable of sub-10us latencies and multi-million I=
+OPS,
+> > these un-pipelined 64-bit division instructions create unnecessary CPU
+> > pipeline stalls and latency overhead in the I/O submission hot path.
 > >
-> > Suggested-by: Yu Kuai <yukuai@fygo.io>
-> > Link: https://lore.kernel.org/r/4d13edef-f454-437b-8910-3a905697303e@fy=
-go.io
-> > Signed-off-by: Hristos Nenkov <nenkov2004@gmail.com>
->
-> With following tag:
-> Fixes: 644e2537fdc7 ("dm raid: fix stripe adding reshape deadlock")
->
-> Reviewed-by: Yu Kuai <yukuai@fygo.io>
->
+> > When the number of member devices in a strip zone is a power of two
+> > (e.g., 2, 4, 8, 16 disks, which is the predominant configuration for
+> > NVMe arrays), both divisions can be replaced with bitwise shifts and
+> > masks:
+> >    - chunk >>=3D (zone->nb_dev_shift + chunksect_bits)
+> >    - disk_idx =3D sector & (zone->nb_dev - 1)
+> >    - *sector_offset =3D (chunk << chunksect_bits) + sect_in_chunk
+> >
+> > Store nb_dev_shift (ilog2(zone->nb_dev)) in struct strip_zone during zo=
+ne
+> > initialization when is_power_of_2(zone->nb_dev) is true, or -1 otherwis=
+e.
+> > If nb_dev_shift is non-negative and chunk_sects is a power of two, fast
+> > bitwise math is used with zero divisions. Arrays with non-power-of-2 di=
+sk
+> > counts fall back to the existing sector_div() path without any behavior
+> > or compatibility change.
+> >
+> > In addition, annotate the bio split check in raid0_make_request() with
+> > unlikely(), as standard MD devices already enforce chunk_sectors limits
+> > via bio_split_to_limits() in md_submit_bio().
+> >
+> > Tested on an 8-disk Intel Optane Memory M10 (MEMPEK1J016GAD) RAID0 arra=
+y:
+> >    - Random 4K read QD1 latency:  avg lat 22.06 us -> 21.10 us (-4.4%)
+> >    - Random 4K read QD1 IOPS:     42.6k IOPS       -> 44.6k IOPS (+4.7%=
+)
+> >    - Random 4K read QD32x8 IOPS:  1.11M IOPS       -> 1.72M IOPS (+54.5=
+%)
+> >    - Non-power-of-2 disk arrays:  unaffected, identical fallback path
+> >
+> > Signed-off-by: Herman Semenoff <GermanAizek@yandex.ru>
+> > Signed-off-by: Herman Semenoff <GermanAizek@aizekgroup.ru>
 > > ---
-> >   drivers/md/dm-raid.c | 10 +++++++---
-> >   1 file changed, 7 insertions(+), 3 deletions(-)
+> >   drivers/md/raid0.c | 26 +++++++++++++++++++-------
+> >   drivers/md/raid0.h |  1 +
+> >   2 files changed, 20 insertions(+), 7 deletions(-)
+>
+> This patch is still unacceptable, the format problem is still the same as=
+ v1.
+>
 > >
-> > diff --git a/drivers/md/dm-raid.c b/drivers/md/dm-raid.c
-> > index ac019a0f5..e132951f3 100644
-> > --- a/drivers/md/dm-raid.c
-> > +++ b/drivers/md/dm-raid.c
-> > @@ -4004,7 +4004,7 @@ static int rs_start_reshape(struct raid_set *rs)
+> > diff --git a/drivers/md/raid0.c b/drivers/md/raid0.c
+> > index 35e103f0c2c3..aeb305077a5e 100644
+> > --- a/drivers/md/raid0.c
+> > +++ b/drivers/md/raid0.c
+> > @@ -207,6 +207,8 @@ static int create_strip_zones(struct mddev *mddev,
+> > struct r0conf **private_conf)
+> >    }
+> >    zone->nb_dev =3D cnt;
+> >    zone->zone_end =3D smallest->sectors * cnt;
+> > + zone->nb_dev_shift =3D is_power_of_2(zone->nb_dev) ?
+> > +     ilog2(zone->nb_dev) : -1;
 > >
-> >   	r =3D rs_setup_reshape(rs);
-> >   	if (r)
-> > -		return r;
-> > +		goto clear_recovery_wait;
+> >    curr_zone_end =3D zone->zone_end;
 > >
-> >   	/*
-> >   	 * Check any reshape constraints enforced by the personalility
-> > @@ -4014,7 +4014,7 @@ static int rs_start_reshape(struct raid_set *rs)
-> >   	r =3D pers->check_reshape(mddev);
-> >   	if (r) {
-> >   		rs->ti->error =3D "pers->check_reshape() failed";
-> > -		return r;
-> > +		goto clear_recovery_wait;
-> >   	}
+> > @@ -246,6 +248,8 @@ static int create_strip_zones(struct mddev *mddev,
+> > struct r0conf **private_conf)
+> >    }
 > >
-> >   	/*
-> > @@ -4025,7 +4025,7 @@ static int rs_start_reshape(struct raid_set *rs)
-> >   		r =3D pers->start_reshape(mddev);
-> >   		if (r) {
-> >   			rs->ti->error =3D "pers->start_reshape() failed";
-> > -			return r;
-> > +			goto clear_recovery_wait;
-> >   		}
-> >   	}
+> >    zone->nb_dev =3D c;
+> > + zone->nb_dev_shift =3D is_power_of_2(zone->nb_dev) ?
+> > +     ilog2(zone->nb_dev) : -1;
+> >    sectors =3D (smallest->sectors - zone->dev_start) * c;
+> >    pr_debug("md/raid0:%s: zone->nb_dev: %d, sectors: %llu\n",
+> >    mdname(mddev),
+> > @@ -330,6 +334,7 @@ static struct md_rdev *map_sector(struct mddev
+> > *mddev, struct strip_zone *zone,
+> >    struct r0conf *conf =3D mddev->private;
+> >    int raid_disks =3D conf->strip_zone[0].nb_dev;
+> >    unsigned int chunk_sects =3D mddev->chunk_sectors;
+> > + unsigned int disk_idx;
 > >
-> > @@ -4037,6 +4037,10 @@ static int rs_start_reshape(struct raid_set *rs)
-> >   	rs_update_sbs(rs);
-> >
-> >   	return 0;
-> > +
-> > +clear_recovery_wait:
-> > +	clear_bit(MD_RECOVERY_WAIT, &mddev->recovery);
-> > +	return r;
+> >    if (is_power_of_2(chunk_sects)) {
+> >    int chunksect_bits =3D ffz(~chunk_sects);
+> > @@ -338,21 +343,28 @@ static struct md_rdev *map_sector(struct mddev
+> > *mddev, struct strip_zone *zone,
+> >    sector >>=3D chunksect_bits;
+> >    /* chunk in zone */
+> >    chunk =3D *sector_offset;
+> > - /* quotient is the chunk in real device*/
+> > - sector_div(chunk, zone->nb_dev << chunksect_bits);
+> > - } else{
+> > + if (zone->nb_dev_shift >=3D 0) {
+> > + chunk >>=3D (zone->nb_dev_shift + chunksect_bits);
+> > + disk_idx =3D sector & (zone->nb_dev - 1);
+> > + } else {
+> > + /* quotient is the chunk in real device*/
+> > + sector_div(chunk, zone->nb_dev << chunksect_bits);
+> > + disk_idx =3D sector_div(sector, zone->nb_dev);
+> > + }
+> > + *sector_offset =3D (chunk << chunksect_bits) + sect_in_chunk;
+> > + } else {
+> >    sect_in_chunk =3D sector_div(sector, chunk_sects);
+> >    chunk =3D *sector_offset;
+> >    sector_div(chunk, chunk_sects * zone->nb_dev);
+> > + disk_idx =3D sector_div(sector, zone->nb_dev);
+> > + *sector_offset =3D (chunk * chunk_sects) + sect_in_chunk;
+> >    }
+> >    /*
+> >    *  position the bio over the real device
+> >    *  real sector =3D chunk in device + starting of zone
+> >    * + the position in the chunk
+> >    */
+> > - *sector_offset =3D (chunk * chunk_sects) + sect_in_chunk;
+> > - return conf->devlist[(zone - conf->strip_zone)*raid_disks
+> > -     + sector_div(sector, zone->nb_dev)];
+> > + return conf->devlist[(zone - conf->strip_zone) * raid_disks + disk_id=
+x];
 > >   }
 > >
-> >   static int raid_preresume(struct dm_target *ti)
+> >   static sector_t raid0_size(struct mddev *mddev, sector_t sectors, int
+> > raid_disks)
+> > @@ -616,7 +628,7 @@ static bool raid0_make_request(struct mddev
+> > *mddev, struct bio *bio)
+> >    ? (sector & (chunk_sects-1))
+> >    : sector_div(sector, chunk_sects));
+> >
+> > - if (sectors < bio_sectors(bio)) {
+> > + if (unlikely(sectors < bio_sectors(bio))) {
+> >    bio =3D bio_submit_split_bioset(bio, sectors,
+> >         &mddev->bio_set);
+> >    if (!bio)
+> > diff --git a/drivers/md/raid0.h b/drivers/md/raid0.h
+> > index 8cc761ca7423..70b73511fb14 100644
+> > --- a/drivers/md/raid0.h
+> > +++ b/drivers/md/raid0.h
+> > @@ -7,6 +7,7 @@ struct strip_zone {
+> >    sector_t dev_start; /* Zone offset in real dev (in sectors) */
+> >    int nb_dev; /* # of devices attached to the zone */
+> >    int disk_shift; /* start disk for the original layout */
+> > + int nb_dev_shift; /* log2(nb_dev) if power of 2, else -1 */
+> >   };
+> >
+> >   /* Linux 3.14 (20d0189b101) made an unintended change to
 >
 > --
 > Thanks,
