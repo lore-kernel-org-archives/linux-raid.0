@@ -1,65 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.231.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.231.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795934139;
-	b=Cjoh2NvWPCwsIZH458gZE0F4iY726sXDCI+wfnkL8OaNZUVatOmGlJF7KtWvIDsW73fn
-	 pww5T5J8TohRcLeVL01yKQaQ2IoJmP8GUKgRacEojxkBFgdy+E/8PM/4QlOD/j5CS5mSy
-	 vXFIiSxCgils+2uXwFQ0tghvyFX4vM2zmkG0GOudsrKBSjM/mWjLPCWBsRaOVFtSM/jo8
-	 jeSfmYNeV1ruJMVvKiCRj3B957F/pETLSnCW58sQnELJHAg80mXRVpM5PyykipR88EKLP
-	 DISZUqyH2LXnsIQnaZxirUNDvA8vMO8SF4XHMxz0jJhTJu9xsRROd1K/gbJmJFIpqKg==
+	t=1795934724;
+	b=2aLh335MN9EHBvGPsQ1mqXn+aiLmOcr4h3i2E+LQTJnpLY8RIzMpuIVSH4oj1irBLtRF
+	 i+mfpV0yrDu7CQsGUHdtWQgId6UyYEO6yUxN4GWZY8x4QHrjUac3rzCGCqgauKmmkxYRC
+	 yi/Wh4klKN0oyBghB6QXiK+11qLm+lrqLfvFMU7G9lk/bMUYnecvj4JMtYW4Ht6D2Czd3
+	 I4KJxFMzMvDZ0G8HlzvqWj6V2kQl3Xz5baV9uH1e1gQcnTcTX26NiIqB0uRczevBW3Deh
+	 aj62B4IDybuYcp0FP1t5GGRdm37xEakr5ZSf9RfPCIz1W7fKhN6HCT6rrapGWsbmjVw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795934139;
-	h=DMARC-Filter:DKIM-Signature:Cc:To:Message-Id:
-	 Content-Transfer-Encoding:Reply-To:From:Subject:User-Agent:References:
-	 In-Reply-To:X-Original-From:Date:Mime-Version:Received:
-	 X-Lms-Return-Path:Content-Type;
-	bh=6sasA2k7ddisIa5FAD9e5ycGHIZb+wPz5224YWiEexQ=;
-	b=S3Yp4kDvufk01VRVPOF++HszDcl0VCofP1d2zp3yNVGyXD7zb0hjzyc1KX2kD4TP1V6z
-	 iLx91JFyZAA0vV3Z5UzOo60T+C3RSAGwl/fVPVj3cjW0eHmskf9BdlB+e8+sQaY+yU2/y
-	 xlobE1nMcwlAFFnt4HDOz/vlcYbRoey7Ihn1sw0vnUMQl5vhHc/gSif7tZhn4nquOcPT2
-	 Xxw5J92p82WchUiwFl983OrjVhfeEKgYM8IyN/UgBbfyjsSEIfBirKlFNP4vG/jibKOPF
-	 z35yqVTWgNp7hlR/QfQMFlk61JXazyjwcFZkPn/YnXn74rT11lMOhsEwUahM332OPqw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795934724;
+	h=DMARC-Filter:DKIM-Signature:Reply-To:Date:Content-Transfer-Encoding:
+	 To:Message-Id:Mime-Version:Received:User-Agent:From:Subject:
+	 Content-Type:X-Original-From:Cc:In-Reply-To:References:
+	 X-Lms-Return-Path;
+	bh=vuTybJlVkmcTQ5Vygq73t02/xMAflSKoRsSxuF5UGdo=;
+	b=SVDUKMCGp6DmimaJVINe9W8OrKsMKnI4sk4PggcN0G2r7NywS4BGdN8oJiVQ+ncGsFdb
+	 vwL5crVoF6QJHgp7h4krfjpqWWq2GDGIQSliNj5aJ3gChcsJ2hAZF3Sl8/veEzWIjPOy+
+	 KyWhAyByM3s9CvUhcLo/ncxNvzob8kjy4pLmYYByUIpg9i/x3ewOphpa9a1jcjlgVk8lS
+	 /SHIQ9uFnuTPBWK4PdSWiQ4OSoFOUhJnkz8k8Ht1xsUVImqa/zx4e3vLwETqhMez2LlEU
+	 gbKO1qkwaJ1jZjssp2PTYOwzdhTUu2TI7SAS/C5+p1UH59IA1ISBJrlft9e9SZ5mo/w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=fygo.io;
 	spf=pass smtp.mailfrom=fygo.io;
-	dkim=pass header.d=fygo-io.20200929.dkim.larksuite.com header.i=@fygo-io.20200929.dkim.larksuite.com header.a=rsa-sha256 header.s=s1 header.b=cliGTQcG;
-	arc=none smtp.remote-ip=209.127.231.45
-Received: from va-2-45.ptr.blmpb.com (va-2-45.ptr.blmpb.com [209.127.231.45])
+	dkim=pass header.d=fygo-io.20200929.dkim.larksuite.com header.i=@fygo-io.20200929.dkim.larksuite.com header.a=rsa-sha256 header.s=s1 header.b=URzvW4V0;
+	arc=none smtp.remote-ip=209.127.231.42
+Received: from va-2-42.ptr.blmpb.com (va-2-42.ptr.blmpb.com [209.127.231.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93231606A323
-	for <linux-raid@vger.kernel.org>; Sun, 29 Nov 2026 06:35:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 93231606A323
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3DDF0606A31C
+	for <linux-raid@vger.kernel.org>; Sun, 29 Nov 2026 06:45:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3DDF0606A31C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=fygo.io
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fygo.io
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=fygo-io.20200929.dkim.larksuite.com header.i=@fygo-io.20200929.dkim.larksuite.com header.a=rsa-sha256 header.s=s1 header.b=cliGTQcG
+	dkim=pass (2048-bit key) header.d=fygo-io.20200929.dkim.larksuite.com header.i=@fygo-io.20200929.dkim.larksuite.com header.a=rsa-sha256 header.s=s1 header.b=URzvW4V0
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- s=s1; d=fygo-io.20200929.dkim.larksuite.com; t=1795934133;
+ s=s1; d=fygo-io.20200929.dkim.larksuite.com; t=1795934718;
   h=from:subject:mime-version:from:date:message-id:subject:to:cc:
  reply-to:content-type:mime-version:in-reply-to:message-id;
- bh=6sasA2k7ddisIa5FAD9e5ycGHIZb+wPz5224YWiEexQ=;
- b=cliGTQcGsmHeAgp1UUPlerhthfctiiWDjrrylbXVNfRzm0+Pq0rKkcVNhvECwo5RhPmcyC
- z6M2KFan7kHgRRfFEQ4cyqtd/EnvQ5q867PPmEpoTLo46rcn9t5+BfBpFgUeo/KxaWfKsB
- BmMDzb4A86PRcfGt6qQnXg58yqXaiJstnyfJ0KUfBYtBIkGg57ZqZUF5twrHeIloEUZktu
- YUlknUjENx1UtiNm2CS8sNcfdb5IiFDQ2Pc7/9Trp0c9qUBvrwtoiJx2ISJGwiWfdN/EHt
- Nnu3Lc17CsfQsOwFSuvmHOx6JzEICoZbc+1JceNWlMHlXHfGalfucTY4bSjofA==
-Cc: "Li Nan" <magiclinan@didiglobal.com>, "Xiao Ni" <xiao@kernel.org>, 
-	"NeilBrown" <neil@brown.name>, "Mariusz Tkaczyk" <mtkaczyk@kernel.org>, 
-	"Kenta Akagi" <k@mgml.me>, <linux-raid@vger.kernel.org>, 
-	<linux-kernel@vger.kernel.org>
+ bh=vuTybJlVkmcTQ5Vygq73t02/xMAflSKoRsSxuF5UGdo=;
+ b=URzvW4V0N7BvLdL79VVcuZndiwiNEIpMwhWPoVTeEA3I2O/lxqoLca4FA7zqPCtlT0tEHi
+ sI2cw+6oGLgael/c22+DakMwVRTaXssReIjis9rxh/Nuavif29txMEacjpXqnXoVCB4KZW
+ YTf4GboQL/6mEDZVulZlVo6GHjWZWf+8dooH2kDxBBiQ5om7Rt8bHrJCoWLa9iybIi/dO0
+ tqYBtXct7kKhwoDPlqkUsgIygadgm5fSv3QBDHOw17Tjk0sMpWHbebrzIb3EGiy6hseHU4
+ mf33OQCMEjuil9ewbKZ9DNfHObQZ2SiUWr+yiwP5ZU1BnbasYz2WAjYnSj6nkg==
+Reply-To: yukuai@fygo.io
+Date: Sun, 29 Nov 2026 14:45:14 +0800
+Content-Transfer-Encoding: quoted-printable
 To: "Miroslav Cimerman" <mc@raidlab.org>, "Song Liu" <song@kernel.org>, 
 	"yu kuai" <yukuai@fygo.io>
-Message-Id: <40d81b93-e71e-4ed3-894c-bcaa4985b7a9@fygo.io>
-Content-Transfer-Encoding: quoted-printable
-Reply-To: yukuai@fygo.io
-From: "yu kuai" <yukuai@fygo.io>
-Subject: Re: [PATCH 4/8] md/raid1,raid10: fail held writes that no working device has
-User-Agent: Mozilla Thunderbird
-References: <20261127003231.1180197-1-mc@raidlab.org> <20261127003231.1180197-5-mc@raidlab.org>
-In-Reply-To: <20261127003231.1180197-5-mc@raidlab.org>
-X-Original-From: yu kuai <yukuai@fygo.io>
-Date: Sun, 29 Nov 2026 14:35:28 +0800
+Message-Id: <c3fedce6-7321-46cd-b3a8-e669894d05d0@fygo.io>
 X-Mailing-List: linux-raid@vger.kernel.org
 List-Id: <linux-raid.vger.kernel.org>
 List-Post: <mailto:linux-raid@vger.kernel.org>
@@ -69,144 +59,93 @@ List-Unsubscribe: <mailto:linux-raid+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-raid+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
-Received: from [192.168.1.104] ([39.182.0.140]) by smtp.larksuite.com with ESMTPS; Sun, 29 Nov 2026 06:35:32 +0000
-X-Lms-Return-Path: <lba+26b0bc7b5+9d93ea+vger.kernel.org+yukuai@fygo.io>
+Received: from [192.168.1.104] ([39.182.0.140]) by smtp.larksuite.com with ESMTPS; Sun, 29 Nov 2026 06:45:17 +0000
+User-Agent: Mozilla Thunderbird
+From: "yu kuai" <yukuai@fygo.io>
+Subject: Re: [PATCH 0/8] md/raid1,raid10: fix writes acknowledged before a failure is recorded
 Content-Type: text/plain; charset=UTF-8
+X-Original-From: yu kuai <yukuai@fygo.io>
+Cc: "Li Nan" <magiclinan@didiglobal.com>, "Xiao Ni" <xiao@kernel.org>, 
+	"NeilBrown" <neil@brown.name>, "Mariusz Tkaczyk" <mtkaczyk@kernel.org>, 
+	"Kenta Akagi" <k@mgml.me>, <linux-raid@vger.kernel.org>, 
+	<linux-kernel@vger.kernel.org>
+In-Reply-To: <20261127003231.1180197-1-mc@raidlab.org>
+References: <20261127003231.1180197-1-mc@raidlab.org>
+X-Lms-Return-Path: <lba+26b0bc9fe+62f051+vger.kernel.org+yukuai@fygo.io>
 
 Hi,
 
 =E5=9C=A8 2026/11/27 8:32, Miroslav Cimerman =E5=86=99=E9=81=93:
-> With a bad block log, a failed copy is recorded as a bad block, and its
-> device stays in the array. If the superblock write then fails on the
-> device with the good copy, md marks that device faulty while the write
-> is held. The write still completes with success, although no working
-> device has its data, and reads of it return EIO.
+> raid1 and raid10 hold a write that failed on one device until the
+> superblock records that failure. This series fixes cases where a write
+> still completes with success, although its data is not safe:
 >
-> Check at release that a working device has all of the write, and fail
-> the write otherwise.
+> 1/8: the superblock write fails on the last working device, and reads
+>       can return old data after a restart.
+> 2/8: raid10 waits for blocked devices by copy index, not by device.
+> 3/8: as 1/8, for a write that waited for the superblock update.
+> 4/8: with a bad block log, the device with the only good copy fails,
+>       and reads of the write return EIO.
+> 5/8: a write whose copy fails on a device that is already faulty is
+>       not held at all.
+> 6/8: raid1 can release a held write after it marks the device faulty
+>       and before it requests the superblock update.
+> 7/8: a device that fails between the wait for blocked devices and the
+>       selection of the devices for a write is skipped, and the write is
+>       not held.
+> 8/8: with write-behind, a write whose copy failed on a device completes
+>       once its write-mostly copy is done.
 >
-> Fixes: 55ce74d4bfe1 ("md/raid1: ensure device failure recorded before wri=
-te request returns.")
-> Fixes: 95af587e95aa ("md/raid10: ensure device failure recorded before wr=
-ite request returns.")
+> The MD_BROKEN checks skip dm-raid, which does not reject writes when
+> MD_BROKEN is set, so dm-raid can still acknowledge such writes. I have a
+> fix for dm-raid and a follow-up that drops these exceptions, both
+> tested, and will send them to dm-devel on top of this series. The other
+> changes apply to dm-raid too.
+>
+> Patch 1 fixes a bug found with FuzzyRAID, a fault injection fuzzer for
+> RAID implementations. Patches 2 to 8 fix related cases found while
+> analyzing it. I used an LLM (Claude) for this series: it found the bugs
+> fixed by patches 2 to 8, drafted the code of patches 2, 4, 5, 6, 7 and 8
+> and the changelogs, and wrote and ran the tests. I reviewed everything.
+>
+> Tested on md-7.5 with RAID1 (2 disks; 3 disks in controls) and RAID10 (2
+> and 4 disks, near and far), with and without a bad block log, RAID1 also
+> with a bitmap and with write-behind, and with failfast: 30 fault cases
+> in which an acknowledged write was lost or read back old data now fail
+> the write, and 20 controls give the same results as before (some now
+> wait for the superblock update). The cases for patches 6, 7 and 8
+> compare with the series without that patch, those for 6 and 7 with
+> delays added only for the test. All others compare with stock md-7.5. A
+> raid10 smoke test without faults (4-disk and 3-disk near, 2-disk far and
+> offset, with discards) passes too. Not tested: the race that patch 2
+> closes, MD_FAILLAST_DEV, dm-raid, replacements and reshape.
 
-Same as patch 3, device can be faulty at any time. And What's the problem h=
-ere?
+I don't think we should take this series for now. Device can fail at any ti=
+me,
+we should not complicate already complex error paths for extreme cases with=
+ little
+benefit, specially no demonstrated correctness problem.
 
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Miroslav Cimerman <mc@raidlab.org>
-> ---
->   drivers/md/raid1.c  | 28 ++++++++++++++++++++++++++++
->   drivers/md/raid10.c | 34 ++++++++++++++++++++++++++++++++++
->   2 files changed, 62 insertions(+)
+Please separate actual bugs and keep the fixes minimal.
+
 >
-> diff --git a/drivers/md/raid1.c b/drivers/md/raid1.c
-> index 88bbe81c7798..fcdbccf6e368 100644
-> --- a/drivers/md/raid1.c
-> +++ b/drivers/md/raid1.c
-> @@ -2572,6 +2572,26 @@ static void handle_write_finished(struct r1conf *c=
-onf, struct r1bio *r1_bio)
->   	}
->   }
->  =20
-> +/*
-> + * A device that is In_sync, not Faulty and has no bad block in the rang=
-e
-> + * of the write was not skipped and did not fail, so it has the whole wr=
-ite.
-> + */
-> +static bool raid1_held_write_has_copy(struct r1conf *conf,
-> +				      struct r1bio *r1_bio)
-> +{
-> +	int i;
-> +
-> +	for (i =3D 0; i < conf->raid_disks * 2; i++) {
-> +		struct md_rdev *rdev =3D READ_ONCE(conf->mirrors[i].rdev);
-> +
-> +		if (rdev && test_bit(In_sync, &rdev->flags) &&
-> +		    !test_bit(Faulty, &rdev->flags) &&
-> +		    !rdev_has_badblock(rdev, r1_bio->sector, r1_bio->sectors))
-> +			return true;
-> +	}
-> +	return false;
-> +}
-> +
->   static void handle_read_error(struct r1conf *conf, struct r1bio *r1_bio=
-)
->   {
->   	struct md_rdev *rdev =3D conf->mirrors[r1_bio->read_disk].rdev;
-> @@ -2649,6 +2669,14 @@ static void raid1d(struct md_thread *thread)
->   			if (!mddev_is_dm(mddev) &&
->   			    test_bit(MD_BROKEN, &mddev->flags))
->   				clear_bit(R1BIO_Uptodate, &r1_bio->state);
-> +			/*
-> +			 * Fail the write if no working device has it now.
-> +			 * Skip write-behind writes: they completed already,
-> +			 * and nothing pins their rdevs.
-> +			 */
-> +			if (!test_bit(R1BIO_Returned, &r1_bio->state) &&
-> +			    !raid1_held_write_has_copy(conf, r1_bio))
-> +				clear_bit(R1BIO_Uptodate, &r1_bio->state);
->   			if (test_bit(R1BIO_WriteError, &r1_bio->state))
->   				close_write(r1_bio);
->   			raid_end_bio_io(r1_bio);
-> diff --git a/drivers/md/raid10.c b/drivers/md/raid10.c
-> index a38b95585e35..838ae71205c1 100644
-> --- a/drivers/md/raid10.c
-> +++ b/drivers/md/raid10.c
-> @@ -2837,6 +2837,37 @@ static void handle_read_error(struct mddev *mddev,=
- struct r10bio *r10_bio)
->   	allow_barrier(conf);
->   }
->  =20
-> +static bool raid10_rdev_has_copy(struct md_rdev *rdev, sector_t addr,
-> +				 int sectors)
-> +{
-> +	return rdev && test_bit(In_sync, &rdev->flags) &&
-> +	       !test_bit(Faulty, &rdev->flags) &&
-> +	       !rdev_has_badblock(rdev, addr, sectors);
-> +}
-> +
-> +/*
-> + * A device that is In_sync, not Faulty and has no bad block at the copy=
-'s
-> + * address was not skipped and did not fail, so it has the copy. Check t=
-he
-> + * replacement too: a finished replacement stays in its slot until moved=
-.
-> + */
-> +static bool raid10_held_write_has_copy(struct r10conf *conf,
-> +				       struct r10bio *r10_bio)
-> +{
-> +	int i;
-> +
-> +	for (i =3D 0; i < conf->copies; i++) {
-> +		int d =3D r10_bio->devs[i].devnum;
-> +		sector_t addr =3D r10_bio->devs[i].addr;
-> +		struct md_rdev *rdev =3D READ_ONCE(conf->mirrors[d].rdev);
-> +		struct md_rdev *rrdev =3D READ_ONCE(conf->mirrors[d].replacement);
-> +
-> +		if (raid10_rdev_has_copy(rdev, addr, r10_bio->sectors) ||
-> +		    raid10_rdev_has_copy(rrdev, addr, r10_bio->sectors))
-> +			return true;
-> +	}
-> +	return false;
-> +}
-> +
->   static void handle_write_completed(struct r10conf *conf, struct r10bio =
-*r10_bio)
->   {
->   	/* Some sort of write request has finished and it
-> @@ -2963,6 +2994,9 @@ static void raid10d(struct md_thread *thread)
->   			if (!mddev_is_dm(mddev) &&
->   			    test_bit(MD_BROKEN, &mddev->flags))
->   				clear_bit(R10BIO_Uptodate, &r10_bio->state);
-> +			/* Fail the write if no working device has it now */
-> +			if (!raid10_held_write_has_copy(conf, r10_bio))
-> +				clear_bit(R10BIO_Uptodate, &r10_bio->state);
->   			if (test_bit(R10BIO_WriteError,
->   				     &r10_bio->state))
->   				close_write(r10_bio);
+> Miroslav Cimerman (8):
+>    md/raid1,raid10: fail held writes when the array fails
+>    md/raid10: wait for the devices of the write in wait_blocked_dev()
+>    md/raid1,raid10: fail writes that waited while the array failed
+>    md/raid1,raid10: fail held writes that no working device has
+>    md/raid1,raid10: hold writes that fail on a faulty device
+>    md/raid1: set MD_SB_CHANGE_PENDING under device_lock in raid1_error()
+>    md/raid1,raid10: hold writes that skip a newly failed device
+>    md/raid1: hold write-behind writes that failed on a device
+>
+>   drivers/md/raid1-10.c | 12 ++++++
+>   drivers/md/raid1.c    | 83 +++++++++++++++++++++++++++++++-------
+>   drivers/md/raid10.c   | 92 +++++++++++++++++++++++++++++++++----------
+>   3 files changed, 152 insertions(+), 35 deletions(-)
+>
+>
+> base-commit: c526b7cd32f75fea6021ffdab287b81cf38ddeb7
 
 --=20
 Thanks,
