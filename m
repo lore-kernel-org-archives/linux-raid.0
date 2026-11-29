@@ -1,60 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.25
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=199.89.1.16
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795982842;
-	b=ZD4i6e4SMc2HikOw7/iiRrHd+ZAtA/BvlfdtK/2DN0XZq1zsCtz2q7dD/9S5pkDodDZe
-	 j4S4lzvVhSsf4Fo5LUNjer3OMWuKdXaz0TQfVTBkqqFYl/Hok3ke9DMMVRj8zb/k63F/H
-	 Pd+DNgxEzN+XDl3qSlTaaB1FRY56Kf8cY1kmjJlrYZelMMx2xDvKuRhmEi/9fVvgadYj1
-	 hfLk5ygxYV0SRuVeGzJ5C1RkpucvFIdoPVI8rXbecXDAJixew2RDMRzXGlJyH/xobUaIL
-	 otmqpo7Ym0tI2XTq0+bigcqYqfSXP2XMgZcJnjKwaqxOPgdosmwXl6sAjRdURYpNSUQ==
+	t=1795994502;
+	b=MYpMaenEV9svhGesb6TlUJbSa2O0FnP2MAGrtrsBJndJa/RdlSEgBILhqAkxXcjepzrN
+	 ssDk5W0cQTwrTaJlZdno4FdGHQhBdmEfNGWEq0wvQk09ml8XKeT5hq9jmxnfBvAay2Ks4
+	 Wu4ppi6+2/KAoYT+R9/jroUQ8qUPFIp9Trvz5oNJAhyC22dJqh01r9Cz9R81ODJ8d712q
+	 smVdqD7jvzEavjtvgS8+s+ibLbwxYdESWSQ4HnO9XaG6u86SNa2gdtHC6B8xxaYparxc9
+	 BFZIyJWt/zTEuXNCCRPYovK0y/I9uQTEa7G2m2FrbEgY+Fz7rLFl7FPNvkEJ7Bgne1A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795982842;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=5SSWVNuNS3Stx8l60lK/j1QsCO9uwKKJxU0qkBSiWvQ=;
-	b=ohcXAKlF455eHAdJ4ZfCK/2P8aJaSb3wO0Niw9mZ5fqcnYVdzt3b4dQMs9KD9jV5NJYI
-	 QZBWm7Z9oFZtSqEgq5ZkpGf2LbMVn/eSVlwH3kQBIsK8xWSoG+QdcxUQjRphooJGzYqfu
-	 6SZyS8t1QossFetYrlxqHtjLxKJtAJgPSQ2cuHynXayyFQYza+LNOxregLYnH7lBl9U4T
-	 FZ5Qfi/ZEcEZlGgpzKl8rz5mbJDKwA2lKk/gLP9fbAhLNdhojdH3tE7OslLy7v2i8Uk5w
-	 m7SfhJPuKiGHG0kvn/luegr5x6QDgWKz2Ia4JT0FZroRam29JEF3hVA8NZzRzKJ7PvA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795994502;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Virus-Scanned:Received:
+	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=nQSJBtgxcLpty0g4HqHFvG5zUJNsJwp3s3RJI/c/FUQ=;
+	b=McWgvaGqiRi38aQyOo7U5Pvo5kOmVbrm/SAATzV29WTPwm5/1tVqM0zzJc7fGT8B1+L8
+	 RyMBbU243JXRPKtVRW/+Moi9TgzQlPPCY/0R6RRb18ERLSA0mwo5H/LikZfj1BYSjMX00
+	 qjqx/RiBXuHv8/67p9D6ompp9F5GpsGcrB6UuD/XVDsq5sNVSWZx+64C+34JEAoC1BZVq
+	 qkU4Y5Oufa0Q2WeduORuNposUTgAMly0SyowGqHXHjJvmBXfJDpd+vyUABFlOR1FVRI/t
+	 BhSRB5tv7GNXpazYMiMy4cRG3u9iiho5Jow5K1zHbcSLIv6XnHMD9qcyKi1dMDlsGog==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=raidlab.org;
-	spf=pass smtp.mailfrom=raidlab.org;
-	dkim=pass header.d=raidlab.org header.i=@raidlab.org header.a=rsa-sha256 header.s=protonmail header.b=0uPJ3diw;
-	arc=none smtp.remote-ip=79.135.106.25
-Received: from mail-10625.protonmail.ch (mail-10625.protonmail.ch [79.135.106.25])
+	dmarc=pass header.from=acm.org;
+	spf=pass smtp.mailfrom=acm.org;
+	dkim=pass header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=WZaZriBo;
+	arc=none smtp.remote-ip=199.89.1.16
+Received: from 013.lax.mailroute.net (013.lax.mailroute.net [199.89.1.16])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35EDC606A31C
-	for <linux-raid@vger.kernel.org>; Sun, 29 Nov 2026 20:07:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 35EDC606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=raidlab.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=raidlab.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C178E606A31C;
+	Sun, 29 Nov 2026 23:21:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C178E606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=acm.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=acm.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=raidlab.org header.i=@raidlab.org header.a=rsa-sha256 header.s=protonmail header.b=0uPJ3diw
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=raidlab.org;
-	s=protonmail; t=1795982838; x=1796242038;
-	bh=5SSWVNuNS3Stx8l60lK/j1QsCO9uwKKJxU0qkBSiWvQ=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=0uPJ3diw1eofYQDObjRnT8SxIl2ImLwceTblBBi2hrM4jpZ2tCF5FnYDfsUnCzHFK
-	 w5vxSlAoJedcyiv1QYhHPMToGuOBYTnNI/2gP0YNddE9VUaosbCZz+tf20oogMQLdd
-	 LACoA42hsGGYrwwM/VBV1+iAeB3TaHRQ4MvCxYifAIPw4SzI6TgH4umn9pyJqr3ze6
-	 DR5KE3N/dCX4v6wHjtrd/P1TYPZxm1oD/rVcKzY7zx5OGbDLabdF95tiaaOTz6w87q
-	 15dzwDchdYXI3WlbB5WazvRNAZM4sfMZzMUxr1TkHvisAhdhrHTMpkv7Gd3CAAFgNL
-	 Pd2Bj5yWvuMuQ==
-Date: Sun, 29 Nov 2026 20:07:13 +0000
-To: yukuai@fygo.io
-From: Miroslav Cimerman <mc@raidlab.org>
-Cc: Song Liu <song@kernel.org>, Li Nan <magiclinan@didiglobal.com>, Xiao Ni <xiao@kernel.org>, NeilBrown <neil@brown.name>, Mariusz Tkaczyk <mtkaczyk@kernel.org>, Kenta Akagi <k@mgml.me>, linux-raid@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 0/8] md/raid1,raid10: fix writes acknowledged before a failure is recorded
-Message-ID: <2eTQR-lfskBqZ4Fi9JExtJWMv1IIOMR2cWzDoMGCWWB7ev4pmP339Dn0ZFQ9PCvjGxwkKVcwNI8YqfleLqF0jGuqA1Y2fgDBzLsuzsqIZ1I=@raidlab.org>
-In-Reply-To: <c3fedce6-7321-46cd-b3a8-e669894d05d0@fygo.io>
-References: <20261127003231.1180197-1-mc@raidlab.org> <c3fedce6-7321-46cd-b3a8-e669894d05d0@fygo.io>
-Feedback-ID: 232820807:user:proton
-X-Pm-Message-ID: 55394af14c24431fc1361581b600ecdff983c7e1
+	dkim=pass (2048-bit key, unprotected) header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=WZaZriBo
+Received: from localhost (localhost [127.0.0.1])
+	by 013.lax.mailroute.net (Postfix) with ESMTP id 4jd37n20BLzlfvqJ;
+	Sun, 29 Nov 2026 23:21:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=acm.org; h=
+	content-transfer-encoding:content-type:content-type:in-reply-to
+	:from:from:content-language:references:subject:subject
+	:user-agent:mime-version:date:date:message-id:received:received;
+	 s=mr01; t=1795994499; x=1798586500; bh=nQSJBtgxcLpty0g4HqHFvG5z
+	UJNsJwp3s3RJI/c/FUQ=; b=WZaZriBoW22FJoZY1JM0UaPzNQCLb9PpmE4k4ONU
+	hPTFHOPGH9nw6jvro9b5mQk6cUbeMAF/TTPd2mdq4ja9v+hHvNjOprhUXwBX/b1O
+	Kqkd7g4XD2gzAzi7nKm02tn4pjYBaTNA+M4M/mk31vCHcYaLjcueIlo7CUmos9El
+	VVdQdMACRF0+seC7ZEuvB0bGgHaPSeJpDrwfHtUhaZJLobl/pt2YC3K9wvgi/4D1
+	FQ8hgo68UnL+PKqdprTJnJAC5A6qtV+4/EwrYQaIgSS/3t+Lh67NsN4nz6Onp6VZ
+	zm1CRZwXqtJDAkSAfQbDyAU9VdnFQ79/wPYewR/+XBZohw==
+X-Virus-Scanned: by MailRoute
+Received: from 013.lax.mailroute.net ([127.0.0.1])
+ by localhost (013.lax [127.0.0.1]) (mroute_mailscanner, port 10029) with LMTP
+ id iC-Zk_iMSEb3; Sun, 29 Nov 2026 23:21:39 +0000 (UTC)
+Received: from [192.168.51.14] (c-24-6-239-25.hsd1.ca.comcast.net [24.6.239.25])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: bvanassche@acm.org)
+	by 013.lax.mailroute.net (Postfix) with ESMTPSA id 4jd37k6dxtzlfvpK;
+	Sun, 29 Nov 2026 23:21:38 +0000 (UTC)
+Message-ID: <727ea9f3-351b-4ef3-b368-437a2b999e97@acm.org>
+Date: Sun, 29 Nov 2026 15:21:37 -0800
 X-Mailing-List: linux-raid@vger.kernel.org
 List-Id: <linux-raid.vger.kernel.org>
 List-Post: <mailto:linux-raid@vger.kernel.org>
@@ -64,44 +70,35 @@ List-Unsubscribe: <mailto:linux-raid+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-raid+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] md/raid5: Fix out-of-bounds access on non-contiguous NUMA
+ nodes
+To: yukuai@fygo.io, Song Liu <song@kernel.org>
+Cc: Li Nan <magiclinan@didiglobal.com>, Xiao Ni <xiao@kernel.org>,
+ linux-raid@vger.kernel.org, stable@vger.kernel.org,
+ Patrick Bernier <patbernier@google.com>
+References: <c6d8950738e77f0b5a44c4e00aa7364395dccdff.1795458253.git.bvanassche@acm.org>
+ <4232814c-d0ea-4532-92da-9c4402e3ce1a@fygo.io>
+Content-Language: en-US
+From: Bart Van Assche <bvanassche@acm.org>
+In-Reply-To: <4232814c-d0ea-4532-92da-9c4402e3ce1a@fygo.io>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: quoted-printable
 
+On 11/28/26 8:17 PM, yu kuai wrote:
+> =E5=9C=A8 2026/11/24 2:24, Bart Van Assche =E5=86=99=E9=81=93:
+>> Fixes: 851c30c9badf ("raid5: offload stripe handle to workqueue")
+>> Cc: stable@vger.kernel.org
+>> Reported-by: Patrick Bernier <patbernier@google.com>
+>=20
+> Since there is not report URL followed by Reported-by, this tag is remo=
+ved.
 Hi Kuai,
 
-yu kuai <yukuai@fygo.io> wrote:
+This issue was reported to me via private email. Hence no URL below=20
+Reported-by. Do you agree that the reported deserves to be credited in
+this case?
 
-> I don't think we should take this series for now. Device can fail at any =
-time,
-> we should not complicate already complex error paths for extreme cases wi=
-th little
-> benefit, specially no demonstrated correctness problem.
->
-> Please separate actual bugs and keep the fixes minimal.
+Thank you,
 
-OK, I will drop patches 3 to 8 for now, and send patch 2 together with
-standalone fixes for the Sashiko findings and some additional bug
-fixes.
-
-Some answers to your questions regarding the other patches:
-
-3/8: You are right that the check after the wait does not close the
-     window. But I thought that an application that relies on the
-     return code of the write could notice the failure earlier in the
-     cases that the check catches.
-
-4/8: The write completes with success although no working device has
-     its data. Same motivation as 3/8: with the patch the application
-     gets the error from the write, not later from a read.
-
-5-8/8: Each closes a window in which a write completes before md
-       records a failed device. If the array also loses another device
-       or power inside that window, reads can return the old data
-       although the write completed with success. These patches prevent
-       that.
-
-Would you like me to send patch 1 as a standalone patch? It prevents a
-silent data loss: after a restart both disks assemble as in sync, and
-reads return the old data of a write that completed with success.
-
-Miroslav
+Bart.
