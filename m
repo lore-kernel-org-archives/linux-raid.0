@@ -1,66 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=199.89.1.16
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795994502;
-	b=MYpMaenEV9svhGesb6TlUJbSa2O0FnP2MAGrtrsBJndJa/RdlSEgBILhqAkxXcjepzrN
-	 ssDk5W0cQTwrTaJlZdno4FdGHQhBdmEfNGWEq0wvQk09ml8XKeT5hq9jmxnfBvAay2Ks4
-	 Wu4ppi6+2/KAoYT+R9/jroUQ8qUPFIp9Trvz5oNJAhyC22dJqh01r9Cz9R81ODJ8d712q
-	 smVdqD7jvzEavjtvgS8+s+ibLbwxYdESWSQ4HnO9XaG6u86SNa2gdtHC6B8xxaYparxc9
-	 BFZIyJWt/zTEuXNCCRPYovK0y/I9uQTEa7G2m2FrbEgY+Fz7rLFl7FPNvkEJ7Bgne1A==
+	t=1796042684;
+	b=g0KFCoQLwa9G6kC3RFvw/1cFg3B1IcrN04tZ15eOHwwZogLqUorupe2ykCwslMPrabFH
+	 5MWReSSCASpGbrgE9kf0oXThgsCJzMkMfH4PFia1b5WsNkdGeMuMbl0vTxPR2XtZppKB3
+	 bkDwNhW9cJYXfOBza3T33ckpVvBfgw5JJvbkzxDpQPO/xNFVdEegS4v7kL/NYXCdUw/gt
+	 +VuDUxE/TAx+7QadxYrI7z6lfhi6nNjNOtA+VhTxgF2XG6FvJYnDLsk4VSnowt6iOkm2N
+	 6eSlCfD6yqutwGuTJm3Q0/83lbSMs6tLaGAdKYS38BtbDDcehccGeLO/2hOxv3lxhaA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795994502;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Virus-Scanned:Received:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=nQSJBtgxcLpty0g4HqHFvG5zUJNsJwp3s3RJI/c/FUQ=;
-	b=McWgvaGqiRi38aQyOo7U5Pvo5kOmVbrm/SAATzV29WTPwm5/1tVqM0zzJc7fGT8B1+L8
-	 RyMBbU243JXRPKtVRW/+Moi9TgzQlPPCY/0R6RRb18ERLSA0mwo5H/LikZfj1BYSjMX00
-	 qjqx/RiBXuHv8/67p9D6ompp9F5GpsGcrB6UuD/XVDsq5sNVSWZx+64C+34JEAoC1BZVq
-	 qkU4Y5Oufa0Q2WeduORuNposUTgAMly0SyowGqHXHjJvmBXfJDpd+vyUABFlOR1FVRI/t
-	 BhSRB5tv7GNXpazYMiMy4cRG3u9iiho5Jow5K1zHbcSLIv6XnHMD9qcyKi1dMDlsGog==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796042684;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:Date:From:To:cc:Subject:
+	 In-Reply-To:Message-ID:References:MIME-Version:Content-Type:
+	 X-Scanned-By;
+	bh=OEkDU4J9zDjGcmY2HR1fWE1BQuIBKRcLx713vjiE7pQ=;
+	b=mwCqxT8XEj9YwMyHpayUqHxTAikkE9g0t3D+rq4+ZJLkndNvnkhuT7uYfSHorYgc1Laj
+	 QmnapnQ8oPVFZXdIS2l2jmgJm1K8Psfe92twFyaVI6tSn8npyPAXd4vF0d9D67wlUQVb3
+	 0IS5SXL0VLasCiPqRwnWcFlsKC3RH0DqQrowTDEBuAvQrhAcQlHbUY5U3r7zDYyaIfPDd
+	 ZbFgw/hUyhiDlbyrxzMnekTU0AP6i7sHYcCBIylIey0GpQZSwxkF4e1CfvH0glN/uOmkH
+	 +NtPgLTk57JigNOF39Wm/JLyiQAIwbIRMT+uv78OtVmbxIPwM5Jcw9d2nvjeglznuEg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=acm.org;
-	spf=pass smtp.mailfrom=acm.org;
-	dkim=pass header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=WZaZriBo;
-	arc=none smtp.remote-ip=199.89.1.16
-Received: from 013.lax.mailroute.net (013.lax.mailroute.net [199.89.1.16])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=cyWUpQbo;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C178E606A31C;
-	Sun, 29 Nov 2026 23:21:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C178E606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=acm.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=acm.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5853606A31C
+	for <linux-raid@vger.kernel.org>; Mon, 30 Nov 2026 12:44:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A5853606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=WZaZriBo
-Received: from localhost (localhost [127.0.0.1])
-	by 013.lax.mailroute.net (Postfix) with ESMTP id 4jd37n20BLzlfvqJ;
-	Sun, 29 Nov 2026 23:21:41 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=acm.org; h=
-	content-transfer-encoding:content-type:content-type:in-reply-to
-	:from:from:content-language:references:subject:subject
-	:user-agent:mime-version:date:date:message-id:received:received;
-	 s=mr01; t=1795994499; x=1798586500; bh=nQSJBtgxcLpty0g4HqHFvG5z
-	UJNsJwp3s3RJI/c/FUQ=; b=WZaZriBoW22FJoZY1JM0UaPzNQCLb9PpmE4k4ONU
-	hPTFHOPGH9nw6jvro9b5mQk6cUbeMAF/TTPd2mdq4ja9v+hHvNjOprhUXwBX/b1O
-	Kqkd7g4XD2gzAzi7nKm02tn4pjYBaTNA+M4M/mk31vCHcYaLjcueIlo7CUmos9El
-	VVdQdMACRF0+seC7ZEuvB0bGgHaPSeJpDrwfHtUhaZJLobl/pt2YC3K9wvgi/4D1
-	FQ8hgo68UnL+PKqdprTJnJAC5A6qtV+4/EwrYQaIgSS/3t+Lh67NsN4nz6Onp6VZ
-	zm1CRZwXqtJDAkSAfQbDyAU9VdnFQ79/wPYewR/+XBZohw==
-X-Virus-Scanned: by MailRoute
-Received: from 013.lax.mailroute.net ([127.0.0.1])
- by localhost (013.lax [127.0.0.1]) (mroute_mailscanner, port 10029) with LMTP
- id iC-Zk_iMSEb3; Sun, 29 Nov 2026 23:21:39 +0000 (UTC)
-Received: from [192.168.51.14] (c-24-6-239-25.hsd1.ca.comcast.net [24.6.239.25])
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=cyWUpQbo
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796042682;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=OEkDU4J9zDjGcmY2HR1fWE1BQuIBKRcLx713vjiE7pQ=;
+	b=cyWUpQbo9LjJNgUobxMWYFNMWybXw4gcKr+zx/4KHl+zqFnn1lSYfaqdaatGL8ndKeWyhG
+	q9oRBiOhzY/kVn4ICoA7kUhUxmofSMtsXKjpXIGP1uHDUmavbMPeLk+usxqse4La+MT9CM
+	W7bZwnWeOrVsOU83aKwd6Q3tXWO/6Mk=
+Received: from mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
+ relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-465-OYowx5bxO42xdBr-Ned-cQ-1; Mon,
+ 30 Nov 2026 12:44:41 +0000
+X-MC-Unique: OYowx5bxO42xdBr-Ned-cQ-1
+X-Mimecast-MFC-AGG-ID: OYowx5bxO42xdBr-Ned-cQ_1796042679
+Received: from mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.93])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	(Authenticated sender: bvanassche@acm.org)
-	by 013.lax.mailroute.net (Postfix) with ESMTPSA id 4jd37k6dxtzlfvpK;
-	Sun, 29 Nov 2026 23:21:38 +0000 (UTC)
-Message-ID: <727ea9f3-351b-4ef3-b368-437a2b999e97@acm.org>
-Date: Sun, 29 Nov 2026 15:21:37 -0800
+	by mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id F334618004FF;
+	Mon, 30 Nov 2026 12:44:38 +0000 (UTC)
+Received: from mpatocka-thinkpadx1carbongen12.rmtcz.csb (headnet04.pony-001.prod.iad2.dc.redhat.com [10.2.32.116])
+	by mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 80F2418004FF;
+	Mon, 30 Nov 2026 12:44:35 +0000 (UTC)
+Date: Mon, 30 Nov 2026 13:44:33 +0100 (CET)
+From: Mikulas Patocka <mpatocka@redhat.com>
+To: nenkov2004@gmail.com
+cc: yukuai@fygo.io, linux-raid@vger.kernel.org, song@kernel.org, 
+    dm-devel@lists.linux.dev, linux-kernel@vger.kernel.org, 
+    magiclinan@didiglobal.com, xiao@kernel.org, neil@brown.name, 
+    agk@redhat.com, snitzer@kernel.org, bmarzins@redhat.com, 
+    syzbot+8b22a0459202f76b4096@syzkaller.appspotmail.com
+Subject: Re: [PATCH v3] dm raid: Clear MD_RECOVERY_WAIT on reshape setup
+ failure
+In-Reply-To: <CAO7_G+xnh4AGdYNM-a7dyYh6LmRtBoSGvgo_pKiZ76cDbP2ddA@mail.gmail.com>
+Message-ID: <a1585a96-b4be-ceac-af6d-692cd008aeb9@redhat.com>
+References: <4d13edef-f454-437b-8910-3a905697303e@fygo.io> <20261120111757.4705-1-nenkov2004@gmail.com> <20261120111757.4705-2-nenkov2004@gmail.com> <38e795e8-9c96-43b0-b1c7-d473f6519b83@fygo.io>
+ <CAO7_G+xnh4AGdYNM-a7dyYh6LmRtBoSGvgo_pKiZ76cDbP2ddA@mail.gmail.com>
 X-Mailing-List: linux-raid@vger.kernel.org
 List-Id: <linux-raid.vger.kernel.org>
 List-Post: <mailto:linux-raid@vger.kernel.org>
@@ -70,35 +82,162 @@ List-Unsubscribe: <mailto:linux-raid+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-raid+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] md/raid5: Fix out-of-bounds access on non-contiguous NUMA
- nodes
-To: yukuai@fygo.io, Song Liu <song@kernel.org>
-Cc: Li Nan <magiclinan@didiglobal.com>, Xiao Ni <xiao@kernel.org>,
- linux-raid@vger.kernel.org, stable@vger.kernel.org,
- Patrick Bernier <patbernier@google.com>
-References: <c6d8950738e77f0b5a44c4e00aa7364395dccdff.1795458253.git.bvanassche@acm.org>
- <4232814c-d0ea-4532-92da-9c4402e3ce1a@fygo.io>
-Content-Language: en-US
-From: Bart Van Assche <bvanassche@acm.org>
-In-Reply-To: <4232814c-d0ea-4532-92da-9c4402e3ce1a@fygo.io>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: quoted-printable
+Content-Type: multipart/mixed; boundary="-1463801984-66525651-1796042678=:2220361"
+X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.93
 
-On 11/28/26 8:17 PM, yu kuai wrote:
-> =E5=9C=A8 2026/11/24 2:24, Bart Van Assche =E5=86=99=E9=81=93:
->> Fixes: 851c30c9badf ("raid5: offload stripe handle to workqueue")
->> Cc: stable@vger.kernel.org
->> Reported-by: Patrick Bernier <patbernier@google.com>
->=20
-> Since there is not report URL followed by Reported-by, this tag is remo=
-ved.
-Hi Kuai,
+  This message is in MIME format.  The first part should be readable text,
+  while the remaining parts are likely unreadable without MIME-aware tools.
 
-This issue was reported to me via private email. Hence no URL below=20
-Reported-by. Do you agree that the reported deserves to be credited in
-this case?
+---1463801984-66525651-1796042678=:2220361
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8BIT
 
-Thank you,
+Applied, thanks.
 
-Bart.
+Mikulas
+
+
+On Sun, 29 Nov 2026, nenkov2004@gmail.com wrote:
+
+> From: Hristos Nenkov <nenkov2004@gmail.com>
+> 
+> rs_start_reshape() sets MD_RECOVERY_WAIT to keep the sync thread
+> from running before the table reload. If setup, check_reshape() or
+> start_reshape() fails, raid_preresume() logs the error and continues
+> without a reshape. There is no reshape-related table reload to wait for.
+> 
+> Clear MD_RECOVERY_WAIT on those error paths. Keep the bit set when
+> reshape setup succeeds.
+> 
+> Fixes: 644e2537fdc7 ("dm raid: fix stripe adding reshape deadlock")
+> Suggested-by: Yu Kuai <yukuai@fygo.io>
+> Link: https://lore.kernel.org/r/4d13edef-f454-437b-8910-3a905697303e@fygo.io
+> Reviewed-by: Yu Kuai <yukuai@fygo.io>
+> Signed-off-by: Hristos Nenkov <nenkov2004@gmail.com>
+> ---
+> Changes in v3:
+> - Add the Fixes and Reviewed-by trailers from Yu Kuai's review.
+> - Resend only the dm-raid patch. Yu Kuai has applied the RAID10 patch.
+> 
+>  drivers/md/dm-raid.c | 10 +++++++---
+>  1 file changed, 7 insertions(+), 3 deletions(-)
+> 
+> diff --git a/drivers/md/dm-raid.c b/drivers/md/dm-raid.c
+> index ac019a0f5..e132951f3 100644
+> --- a/drivers/md/dm-raid.c
+> +++ b/drivers/md/dm-raid.c
+> @@ -4004,7 +4004,7 @@ static int rs_start_reshape(struct raid_set *rs)
+> 
+>  	r = rs_setup_reshape(rs);
+>  	if (r)
+> -		return r;
+> +		goto clear_recovery_wait;
+> 
+>  	/*
+>  	 * Check any reshape constraints enforced by the personalility
+> @@ -4014,7 +4014,7 @@ static int rs_start_reshape(struct raid_set *rs)
+>  	r = pers->check_reshape(mddev);
+>  	if (r) {
+>  		rs->ti->error = "pers->check_reshape() failed";
+> -		return r;
+> +		goto clear_recovery_wait;
+>  	}
+> 
+>  	/*
+> @@ -4025,7 +4025,7 @@ static int rs_start_reshape(struct raid_set *rs)
+>  		r = pers->start_reshape(mddev);
+>  		if (r) {
+>  			rs->ti->error = "pers->start_reshape() failed";
+> -			return r;
+> +			goto clear_recovery_wait;
+>  		}
+>  	}
+> 
+> @@ -4037,6 +4037,10 @@ static int rs_start_reshape(struct raid_set *rs)
+>  	rs_update_sbs(rs);
+> 
+>  	return 0;
+> +
+> +clear_recovery_wait:
+> +	clear_bit(MD_RECOVERY_WAIT, &mddev->recovery);
+> +	return r;
+>  }
+> 
+>  static int raid_preresume(struct dm_target *ti)
+> 
+> 
+> On Sun, 29 Nov 2026 15:15:54 +0800, yu kuai <yukuai@fygo.io> wrote:
+> > 在 2026/11/20 19:17, nenkov2004@gmail.com 写道:
+> >
+> > > From: Hristos Nenkov <nenkov2004@gmail.com>
+> > >
+> > > rs_start_reshape() sets MD_RECOVERY_WAIT to keep the sync thread
+> > > from running before the table reload. If setup, check_reshape() or
+> > > start_reshape() fails, raid_preresume() logs the error and continues
+> > > without a reshape. There is no reshape-related table reload to wait for.
+> > >
+> > > Clear MD_RECOVERY_WAIT on those error paths. Keep the bit set when
+> > > reshape setup succeeds.
+> > >
+> > > Suggested-by: Yu Kuai <yukuai@fygo.io>
+> > > Link: https://lore.kernel.org/r/4d13edef-f454-437b-8910-3a905697303e@fygo.io
+> > > Signed-off-by: Hristos Nenkov <nenkov2004@gmail.com>
+> >
+> > With following tag:
+> > Fixes: 644e2537fdc7 ("dm raid: fix stripe adding reshape deadlock")
+> >
+> > Reviewed-by: Yu Kuai <yukuai@fygo.io>
+> >
+> > > ---
+> > >   drivers/md/dm-raid.c | 10 +++++++---
+> > >   1 file changed, 7 insertions(+), 3 deletions(-)
+> > >
+> > > diff --git a/drivers/md/dm-raid.c b/drivers/md/dm-raid.c
+> > > index ac019a0f5..e132951f3 100644
+> > > --- a/drivers/md/dm-raid.c
+> > > +++ b/drivers/md/dm-raid.c
+> > > @@ -4004,7 +4004,7 @@ static int rs_start_reshape(struct raid_set *rs)
+> > >
+> > >   	r = rs_setup_reshape(rs);
+> > >   	if (r)
+> > > -		return r;
+> > > +		goto clear_recovery_wait;
+> > >
+> > >   	/*
+> > >   	 * Check any reshape constraints enforced by the personalility
+> > > @@ -4014,7 +4014,7 @@ static int rs_start_reshape(struct raid_set *rs)
+> > >   	r = pers->check_reshape(mddev);
+> > >   	if (r) {
+> > >   		rs->ti->error = "pers->check_reshape() failed";
+> > > -		return r;
+> > > +		goto clear_recovery_wait;
+> > >   	}
+> > >
+> > >   	/*
+> > > @@ -4025,7 +4025,7 @@ static int rs_start_reshape(struct raid_set *rs)
+> > >   		r = pers->start_reshape(mddev);
+> > >   		if (r) {
+> > >   			rs->ti->error = "pers->start_reshape() failed";
+> > > -			return r;
+> > > +			goto clear_recovery_wait;
+> > >   		}
+> > >   	}
+> > >
+> > > @@ -4037,6 +4037,10 @@ static int rs_start_reshape(struct raid_set *rs)
+> > >   	rs_update_sbs(rs);
+> > >
+> > >   	return 0;
+> > > +
+> > > +clear_recovery_wait:
+> > > +	clear_bit(MD_RECOVERY_WAIT, &mddev->recovery);
+> > > +	return r;
+> > >   }
+> > >
+> > >   static int raid_preresume(struct dm_target *ti)
+> >
+> > --
+> > Thanks,
+> > Kuai
+> 
+---1463801984-66525651-1796042678=:2220361--
+
