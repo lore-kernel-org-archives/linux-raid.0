@@ -1,106 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.71.93.99
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796047558;
-	b=wvi6UJlUIB4Z4b8Qpuw3VPXR3a5MuOVTXZuCyghlPGId8NRAiySvxEW5XdpZl1FxKDK5
-	 6sxpF9sVNL/ICeVu54gI25EnpNZwWSgeRW3ucdBh0QyzYLqAdAZLF4X9OVbgmyr8QnJsf
-	 L+M2Cmb0W/XSxbhbFRgpANFL/JN1s1LxhVNGy0XGyBrOb1gH6NbSPGjVcW5xyc8spervW
-	 BmYHSdzJ22DLpjQzAUrmPu5IgohPxWWSINlsw7S49OWWK60a8A/z17wToDVELzOerzbjL
-	 akYX9dW2CadPtPbxysKNDb9j8vbJg7/d+sdr5H9dULdlMu7hBlw1jMD+VC2ym5THWBQ==
+	t=1796048002;
+	b=Y3/0tghF32XV0puHlD6Om3e+yhQ9mf/JubRKcZc3O9G62yLl3EulgBzKReMgPI4BZvIZ
+	 MztHtUCBl0AuNIiL3iGDo6+6VHc2p2KoaDcFWb9dgvrDcKRpM6SDpOt7KOnNPnuPEPEtM
+	 nk0oC+HX/zH7Y0OSLsNO3WzHeS1pSgA0eT/7RHy+1GtSlQB6l5nEH0d5rp8uSWcf4xss+
+	 lf5QAzS8nt2rcu2EYWvw7+O/SBDpcqA89WEcNwRM/VQDx8iDo+u7E9wjj3G52xzSIOUOX
+	 GeymUorqVPGuqwC96JUoWZUfNYmg2UNKR1YZ5+GcwNjLDHgGp9bIXxbleguZnm3N6vA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796047558;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=xuOkXJuPUe4t0bhRYUvosY1YEvqSBp4NqVOb0Z+tV6w=;
-	b=MrWnC70dDSJT2lX+EyFFIjmRE5+MsCOZyyk1D5n0TY9kQUatP0Dt9Aaa4y4Wn9PdDJWP
-	 REIh1rt77rIuOUFvPt7N56C3Asc9FO+HldmTEVz0A/67opmd+Y0ez2cK6tF1IouE2oNyz
-	 6mPGRZvj04G04NkAR6w55SrVa7IIFqL/XgG4GdADm4pfZtBp7QAN3YCo3rnjDKOJhpM0y
-	 EbNz1OAva98XZhTrtopO8PSbwKMqPUuBPYB9VAz6jZpHmktGaPWCs613Uuwhu/7RmPAUZ
-	 Py9b+nZJBo5p6UCOzVgm7qcBBhUADG+ca4gOUP91EOnkXJnj4FZXYtnubcJb5yLdkQA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796048002;
+	h=DMARC-Filter:Received:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=KwaFNkv4zfkNZ0ikMLoKdnxEpGH7Ia3s26MIsR5QRVc=;
+	b=EjTB9Y3PLNN27SCRRQLAaxd2Y5k5CCuWmVCP0AZPWlYXhpVMe34BwumMqbjHk2RIKgaV
+	 8TmRV1YUnGLorZx6RHLbl+bNOO6LzYUQDEDY73EzXMd4Mek+30/AHeJLRGeNcEq9oABP6
+	 mQdtb2kQ6pMMciIgBJQCLdDsE+Kfl6Ow8jkEYt5KNg8jmHWgowv+jvjF1XEWe+JthPusI
+	 WhTe/IiAZz8INwyVNzLH7hLoY9kFQ1S5E8qdbjTD8rHqeLGRs/y0hbPmJuTWntwDT736I
+	 Ghc08kQeIq5qjKsZE73Huv39HLdTIagn6COjoDYyBjCHzutPh1cDL3ARfQLAeO+Ab+Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nZwekB1m;
-	arc=none smtp.remote-ip=209.85.221.50
-Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=huaweicloud.com;
+	spf=pass smtp.mailfrom=huaweicloud.com;
+	arc=none smtp.remote-ip=124.71.93.99
+Received: from dggmsgout11.his.huawei.com (dggmsgout11.his.huawei.com [124.71.93.99])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24179606A68E
-	for <linux-raid@vger.kernel.org>; Mon, 30 Nov 2026 14:05:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 24179606A68E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nZwekB1m
-Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-492f0a1b685so7596528f8f.0
-        for <linux-raid@vger.kernel.org>; Mon, 30 Nov 2026 06:05:57 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796047556; x=1796652356; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=xuOkXJuPUe4t0bhRYUvosY1YEvqSBp4NqVOb0Z+tV6w=;
-        b=nZwekB1mu6+nPrSahTF73DwvqFP9JV+2rwUBWRGyj5RABl9y3kn1xO7kbWCNwfHv8u
-         cSbYMcQRhFifdsjqofbQVdZCrj6N3u6RRo/mLw2ZGXRcBri5lvFDpv0yNHpUqQReKUJI
-         MeMKx/QnnN8MacQxB3G3fIcgIKT2uoLyIHfjeEG7E8yuZc+W5YXxsjrsSqWqPa21pTnF
-         OJLArGRKbmvvujH1WYS+PJPrAEJOuF+qP6BGn8UTQ5cd8aSZPyXiD+eBVUXxP2OK9qnv
-         9bKzKsjCPzD1wThqDkfiO1N7miemCzH1U3v5o/m2BU8oMBgzQwDZf2rbI82fRufoBPli
-         Dajw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796047556; x=1796652356;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=xuOkXJuPUe4t0bhRYUvosY1YEvqSBp4NqVOb0Z+tV6w=;
-        b=UgqGvOFatfTUlIKhgwk5YcVc8JSHWGJmxPqtO6NWa7ourvcQbO3xoJO4NvV+CAzPNq
-         fWVtFCbSz86ZHwSVcUaOoHt1rPHJF4QlYDPhX2fLA/YyCXJOnskbKhlP2Usmifamyrfg
-         0UTZhNHRkxueB2s4YG/fZEDblO2RGsHtPyXOljttpAX63TAVUzqFuEQiMlaoFR6iWIJ/
-         7zi68kD50dkvXpZFLHcaMfPGd8Jj0n297Wbp/eQXpr2hY+tXVLxGfVjoIhhfMeSm4rzB
-         h8hs/SyWR0edEom8nSEhSq32yb07Eplv7kakOxsQwttd2AWga+m+0zzRf603Qntmsi/l
-         mvFA==
-X-Forwarded-Encrypted: i=1; AL+hErFxHsLTDnGApg8n/rJ3dLLs/LO1YMG/4EXfSrhJh3CdXTaJAG15O6Vs6pF0q8tS/0NYOQMw8rmPv8ky@vger.kernel.org
-X-Gm-Message-State: APuU4Z8IBchWguMAYySQUlnpTQ6VWI0HuU9KM31euUCnRwFUNZMRVknF
-	X+LoAktDbeqfmuKmIihiDPKdthhGNGQ4c11jO8wcBJB50rOM+IQIen3v
-X-Gm-Gg: AZFdTZfe8KGCQlCesjETtWWcE00MAxNu9UHQRNBaJYRFGXw3hE7Qv8+oM49w125B9BP
-	Ia3MIWOO5kzFVLhj7q1gFRFNgh6FvNqCjrj/BhGhYiactBKPpFqx7ES8vt7sY+1+sZmmhz4Kni/
-	fzS8/qHLnrzfnDTgLDVy1Vz9ZdyQKcYaJdjR+folOcb24pzZhTqqosMnaY+Nz/YVsF+JqpbPeWd
-	XG+qSFtEqvMN7o7qor4GngslYh6EeFy+HgGeuZ/2JG4QTCT8YqvpU7OitVqjTt8Wi6zk3qC70xH
-	1veO3nxTHkpsz+pr6e1m6no7yaEAS+TKIv2VtKbNJwWOHrXAaQVa9pcrFI5KyXZakcL4XsSehYC
-	0VKj6cBiVNmFZiHc7+Ji+HI1IifD6jh7f+AJQkj6xrgHqOuFi+56FN94Wou7Dz7FhdPW4aF55gY
-	jxuFyMbi6ErMWCx1AQm0yLxFZnXQ/VdA0OHQsReuKnLzmWogu4rzyxd5FSQg81mMtceLRPYPMQm
-	0sAurJYQceBdRImMuIGy2Cbrz7byRGouKiaHq7BFMFEJHC7fpDMPcUblVY1mGBL1QGG61+DygXk
-	9oYWP19EsgKW+efsftJP8d3+p79ACT1rNN+TABiNIvDuBJz1x8dGY2qize00oTdtc032OWO40Gk
-	gTZNLSHNNdtR+A0EIddR7/gzQrANHmqjF2sSeR3hSANY=
-X-Received: by 2002:a05:600c:1548:b0:4a3:59c9:a756 with SMTP id 5b1f17b1804b1-4bb88800013mr711415615e9.6.1796047556103;
-        Mon, 30 Nov 2026 06:05:56 -0800 (PST)
-Received: from Raghu007.. (sgyl-44-b2-v4wan-174108-cust110.vm6.cable.virginm.net. [80.1.81.111])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbab390cf5sm500595475e9.7.2026.11.30.06.05.54
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 06:05:55 -0800 (PST)
-From: Palla Raghunath <raghunathpalla.0209@gmail.com>
-To: wozizhi@huaweicloud.com,
-	yukuai@fygo.io,
-	linux-kernel@vger.kernel.org
-Cc: shuah@kernel.org,
-	me@brighamcampbell.com,
-	linux-kernel-mentees@lists.linux.dev,
-	syzbot+422b372cabfbaa528725@syzkaller.appspotmail.com,
-	song@kernel.org,
-	magiclinan@didiglobal.com,
-	xiao@kernel.org,
-	neil@brown.name,
-	Maciej.Trela@intel.com,
-	linux-raid@vger.kernel.org,
-	chengzhihao1@huawei.com,
-	yangerkun@huawei.com
-Subject: Re: [PATCH] md/raid0: don't BUG() on a bio that lands off the end of the array
-Date: Mon, 30 Nov 2026 14:05:53 +0000
-Message-Id: <20261130140553.8067-1-raghunathpalla.0209@gmail.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <b7fd32d5-ae6f-4eb4-b02f-ba27db86ab5d@huaweicloud.com>
-References: <20260923161729.122240-1-raghunathpalla.0209@gmail.com> <7f55f471-867b-47a9-8f02-f65adaf6cd29@fygo.io> <b7fd32d5-ae6f-4eb4-b02f-ba27db86ab5d@huaweicloud.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2CEF1606A31C;
+	Mon, 30 Nov 2026 14:13:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2CEF1606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=huaweicloud.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huaweicloud.com
+Received: from mail.maildlp.com (unknown [172.19.163.198])
+	by dggmsgout11.his.huawei.com (SkyGuard) with ESMTP id 4jdQwG20c2z1c0YX;
+	Mon, 30 Nov 2026 22:13:02 +0800 (CST)
+Received: from mail02.huawei.com (unknown [10.116.40.128])
+	by mail.maildlp.com (Postfix) with ESMTP id 7C9AD40574;
+	Mon, 30 Nov 2026 22:13:16 +0800 (CST)
+Received: from [10.174.178.164] (unknown [10.174.178.164])
+	by APP4 (Coremail) with UTF8SMTPSA id gCh0CgAnZPN6hA1rFYmlGQ--.58007S3;
+	Mon, 30 Nov 2026 22:13:16 +0800 (CST)
+Message-ID: <457b3f3a-f4c3-48ba-a3b9-fdc560883684@huaweicloud.com>
+Date: Mon, 30 Nov 2026 22:13:13 +0800
 X-Mailing-List: linux-raid@vger.kernel.org
 List-Id: <linux-raid.vger.kernel.org>
 List-Post: <mailto:linux-raid@vger.kernel.org>
@@ -110,24 +51,78 @@ List-Unsubscribe: <mailto:linux-raid+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-raid+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] md/raid0: don't BUG() on a bio that lands off the end of
+ the array
+To: Palla Raghunath <raghunathpalla.0209@gmail.com>, yukuai@fygo.io,
+ linux-kernel@vger.kernel.org
+Cc: shuah@kernel.org, me@brighamcampbell.com,
+ linux-kernel-mentees@lists.linux.dev,
+ syzbot+422b372cabfbaa528725@syzkaller.appspotmail.com, song@kernel.org,
+ magiclinan@didiglobal.com, xiao@kernel.org, neil@brown.name,
+ Maciej.Trela@intel.com, linux-raid@vger.kernel.org, chengzhihao1@huawei.com,
+ yangerkun@huawei.com
+References: <20260923161729.122240-1-raghunathpalla.0209@gmail.com>
+ <7f55f471-867b-47a9-8f02-f65adaf6cd29@fygo.io>
+ <b7fd32d5-ae6f-4eb4-b02f-ba27db86ab5d@huaweicloud.com>
+ <20261130140553.8067-1-raghunathpalla.0209@gmail.com>
+From: Zizhi Wo <wozizhi@huaweicloud.com>
+In-Reply-To: <20261130140553.8067-1-raghunathpalla.0209@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:gCh0CgAnZPN6hA1rFYmlGQ--.58007S3
+X-Coremail-Antispam: 1UD129KBjvdXoW7GFyfKFW3Kry8urykWw45ZFb_yoWkGrb_uF
+	Z09a4kJan8Jr47tFsrKF4avFWvga1agry7JFyUXwsFk34rXF4rXr4jg39avryrWw4IyrnF
+	vrsrZa13Crs3ujkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
+	9fnUUIcSsGvfJTRUUUbxxYFVCjjxCrM7AC8VAFwI0_Gr0_Xr1l1xkIjI8I6I8E6xAIw20E
+	Y4v20xvaj40_Wr0E3s1l1IIY67AEw4v_Jr0_Jr4l8cAvFVAK0II2c7xJM28CjxkF64kEwV
+	A0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVW8JVW5JwA2z4x0Y4vE2Ix0cI8IcVCY1x02
+	67AKxVW8Jr0_Cr1UM28EF7xvwVC2z280aVAFwI0_GcCE3s1l84ACjcxK6I8E87Iv6xkF7I
+	0E14v26rxl6s0DM2AIxVAIcxkEcVAq07x20xvEncxIr21l5I8CrVACY4xI64kE6c02F40E
+	x7xfMcIj6xIIjxv20xvE14v26r1j6r18McIj6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x
+	0Yz7v_Jr0_Gr1lF7xvr2IY64vIr41lFIxGxcIEc7CjxVA2Y2ka0xkIwI1lc7CjxVAaw2AF
+	wI0_Jw0_GFyl42xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4
+	xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r1q6r43
+	MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I
+	0E14v26r4j6F4UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVWU
+	JVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r4j6r4UJbIYCTnIWIevJa73UjIFyTuYvjxUF1
+	v3UUUUU
+X-CM-SenderInfo: pzr2x6tkl6x35dzhxuhorxvhhfrp/
 
-On 14/10/2026 07:31, Zizhi Wo wrote:
-> We've recently hit the same takeover issue on our side, so this is
-> definitely a real problem that still needs fixing.
->
-> I noticed the thread has been quiet for a while. If you haven't had the
-> bandwidth to follow up, I'd be happy to pick this up and send a patch
-> along the lines Yu Kuai suggested.
->
-> Please let me know if that works for you, or if someone is already
-> working on it so we don't duplicate effort.
 
-Hi Zizhi,
 
-Sorry for the slow reply. I haven't had time to do the level_store()
-rework, so please go ahead and take it. Feel free to Cc me and I'll
-test it against the syzbot reproducer if that helps.
+在 2026/11/30 22:05, Palla Raghunath 写道:
+> On 14/10/2026 07:31, Zizhi Wo wrote:
+>> We've recently hit the same takeover issue on our side, so this is
+>> definitely a real problem that still needs fixing.
+>>
+>> I noticed the thread has been quiet for a while. If you haven't had the
+>> bandwidth to follow up, I'd be happy to pick this up and send a patch
+>> along the lines Yu Kuai suggested.
+>>
+>> Please let me know if that works for you, or if someone is already
+>> working on it so we don't duplicate effort.
+> 
+> Hi Zizhi,
+> 
+> Sorry for the slow reply. I haven't had time to do the level_store()
+> rework, so please go ahead and take it. Feel free to Cc me and I'll
+> test it against the syzbot reproducer if that helps.
+> 
+> Thanks,
+> Palla
+
+Hi Palla,
+
+No worries at all, and thanks for letting me know :)
+
+I've been a bit swamped with work lately as well, so I may not get to it
+immediately, but it's on my pending list and I'll carve out time for it
+as soon as I can. I'll definitely Cc you when I send the patches —
+really appreciate the offer to test against the syzbot reproducer, that
+will be very helpful.
 
 Thanks,
-Palla
+Zizhi Wo
+
+
