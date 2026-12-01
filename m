@@ -1,60 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.231.112
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.136
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796091475;
-	b=bi/c38bZBU4O1FJWRaxIk696Tki7iouCmqTwoIEYVl6/KeycnJAvV2v8ZcNfXNbShZOW
-	 ufCWtAxzzLE8oEcC7wcVscinBJHvG7L6+SiM1/U0wst0H9FaVwd7n8l2pWChl3kG3KWG4
-	 PDmIXP4rJ+BS3UQpG6KaHvBtBGMrt/pZemMlkC3XeY8XeCMFu2ilajy6JFM4MbNy+AgOO
-	 uTb+U1BoU+9QQgHDe28GAV13xyFD7PZ5gSZVtrlcp8CnTyvc/7TnSUU+K4lTK1tv8UHRE
-	 /4/zcnvPuZjsvdObjXSOVHvpaEN5GF6PbBNMki5t5BlbhOyptui/AUlpz0bnfBSA+Gg==
+	t=1796114520;
+	b=S45u9fqaSXF6CbsaFSSQN8cQsulLGg+o8uc/JBJRgaAdmmpx4D8Vg/8Mu218tKffMrkI
+	 WivKZAEn6hW40J8yy+d9Z/Lh8/F3gJJHlVsIrlf+XQSDqwb1/LO+K7CvZiQ5AJ7qjo2lv
+	 Bistk1QRNxHinOHSaNIloCHVAeNt3aW/wrgH8jHMjeUX6TOqwXnmKTP+btKh1tU/u5d6Y
+	 01OpBADiz7BMNTLm8QKZ+Ed1hKP/jBuATnQfuAf9goOtl+pv2QJjlwcwMPMpwB6OJ+/eo
+	 NTVYv0SoW2ZsW0DrRsh3N+GOlsD1LlJ3QpHxx1PorvrJaEQl8IAMScsso+a2/yBba6w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796091475;
-	h=DMARC-Filter:DKIM-Signature:To:From:X-Original-From:X-Mailer:
-	 X-Lms-Return-Path:Content-Type:Cc:Subject:Date:Message-Id:
-	 Mime-Version:Content-Transfer-Encoding:References:In-Reply-To;
-	bh=9p30k5Io55IKojWcoWckC8WHgTEq9189/kRpFR4Sbm0=;
-	b=NcjcOKqQhnfj8Rxg36q89KT+QpcoFkf+U/YQ2Wdzl7KMllPCCZKTryCmSX4JqEmMTPZ7
-	 DyhP/w+mGEVuOBviD86JhAfRb0y+Xe/ksjGPrYUHqTHBgTxhi5arPRhFczTO5igk3KxwL
-	 jMUo0paaz0IrnTahWgbZBMF66OT9pDwBtB83vde2ZkW2ktObjJpUKbh7DLKOIMlcKKAOa
-	 VSTEBHRckCVeQ+72w6VnIjmKZ0kqJ+k0UtkPj4duShX/3AA+72VP4nbmOY4klFXATzUCp
-	 F5TOVr2HM7CIqsX/QmF6SxGLHUOf8T5dbBgTqfc6xtIe1+YgkcPnLoYL2WSup8VyIYw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796114520;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=dmr7LXtUH6IcDLr8ne3xxpOmftKO50mrJUwN890aO6s=;
+	b=LtPbfXz2beanTvinH+Dg5Y0hdMZ1bUAVeKhCL6On4eXugPxO0XMSQc9lqMnPsIxr1o0y
+	 IoHsKfyKB851wEhiJ7cvbU4jaNmTkTF+ZonqXrbfsd+0wUqZPgIKUVBiVnRB+kwb0APw6
+	 DlFrj8uxWtfUMyhubar3LnC57k9j2qSiLpwdaxxfYa/9ixVae0WxVc19p1gSKop1vJWu+
+	 06OqhKYMjy5xW8pVVi4p7qXgevkFjKZLzZvmeSyNr0pp88+/FaZBOTJ4rivs+VfAq8vyZ
+	 PTNRUGRHwhkxjbFNWVLIR3B5Gd+jQKxblY3PY8cSU7ZUIjz4rNj1/5kiftlV6FUoBVQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bytedance.com;
-	spf=pass smtp.mailfrom=bytedance.com;
-	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=LLByKDX9;
-	arc=none smtp.remote-ip=209.127.231.112
-Received: from va-2-112.ptr.blmpb.com (va-2-112.ptr.blmpb.com [209.127.231.112])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yj3MPB+e;
+	arc=none smtp.remote-ip=74.125.227.136
+Received: from mail-pj2-f8.google.com (mail-pj2-f8.google.com [74.125.227.136])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43986606A31A
-	for <linux-raid@vger.kernel.org>; Tue,  1 Dec 2026 02:17:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 43986606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B1D0606A325
+	for <linux-raid@vger.kernel.org>; Tue,  1 Dec 2026 08:42:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3B1D0606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=LLByKDX9
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- s=2212171451; d=bytedance.com; t=1796091469; h=from:subject:
- mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
- mime-version:in-reply-to:message-id;
- bh=9p30k5Io55IKojWcoWckC8WHgTEq9189/kRpFR4Sbm0=;
- b=LLByKDX9I7Ssil/v2c/wiN0hty2dn/HVSwLLk/fMA5WcTpqRdOTV2wwu+fPtjEEkXJGxmc
- wN+5Ngs8xJruz8wsi/Fb5p+JVcE/AebvixOMmgLUDPkmQVa9ktmbCQylohAslZHspEBWHs
- VORpvxOSXXmmNv+25Y0Pjd1FqyV2/jv3vYbJIGSJSlY3LYVb4+uzPTCuvurpjdvHjbuM83
- 8ivBOyLh7nx7Nm+APpVqc9ZHKAuE38Qe2/hEJm63ADb+sabiPhZp0dRhRAYyxdIph8BDFl
- 0cn2TW48/RTwJhRlYYGikUj2isbzCTAMU92NcH8nhAWv32awmj+eNO/jO9WwgA==
-To: "Song Liu" <song@kernel.org>, "Yu Kuai" <yukuai@fygo.io>, 
-	"Li Nan" <magiclinan@didiglobal.com>, "Xiao Ni" <xiao@kernel.org>
-From: "Fengnan Chang" <changfengnan@bytedance.com>
-X-Original-From: Fengnan Chang <changfengnan@bytedance.com>
-X-Mailer: git-send-email 2.39.5
-X-Lms-Return-Path: <lba+26b0e2e4b+1b85fa+vger.kernel.org+changfengnan@bytedance.com>
-Content-Type: text/plain; charset=UTF-8
-Cc: <linux-raid@vger.kernel.org>, 
-	"Fengnan Chang" <changfengnan@bytedance.com>
-Subject: [PATCH 2/2] md: use a per-cpu cache for I/O clones
-Date: Tue,  1 Dec 2026 02:17:17 +0000
-Message-Id: <20261201021717.135003-3-changfengnan@bytedance.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yj3MPB+e
+Received: by mail-pj2-f8.google.com with SMTP id 98e67ed59e1d1-3ae93a86008so5735102a91.0
+        for <linux-raid@vger.kernel.org>; Tue, 01 Dec 2026 00:42:00 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796114519; x=1796719319; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=dmr7LXtUH6IcDLr8ne3xxpOmftKO50mrJUwN890aO6s=;
+        b=yj3MPB+eFoMhr+G8ysLFN12rmSePrb8cHbS9ipc951zsd8HpQp2emgMmpsQJQLvWhl
+         X6KgIPeTmf8JqeUybQSl4g3WItVZ53W5ODooTIdbgX7yuoAaRIKDboEK9DmeFT7QgYH0
+         LY1RJY4PMmGc8zbe8mfFEgSGsXQG14VWbV51cvlOvP+x7TVG28vUjECrVnwF8pfui4dT
+         ioHFgzggPd7C/OmrWCD7qTZrp/atUxqlcfFBXc3BGytRpiieRzSObnyOIvGpjBZu1q4E
+         Lbo19mjOGsQErj9qfXciBrTsuqHmY+WR4XcRU0CeQXp/maC7gSWzWDtH2oE5ewvO55Ic
+         raug==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796114519; x=1796719319;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=dmr7LXtUH6IcDLr8ne3xxpOmftKO50mrJUwN890aO6s=;
+        b=zY0L0dhkypQtckCRM9KJlPKZmCJge68QL+cqGa9MkD4PkAfltLhLzMMEHP6uHhOrad
+         DjkOBNaOm94ZREEQjmzCRCTffhauApNj3RJ6Z8uXjYxp1d4tmGFy7VY0DH4+vl00nWVx
+         V94HLN2lMJzMHQULcXvL2mpuYu4nbhJKX27Dl7i3Zxyq81MpqJfcUifJ6TOPDpVj69Zb
+         sZjTdktxj/AuOIFKjOD7aFRv8oyglUhJUD0sXgb+cGT8pyuv5MT9zcBodvXsxax0p2eB
+         KI5IJ+BnRcjm550JAQ6oUhNi/WMwFtik0yPzHYZRHQljMbRVyNhYf7NOn3j9cxDcKNHh
+         JgNA==
+X-Forwarded-Encrypted: i=1; AL+hErHcQRmgRYDQtXoLBaFDi7xQtScc4A0yK7tFfaazasAC4a91U6kIDbjiBmxOQ+cUo3eFsjUS9HXGb23S@vger.kernel.org
+X-Gm-Message-State: APuU4Z/Hl9swNTRG0FDnifV63oDNY9S9HgE+9CZgoGnPxT/EHnpNw8s/
+	uJcSbLPO14BKR0RdFRNL9DDA7rCflfiu5yrPnCX2ADkHh8mDYqHRzsyn
+X-Gm-Gg: AZFdTZcfZ1COXagI0l3iM/30LQWht2COzIzl7hRUAfH7LkeCB0N2XIAEiX9nXYydzaU
+	NZIrT5zDckQXPyAUhfM5VYFl2qRRfacY/vWYSvhMj8UCbiv6QAMsEsXN/KKE4qv+G02KBOXoZpO
+	pk+3XOLhghRVBKqt/LkzxxvuWlvhBTeGLJxXElJ0rWThJ8RL+wDYGn37loJX2oCAKjtZaN6sPns
+	wmj+iud7RGIlEWs0hFaDkTpdhWW503YA5uhzdTqNLLbFP2GG3jxFPaRL1Y6rxZYKD5jlb89n7At
+	blxgCxL5hzVo2ZQeGGq3kt+jctgxEsim7DIoLvueo76u3ki2um1mirITaakuTEVUCQu/53PZ3Di
+	wlI6WU+MCJFa1z2KfeBxTpfUQRaM53e5dHOFOCiIdasngQUcsNF975VTHlhUYqgLUBRycz1njhI
+	CmRstS4nbQhAujY6ge5+iUjhc9+5KXdLDpxW7+rCO4c6TwHnQIRxGz/yi7sYzypuEkf3KLNtioQ
+	3O1ePO/ujrkqaGHOj4Xwh8EL4ab44VcitPWCWJw7DAd4ALNC9hJjxLi3EuyKUaiQBMwNn6edcJg
+	gjKVJHueo/hPlzBq1JrPUJCdi3dbyrnCOIyU/ob6sTQ5Ug==
+X-Received: by 2002:a17:90a:d2cf:b0:3b0:9781:ee8b with SMTP id 98e67ed59e1d1-3b41c9e46b9mr37296131a91.26.1796114519342;
+        Tue, 01 Dec 2026 00:41:59 -0800 (PST)
+Received: from ThanhNguyxn ([2001:ee0:4101:4a8f:294a:adcf:603c:1c4d])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b405ffa98esm59369428a91.17.2026.12.01.00.41.56
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 00:41:58 -0800 (PST)
+From: Thanh Nguyen <thanhnguyxntester@gmail.com>
+To: Song Liu <song@kernel.org>,
+	Yu Kuai <yukuai@fygo.io>
+Cc: Li Nan <magiclinan@didiglobal.com>,
+	Xiao Ni <xiao@kernel.org>,
+	linux-raid@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org,
+	Thanh Nguyen <thanhnguyxntester@gmail.com>,
+	syzbot+58beac388fb46ea52592@syzkaller.appspotmail.com
+Subject: [PATCH] md: flush running sync_work in stop_sync_thread()
+Date: Tue,  1 Dec 2026 03:41:49 -0500
+Message-ID: <20261201084150.1120-1-thanhnguyxntester@gmail.com>
+X-Mailer: git-send-email 2.54.0.windows.1
 X-Mailing-List: linux-raid@vger.kernel.org
 List-Id: <linux-raid.vger.kernel.org>
 List-Post: <mailto:linux-raid@vger.kernel.org>
@@ -63,48 +99,71 @@ List-Subscribe: <mailto:linux-raid+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-raid+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-raid+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: 7bit
-References: <20261201021717.135003-1-changfengnan@bytedance.com>
-In-Reply-To: <20261201021717.135003-1-changfengnan@bytedance.com>
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Every MD read and write allocates an md_io_clone from io_clone_set.
-Let the bioset recycle them through the per-cpu bio cache instead of
-the slab, as fs_bio_set and the DM poll path already do.
+In md_start_sync() on the not_running path, MD_RECOVERY_RUNNING is
+cleared before calling mddev_unlock(mddev). After mddev_unlock()
+releases reconfig_mutex, both mddev_unlock() and the remainder of
+md_start_sync() continue dereferencing mddev (e.g., mddev->thread,
+mddev->sb_wait, __mddev_resume(), and mddev->sysfs_action).
 
-The cache keeps at most ALLOC_CACHE_MAX freed clones per CPU and
-bioset_exit() drains it when the array is stopped.
+Meanwhile, stop_sync_thread() fails to wait for a running
+mddev->sync_work in two ways:
+1. If MD_RECOVERY_RUNNING is already cleared, stop_sync_thread() returns
+   immediately without flushing mddev->sync_work.
+2. Even when MD_RECOVERY_RUNNING is still set, it checks
+   work_pending(&mddev->sync_work), which returns false once a worker
+   has dequeued and started executing md_start_sync().
 
-On top of RAID0 I/O polling (4 KiB random direct io_uring, 1 CPU,
-2-NVMe RAID0, median of 3 runs), before -> after:
+As a result, do_md_stop() can finish stopping and cleaning the array and
+allow mddev_put() -> mddev_delayed_delete() -> mddev_free() to kfree()
+mddev while md_start_sync() is still executing inside mddev_unlock(),
+causing a slab-use-after-free.
 
-randread  QD64  IRQ:      595,129 ->   610,085 IOPS (+2.5%)
-randread  QD64  IOPOLL:   817,689 ->   825,083 IOPS (+0.9%)
-randread  QD128 IRQ:      820,833 ->   828,321 IOPS (+0.9%)
-randread  QD128 IOPOLL: 1,194,841 -> 1,195,359 IOPS (+0.0%)
-randwrite QD64  IRQ:      550,646 ->   561,470 IOPS (+2.0%)
-randwrite QD64  IOPOLL:   850,655 ->   869,556 IOPS (+2.2%)
-randwrite QD128 IRQ:      747,493 ->   756,321 IOPS (+1.2%)
-randwrite QD128 IOPOLL: 1,202,030 -> 1,225,247 IOPS (+1.9%)
+Use work_busy(&mddev->sync_work) instead of work_pending(), and also
+flush mddev->sync_work when MD_RECOVERY_RUNNING is already cleared so
+stop_sync_thread() does not return while md_start_sync() is still
+running.
 
-Signed-off-by: Fengnan Chang <changfengnan@bytedance.com>
+Fixes: db5e653d7c9f ("md: delay choosing sync action to md_start_sync()")
+Reported-by: syzbot+58beac388fb46ea52592@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=58beac388fb46ea52592
+Cc: stable@vger.kernel.org
+Signed-off-by: Thanh Nguyen <thanhnguyxntester@gmail.com>
 ---
- drivers/md/md.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ drivers/md/md.c | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
 
 diff --git a/drivers/md/md.c b/drivers/md/md.c
-index 6951a75a3a865..6114d4f9d7301 100644
+index 03e35386a..81c6318d1 100644
 --- a/drivers/md/md.c
 +++ b/drivers/md/md.c
-@@ -788,7 +788,8 @@ int mddev_init(struct mddev *mddev)
- 		goto exit_bio_set;
+@@ -5200,8 +5200,14 @@ static void stop_sync_thread(struct mddev *mddev, bool locked)
+ 	int sync_seq = atomic_read(&mddev->sync_seq);
  
- 	err = bioset_init(&mddev->io_clone_set, BIO_POOL_SIZE,
--			  offsetof(struct md_io_clone, bio_clone), 0);
-+			  offsetof(struct md_io_clone, bio_clone),
-+			  BIOSET_PERCPU_CACHE);
- 	if (err)
- 		goto exit_sync_set;
+ 	if (!test_bit(MD_RECOVERY_RUNNING, &mddev->recovery)) {
+-		if (!locked)
++		if (work_busy(&mddev->sync_work)) {
+ 			mddev_unlock(mddev);
++			flush_work(&mddev->sync_work);
++			if (locked)
++				mddev_lock_nointr(mddev);
++		} else if (!locked) {
++			mddev_unlock(mddev);
++		}
+ 		return;
+ 	}
  
+@@ -5213,7 +5219,7 @@ static void stop_sync_thread(struct mddev *mddev, bool locked)
+ 	 * never happen
+ 	 */
+ 	md_wakeup_thread_directly(&mddev->sync_thread);
+-	if (work_pending(&mddev->sync_work))
++	if (work_busy(&mddev->sync_work))
+ 		flush_work(&mddev->sync_work);
+ 
+ 	wait_event(resync_wait,
 -- 
-2.39.5
+2.56.1
+
