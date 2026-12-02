@@ -1,96 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.49
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796195460;
-	b=NQsEa9KQDYftN3OFRBnSxvUBZv6n/GrdZ1/A1X6mqDl67dPqWY/+or6T0qlcb6kgdp4h
-	 EBoBhqL3UqzchxuoHyp82McKqeZfCMzM0z4viazSHWNqMyTOpbb8Gx2rqrGszo66RuM8R
-	 WzbbJE0FOZBz+QkKbLXY+o+Wzed4OLX8MAQXCIaviw3T3JovBk5HpW45uIZka6vAQEE1z
-	 xSCUyizh3Zy9euOPg/EGuFXfyeDlw9mOot9srYTIWtX4Q3fW70X1v0Q1DZVBdgNo/8a0t
-	 evvm+SODIrXKQOu1qSldF5BtnWO4RHzdi32927RUozqjI72I4Z/uj83WY3CcG+obAFA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796195460;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:From:Date:
-	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type;
-	bh=krTEaFUxj8OSakyimM8XP16RSUwvBco4stujpND8am4=;
-	b=riC+3MSDikA4gPvdNtxJiTx+qLs51BNO1su56PzXaxXXywa5gfWlEs3Ck7wS4U8O5qr4
-	 S8A7zx09w7GleZ6u9WUpfE/YtXxAy6sEqxPg9eHZhlObT/g7rxPP+Gi4NDryASlAv8hA4
-	 RWXV0FaJ7pB8SIPQk18TkJeSsFiLGQ+lT2MgX0LF1EqeaX8cKWOOjK+RxbAsn34IR3woZ
-	 OMVvpKurncZuiuVvbSd+snn4KXNg5dx4MeKgCpn6hdzvJODkauojivbbSgYUTS04gpztY
-	 eAZ6HKvcUP4yKU+++Sei2DzGt+RjU8f3cP3fN624aC9A4RcTuxJuXNO9CHVkfcWPWJQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Kakd8SO6;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.49
-Received: from mail-oo1-f49.google.com (mail-oo1-f49.google.com [209.85.161.49])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.23
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796207584;
+	b=QZu2YCXGoRHjwm0G/0wCXvUwvSA97oFA0rfekYz70zZkUrJB/F/vigS3/E95c+Pt4uYA
+	 nsyHiUTKBIILoe8EFAqUxKz4K0DGgrSTiXPdmpVOrsI12r1Y3vz6mVKoOhxPZLL3Zq2s+
+	 RumL4BDWgTIEZv5+j5KPWCWf91ts+5lwauJl5UWJDppSl6wYpIDZR+MurS4uUbikX5ryy
+	 xVRjR/Z12THVDsYltdeObzPK7Yq9NQ/FDLE7Ej2P9BB/lPQH3nkiBC4948/aX01kPcHJX
+	 aGeEiL3ISwkoH2Hg5ay5jfFNKlLFN7IR5kRPDqzYEpUQlVhlXN6eX5A8IbAICN4K3sg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796207584;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=MNpPldhannw+BEUuziFmOdaTTrITCJIH+cA/lr7Nl14=;
+	b=US8BqyVuNAX9kpVFlb38HtyF4HompSezgPGlDDGec8ThmZVWGdXmHYXa1yTSniqBo6K/
+	 ZVlzM2U83UGCKUaipj9L4J22yxpFOGr0CkMUua/O3yGSscy7AorqZ+Xe+g9oCUlGnROpM
+	 7m8UG7lfzbLVpUizfhUIEJE5pCNXJxw/4/fiaciDagI7xiYJVjWxEQ1n7/m9F20BYqWrD
+	 Txgc7djLsqVTbthcmqQsbna1PySeZ1EIeKJRrUUwTHQYO6LuxKRl3AG58ynDGdTnZZCFx
+	 nTilBsEJZT0aE6byGN44EqWNvrdkQGc8QzMlS3HXSlHsqMt8gnOR0m/kUl1jGsR/pJA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=d94kjxOh;
+	arc=none smtp.remote-ip=91.218.175.23
+Received: from mta0.migadu.com (out-23.mta0.migadu.com [91.218.175.23])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7EAC606A323
-	for <linux-raid@vger.kernel.org>; Wed,  2 Dec 2026 07:10:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D7EAC606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD1D8606A31A
+	for <linux-raid@vger.kernel.org>; Wed,  2 Dec 2026 10:33:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CD1D8606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Kakd8SO6
-Received: by mail-oo1-f49.google.com with SMTP id 006d021491bc7-6e560e00a86so7632566eaf.1
-        for <linux-raid@vger.kernel.org>; Tue, 01 Dec 2026 23:10:59 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796195459; cv=none;
-        d=google.com; s=arc-20260327;
-        b=f0CIvsbWffRUUIxneKYbHAnkcjrFYwVCPg98xJgSfNoJ1RKT1OMcWp2w9q26OXLNLi
-         kPQc3x7F8pBrp2owf3fn/1YeT9YuDb6tt9hZY2SsgCSEXN80cHUpF3T/8gGVF3ITb6qX
-         3IJL7i0SiCjksas1odTJXcQZwcoZ3Lur3jnvHbQD72kT1y8A4yLjPKcex+SD6s64wlu2
-         22/ZR18oJYnzAJOXGidoOwm9mNCFoFR2tmwOQDtfGLwldUoD3YgpATlkxuT3EaJ/1bNA
-         izDd3xpSF3wbXCRq+KsgSKYNKSYuBFR7yPDQkW7CVorCdWYAjo4SyCRQjwfE42U7xVIz
-         LLaA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
-        bh=krTEaFUxj8OSakyimM8XP16RSUwvBco4stujpND8am4=;
-        fh=71zv4lkbpNjUB5Yw4neaU1+niWsAmA8WDEfHsknR2gk=;
-        b=SLxuLGsH78QCFETPiKzVMn5JRznV97Fz7ZkftVIk3jacGWwB6VT+cx6zqYsGQ1aOvS
-         PtEIOh5D3afHVU1Y7AdQ2Pv9Iu0T/DjZ8fKzx+Rvooh0BkvG5uSmmcJPfryfJLcZ1g5S
-         rFONyFLoOXHdOaEHxO860z9zAU8aC+WPZOg9rht9BydZ/rnOlZkueRKyz56pyXZKSX1U
-         4YpoWj8LL7cIGf81kkAYhLcHeruOODrC6Q9J8/6cDYIRbd1iTmnkH6lWyanpMEe1chc/
-         PgYl2E2+EH8k0fGs6tMMyVpcJkZuBB51fEmFp5vuuXZYuBVJL5miO2fVShZLu/vH85+O
-         FXAw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796195459; x=1796800259; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=krTEaFUxj8OSakyimM8XP16RSUwvBco4stujpND8am4=;
-        b=Kakd8SO6bw0kNLhG8o/U730orvi6ltPHUDk3m4QXi/f+BKD1NRCsGk1Nh23yyewNoq
-         Q56+g+OWZk3LUXdXFu5HdFkATYC9r+Lum7dCtZYa47s4upnAQO9qyX4RzdO4gP2XXUhv
-         Tj5HLgI83aT81PnbeyN6q8HmDad0s9pZ4P3I9HMkvHRiFIPjwqcUewFPsqWOaz6KuNV0
-         4dgfhKVXOENXOeeivNsowmTxJQa1kxIcW+gRfKSEo78XfZ3re4dk/7CiEV33mmU5UksS
-         N1SOxT7gZpj/WbHv9AQB7aWjXbhmlq0dEWMccPi/mqM/YaJTRSaMPabPUfLeC2YzUExi
-         cosQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796195459; x=1796800259;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=krTEaFUxj8OSakyimM8XP16RSUwvBco4stujpND8am4=;
-        b=N0L6jljQkJyiUhYfGc9GmIIXMpNy+bnK9KVK1/iDlW7I7sj7YTcfqEGYD17kfUcU6T
-         Ptn++FTex9vGv2IpG4Wabp65IMY8pOpYWhi875yCglcYJuxgMtb2cFgQVIh86Z52AUCa
-         fwkqpk/mc+l+aBXnuN7ZO5aYx8Lu7ntJjhkopmgaH71VZnuS3Mbu6lLNtUf/UQOc6juW
-         tN4vtniDTzOODmqArT2RCXnWP03GGXaAahs1HyZgZISRrcy7WhPUSOHi7qinslrurzZe
-         TAGYAO8JtEj0cQgO7XR57ojL4h0BMNamUlThj/oKl3FpLXDNZK+tyehcy4flNzMspecn
-         WPog==
-X-Gm-Message-State: APuU4Z9EIce4tCjQxDviVp6qBNP+RqGkWaG0GS2CDIK08v5Udq16nm8u
-	U/7O/e7E0aJc/jjeOAjWRc6uiUe3tno9z6oEHImHpbTHA/id2cfp6CjhVgn2b0jj4UpC91GaOCe
-	n2A+tqdwF7oqkFtmleeGr7vPzEv8kJyE=
-X-Gm-Gg: AZFdTZdz1I2XASuxtAs6xQoxN16ESZ1JpqAEmqjhHzym2lxfdOnuDch6n2vazEi4kIX
-	4vSduGrfSgpHWFMA12r7BsFihGOCdFI18IqhHz1CgjRP4CyWibCfjoKRzQ4CsVk1dThgep6HB2f
-	r+Fx9t5OJTM8DiNaTfgg1MSRdJudKczx5fRg/WJJLyALrBI3zTV9rMQU6yMl1o5PHt49z6A+j20
-	efg5dORoU9TcfpZA6/HXGMPs4a8Z9TtXxpCrKa0FHHYNcwyYtUezOJMDusXJj3JXYMzdW7czpia
-	da/DhQEvYe4Xi4GxFL5UcYnqft0Ou1RE0GiA+eri4UaDr1nqRz3G6WIzSemsMHBMws6uFiTPxDH
-	kuEzNRl9PQl+JIPnYB71ejHJ99UHS4kIL9aHxPo8Nd6KRkd89S7LufPLt8ze9dhflrbG5YbfHHj
-	uf3IPAsXEAejIh6RnYOf4JBJm0C9ctHmh99MAeHA/E7dsPFC7fcS/G
-X-Received: by 2002:a05:6820:2226:b0:71a:ff0f:27d3 with SMTP id
- 006d021491bc7-71b395d5721mr37953231eaf.68.1796195458466; Tue, 01 Dec 2026
- 23:10:58 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=d94kjxOh
+X-Envelope-To: linux-raid@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=Dr6rGUc1UOX66+tCTGh+/5cib5xqiRAJLGvlmtdbtps=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796207580; v=1; x=1796812380;
+ b=d94kjxOhanRF53TvsQpVgLVar7wCetLP20L4RplaC51X5FzHmSnrvivLz5z6HNwGK/WghcQs
+ 0Mou0IyH1nvLEkY1hCPG+bDLEr7sCSHGAQPHSJoDPwGX561gDGsJJGLanGBPKEsPLdDflSFE7hC
+ b2UtwSYn6z71KSN16l5yKC58=
+X-Envelope-To: linux-raid@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id f94f4352d214dc83;
+	Wed, 02 Dec 2026 10:33:00 +0000
+X-Mizu-Trace-ID: f94f4352d214dc83
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <8a328f18-1735-4114-924a-73ccda4d1aa0@linux.dev>
+Date: Wed, 2 Dec 2026 18:32:52 +0800
 X-Mailing-List: linux-raid@vger.kernel.org
 List-Id: <linux-raid.vger.kernel.org>
 List-Post: <mailto:linux-raid@vger.kernel.org>
@@ -100,215 +58,94 @@ List-Unsubscribe: <mailto:linux-raid+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-raid+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: =?UTF-8?B?5byg5pmT5a6c?= <rabbitrogi@gmail.com>
-Date: Wed, 2 Dec 2026 15:10:47 +0800
-X-Gm-Features: Aa3M54qNRuMEcmewaclBS9IYyp8ox2Af4BZQFZhyFbpTaoq_s62Tt84mWLyElzI
-Message-ID: <CALsN8W8-KKxMpr78_Qd9J5tXc+-dDZi7d4hM4rzwDmEJJbdurg@mail.gmail.com>
-Subject: [BUG] dm-raid/raid1: IRQ stack overflow in bio completion during
- fstrim on NVMe
-To: dm-devel@lists.linux.dev
-Cc: linux-raid@vger.kernel.org, linux-block@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: panic for md ddf (14disks/raid6) on kernel 6.6.161 but not on
+ kernel 6.12.115
+To: Wang Yugui <wangyugui@e16-tech.com>, linux-raid@vger.kernel.org,
+ "stable@vger.kernel.org" <stable@vger.kernel.org>, Song Liu
+ <song@kernel.org>, yukuai@fygo.io, magiclinan@didiglobal.com,
+ xiao@kernel.org, dannyshih@synology.com
+References: <20261109080740.EF23.409509F4@e16-tech.com>
+From: Jiayuan Chen <jiayuan.chen@linux.dev>
+In-Reply-To: <20261109080740.EF23.409509F4@e16-tech.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-This is a plain-text resend. The earlier message was rejected by the
-lists because it contained an HTML part.
 
-Ubuntu Launchpad bug:
-https://bugs.launchpad.net/ubuntu/+source/linux/+bug/2179436
 
-Running fstrim on an XFS filesystem located on an LVM RAID1 logical
-volume backed by two NVMe SSDs can overflow the x86_64 IRQ stack and
-panic the kernel.
+On 11/9/26 8:07 AM, Wang Yugui wrote:
+> Hi,
+> 
+> I noticed a panic for md ddf(14disks/raid6) on kernel 6.6.161,
+> but not happen on kernel 6.12.115.
+> 
+> Call Trace:
+>  <TASK>
+>  percpu_ref_kill_and_confirm+0x39/0xc0
+>  __mddev_suspend+0x5c/0x1e0
+>  ? __kmem_cache_alloc_node+0x1bb/0x320
+>  ? _kstrtoull+0x3b/0x90
+>  raid_disks_store+0x4a/0x190
+>  md_attr_store+0x84/0x100
+>  kernfs_fop_write_iter+0x13b/0x1d0
+>  vfs_write+0x2bf/0x3e0
+>  ksys_write+0x63/0xe0
+>  do_syscall_64+0x62/0x90
+> 
+> Do we need some backuport for kernel 6.6.y?
+> any advice please.
+> 
+> Best Regards
+> Wang Yugui (wangyugui@e16-tech.com)
+> 2026/11/09
 
-I reproduced this on Ubuntu 6.17.0-14-generic and 7.0.0-44-generic
-kernels. The kernels were not tainted. Ubuntu's default weekly
-fstrim.timer was sufficient to trigger the original panics; no special
-application workload was required.
++Cc stable
 
-Reducing the dm-raid device's discard_max_bytes avoids the panic in
-repeated tests and appears to bound the problematic bio-completion
-chain. This is a workaround, not a fix.
 
-Only Ubuntu distribution kernels have been tested so far. I have not
-yet reproduced this on an unmodified upstream/mainline kernel.
+Anyone noticed it?
 
-Affected versions
-=================
+I'm not an expert on md, but we hit the same panic on 6.6.160, at boot,
+on a box with Intel VROC (IMSM): 
 
-- 6.17.0-14-generic (#14~24.04.1-Ubuntu)
-- 7.0.0-44-generic (#44-Ubuntu), Ubuntu 26.04 LTS
+  # mdadm --detail-platform
+         Platform : Intel(R) Virtual RAID on CPU
+          Version : 9.0.0.1240
+      RAID Levels : raid0 raid1 raid10 raid5
+   I/O Controller : /sys/devices/pci0000:1f/0000:1f:17.0 (SATA)
+            Port7 : /dev/sdb
+            Port6 : /dev/sda
 
-Hardware and storage topology
-=============================
+  # cat /proc/mdstat
+  md126 : active raid1 sdb[1] sda[0]
+        937687040 blocks super external:/md127/0 [2/2] [UU]
 
-- Dell PowerEdge R640
-- Two Samsung MZPLJ12THALA NVMe SSDs
-- No hardware RAID controller in this storage path
+  md127 : inactive sda[1](S) sdb[0](S)
+        10402 blocks super external:imsm
 
-The filesystem stack is:
 
-    XFS on /export
-      -> LVM RAID1 logical volume (dm-raid, raid1)
-        -> dm-linear rimage/rmeta mappings
-          -> partitions on the two NVMe SSDs
 
-The RAID1 members are in sync. No MCE/EDAC errors or NVMe media errors
-were observed. The same failure occurred on multiple CPUs and across
-several boots.
 
-Reproduction
-============
+The array uses external metadata, same as your ddf case. For such
+arrays mdadm writes raid_disks via sysfs before the array is running.
 
-WARNING: These steps can panic the machine. Use them only on a test
-system or during a maintenance window, with a working console and
-crash-dump/recovery mechanism.
 
-With the default dm-raid queue limit:
+Since 1362a246c12a6 ("md: suspend array while updating raid_disks via
+sysfs"), that write goes into:
+    raid_disks_store()
+      mddev_suspend_and_lock()
+        __mddev_suspend()
+          percpu_ref_kill(&mddev->active_io)    <-- panic
 
-    discard_max_bytes = 2199023255040 bytes (approximately 2 TiB)
 
-running:
+In 6.6.y active_io is initialized here, which has not run yet:
+    md_run()
+      percpu_ref_init(&mddev->active_io, ...)
 
-    fstrim -v /export
+Mainline (and 6.12.y) does not panic because active_io is initialized
+when the mddev is allocated:
+    mddev_init()
+      percpu_ref_init(&mddev->active_io, ...)
 
-was enough to trigger the panic in multiple independent tests. The
-default weekly fstrim.timer also triggered it.
 
-The failure is more reproducible with a value just below 4 GiB:
+Is 1362a246c12a6 suitable for 6.6.y? Or am I missing something?
 
-    echo 4294963200 > /sys/block/dm-X/queue/discard_max_bytes
-    fstrim -v /export
-
-Replace dm-X with the top-level dm-raid device. This setting caused
-the panic within seconds in two separate tests.
-
-Actual result
-=============
-
-The kernel reports an IRQ stack guard-page hit, followed by an oops and:
-
-    Kernel panic - not syncing: Fatal exception in interrupt
-
-The following is an abridged trace from 7.0.0-44-generic. Register
-dumps, kernel addresses, and dozens of repeated callback groups have
-been omitted.
-
-    BUG: IRQ stack guard page was hit ...
-    Oops: stack guard page: 0000 [#1] SMP PTI
-    CPU: 1 UID: 0 PID: 0 Comm: swapper/1 Not tainted 7.0.0-44-generic #44-Ubuntu
-    Hardware name: Dell Inc. PowerEdge R640
-    RIP: 0010:bdev_end_io_acct+0x6e/0x280
-    Call Trace:
-     <IRQ>
-     dm_io_acct+0x70/0x160
-     __dm_io_complete+0x1b3/0x330
-     dm_io_dec_pending+0x3c/0xa0
-     clone_endio+0x94/0x1d0
-     bio_endio+0x15e/0x210
-     __dm_io_complete+0x168/0x330
-     dm_io_dec_pending+0x3c/0xa0
-     clone_endio+0x94/0x1d0
-     bio_endio+0x15e/0x210
-     [the preceding callback group repeats dozens of times]
-     md_end_clone_io+0x4f/0x140
-     bio_endio+0x15e/0x210
-     raid_end_bio_io+0x49/0x170 [raid1]
-     r1_bio_write_done.part.0+0x3e/0x50 [raid1]
-     raid1_end_write_request+0x122/0x3f0 [raid1]
-     bio_endio+0x15e/0x210
-     __dm_io_complete+0x168/0x330
-     dm_io_dec_pending+0x3c/0xa0
-     clone_endio+0x94/0x1d0
-     bio_endio+0x15e/0x210
-     blk_mq_end_request_batch+0x142/0x680
-     nvme_pci_complete_batch+0x57/0x70 [nvme]
-     nvme_irq+0x87/0xa0 [nvme]
-     __handle_irq_event_percpu+0x59/0x230
-     handle_irq_event+0x36/0x90
-     handle_edge_irq+0xd3/0x1a0
-     __common_interrupt+0x50/0x160
-     common_interrupt+0x51/0xe0
-     ...
-    Kernel panic - not syncing: Fatal exception in interrupt
-
-On 6.17.0-14-generic, the same IRQ stack guard-page failure occurred
-with RIP in __slab_free and with __dm_io_complete, dm_io_dec_pending,
-and clone_endio in the IRQ portion of the trace.
-
-Expected result
-===============
-
-A legal discard size or queue limit must not overflow the IRQ stack.
-Deep bio completion chains should be flattened, deferred, or otherwise
-bounded rather than recursively consuming the interrupt stack.
-
-discard_max_bytes experiments
-=============================
-
-Each "pass" below means one complete fstrim invocation over the same
-XFS filesystem. A crash is probabilistic near the boundary, so a
-single pass is not considered proof of safety.
-
-- 16777216 bytes (16 MiB): 1 pass
-- 134217728 bytes (128 MiB): 1 pass
-- 536870912 bytes (512 MiB): 4 passes
-- 1073741824 bytes (1 GiB): 6 passes
-- 1342177280 bytes (1.25 GiB): 3 passes
-- 1610612736 bytes (1.5 GiB): 3 passes
-- 1879048192 bytes (1.75 GiB): 3 passes
-- 2147483648 bytes (2 GiB): 1 pass and 1 panic
-- 4294963200 bytes (4 GiB minus 4 KiB): 2 panics
-- Default, approximately 2 TiB: multiple panics on both affected kernel series
-
-At 16 MiB, bpftrace tracing of bio_split during one fstrim run counted
-587762 discard-related splits, with most split sizes at the configured
-16 MiB limit. During that test, upper-layer discard bios up to
-approximately 4 GiB were still observed being split.
-
-This suggests that the limit changes where bios are split and appears
-to bound the problematic completion chain. It is not simply reducing
-the duration of one hardware interrupt.
-
-Workaround
-==========
-
-Setting the top-level dm-raid device's discard_max_bytes to 1 GiB has
-survived six complete fstrim runs:
-
-    echo 1073741824 > /sys/block/dm-X/queue/discard_max_bytes
-
-I also installed a device-specific udev rule so the value is restored
-after reboot or device reactivation. The weekly fstrim timer remains
-enabled.
-
-This is only an empirical workaround. In particular, 1.75 GiB passed
-three tests while 2 GiB later crashed on a repeat test, so the exact
-boundary is timing-dependent.
-
-Additional observations
-=======================
-
-- Full kernel logs and vmcores were captured with pstore/ERST and kdump.
-- The failure occurs in interrupt context while completing NVMe
-requests, not in the fstrim process's own stack.
-- The trace shows repeated synchronous parent/child bio completion
-callbacks through DM core and md RAID1.
-- No storage-media or machine-check errors were found.
-
-Possibly related historical fix
-================================
-
-Commit c8156fc77d07 ("dm raid: fix updating of max_discard_sectors
-limit", 2019) described nested clone_endio callbacks and stack
-corruption for an older dm-raid queue-limit bug. I do not know whether
-the current failure has the same root cause, but its failure mode is
-similar enough to mention.
-
-Data available for maintainers
-==============================
-
-Sanitized log excerpts are included above. Full raw logs and
-compressed vmcores are retained locally. Because raw logs and
-especially vmcores can contain site or application data, they are not
-attached publicly; selected evidence can be shared privately with a
-trusted maintainer if required.
