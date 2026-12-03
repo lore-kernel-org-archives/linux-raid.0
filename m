@@ -1,61 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796260597;
-	b=owhJdgnTxipRF3x69+x7qGiz6QUXta4mspSwKVzf55fEHMxYJMjt5r5HR7WOKy7IEcOt
-	 zhf2tndqTZz3e9JY1/GtH8E0sT1QZtwEjT/Nsz/frjOQH5aLG4Gu1iLpA+xcA7A4fC0bJ
-	 a6uGetoZYnQOf6wANQ7SfYDzUAFxj/mBN9DRFzbtC0VAoKCakaqNprx1EeyJXYYTyCcjr
-	 F8wOHni0Yjh6lhHdmmXfrfeZsWncl08062BRI7dju4uYGKKIFPwAnDVli/hUf74yF8hzb
-	 dwucGdJby04V16rd9kFTLAcXv5/xgAZQfq5ab12LGiGpmr9b46LlR9GoWG6KlYimlAQ==
+	t=1796267864;
+	b=z/KhTaZk64kL9euOk77e0PQGrAG7zqRWTy/UpJSF29134IdIsf/b8usOvpm70QE59lLH
+	 a6v454jFR968cf4d0FCFqzbGOqIoZKe0YKjH6INSIoq/0eb5zlKMJCTwkQDllnuZTY+kk
+	 CKE9S9njOf5u582GXQV+EUUw62aSE+DNXttxDJHfIyhoyg4gUwzB+85nf98ARHcTUB95t
+	 s6YmL1/Ppy69SRymM9rXK5Jueow9NqFHejIQnoTQRG34MkZTSORSzDJjubzTIRVWI2RCZ
+	 d3yUMecmMy0FUbMKv/PBxqp75ugY7hwMuCTL6+M/KSTPL66KoSrISLzpOi/MsZ5cyOQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796260597;
-	h=DMARC-Filter:DKIM-Signature:X-Pm-Submission-Id:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=QOx0pOHKWrjK/u/QfpTvdh4vnqV3DpYRoxgAy6n1P6Y=;
-	b=laQg1RYMrvPqpxtH/64UCGpDPmSt7zDuq+6AoQvIN+bco1rs4ETi2FFJCoQMEEqCHTUs
-	 sa4Cbs5lnmWdy7nN4zGeU5dQ0fyI2HiZ4GtnQw/bS/xIkmhWYM4A6WF6bKVJTsJBBnaEj
-	 CbClGKlMlMsqQr8cuxQ0rkS6TZtjt6omiXryleSsXoWvwJ7tEUjllZo6x/qAq7oxzM9Jy
-	 NBqrY+x3zHiqj1oDHkrog8NfroDNei4KETpvgu4Nv35J9VbkcobaExvcZFR99RK8QCgNW
-	 SAncH82Z0+zCEM9hmFTrJL+nmwKYIELfYBfnSXghty0o91S0uk17LnUGysRwP2Sp1GQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796267864;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=3oIzvCL3krwan82WSnHYCnSyOnTM9CK5KGZJ1ipfKLs=;
+	b=ZKQMPmIRRYZlD12t/BuND5YxfGVvZicvPyDtiqYL/LZeO4ytLGXWkOjfNQkWT3kzwNea
+	 ewUFdpV/4t9CH7L4FAwvwQvEWXhlkP9KB3n3D90KvmC28MOK3ff0OQQCgrwI57NH0gPMQ
+	 myaLaOHiGC85McQs4+EZijCezURftzFbDuO5jsN4l8AuZdVuSIHMrbjaSWaCdl6kbGHD2
+	 PHMS6PtfvQNiFr+bComyyUXTSkOy6mZ7mqbDK5zUWYhYAUWW3vm8g07RK5mEzp7ftHBVA
+	 RZOPICSJWuFYkW32ff7ZSaGWmqUFUxMpOBrdMx1GagdtgjItbptrNvYy2QSi69Lz18A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=raidlab.org;
-	spf=pass smtp.mailfrom=raidlab.org;
-	dkim=pass header.d=raidlab.org header.i=@raidlab.org header.a=rsa-sha256 header.s=protonmail header.b=IeYAcXAZ;
-	arc=none smtp.remote-ip=185.70.43.172
-Received: from mail-43172.protonmail.ch (mail-43172.protonmail.ch [185.70.43.172])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SipGF9jk;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6DCD606A693
-	for <linux-raid@vger.kernel.org>; Thu,  3 Dec 2026 01:16:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A6DCD606A693
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=raidlab.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=raidlab.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 204DE606A322;
+	Thu,  3 Dec 2026 03:17:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=raidlab.org header.i=@raidlab.org header.a=rsa-sha256 header.s=protonmail header.b=IeYAcXAZ
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=raidlab.org;
-	s=protonmail; t=1796260592; x=1796519792;
-	bh=QOx0pOHKWrjK/u/QfpTvdh4vnqV3DpYRoxgAy6n1P6Y=;
-	h=From:To:Cc:Subject:Date:Message-ID:From:To:Cc:Date:Subject:
-	 Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=IeYAcXAZq4ef2uaen6qvsXD+W31hkcKQmECSvkmCKz3ujQ6mvrEHF5gRzIdW6vh6g
-	 UUtQDPlmVEF3wKgaT6F8adL61T/Ujrtf6YYiA7zg3D/k0ez1WY4/FKH/tThuH6XcJe
-	 bWSVUnrTSIQoKaEgDWgg0WrQrf0fee2IkrMIrbyvG3UOjrrBEZv4vFST4SRfyHpRh8
-	 uzzNr9NQ2jWd87TB9hSyzF45WRDHdfaMqzHnU5gNRwkFmYV0OTgOGMEDrG6rKLs30t
-	 sia0xpiyyVizPVFSPR1eEtDBmszTbLwCx1TiISxNjnKQfONxF+DnPaubeNXwz/4/Xl
-	 tNS3eI+6gxSgg==
-X-Pm-Submission-Id: 4jfxXt3hsjz2ScNK
-From: Miroslav Cimerman <mc@raidlab.org>
-To: Song Liu <song@kernel.org>,
-	Yu Kuai <yukuai@fygo.io>
-Cc: Li Nan <magiclinan@didiglobal.com>,
-	Xiao Ni <xiao@kernel.org>,
-	NeilBrown <neil@brown.name>,
-	linux-raid@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] md/raid10: don't fail a replacement on a successful resync write
-Date: Thu,  3 Dec 2026 01:16:06 +0000
-Message-ID: <20261203011606.408794-1-mc@raidlab.org>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SipGF9jk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 26E021F000C1;
+	Thu,  3 Dec 2026 03:17:43 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796267863;
+	bh=3oIzvCL3krwan82WSnHYCnSyOnTM9CK5KGZJ1ipfKLs=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=SipGF9jk5eCx2zx0HDYu10LwKyOf3ja7lQlm4wOu8FvHv2Vjr0NHDdUA498GypnxT
+	 oAW7ySvPuev90Z1B/3rwrrPtJJ+IHtvhR1PWxzc62LZMJ3uSC2JbqMhBPgJYlOUv+8
+	 pwBcJeuA2LbxBaxzNP4U0Q0A5FbxhYHYmIPdAkYSfIgjfVL0+nIi41uhc2KPzUngZA
+	 wO0xUw9tnbj+8xVuS+qEmuWrPDVp8hjEZ9OYM59ba4h43CLy+jWKdlFDjqQA9rqwwA
+	 V71GLJM3Ez4QgaeW3JhTETkAafEucGephyX/qodDWLqW5qYYNKA40O/kKTv9z+ZT+T
+	 YmtL6ah4lK8Kw==
+Message-ID: <sashiko-outbox-247076@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [RFC PATCH v2 04/13] md: Remove compile-time PAGE_SIZE use in
+ md, dm and bcache
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Eric Curtin" <ericcurtin17@gmail.com>
+Cc: "Eric Curtin" <eric.curtin@docker.com>, "Coly Li" <colyli@fygo.io>, "Kent
+ Overstreet" <kent.overstreet@linux.dev>, "Alasdair Kergon" <agk@redhat.com>, "Mike
+ Snitzer" <snitzer@kernel.org>, "Mikulas Patocka" <mpatocka@redhat.com>, "Benjamin
+ Marzinski" <bmarzins@redhat.com>, "Matthew Sakai" <msakai@redhat.com>, "Song
+ Liu" <song@kernel.org>, "Yu Kuai" <yukuai@fygo.io>, "Li Nan" <magiclinan@didiglobal.com>, "Xiao
+ Ni" <xiao@kernel.org>, dm-devel@lists.linux.dev, linux-raid@vger.kernel.org
+In-Reply-To: <20261202031647.1690622-5-ericcurtin17@gmail.com>
+References: <20261202031647.1690622-1-ericcurtin17@gmail.com>
+ <20261202031647.1690622-5-ericcurtin17@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Thu, 03 Dec 2026 03:17:42 +0000
 X-Mailing-List: linux-raid@vger.kernel.org
 List-Id: <linux-raid.vger.kernel.org>
 List-Post: <mailto:linux-raid@vger.kernel.org>
@@ -64,42 +65,91 @@ List-Subscribe: <mailto:linux-raid+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-raid+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-raid+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-raid10_sync_request() sets bi_status of a resync write to a
-replacement to BLK_STS_IOERR and does not clear it before submitting.
-A successful write does not change bi_status, so end_sync_write() fails
-the replacement on the first chunk a resync writes to it.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [High] md: undeclared PAGE_SIZE_MIN and PAGE_SIZE_MAX break build and
+  raid5
+--
 
-Remove the bi_status assignment. raid10_alloc_init_r10buf() already
-reset the bio, so bi_status starts at 0.
+commit 0a07d2a3191fb11978a042ddd22829ad375b5c83
+Author: Eric Curtin <eric.curtin@docker.com>
 
-Fixes: 8be185f2c9d5 ("raid10: Use bio_reset()")
-Cc: stable@vger.kernel.org
-Signed-off-by: Miroslav Cimerman <mc@raidlab.org>
----
-The assignment was harmless until 8be185f2c9d5 removed the loop that
-set BIO_UPTODATE again before submission. 7bb23c493405 restored it for
-the reads only.
+md: Remove compile-time PAGE_SIZE use in md, dm and bcache
 
- drivers/md/raid10.c | 1 -
- 1 file changed, 1 deletion(-)
+This commit replaces compile-time uses of PAGE_SIZE and PAGE_SHIFT in
+bcache, dm-switch, dm-vdo, dm-writecache, raid1/10, and raid5 to support
+boot-time page size selection.
 
-diff --git a/drivers/md/raid10.c b/drivers/md/raid10.c
-index 68f42cad32a5..6950212bdadc 100644
---- a/drivers/md/raid10.c
-+++ b/drivers/md/raid10.c
-@@ -3547,7 +3547,6 @@ static sector_t raid10_sync_request(struct mddev *mddev, sector_t sector_nr,
- 
- 			/* Need to set up for writing to the replacement */
- 			bio = r10_bio->devs[i].repl_bio;
--			bio->bi_status = BLK_STS_IOERR;
- 
- 			sector = r10_bio->devs[i].addr;
- 			bio->bi_next = biolist;
+> diff --git a/drivers/md/dm-vdo/data-vio.c b/drivers/md/dm-vdo/data-vio.c
+> index 370d4239ba315..fe0329354cfba 100644
+> --- a/drivers/md/dm-vdo/data-vio.c
+> +++ b/drivers/md/dm-vdo/data-vio.c
+> @@ -785,7 +785,7 @@ static int initialize_data_vio(struct data_vio *data_=
+vio, struct vdo *vdo)
+>  	struct bio *bio;
+>  	int result;
+> =20
+> -	BUILD_BUG_ON(VDO_BLOCK_SIZE > PAGE_SIZE);
+> +	BUILD_BUG_ON(VDO_BLOCK_SIZE > PAGE_SIZE_MIN);
+>  	result =3D vdo_allocate_memory(VDO_BLOCK_SIZE, 0, "data_vio data",
+>  				     &data_vio->vio.data);
+>  	if (result !=3D VDO_SUCCESS)
+> diff --git a/drivers/md/raid1-10.c b/drivers/md/raid1-10.c
+> index 341a9785e3f26..919de6611ee3a 100644
+> --- a/drivers/md/raid1-10.c
+> +++ b/drivers/md/raid1-10.c
+> @@ -2,6 +2,7 @@
+>  /* Maximum size of each resync request */
+>  #define RESYNC_BLOCK_SIZE (64*1024)
+>  #define RESYNC_PAGES ((RESYNC_BLOCK_SIZE + PAGE_SIZE-1) / PAGE_SIZE)
+> +#define RESYNC_PAGES_MAX ((RESYNC_BLOCK_SIZE + PAGE_SIZE_MIN-1) / PAGE_S=
+IZE_MIN)
+> =20
+>  /* when we get a read error on a read-only array, we redirect to another
+>   * device without failing the first device, or trying to over-write to
+> @@ -21,7 +22,7 @@
+>  /* for managing resync I/O pages */
+>  struct resync_pages {
+>  	void		*raid_bio;
+> -	struct page	*pages[RESYNC_PAGES];
+> +	struct page	*pages[RESYNC_PAGES_MAX];
+>  };
+> =20
+>  struct raid1_plug_cb {
 
-base-commit: c526b7cd32f75fea6021ffdab287b81cf38ddeb7
--- 
-2.53.0
+[ ... ]
 
+> diff --git a/drivers/md/raid5.h b/drivers/md/raid5.h
+> index 94b3e2c947ba9..0f87b58a9a617 100644
+> --- a/drivers/md/raid5.h
+> +++ b/drivers/md/raid5.h
+> @@ -197,6 +197,9 @@ enum reconstruct_states {
+>  };
+> =20
+>  #define DEFAULT_STRIPE_SIZE	4096
+> +#if PAGE_SIZE_MIN !=3D DEFAULT_STRIPE_SIZE || PAGE_SIZE_MAX !=3D DEFAULT=
+_STRIPE_SIZE
+> +#define RAID5_VAR_STRIPE_SIZE
+> +#endif
+
+[Severity: High]
+Are PAGE_SIZE_MIN and PAGE_SIZE_MAX defined anywhere in the tree?
+
+Neither macro is defined in the headers, so compiling with CONFIG_DM_VDO,
+CONFIG_MD_RAID1, or CONFIG_MD_RAID10 fails with undeclared identifier
+errors in initialize_data_vio(), struct resync_pages, and
+process_checks().
+
+In raid5.h, the #if directive evaluates both undefined identifiers to 0
+(triggering -Wundef warnings, or build failures with CONFIG_WERROR), which
+unconditionally defines RAID5_VAR_STRIPE_SIZE even on architectures with a
+fixed 4096-byte PAGE_SIZE.  That turns RAID5_STRIPE_SIZE(),
+RAID5_STRIPE_SHIFT(), and RAID5_STRIPE_SECTORS() into runtime loads from
+struct r5conf, allocates an extra sh->pages array per stripe_head in
+alloc_stripe(), and exposes a writable stripe_size sysfs attribute via
+raid5_store_stripe_size().
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202031647.1690=
+622-1-ericcurtin17@gmail.com?part=3D4
