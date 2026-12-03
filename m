@@ -1,61 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796305676;
-	b=2A1MxsH1A+SCZjMWer3/yRqTANShAkfWpC5y6G6awQpgYMQRlkGEdQ6qthoFPWI9Mrwh
-	 D8PWPImc4YFe2RJiTp113cwg17r8NT+LN2QTsGyaclTuLYsZuRiJs0iPMtcY0Kr1ETGVE
-	 5aZ1Jbo5WCDlBpl2TeczYC3D/g0tjhaCaEEEU+TmXzifPfvCsND1/P7YK1oOvvmZ9N5Qs
-	 NTPbPViBi2HqRbLqTNjeTHWbpu+MPRIhD++BrGebJyo0ISEXyS8Mp0qNamaBg/ckY5UQH
-	 XoZlIIiNRLNzkcUarxC/xTSAmSzhq0XN75QhMlcj7uflaRvjK/Qm8dJ73KW3PSt/pkQ==
+	t=1796315761;
+	b=uYevnr1jedlO/DL07rCVwYFahuo/DpAE6k4pU5SMA3UcQ9D/5Hk1CbVh8jUwQEP0AEe7
+	 rfC55tpKPKHf6aitLsG3lOnCPXQ2kUe6HcU6YS0s+U7YTi1SV57KwaCHDKNf4JvS8D4Q0
+	 enoVk56HGPux0fdtmwQMsRE6KSl45RS+R/iNL0mpspn4qV43tiuXUTHx5N+4e0zqB5egr
+	 bhnHPkoboxxrfIfWe2LYrvk1yVjinOs29YVmINtdIqnOrgTWYs3TI64FoTNGYfDW0HbV1
+	 SroGje+weIy6PEislRdhekMep/poQrCfK04CTHh8UFHTcW5nu0QBUm6LKmG9LXBIioA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796305676;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=QxAMHXsF9lcxAOrkMipfju5m8aYW4P0GqACLzB3Y5xI=;
-	b=kS2G2Iu8FdPAV7cJK3N8F6JEjc3fGaajtNJMjgF8Mjf6ksXQJAyPelU6qU5cRExGfuRu
-	 1o/VuZpDQL8Fxb3ZLR7PWK84iDNe+Jedo0VIglEhv0AxX5MhaHRiP7xQLqL1GvxtdqrlI
-	 kNRbR1kmAVfg7R1HWLdePGh8Eofv+UXEQ0JmWWjGO9/i3nQ9ABR4XrDpswK65HdyDl2Rf
-	 iOjN54gFtR986+Zf3i7bG2tG3i7/bX+6TlTutrP8j97XCUUQmhI5014s9vwD6TAhX4K82
-	 Mx4D1l+6PyDqF/QkqPi5MMLZWbxrvhVOg3KWtN2+oSpnVIpnfoZ1YLAmR1liymrUk2A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796315761;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:In-Reply-To:References:Message-ID:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version;
+	bh=COlQ2QdJBcG3JkY5whcLamZq5JVCnd+DBDcMdl/odsA=;
+	b=lnvQaAQulAhhHR20XWdhxeFLDqM/hNF8rIy90Uh0WJjcwIlQY9ByduBQ39xEzO0zi59P
+	 PrXXVdFFo+2CImQ/ggNwTITPMKeHrqZ1gI7n5jv7catRec0CUdG3AAaVIL1ESuYyh9mFs
+	 A9DxGJCzAFYYC8npT7OzCYPKR/8UAFzAoaeU1mO4rGVxszCgSrofQnNU9FNP991BJzSYk
+	 +kOtF3JKJzsW6P1aY4DmzYEaloksia/twI/oda2TF8QJuzxPAVh99nVp05III5kwAGPxZ
+	 Ewu+nTAkTfu5Cwqf0Za7cL9dBCrR4Tkh7+Sgjalb7eHr6Sfm/qCMSHEl09qVK7F3BYQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fcgy2ch5;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FlyDgWCT;
+	arc=none smtp.remote-ip=74.125.82.179
+Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com [74.125.82.179])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9AC3E606A322;
-	Thu,  3 Dec 2026 13:47:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73A98606A322
+	for <linux-raid@vger.kernel.org>; Thu,  3 Dec 2026 16:36:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 73A98606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fcgy2ch5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 07CBF1F00893;
-	Thu,  3 Dec 2026 13:47:54 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796305676;
-	bh=QxAMHXsF9lcxAOrkMipfju5m8aYW4P0GqACLzB3Y5xI=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=fcgy2ch5KtCqu5yCiUpEltEJrhooiWZ/K0wUbL8F6eCbAR7AaQxI9yjVMeauEqXEW
-	 gpm7/nbN6LUeh/5jXFk2rRH1okhx2tUjOi03bVwPiNpGIeQgFqEm0V2nPpHKLk5huv
-	 gZsM/wIOMsnaTe9OdteB1Z3/nqVeOtBfLBXhrDXBW2tlKKaMULrKs1vMC+r55FQg0P
-	 paL4pSRHwmbZyUohCcvl5hn0VCVVQVazLCtmvwcbS3eZ245KQXZa2f0N3AmzVW0JIM
-	 jSM3Pv+Js7A43T4LcdGN7W1uKLkOWWMp+jcQLQtT4B6JC+FHHVpF9fHpMiijDtsyNF
-	 zVHoGFoD+Z9Mw==
-From: Sasha Levin <sashal@kernel.org>
-To: Wang Yugui <wangyugui@e16-tech.com>,
-	linux-raid@vger.kernel.org,
-	"stable@vger.kernel.org" <stable@vger.kernel.org>,
-	Song Liu <song@kernel.org>,
-	yukuai@fygo.io,
-	magiclinan@didiglobal.com,
-	xiao@kernel.org,
-	dannyshih@synology.com
-Cc: Sasha Levin <sashal@kernel.org>,
-	Jiayuan Chen <jiayuan.chen@linux.dev>
-Subject: Re: panic for md ddf (14disks/raid6) on kernel 6.6.161 but not on kernel 6.12.115
-Date: Thu,  3 Dec 2026 08:47:30 -0500
-Message-ID: <2026-12-03-1-daily-reply-0002@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <8a328f18-1735-4114-924a-73ccda4d1aa0@linux.dev>
-References: <8a328f18-1735-4114-924a-73ccda4d1aa0@linux.dev>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FlyDgWCT
+Received: by mail-dy1-f179.google.com with SMTP id 5a478bee46e88-386c71feeeaso12774019eec.0
+        for <linux-raid@vger.kernel.org>; Thu, 03 Dec 2026 08:36:01 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796315761; x=1796920561; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:content-type:message-id
+         :references:in-reply-to:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=COlQ2QdJBcG3JkY5whcLamZq5JVCnd+DBDcMdl/odsA=;
+        b=FlyDgWCTpAODf+8IGfMzAb5kkdG8m2vBK54ByWHw/pw1pzDefVfxbRuVcWw/cUKvz0
+         uHMcEQcTxoZJ9/lUKPvpm96Qpw22bCKTJYFzrq4lc7onMGK6FcInV2R+X2tc945lgpY/
+         31PV8CZU/qXLObF5sm3Uvmi98185gipTR2eQAGVlz3hxlBn08aKSkX5LN2k8uOmpIqGq
+         gWQm3KC8A01HKzkrrkqUJ9qGYSDzXA6r7AXdJnlTwqvbyPK5BxOHYs5MwaM6XRuyPmGp
+         yRPSz8om+W1Bo8+P2csR6vepDafO1d8ITN9pkfsHzuItuk2MoY4pzjn0bivaO8+/d3NT
+         sizw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796315761; x=1796920561;
+        h=mime-version:content-transfer-encoding:content-type:message-id
+         :references:in-reply-to:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=COlQ2QdJBcG3JkY5whcLamZq5JVCnd+DBDcMdl/odsA=;
+        b=GaUrd10w0xrFTosnPjehCutuQ0boow7GUlZSfgyguXf0nVCcDZyBiUdUTzjwhq0wyi
+         O2egnfW11OQa0IwYF8qPJE1yL3mS5VWL3j+dHagP1VHSb/YvHqTYZVZLitPKjeDwDnlj
+         Ngf6B5BgIpmLrDSANGq8lOZrxec0xBbiJ2YtPa1SyXJRsXzOJlmX+GvZ5e/3LfsCiQkg
+         MYbbLEslmVy2ErxSOXIibwRDMm23IjGPh0i9rLTNMbtsCoHaICFqDXLSfMApeiDnkuff
+         isRY025c3eUQK7DGMl04kCIdcIiqQu+n+RwOUQSFX82fnmSWHD3TSUwwEOAcb0o7Mewq
+         8g4w==
+X-Forwarded-Encrypted: i=1; AL+hErEvpV3h+SUwtibi6IwpEHWhTiA+vS/uJBIDvfJEyaR2SjM2fcSd0IalmVKvWGpUMGAmexdT/QRJOgCf@vger.kernel.org
+X-Gm-Message-State: APuU4Z/gMhIKLcWcjHnsri/KAqsyU/QrISq+7ILPvvfKOslUTsvp+zaO
+	Jlytov520+1b1cihjZnCbUYk44Mwt44P6bTiEYMDUtJga0fzhCqnUnXX
+X-Gm-Gg: AZFdTZd4v4IGc+8y7aPGdyZBIzIIAPGQn6wD7C2N8aU4rmReRt2hoYt75RZ+G833lve
+	RpolbcRU5O0zQMObVW8levKIzZcQ0rJuT7K7b8hjkOr1TXGReQDdbgD5PVJ9BRG+YgMV7mD2EFB
+	zo3L4sZ4MKJLhPJBVIzO6/ydrSGo+C6cuKHOG00gmhgWyafaM68PNE+2XracuKSTQ7rZOliD9/1
+	4kStrcjcu1gNIYMGKy/sNNsTmvghu6PwVeE5FXvSMkOeGe3Jz6F5vx4IAqugb9pRM+mHf2EvDPf
+	5iBJDTzQY696RRar51gnaYXtKZOqHvBnEsaQ7YdtZoWUzgDsSmdy2+pnaNF6k6a6fF8UCsXjGXP
+	DaMz0FhSgSSHnkcMyWNo7dKH+NjwgWBdc0MXP+ccUY+7LyaJjHuRzT6tHpQNRiTa6PTxor7AATl
+	qNMTOzliuTe1fW81rPXZZp2BOb/vAVoDHisQ6Og8hNTsO4tyeVtBY/MBhwDrAubcyqVYlrhewgA
+	5GqwlXTOR8AaYRfiEBfv1eNPKE1sw+OAiFfbRrbdKewZoClAngstfL42t3BTA/hvCOsts8=
+X-Received: by 2002:a05:693c:87d8:b0:386:b896:319c with SMTP id 5a478bee46e88-386b8963d3amr32923320eec.35.1796315760233;
+        Thu, 03 Dec 2026 08:36:00 -0800 (PST)
+Received: from [172.21.0.2] (vldb.skku.ac.kr. [115.145.173.180])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38567daaf70sm129923650eec.28.2026.12.03.08.35.58
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 08:35:59 -0800 (PST)
+Date: Thu, 03 Dec 2026 08:35:59 -0800 (PST)
+From: Kyuwon Cho <kyuwoncho18@gmail.com>
+To: Song Liu <song@kernel.org>, Yu Kuai <yukuai@fygo.io>
+Cc: Li Nan <magiclinan@didiglobal.com>, Xiao Ni <xiao@kernel.org>,
+ NeilBrown <neil@brown.name>, linux-raid@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Subject: Re: [BUG] md: md_error() dereferences a NULL mddev->pers when
+ SET_DISK_FAULTY races with STOP_ARRAY
+In-Reply-To: <179485814811.2717200.2781687925159937094@gmail.com>
+References: <179485814811.2717200.2781687925159937094@gmail.com>
+Message-ID: <179607220165.564818.9943258872613147725@gmail.com>
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: linux-raid@vger.kernel.org
 List-Id: <linux-raid.vger.kernel.org>
 List-Post: <mailto:linux-raid@vger.kernel.org>
@@ -65,16 +100,12 @@ List-Unsubscribe: <mailto:linux-raid+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-raid+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-> Mainline (and 6.12.y) does not panic because active_io is initialized
-> when the mddev is allocated:
->     mddev_init()
->       percpu_ref_init(&mddev->active_io, ...)
+Hi Song, Kuai,
 
-Queued the mainline commit that does that, "md: initialize 'active_io'
-while allocating mddev", for 6.6, thanks.
+Gentle ping on this report. md_error() and the SET_DISK_FAULTY/STOP_ARRAY paths are unchanged in v7.4-rc5,
+so the NULL mddev->pers dereference is still there. I am happy to test a fix or to send
+more details if that helps.
 
--- 
 Thanks,
-Sasha
+Kyuwon
