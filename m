@@ -1,96 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=125.209.209.16
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796315761;
-	b=uYevnr1jedlO/DL07rCVwYFahuo/DpAE6k4pU5SMA3UcQ9D/5Hk1CbVh8jUwQEP0AEe7
-	 rfC55tpKPKHf6aitLsG3lOnCPXQ2kUe6HcU6YS0s+U7YTi1SV57KwaCHDKNf4JvS8D4Q0
-	 enoVk56HGPux0fdtmwQMsRE6KSl45RS+R/iNL0mpspn4qV43tiuXUTHx5N+4e0zqB5egr
-	 bhnHPkoboxxrfIfWe2LYrvk1yVjinOs29YVmINtdIqnOrgTWYs3TI64FoTNGYfDW0HbV1
-	 SroGje+weIy6PEislRdhekMep/poQrCfK04CTHh8UFHTcW5nu0QBUm6LKmG9LXBIioA==
+	t=1796316501;
+	b=sq4uQArP5Lpc5aXx8fRUmsPaVS2KIi8anLhwSylcuWL+OAqQKRCilttCWe+MfF+pjfUq
+	 rgNaBuXKn6wRwaP1AXQs/aJkhF50kovb6AD1Ygp3zKg9sRGzjr259xONwQwRyezWpuyPs
+	 OS8ezf8pLxpIbdT1flHKUT1si6zk+67gISel3tXIo3v7cIHadD6lsHPZAmeb71Nesmlgf
+	 Ic5LHcROzb3np2a43nS8oegcdR8FdwDe0zvV7ZfD4qwhGP0wSyR68aHBY9rlHh9i5/82+
+	 VE6psUni7k6UJavDyiVPPJrLZSCPgRQADUnhYGp2y49gP/96wT18zmpsdJZ44OPSZ/A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796315761;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:In-Reply-To:References:Message-ID:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version;
-	bh=COlQ2QdJBcG3JkY5whcLamZq5JVCnd+DBDcMdl/odsA=;
-	b=lnvQaAQulAhhHR20XWdhxeFLDqM/hNF8rIy90Uh0WJjcwIlQY9ByduBQ39xEzO0zi59P
-	 PrXXVdFFo+2CImQ/ggNwTITPMKeHrqZ1gI7n5jv7catRec0CUdG3AAaVIL1ESuYyh9mFs
-	 A9DxGJCzAFYYC8npT7OzCYPKR/8UAFzAoaeU1mO4rGVxszCgSrofQnNU9FNP991BJzSYk
-	 +kOtF3JKJzsW6P1aY4DmzYEaloksia/twI/oda2TF8QJuzxPAVh99nVp05III5kwAGPxZ
-	 Ewu+nTAkTfu5Cwqf0Za7cL9dBCrR4Tkh7+Sgjalb7eHr6Sfm/qCMSHEl09qVK7F3BYQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796316501;
+	h=DMARC-Filter:DKIM-Signature:X-Originating-IP:Received:DKIM-Signature:
+	 X-Session-ID:X-Originating-IP:X-Works-Send-Opt:X-Works-Smtp-Source:
+	 Received:From:To:Cc:Subject:Date:Message-ID:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=uHztDwTKkk2Rg50Y62LP5mDcDZs9ryuKMSEFhXfOv5A=;
+	b=h5APZ4IvHCUOy76XnUuX2pUic0bP9XCvluVfO05WSlZtuUIKbedJCFrkZodqb8azdafP
+	 6fGjzommpNcrB3zVWS1fo9Vk6ckJlyl85a2oUuTALEXEKj3nc3+T8fdox/wO7tGAWk8C7
+	 sWRIwGuro092muNrah1ZTH5yJkL24UfQFyyUv/quisqnbrGt9JzRxJj+oL1CoBnaIMZC7
+	 hr+duwIAJdkzDjG5CYUlgVaz/Hc3rIqfVN37m/Ld7ap6uJEvfF7SvzSrYZc3El6KUySEG
+	 T2yXQdx2DRrJS5ZwLysehFXXHKWEz5c9sowKPhLnOdTxaYjrqFvyjsVh9IjPdFAGHww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FlyDgWCT;
-	arc=none smtp.remote-ip=74.125.82.179
-Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com [74.125.82.179])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=skku.edu;
+	spf=pass smtp.mailfrom=skku.edu;
+	dkim=pass header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=izgU5gTI;
+	dkim=pass header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=pjFkPWO6;
+	arc=none smtp.remote-ip=125.209.209.16
+Received: from cvsmtppost104.wmail.worksmobile.com (cvsmtppost104.wmail.worksmobile.com [125.209.209.16])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73A98606A322
-	for <linux-raid@vger.kernel.org>; Thu,  3 Dec 2026 16:36:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 73A98606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A201D606A32D
+	for <linux-raid@vger.kernel.org>; Thu,  3 Dec 2026 16:48:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A201D606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=skku.edu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=skku.edu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FlyDgWCT
-Received: by mail-dy1-f179.google.com with SMTP id 5a478bee46e88-386c71feeeaso12774019eec.0
-        for <linux-raid@vger.kernel.org>; Thu, 03 Dec 2026 08:36:01 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796315761; x=1796920561; darn=vger.kernel.org;
-        h=mime-version:content-transfer-encoding:content-type:message-id
-         :references:in-reply-to:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=COlQ2QdJBcG3JkY5whcLamZq5JVCnd+DBDcMdl/odsA=;
-        b=FlyDgWCTpAODf+8IGfMzAb5kkdG8m2vBK54ByWHw/pw1pzDefVfxbRuVcWw/cUKvz0
-         uHMcEQcTxoZJ9/lUKPvpm96Qpw22bCKTJYFzrq4lc7onMGK6FcInV2R+X2tc945lgpY/
-         31PV8CZU/qXLObF5sm3Uvmi98185gipTR2eQAGVlz3hxlBn08aKSkX5LN2k8uOmpIqGq
-         gWQm3KC8A01HKzkrrkqUJ9qGYSDzXA6r7AXdJnlTwqvbyPK5BxOHYs5MwaM6XRuyPmGp
-         yRPSz8om+W1Bo8+P2csR6vepDafO1d8ITN9pkfsHzuItuk2MoY4pzjn0bivaO8+/d3NT
-         sizw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796315761; x=1796920561;
-        h=mime-version:content-transfer-encoding:content-type:message-id
-         :references:in-reply-to:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=COlQ2QdJBcG3JkY5whcLamZq5JVCnd+DBDcMdl/odsA=;
-        b=GaUrd10w0xrFTosnPjehCutuQ0boow7GUlZSfgyguXf0nVCcDZyBiUdUTzjwhq0wyi
-         O2egnfW11OQa0IwYF8qPJE1yL3mS5VWL3j+dHagP1VHSb/YvHqTYZVZLitPKjeDwDnlj
-         Ngf6B5BgIpmLrDSANGq8lOZrxec0xBbiJ2YtPa1SyXJRsXzOJlmX+GvZ5e/3LfsCiQkg
-         MYbbLEslmVy2ErxSOXIibwRDMm23IjGPh0i9rLTNMbtsCoHaICFqDXLSfMApeiDnkuff
-         isRY025c3eUQK7DGMl04kCIdcIiqQu+n+RwOUQSFX82fnmSWHD3TSUwwEOAcb0o7Mewq
-         8g4w==
-X-Forwarded-Encrypted: i=1; AL+hErEvpV3h+SUwtibi6IwpEHWhTiA+vS/uJBIDvfJEyaR2SjM2fcSd0IalmVKvWGpUMGAmexdT/QRJOgCf@vger.kernel.org
-X-Gm-Message-State: APuU4Z/gMhIKLcWcjHnsri/KAqsyU/QrISq+7ILPvvfKOslUTsvp+zaO
-	Jlytov520+1b1cihjZnCbUYk44Mwt44P6bTiEYMDUtJga0fzhCqnUnXX
-X-Gm-Gg: AZFdTZd4v4IGc+8y7aPGdyZBIzIIAPGQn6wD7C2N8aU4rmReRt2hoYt75RZ+G833lve
-	RpolbcRU5O0zQMObVW8levKIzZcQ0rJuT7K7b8hjkOr1TXGReQDdbgD5PVJ9BRG+YgMV7mD2EFB
-	zo3L4sZ4MKJLhPJBVIzO6/ydrSGo+C6cuKHOG00gmhgWyafaM68PNE+2XracuKSTQ7rZOliD9/1
-	4kStrcjcu1gNIYMGKy/sNNsTmvghu6PwVeE5FXvSMkOeGe3Jz6F5vx4IAqugb9pRM+mHf2EvDPf
-	5iBJDTzQY696RRar51gnaYXtKZOqHvBnEsaQ7YdtZoWUzgDsSmdy2+pnaNF6k6a6fF8UCsXjGXP
-	DaMz0FhSgSSHnkcMyWNo7dKH+NjwgWBdc0MXP+ccUY+7LyaJjHuRzT6tHpQNRiTa6PTxor7AATl
-	qNMTOzliuTe1fW81rPXZZp2BOb/vAVoDHisQ6Og8hNTsO4tyeVtBY/MBhwDrAubcyqVYlrhewgA
-	5GqwlXTOR8AaYRfiEBfv1eNPKE1sw+OAiFfbRrbdKewZoClAngstfL42t3BTA/hvCOsts8=
-X-Received: by 2002:a05:693c:87d8:b0:386:b896:319c with SMTP id 5a478bee46e88-386b8963d3amr32923320eec.35.1796315760233;
-        Thu, 03 Dec 2026 08:36:00 -0800 (PST)
-Received: from [172.21.0.2] (vldb.skku.ac.kr. [115.145.173.180])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38567daaf70sm129923650eec.28.2026.12.03.08.35.58
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 08:35:59 -0800 (PST)
-Date: Thu, 03 Dec 2026 08:35:59 -0800 (PST)
-From: Kyuwon Cho <kyuwoncho18@gmail.com>
-To: Song Liu <song@kernel.org>, Yu Kuai <yukuai@fygo.io>
-Cc: Li Nan <magiclinan@didiglobal.com>, Xiao Ni <xiao@kernel.org>,
- NeilBrown <neil@brown.name>, linux-raid@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Subject: Re: [BUG] md: md_error() dereferences a NULL mddev->pers when
- SET_DISK_FAULTY races with STOP_ARRAY
-In-Reply-To: <179485814811.2717200.2781687925159937094@gmail.com>
-References: <179485814811.2717200.2781687925159937094@gmail.com>
-Message-ID: <179607220165.564818.9943258872613147725@gmail.com>
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+	dkim=pass (2048-bit key) header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=izgU5gTI;
+	dkim=pass (2048-bit key) header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=pjFkPWO6
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=worksmobile.com;
+	s=s20171120; t=1796316493;
+	bh=qRT1PpDABia1IOu8nNRcxD8wAsvfqeIT7q12qVslSCQ=;
+	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
+	 X-Works-Security;
+	b=izgU5gTIu9AbODH4xnfRqxEkvorP/g7rYd2kdZEysuwGZUbeS2KJeU/2hvNOcUXNN
+	 eaXrHNPCPFqZQhxVboK5RJ9vH1UYfsWP2AEEEu1Zn5Uuf+jJ3NWOIt1w7U1x8SdD+B
+	 jQM7HptCgGl4thfqbjz+x2cyJRaczZ5XE1+N+AT+2GxaXB6822aLWNpDGwJrfyh+Ml
+	 9g+ud6JTgdsxKBlDSpNQAhkboAbmIQJSywze97s0vTF/yWSGnsNU+QcaDurjGHRdVx
+	 RxKFXY7Me1E7uXoIFtmDeZzruzyAfYJU0wNea4yFiKILzhK4ASDcuKiji9SvQ/6b38
+	 Kxvswsja8pEOA==
+Received: from kr1-hmac-real-6 ([10.174.201.129])
+  by cvsmtppost104.wmail.worksmobile.com with ESMTP id VEpzkr1fR2qSHCjkpzOqdA
+  for <linux-raid@vger.kernel.org>;
+  Thu, 03 Dec 2026 16:48:13 -0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=skku.edu; s=naverworks;
+	t=1796316493; bh=qRT1PpDABia1IOu8nNRcxD8wAsvfqeIT7q12qVslSCQ=;
+	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
+	 X-Works-Security;
+	b=pjFkPWO69F2BgOtKPYueJAzYq/ALyu3leGISyHc/SW9+Z8AlKAZShhaPikppSZB1u
+	 haembLONQRG18xV/HPSZ9pAqVANOHLjHVGvEth75Sy5UeBNZLIOA/iKSXKdHu7G7Rk
+	 VSmp1cOdiLLww9Eg1V45fKzJw/zuwDO6O9jAdaa+BP/Uv4VCLcssLB/uG9tod/4R4i
+	 eNBtvrgDBJcz4rY0fynWLKBA0zcTfXIDXP8zL7LqKaY3L69J0hph+8pkOyW+UhnMl3
+	 sunHNnZYAGB6II20/uePGXQTxa13JznS6Q4vPKu9gP8o8I1Adi2zrART0m+YJSHBI4
+	 UF/jCPZ1xwQvQ==
+X-Session-ID: Je-p5vpcTTe1J5acgFNE8A
+X-Works-Send-Opt: w/YXFqgmKAKmKAFYKqMqKA2mFAurjAumKAgmKxEmKqK/aAtwaBmmjApYKxM/axKmKo2rFBwYjAg=
+X-Works-Smtp-Source: IZY/KoMlFqJZ+HmZaxgd+6E=
+Received: from d4082dd914b5.tail196be.ts.net ([115.145.173.180])
+  by cvnsmtp101.wmail.worksmobile.com with ESMTP id Je-p5vpcTTe1J5acgFNE8A
+  for <multiple recipients>
+  (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
+  Thu, 03 Dec 2026 16:48:12 -0000
+From: Kyuwon Cho <kyuwon.cho@skku.edu>
+To: Song Liu <song@kernel.org>
+Cc: Yu Kuai <yukuai@fygo.io>,
+	Li Nan <magiclinan@didiglobal.com>,
+	Xiao Ni <xiao@kernel.org>,
+	linux-raid@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] md: validate v1 dev_number while loading superblock
+Date: Fri,  4 Dec 2026 01:48:12 +0900
+Message-ID: <179621082761.2397410.3913367575512805215@skku.edu>
 X-Mailing-List: linux-raid@vger.kernel.org
 List-Id: <linux-raid.vger.kernel.org>
 List-Post: <mailto:linux-raid@vger.kernel.org>
@@ -100,12 +88,59 @@ List-Unsubscribe: <mailto:linux-raid+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-raid+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Hi Song, Kuai,
+super_1_load() copies dev_number to rdev->desc_nr without checking it
+against the dev_roles array described by max_dev. Assembly normally catches
+this later in super_1_validate(), but an array configured through sysfs can
+reach super_1_sync() without that validation and index past dev_roles.
 
-Gentle ping on this report. md_error() and the SET_DISK_FAULTY/STOP_ARRAY paths are unchanged in v7.4-rc5,
-so the NULL mddev->pers dereference is still there. I am happy to test a fix or to send
-more details if that helps.
+Normalize an invalid descriptor number when the superblock is loaded. The
+normal rdev binding path will then assign a valid free descriptor number.
 
-Thanks,
-Kyuwon
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Signed-off-by: Kyuwon Cho <kyuwon.cho@skku.edu>
+---
+The issue was found by an LLM-guided test generator that we are
+developing as a research prototype.
+
+A crafted v1 component advertises dev_number 65536 with a much smaller
+max_dev. Creating an array through the md sysfs interface binds that
+component without calling super_1_validate(). Updating its state then
+calls super_1_sync(), which writes through dev_roles[rdev->desc_nr].
+Loop-device and md sysfs setup require root in the initial namespace.
+
+The decoded trace is:
+
+  BUG: KASAN: slab-out-of-bounds in super_1_sync
+  Write of size 2
+  super_1_sync (drivers/md/md.c:2353)
+  md_update_sb (drivers/md/md.c:2522 drivers/md/md.c:2764
+                drivers/md/md.c:2940)
+  state_store (kernel/power/main.c:1052)
+  rdev_attr_store (drivers/md/md.c:3782)
+  kernfs_fop_write_iter (fs/kernfs/file.c:345)
+
+The reproducer was tested on v7.4-rc5. The patch was also rebased onto
+md commit c526b7cd32f7.
+
+ drivers/md/md.c | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/drivers/md/md.c b/drivers/md/md.c
+index c71c3b043496..172bc75fbff7 100644
+--- a/drivers/md/md.c
++++ b/drivers/md/md.c
+@@ -1903,6 +1903,9 @@ static int super_1_load(struct md_rdev *rdev, struct md_rdev *refdev, int minor_
+ 		return -EINVAL;
+ 
+ 	rdev->desc_nr = le32_to_cpu(sb->dev_number);
++	if (rdev->desc_nr < 0 ||
++	    rdev->desc_nr >= le32_to_cpu(sb->max_dev))
++		rdev->desc_nr = -1;
+ 
+ 	if (!rdev->bb_page) {
+ 		rdev->bb_page = alloc_page(GFP_KERNEL);
+-- 
+2.43.0
+
