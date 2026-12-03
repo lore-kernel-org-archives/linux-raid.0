@@ -1,62 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796267864;
-	b=z/KhTaZk64kL9euOk77e0PQGrAG7zqRWTy/UpJSF29134IdIsf/b8usOvpm70QE59lLH
-	 a6v454jFR968cf4d0FCFqzbGOqIoZKe0YKjH6INSIoq/0eb5zlKMJCTwkQDllnuZTY+kk
-	 CKE9S9njOf5u582GXQV+EUUw62aSE+DNXttxDJHfIyhoyg4gUwzB+85nf98ARHcTUB95t
-	 s6YmL1/Ppy69SRymM9rXK5Jueow9NqFHejIQnoTQRG34MkZTSORSzDJjubzTIRVWI2RCZ
-	 d3yUMecmMy0FUbMKv/PBxqp75ugY7hwMuCTL6+M/KSTPL66KoSrISLzpOi/MsZ5cyOQ==
+	t=1796280001;
+	b=4ZLKmmXjdwCDJrC1g5so+hD1o4Jzu2PArpkP/FKO6+zZ7GAcjK0kbPKDdtd+ajWfrf2U
+	 wdArZuECZgL0HxAmdVH/nJ4wfkKWir1TzKi8YZjhxfY3GOBj1M0VKbcZqBIIB/QvBPbpS
+	 4MzcLDq2KHC/P+QiI9mtKE+UDTChZECvnwYr7pS7cZy1Id2MVcC8YY6V5ZXmxibl+3Ktn
+	 eSI6uAX70nK58da8vEDFKu8CIiYoyUatovLKiKk4rudaLZjLfKHVhnPc6LjEbF/kWHF+G
+	 dHUwLSFNCYVR7UOvXPd0UaicOmEHdBn3d86LvimJoZy1WtD145uNA7uOpKeNEF7Z3OA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796267864;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=3oIzvCL3krwan82WSnHYCnSyOnTM9CK5KGZJ1ipfKLs=;
-	b=ZKQMPmIRRYZlD12t/BuND5YxfGVvZicvPyDtiqYL/LZeO4ytLGXWkOjfNQkWT3kzwNea
-	 ewUFdpV/4t9CH7L4FAwvwQvEWXhlkP9KB3n3D90KvmC28MOK3ff0OQQCgrwI57NH0gPMQ
-	 myaLaOHiGC85McQs4+EZijCezURftzFbDuO5jsN4l8AuZdVuSIHMrbjaSWaCdl6kbGHD2
-	 PHMS6PtfvQNiFr+bComyyUXTSkOy6mZ7mqbDK5zUWYhYAUWW3vm8g07RK5mEzp7ftHBVA
-	 RZOPICSJWuFYkW32ff7ZSaGWmqUFUxMpOBrdMx1GagdtgjItbptrNvYy2QSi69Lz18A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796280001;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Organization:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=VVnrGxtvDK5+CIoBlEbMPdzbzMrRJaNRagEklwYbTt8=;
+	b=oisMEZvZEj/Y1yjD/EBVDUebph/JiXJQV9ys6tZOwrNrp0VjMGxWIZz4nyOkBgoJf2NE
+	 bn5foUU/AlYKyc02lUXYCn4mmI+TlyzqOLbQXHkCsUfBAtigJf0VDnAh4jS0HXFb3f3Lm
+	 +lKgUZg4lQGooSLuI0HR/cQSd0ieQxKXVDCbReK6UHXQ08gBuFdslzJxKT0foYrCA06zh
+	 7EnaMBKCbGggT9LDzrw/Qyn+kqeaenkfn0zT137SUdhefEKrFwlSJuRX3ApTFAojdbY0p
+	 SCwZeNzkEwPucba9ju8uDp+YIb6wxcfG/We2hIRa7M69tR2ihmJWcr/uhH6dAaMLLfg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SipGF9jk;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fn1eaxuQ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 204DE606A322;
-	Thu,  3 Dec 2026 03:17:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0AD80606A330;
+	Thu,  3 Dec 2026 06:40:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SipGF9jk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 26E021F000C1;
-	Thu,  3 Dec 2026 03:17:43 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fn1eaxuQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C5C421F00893;
+	Thu,  3 Dec 2026 06:39:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796267863;
-	bh=3oIzvCL3krwan82WSnHYCnSyOnTM9CK5KGZJ1ipfKLs=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=SipGF9jk5eCx2zx0HDYu10LwKyOf3ja7lQlm4wOu8FvHv2Vjr0NHDdUA498GypnxT
-	 oAW7ySvPuev90Z1B/3rwrrPtJJ+IHtvhR1PWxzc62LZMJ3uSC2JbqMhBPgJYlOUv+8
-	 pwBcJeuA2LbxBaxzNP4U0Q0A5FbxhYHYmIPdAkYSfIgjfVL0+nIi41uhc2KPzUngZA
-	 wO0xUw9tnbj+8xVuS+qEmuWrPDVp8hjEZ9OYM59ba4h43CLy+jWKdlFDjqQA9rqwwA
-	 V71GLJM3Ez4QgaeW3JhTETkAafEucGephyX/qodDWLqW5qYYNKA40O/kKTv9z+ZT+T
-	 YmtL6ah4lK8Kw==
-Message-ID: <sashiko-outbox-247076@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH v2 04/13] md: Remove compile-time PAGE_SIZE use in
- md, dm and bcache
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Eric Curtin" <ericcurtin17@gmail.com>
-Cc: "Eric Curtin" <eric.curtin@docker.com>, "Coly Li" <colyli@fygo.io>, "Kent
- Overstreet" <kent.overstreet@linux.dev>, "Alasdair Kergon" <agk@redhat.com>, "Mike
- Snitzer" <snitzer@kernel.org>, "Mikulas Patocka" <mpatocka@redhat.com>, "Benjamin
- Marzinski" <bmarzins@redhat.com>, "Matthew Sakai" <msakai@redhat.com>, "Song
- Liu" <song@kernel.org>, "Yu Kuai" <yukuai@fygo.io>, "Li Nan" <magiclinan@didiglobal.com>, "Xiao
- Ni" <xiao@kernel.org>, dm-devel@lists.linux.dev, linux-raid@vger.kernel.org
-In-Reply-To: <20261202031647.1690622-5-ericcurtin17@gmail.com>
-References: <20261202031647.1690622-1-ericcurtin17@gmail.com>
- <20261202031647.1690622-5-ericcurtin17@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Thu, 03 Dec 2026 03:17:42 +0000
+	s=k20260515; t=1796280000;
+	bh=VVnrGxtvDK5+CIoBlEbMPdzbzMrRJaNRagEklwYbTt8=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=Fn1eaxuQ45L8VcaWHjBgTRf20pcVtgCVdhcxqHA9GOJy/NZM4TT3icpRtzUV4offF
+	 4Wq0h0fGDoGuLg8b8BwMb3bG1KDTOfCgDNlgRTwu48FA/ytgiq4iW1CuUGn8wdRqEF
+	 hmkvSnRFL7W0LTutSQxTmnuIlRnnEDzdrRY8jdLsH9/wc+IArPhYnqzIIdzXc7hzd5
+	 tZNxs4uNrY81pfFcgxJ5c8k8JI5Ajxup9/aiwI9H196YMMRnxtobjAkUmP9VzSWUxH
+	 JAg9CRllaEexNnqziz4v03ivsATm3d6h1o3UECW14zdj0tUCvYh53E0kmYqG+lOCUk
+	 kUP6bsKZ9j47A==
+Message-ID: <b9f0f10e-ce6c-4171-a2c8-a57f74fafe09@kernel.org>
+Date: Thu, 3 Dec 2026 15:39:54 +0900
 X-Mailing-List: linux-raid@vger.kernel.org
 List-Id: <linux-raid.vger.kernel.org>
 List-Post: <mailto:linux-raid@vger.kernel.org>
@@ -65,91 +50,157 @@ List-Subscribe: <mailto:linux-raid+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-raid+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-raid+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] dm-table: take the zone size from the zoned devices of
+ a target
+To: Kyrylo Biryuk <illofspeed@gmail.com>, dm-devel@lists.linux.dev
+Cc: agk@redhat.com, snitzer@kernel.org, mpatocka@redhat.com,
+ bmarzins@redhat.com, shinichiro.kawasaki@wdc.com, hare@suse.de,
+ hare@kernel.org, song@kernel.org, yukuai@fygo.io, magiclinan@didiglobal.com,
+ xiao@kernel.org, john.garry@linux.dev, abd.masalkhi@gmail.com,
+ linux-block@vger.kernel.org, linux-raid@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <20261201121037.366367-1-illofspeed@gmail.com>
+ <20261202202631.664896-1-illofspeed@gmail.com>
+From: Damien Le Moal <dlemoal@kernel.org>
+Content-Language: en-US
+Organization: Western Digital Research
+In-Reply-To: <20261202202631.664896-1-illofspeed@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [High] md: undeclared PAGE_SIZE_MIN and PAGE_SIZE_MAX break build and
-  raid5
---
+On 2026/12/03 5:26, Kyrylo Biryuk wrote:
+> dm_calculate_queue_limits() stacks the queue limits of all devices of a
+> target and, for the first target whose stacked limits are zoned, records
+> the stacked chunk_sectors as the zone size. validate_hardware_zoned()
+> then requires every zoned device of the table to have that zone size.
+> 
+> A target with DM_TARGET_MIXED_ZONED_MODEL (dm-zoned) can also map a
+> regular device, and blk_stack_limits() combines chunk_sectors with
+> gcd(). The chunk_sectors of a regular device is an I/O boundary, not a
+> zone size. (A zone size is an I/O boundary too, because BIOs are split
+> at zone boundaries, but the gcd() of the two need not be a zone size.) If
+> the regular device's chunk_sectors is not zero and not a multiple of the
+> zone size, the recorded zone size is smaller than the zone size of the
+> zoned devices, and the check fails on the zoned device itself:
+> 
+>   device-mapper: table: 253:0: zone sectors is not consistent across all zoned devices
+>   device-mapper: core: Cannot calculate initial queue limits
+>   device-mapper: ioctl: unable to set up device queue for new table.
+> 
+> dm-zoned's .io_hints sets chunk_sectors back to the zone size and clears
+> BLK_FEAT_ZONED, so the zone size taken from the final table limits at
+> the end of dm_calculate_queue_limits() does not replace the wrong value.
+> 
+> Such regular devices have become common. md RAID0 arrays report their
+> chunk size since commit 4b8beba60d32 ("md/raid0: set chunk_sectors
+> limit"), md RAID10 arrays since commit 7ef50c4c6a9c ("md/raid10: set
+> chunk_sectors limit"), and md RAID1 arrays start from
+> BARRIER_UNIT_SECTOR_SIZE (131072 sectors) before stacking the limits of
+> their members since commit 86d801e895b8 ("md/raid1: restrict atomic
+> write limits and handle runtime constraints"). With a host-managed drive
+> with 256 MiB zones, dm-zoned can no longer use an md RAID1 array, an md
+> RAID0 array whose chunk size is not a multiple of the zone size, or a
+> dm-linear mapping on top of one, as its regular device. md RAID5,
+> dm-stripe and NVMe namespaces that report an I/O boundary set
+> chunk_sectors as well.
+> 
+> Take the zone size from the first zoned device of the target instead.
+> Every zoned device of the table must still have that zone size, and
+> tables whose final limits are zoned (dm-linear, dm-crypt, dm-flakey and
+> similar targets on zoned devices, where every device must be zoned)
+> still take the zone size from the final limits, as before. The stacked
+> limits of a target are only zoned if one of its devices is zoned, so the
+> iteration always finds one.
+> 
+> Reproducer: a zoned null_blk device (256 MiB zones) as the zoned device
+> and an md RAID1 of two loop devices as the regular device; "dmzadm
+> --format" succeeds and "dmzadm --start" fails as above.
+> 
+> Tested on v7.4-rc5 with lockdep, KASAN and DEBUG_ATOMIC_SLEEP: dm-zoned
+> now starts with md RAID1, md RAID0 (512 KiB chunk) and dm-linear on md
+> RAID1 as the regular device. Tables whose zoned devices have different
+> zone sizes are still refused: by the dm-zoned constructor before
+> dm-table checks them, and for dm-linear by the check against the final
+> limits, which this patch does not change.
+> 
+> LLM coding assistants (Claude Code, with reviews by OpenAI, Google
+> Gemini and GitHub Copilot models) were used for the root cause analysis
+> and for drafts of the code, this changelog and the tests.
+> 
+> Fixes: 2d669ceb69c2 ("dm table: Fix zoned model check and zone sectors check")
+> Cc: stable@vger.kernel.org # 6.18.x
+> Signed-off-by: Kyrylo Biryuk <illofspeed@gmail.com>
+> ---
+> 
+> Changes since RFC (review by Damien Le Moal):
+> - Set zoned = true in the BLK_FEAT_ZONED branch: the if already checks the
+>   flag (suggested in the review).
+> - Reworded the I/O-boundary text in the commit message and in the code
+>   comment: a zone size is also an I/O boundary; the point is that a regular
+>   device's chunk_sectors is not a zone size, so a gcd() over the devices
+>   need not be one either.
+> - Sent as a single patch with no cover letter.
+> - No functional change: zoned = true is equivalent to the RFC's assignment.
+> 
+>  drivers/md/dm-table.c | 24 ++++++++++++++++++++++--
+>  1 file changed, 22 insertions(+), 2 deletions(-)
+> 
+> diff --git a/drivers/md/dm-table.c b/drivers/md/dm-table.c
+> index 48f25ab6b..4c39c97f3 100644
+> --- a/drivers/md/dm-table.c
+> +++ b/drivers/md/dm-table.c
+> @@ -1742,6 +1742,17 @@ static int device_not_matches_zone_sectors(struct dm_target *ti, struct dm_dev *
+>  	return bdev_zone_sectors(dev->bdev) != *zone_sectors;
+>  }
+>  
+> +static int device_get_zone_sectors(struct dm_target *ti, struct dm_dev *dev,
+> +				   sector_t start, sector_t len, void *data)
+> +{
+> +	unsigned int *zone_sectors = data;
+> +
+> +	if (!bdev_is_zoned(dev->bdev))
+> +		return 0;
+> +	*zone_sectors = bdev_zone_sectors(dev->bdev);
+> +	return 1;
+> +}
+> +
+>  /*
+>   * Check consistency of zoned model and zone sectors across all targets. For
+>   * zone sectors, if the destination device is a zoned block device, it shall
+> @@ -1815,8 +1826,17 @@ int dm_calculate_queue_limits(struct dm_table *t,
+>  			 * After stacking all limits, validate all devices
+>  			 * in table support this zoned model and zone sectors.
+>  			 */
+> -			zoned = (ti_limits.features & BLK_FEAT_ZONED);
+> -			zone_sectors = ti_limits.chunk_sectors;
+> +			zoned = true;
+> +			/*
+> +			 * Take the zone size from the first zoned device. The
+> +			 * stacked chunk_sectors can be the gcd() with the
+> +			 * chunk_sectors of a regular device that a mixed zoned
+> +			 * model target (dm-zoned) maps. A regular device's
+> +			 * chunk_sectors is not a zone size, so the stacked
+> +			 * value need not be one either.
+> +			 */
+> +			ti->type->iterate_devices(ti, device_get_zone_sectors,
+> +						  &zone_sectors);
+>  		}
 
-commit 0a07d2a3191fb11978a042ddd22829ad375b5c83
-Author: Eric Curtin <eric.curtin@docker.com>
+Having the comment in the middle of 2 lines of code is a little odd. I would
+move the "zoned = true;" statement after the comment to make things pretty :)
 
-md: Remove compile-time PAGE_SIZE use in md, dm and bcache
+Other than that, looks OK to me.
 
-This commit replaces compile-time uses of PAGE_SIZE and PAGE_SHIFT in
-bcache, dm-switch, dm-vdo, dm-writecache, raid1/10, and raid5 to support
-boot-time page size selection.
+Reviewed-by: Damien Le Moal <dlemoal@kernel.org>
 
-> diff --git a/drivers/md/dm-vdo/data-vio.c b/drivers/md/dm-vdo/data-vio.c
-> index 370d4239ba315..fe0329354cfba 100644
-> --- a/drivers/md/dm-vdo/data-vio.c
-> +++ b/drivers/md/dm-vdo/data-vio.c
-> @@ -785,7 +785,7 @@ static int initialize_data_vio(struct data_vio *data_=
-vio, struct vdo *vdo)
->  	struct bio *bio;
->  	int result;
-> =20
-> -	BUILD_BUG_ON(VDO_BLOCK_SIZE > PAGE_SIZE);
-> +	BUILD_BUG_ON(VDO_BLOCK_SIZE > PAGE_SIZE_MIN);
->  	result =3D vdo_allocate_memory(VDO_BLOCK_SIZE, 0, "data_vio data",
->  				     &data_vio->vio.data);
->  	if (result !=3D VDO_SUCCESS)
-> diff --git a/drivers/md/raid1-10.c b/drivers/md/raid1-10.c
-> index 341a9785e3f26..919de6611ee3a 100644
-> --- a/drivers/md/raid1-10.c
-> +++ b/drivers/md/raid1-10.c
-> @@ -2,6 +2,7 @@
->  /* Maximum size of each resync request */
->  #define RESYNC_BLOCK_SIZE (64*1024)
->  #define RESYNC_PAGES ((RESYNC_BLOCK_SIZE + PAGE_SIZE-1) / PAGE_SIZE)
-> +#define RESYNC_PAGES_MAX ((RESYNC_BLOCK_SIZE + PAGE_SIZE_MIN-1) / PAGE_S=
-IZE_MIN)
-> =20
->  /* when we get a read error on a read-only array, we redirect to another
->   * device without failing the first device, or trying to over-write to
-> @@ -21,7 +22,7 @@
->  /* for managing resync I/O pages */
->  struct resync_pages {
->  	void		*raid_bio;
-> -	struct page	*pages[RESYNC_PAGES];
-> +	struct page	*pages[RESYNC_PAGES_MAX];
->  };
-> =20
->  struct raid1_plug_cb {
+>  
+>  		/* Set I/O hints portion of queue limits */
+> 
+> base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
 
-[ ... ]
 
-> diff --git a/drivers/md/raid5.h b/drivers/md/raid5.h
-> index 94b3e2c947ba9..0f87b58a9a617 100644
-> --- a/drivers/md/raid5.h
-> +++ b/drivers/md/raid5.h
-> @@ -197,6 +197,9 @@ enum reconstruct_states {
->  };
-> =20
->  #define DEFAULT_STRIPE_SIZE	4096
-> +#if PAGE_SIZE_MIN !=3D DEFAULT_STRIPE_SIZE || PAGE_SIZE_MAX !=3D DEFAULT=
-_STRIPE_SIZE
-> +#define RAID5_VAR_STRIPE_SIZE
-> +#endif
-
-[Severity: High]
-Are PAGE_SIZE_MIN and PAGE_SIZE_MAX defined anywhere in the tree?
-
-Neither macro is defined in the headers, so compiling with CONFIG_DM_VDO,
-CONFIG_MD_RAID1, or CONFIG_MD_RAID10 fails with undeclared identifier
-errors in initialize_data_vio(), struct resync_pages, and
-process_checks().
-
-In raid5.h, the #if directive evaluates both undefined identifiers to 0
-(triggering -Wundef warnings, or build failures with CONFIG_WERROR), which
-unconditionally defines RAID5_VAR_STRIPE_SIZE even on architectures with a
-fixed 4096-byte PAGE_SIZE.  That turns RAID5_STRIPE_SIZE(),
-RAID5_STRIPE_SHIFT(), and RAID5_STRIPE_SECTORS() into runtime loads from
-struct r5conf, allocates an extra sh->pages array per stripe_head in
-alloc_stripe(), and exposes a writable stripe_size sysfs attribute via
-raid5_store_stripe_size().
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202031647.1690=
-622-1-ericcurtin17@gmail.com?part=3D4
+-- 
+Damien Le Moal
+Western Digital Research
