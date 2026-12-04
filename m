@@ -1,61 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.111
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.112
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796342804;
-	b=aBmn///YJArWlxE009Q6yOJ9ovqnVXpVkA3Cr8ghTmn+wT+gmQ1kI+sSGSGA7ALxwgXO
-	 S8jktGk1joMMdKIrsgCTq/afXkZp46vGfE6/zqpnyFyN7F6z6U+cShKhNGCdX4v1VQsm/
-	 xVwksJl5u7yeVSTRM4TpDDNm+N0ZGy2/Zdw52QhbZqlcMDXJvp2k8ffQRYTFn0LdiSI8+
-	 wiV9A4USOcn9d9zM9/VAAOqTRysyDMQxYrBY3CiOtgsZJSkHn8UkTEvi9yj8AHHeI0wtE
-	 t0Sh3dxAjDgqprTg2BDqY5f0DdGwn+q1tEN5CRLt0dN6Mz3exwxx7tpt6VRB666H13A==
+	t=1796344440;
+	b=WfuSH/7P/rbkDUeHLb9GEtsPn+RM+AJ5n3kTG5i2rLYxh7Y9qdhq8iiUowiwg3uUToPm
+	 7MjZ7KX7465SyPLsKZCxxiPbBFMLoy8jtfbYRbDSxscRXN5t2vlLcWEwsPG2Mi4V/iqhI
+	 memkJ1qISc+Aj/lUeznEKSM1HEyy4VhfQq3WglJ1hZ+e5Ox+3LbBMAlQ+sdhulYVmAjkg
+	 8wNbYrlCf7jxBtdiN55vgL1MYg6brhsHYOll6JF+A4u0R1d8kszuz6k1xsYS+QOYe5dYi
+	 Y5xtgZVCEkjQUVjv5ayUruAiOe1y1hv97Ba+QUd6h5gQSWFy3A9qUrgNZMEf3LwozDg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796342804;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796344440;
 	h=DMARC-Filter:DKIM-Signature:X-Pm-Submission-Id:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=gm5PXgDMvRQrRU7s7vzwm5qYfoScSgWiA4bs7ua+/aA=;
-	b=E8fw85xEN+w6PaXDQimwIKYi6Qn9Xc49KCObgmRfGxpism5bA64/5cU8Cu+h26WOqHAB
-	 nQkIzAtNNvHhMv1AXBfSfRC80wleh2brKw44KLhsj8jv4Ea0m7Wz7+8ztTTxHL04Nb+1+
-	 nS3u1AOFjCGYXjOe6i92pyRj5cu05fGfIqALuyqqUqYAzGQ1PfEcR4PyQzV+n4L/nih8+
-	 nr0yX4mLOEh6uzHWTu8Zdn18iMYabt8POpfamppLyYFs+CKBRK3wftExdcoX5EfRtpOPz
-	 3aReCXOVCiy2zlHaxIw7AOHyKbHW+uo9W4lRtEY01UMjfR46H/n04uVFOO3zRu0w9bA==
+	bh=elRqQ77XBroXQcwgqE/kF0kcP2dq8c323Tbzp8SAUiQ=;
+	b=OozYlblzErvx5TWiOJWz03BZe86M9/CJ1q/s4hHBLwJUzENRoo3EpxbSIRvH4adeIhtf
+	 /iCe8R30QEGcMfV+yc0u3JCJP6ThN3uLXZr4ytT8dqxxFjGbYdU3kJXXjYUNCDrbGOKuy
+	 XxXEPleLR4IWa+cbu7aOdN1kwXI0fSpvhwUNw5S88fs80i2GEOytwem0TpRMsKrCk72Er
+	 y/bz7eN/bR0XLPkwEhiNkv03f0YeQR42FERVFNqZ/wVLcgsfMsz4va9tFg0Hgg0E43Ejw
+	 1pTSKkzC5Os7d/armUHCWVf3FJrmDRn4yXZye1goY9mTZcTD5PNnLsBlHzdjiLczroQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=raidlab.org;
 	spf=pass smtp.mailfrom=raidlab.org;
-	dkim=pass header.d=raidlab.org header.i=@raidlab.org header.a=rsa-sha256 header.s=protonmail header.b=pqTwhNxZ;
-	arc=none smtp.remote-ip=79.135.106.111
-Received: from mail-106111.protonmail.ch (mail-106111.protonmail.ch [79.135.106.111])
+	dkim=pass header.d=raidlab.org header.i=@raidlab.org header.a=rsa-sha256 header.s=protonmail header.b=qIMgeQb+;
+	arc=none smtp.remote-ip=79.135.106.112
+Received: from mail-106112.protonmail.ch (mail-106112.protonmail.ch [79.135.106.112])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F224F606A32C
-	for <linux-raid@vger.kernel.org>; Fri,  4 Dec 2026 00:06:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F224F606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70D7B606A322
+	for <linux-raid@vger.kernel.org>; Fri,  4 Dec 2026 00:33:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 70D7B606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=raidlab.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=raidlab.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=raidlab.org header.i=@raidlab.org header.a=rsa-sha256 header.s=protonmail header.b=pqTwhNxZ
+	dkim=pass (2048-bit key, unprotected) header.d=raidlab.org header.i=@raidlab.org header.a=rsa-sha256 header.s=protonmail header.b=qIMgeQb+
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=raidlab.org;
-	s=protonmail; t=1796342800; x=1796602000;
-	bh=gm5PXgDMvRQrRU7s7vzwm5qYfoScSgWiA4bs7ua+/aA=;
+	s=protonmail; t=1796344435; x=1796603635;
+	bh=elRqQ77XBroXQcwgqE/kF0kcP2dq8c323Tbzp8SAUiQ=;
 	h=From:To:Cc:Subject:Date:Message-ID:From:To:Cc:Date:Subject:
 	 Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=pqTwhNxZMvRUv67pCVmj2qFFwLncinEHhSwo6yJ4MtbqOgopVrZX11/EcGQsw32Pk
-	 /7UbYBKkydJytB8cLxTh7YZsAt/1BaFHvUAisKwlBpAEkznTc2OH0sX/FHMfPh9tO0
-	 YTxFN6tBwWR8p931DNrBlGqbzFxwksBhmwIOQvsF0DJSR3lILVjP+rHIx8EJRIo6dt
-	 OqAsl9sLkoOAPxNBbIyFjMYfvd2LnotGCuRWt29MArNP12T3GoazNNzwu/QkMBPDqp
-	 8wKjqdW9dSErzYYHAVYL6ufNZM97CCbXav5YslkqoEoklnzvai9dRH1WFaTd2xZxAt
-	 i4RAzMb4in+Ag==
-X-Pm-Submission-Id: 4jgWxl6ktKz2ScNb
+	b=qIMgeQb+6WjGTOLRtqzE11EPQyQNGdtV3G3ULJN63pjrmULm86UClL1mdf+QL+JL/
+	 m959tTzBdtmJIkz5vqFIOCsw1WQDUHxP2GoJx2YkGAF3dwJA0QEEKWtgVm9t8s6Jsv
+	 onjn9N08e+7A0i8EzF/r2qAam3rdrmaiqh3etMWqg9l8fAU0Sqq5KBpoaWuH/RJINj
+	 ElBabQ+fUDtqF1sd4zjBvZI2DhmY7CMbcfrVX2sAxBHxg5eF0JCjG674YIIYmj3mZ5
+	 uO3Y2HAOnhsonIzB0pkwF1azrH4XDITtYlZecP2yYi6+b2nM2S3OgZoMoIKMo2UoyM
+	 CARQW0VrF1cfg==
+X-Pm-Submission-Id: 4jgXYD5Q2xz1DDL5
 From: Miroslav Cimerman <mc@raidlab.org>
 To: Song Liu <song@kernel.org>,
 	Yu Kuai <yukuai@fygo.io>
 Cc: Li Nan <magiclinan@didiglobal.com>,
 	Xiao Ni <xiao@kernel.org>,
-	Logan Gunthorpe <logang@deltatee.com>,
-	Jens Axboe <axboe@kernel.dk>,
 	linux-raid@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH] md: don't update curr_resync_completed when curr_resync is ACTIVE
-Date: Fri,  4 Dec 2026 00:03:39 +0000
-Message-ID: <20261204000339.1209921-1-mc@raidlab.org>
+Subject: [PATCH v2] md/raid10: wait for the devices of the write in wait_blocked_dev()
+Date: Fri,  4 Dec 2026 00:33:48 +0000
+Message-ID: <20261204003348.1219170-1-mc@raidlab.org>
 X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-raid@vger.kernel.org
 List-Id: <linux-raid.vger.kernel.org>
@@ -68,49 +66,57 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-MD_RESYNC_ACTIVE (3) in curr_resync marks a sync that has started but
-has done nothing yet. If the sync is interrupted before the first
-->sync_request() call, md_do_sync() takes this marker as a position
-and stores it in curr_resync_completed. md_update_sb() then saves 3 as
-recovery_offset of the new member, and the next recovery skips its
-sectors 0-2.
+wait_blocked_dev() checks conf->mirrors[i] for copy i of the write, but
+copy i is on device r10_bio->devs[i].devnum. With more devices than
+copies, a write to other devices does not wait for a blocked device or
+for an unacknowledged bad block on them. With a far or offset layout,
+the bad block check uses the address of a copy on another device. The
+write can then complete before md records the failure or the bad block.
 
-Update curr_resync_completed only when curr_resync is above
-MD_RESYNC_ACTIVE.
+Check the device of each copy. raid10_handle_discard() does not set
+devs[].devnum, so discards still check the first conf->copies devices,
+as before.
 
-Found with FuzzyRAID, a fault injection tester for RAID.
-
-Fixes: eac58d08d493 ("md: Use enum for overloaded magic numbers used by mddev->curr_resync")
-Cc: stable@vger.kernel.org # 7.0+
+Fixes: f2e7e269a752 ("md/raid10: pull the code that wait for blocked dev into one function")
+Cc: stable@vger.kernel.org
 Signed-off-by: Miroslav Cimerman <mc@raidlab.org>
 ---
-7.0+ because cc0dab317acb made the bug reachable by removing the
-MD_RECOVERY_INTR check.
+v2: sent on its own, v1 was 2/8 of
+https://lore.kernel.org/linux-raid/20261127003231.1180197-1-mc@raidlab.org/
 
-Arrays that already saved 3 as recovery_offset are not repaired by this
-patch.
+Found by code reading, not reproduced.
 
-Tested on md-7.5 with RAID1 on null_blk members, the recovery
-interrupted by writing "frozen" to sync_action or by a member failure:
-stale sectors 0-2 (512 B blocks) or failing reads (4 KiB blocks) on
-stock, everything copied with the fix.
+Prepared with help from an LLM.
 
- drivers/md/md.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/md/raid10.c | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/md/md.c b/drivers/md/md.c
-index c71c3b043496..5c5d867c59ec 100644
---- a/drivers/md/md.c
-+++ b/drivers/md/md.c
-@@ -10060,7 +10060,7 @@ void md_do_sync(struct md_thread *thread)
- 	wait_event(mddev->recovery_wait, !atomic_read(&mddev->recovery_active));
+diff --git a/drivers/md/raid10.c b/drivers/md/raid10.c
+index 68f42cad32a5..c4f44b14fe10 100644
+--- a/drivers/md/raid10.c
++++ b/drivers/md/raid10.c
+@@ -1273,9 +1273,11 @@ static void wait_blocked_dev(struct mddev *mddev, struct r10bio *r10_bio)
+ retry_wait:
+ 	blocked_rdev = NULL;
+ 	for (i = 0; i < conf->copies; i++) {
++		/* A discard (sectors == 0) does not use devs[].devnum. */
++		int d = r10_bio->sectors ? r10_bio->devs[i].devnum : i;
+ 		struct md_rdev *rdev, *rrdev;
  
- 	if (!test_bit(MD_RECOVERY_RESHAPE, &mddev->recovery) &&
--	    mddev->curr_resync >= MD_RESYNC_ACTIVE) {
-+	    mddev->curr_resync > MD_RESYNC_ACTIVE) {
- 		/* All sync IO completes after recovery_active becomes 0 */
- 		mddev->curr_resync_completed = mddev->curr_resync;
- 		sysfs_notify_dirent_safe(mddev->sysfs_completed);
+-		rdev = conf->mirrors[i].rdev;
++		rdev = conf->mirrors[d].rdev;
+ 		if (rdev) {
+ 			sector_t dev_sector = r10_bio->devs[i].addr;
+ 
+@@ -1300,7 +1302,7 @@ static void wait_blocked_dev(struct mddev *mddev, struct r10bio *r10_bio)
+ 			}
+ 		}
+ 
+-		rrdev = conf->mirrors[i].replacement;
++		rrdev = conf->mirrors[d].replacement;
+ 		if (rrdev && rdev_blocked(rrdev)) {
+ 			atomic_inc(&rrdev->nr_pending);
+ 			blocked_rdev = rrdev;
 
 base-commit: c526b7cd32f75fea6021ffdab287b81cf38ddeb7
 -- 
