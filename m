@@ -1,93 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796413887;
-	b=CvwPA/QaWgx/ap8TRTm+5Zmp78EqD7GYSp85H9cGhLBrN8Geh0fPCmLgvL5BSfa69wf+
-	 x85jNePgcLbYrC9lYIIGLyd1KAuP/2qBMVU3EirZ6p7AtGojR18PY8Y4WAaeMiZMuht4J
-	 /QUo+QpzFDHPtTX8a1tEJEEvdBBc2JzFiKMS69SfT/NsoAT/qtKlMDllw0jhXZd8hj4PA
-	 Ss8iz6fpzJD0uWWD7mXhaws8i3kxw+chOysxRtax7qT3SuGroxqe5gQnSKdlc0bVmiwue
-	 A2NczkW/jaNDN1GpbK0Sx685RpwvO6NP1VsEB6a4iTjW3vk4SD6XGHQqQUfQrHAl/PA==
+	t=1796415002;
+	b=fWDvomwA1nUULnh3+ZleVZh7ZxDrYPpBBQTnHTL6CmzmlMq5wNrlTmP4Oc2N3TwsSB0E
+	 i1WvdxRQ8XtTLza/5+OFxcCnfVigi76J808y+AVSXzS+NyDA4D9amlheopmX1orZq2/nT
+	 lk8x9kUHYsuc35dZUvEmCuqUO4mM+ajT4ZxZe/OhonVm5tssMI+okv41BPAxwq/o69jNe
+	 QnOIuOiDg4JPu1FTYfLVDaowcL3+eEMX8bY2TRrWhhPlTOze5qPdslnuf44UgR324/Z6h
+	 fTOrN4qPcnKENZmu/XWQ/XDT86bqq4U1qfGXgjNbFNEqvuCNpNSKw3XjP1HXfzvknHA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796413887;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=FMCAifmASbJRZDEGbCx87lV0ieNifext1ED6LygSmGY=;
-	b=I+PeC8i9d1XEpBD7vol0gWoztXd6gjkNR0Fs8Whb7qeqI1thRa/zjpkoj9PJ9jDAtZR4
-	 RaiO7DqAJq4QET/Wdrh8htdWrzLNT2EmeAbyU2Md8Bq0OaBTvwKqrJAySW+6CB1lOFtdO
-	 fY9E32bnhG4rXiAqWJnCPfvDXAr7SFmVy1fAirYAPL3dtGe70QZLloiXMecPkBkvMmGor
-	 7mOe2U33sDjPtoNer56VZcjIxxHfQ4ZqKBBrbD92iVIck81P614vSS2x70v1q8g8Z2H1M
-	 //QNQnt8R+PpC5W3qQnsxpBKAP1vLjvLVGWzf5n9m4UebcC8PXb1JcN58bbeSNubUqQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796415002;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=8Q5kN8S1rpuwnntN7A1+8CNqhmMuzAStIq7meNL19Ag=;
+	b=gPXmITEJGg2ZMFgFUoQpmsvy3M0I8pFrwLhxbS9cd4qZtMjusnzX+HCIRYQURKjqc6/A
+	 C0MeRgLSu4qHVNOB5B9aZg1qaxQ2QCFcqP/MFfBfKCQlMAoO1ObfZHU051ALKcNkWF6+2
+	 c4fCNTK/8k22sDoeOcF92jF0cEcYXdbCRPSVJAmF2ki4IoMDASP1N4gUO9ZbTheHL6g3D
+	 WzwgTmaDs9oa8EgMXgr3I5URB73ulsjeQ+VkMhlu2z4ks22HirWqC1ZYDDZotln7+DKoq
+	 FE35XysmjuM0eg6Ho9kqKebTSn6GUvfSDnObm7pxGM1npupfJVwFpaDKAy14EwNS3bQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Yods3Ntb;
-	arc=none smtp.remote-ip=74.125.82.46
-Received: from mail-dl1-f46.google.com (mail-dl1-f46.google.com [74.125.82.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OZ0XsZWH;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43709606A322
-	for <linux-raid@vger.kernel.org>; Fri,  4 Dec 2026 19:51:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 43709606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01FC6606A336
+	for <linux-raid@vger.kernel.org>; Fri,  4 Dec 2026 20:10:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Yods3Ntb
-Received: by mail-dl1-f46.google.com with SMTP id a92af1059eb24-1b589050416so1609744c88.0
-        for <linux-raid@vger.kernel.org>; Fri, 04 Dec 2026 11:51:26 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796413885; x=1797018685; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=FMCAifmASbJRZDEGbCx87lV0ieNifext1ED6LygSmGY=;
-        b=Yods3NtbkrdTRmnqp0MQQCYiFoXS5ZMMLyIkU4BrRoMtBMVL6VugdFQsMfXRV2V+rN
-         MsfDnATprcXVEYP2c+YOLwSuiiEvjp5Q084w1TrHNbGX1jN25ZdEvvHGKmtKyQc6X7I6
-         pk5LCCB8DgEL0SE0MuPbhD/QCgfwJDmV8rhZ36L2azlbfiV1mk0JQ75RTN9XmznLp9A9
-         SWaI73dEq8pBSYQn6qVEhkMJb5kFk1zwLRJI3W6CXyJLsLIidH3d9meq3DhBL0ah3bA0
-         EH9XoQv+MqKe9xSzOpPeViEF+2EnwfH9Rc+XQXjFtvkA0JniWHozGYx2vo/ORJk8KZ7V
-         i/SQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796413885; x=1797018685;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=FMCAifmASbJRZDEGbCx87lV0ieNifext1ED6LygSmGY=;
-        b=yGaJhzh/LHUqssbk42r0U4NU+Wrm0mjc9R5uwBqGm/5pqEJtahwS8akpgZA7Cuicw7
-         wAnCg++UaIiw/N+PGPvpozMVJQSr1BqWmi6hodmaG+OqYISBYJYFyyFTxamihyLcAmDB
-         CmRy5ZI2ygSA6DAHfdEGd2jbsmaM2uHSGGVTwfdoBfa8vlYLbsfzMl10zS7GLNE1bO+J
-         b6HosdUN6ZMFmahicZoawIGT7FkSq7cITSpe/iB5/0Y2Ptt2im977pz3pRbvfTOpB8mB
-         crMJs3DoWMXjyeijhYvu1teHObCII8jiKCOzo/Bivec479H/VD4aioKvEBPyPA6YRbbG
-         OQMA==
-X-Forwarded-Encrypted: i=1; AL+hErEaWNexrOpV8HrbxnIC2stPQdQPbd+6+ko6naOxJDeo9NJ/tW7X19Dvw88CxxeF9vOPVfVvHvNPR8Ll@vger.kernel.org
-X-Gm-Message-State: APuU4Z8+6cxAAGA++fuU48qsUbqWqGFghHwKPUcK9gxJ0ALsQbchfwZ6
-	/jcQVHVoQApFigvFoZx3GuUkUSAFJa5vPggnKTWMsaWMBX7IzU3gyLG+
-X-Gm-Gg: AZFdTZdyXwTZ+WmC3QpbM+wVgljq6mQvjdKk87rb1TWS+Q31XgiCxmKUP41DCo/fX+B
-	SrjSWRgqiEnKJsqeJGPpFbdYSpaT32WdZijsYHC/57TvhDF7ZEiyV67D95ChBGizWvaQXdLwGzx
-	jZaHrYZ0axLGhPfGNrxGIcvO7fHAZbzf0lMxruaUihBfzM/ann+jbqv33YDy9uHxYfMSCxUUVCf
-	Lot+OH+BafDopIFTVsmOYg0ed94M+PMivOoT0H3AtnC39Z6nfM7n2dI2FnE1HyX2Vld7K4U7Jp/
-	5a4g1fzUv71ppMKWm3vzrnLfQvxUZSSScjQ8eq5Bn00uLaMnMSGnUJnVtedQDBka6ywd+1tIeKY
-	Q9gZnsMl4KEIAjK6mGstmn4jMlYyLVT3+FMu9603pJ5kaV/oAfn+7M4JeGMY20OSRZSZoSfWMkz
-	WAt5gVvx5znrEpRM3TM1/4eLVgzl3hpXcegO6HTL2FbtmF5Hd8sJOxrnWqA0qJIRsgm4uQYgeNJ
-	JYYHnyEh+NMIfQOsRoxO2YxBytti/lM8FPSaYbqMQIlDWmyWRawi1e+O6CKmU833Vl1eHxAVjG3
-	eWRTNl0rcO9gWgbtCwIkY6A8If8E++aM6OF7MIOtyhL1bntJFThOYFS0mZBKnU2S1Bk=
-X-Received: by 2002:a05:7022:e80d:b0:1b2:41af:c21c with SMTP id a92af1059eb24-1b5d711b4d7mr3415070c88.39.1796413884711;
-        Fri, 04 Dec 2026 11:51:24 -0800 (PST)
-Received: from d4082dd914b5.tail196be.ts.net (vldb.skku.ac.kr. [115.145.173.180])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d6323d8esm10459974c88.0.2026.12.04.11.51.22
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 11:51:24 -0800 (PST)
-From: Kyuwon Cho <kyuwoncho18@gmail.com>
-To: Song Liu <song@kernel.org>,
-	Yu Kuai <yukuai@fygo.io>
-Cc: Li Nan <magiclinan@didiglobal.com>,
-	Xiao Ni <xiao@kernel.org>,
-	NeilBrown <neil@brown.name>,
-	linux-raid@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v2] md: reject inconsistent reshape state during assembly
-Date: Sat,  5 Dec 2026 04:51:20 +0900
-Message-ID: <179637501342.1425433.17124866246346683813@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OZ0XsZWH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7CDF71F0093B;
+	Fri,  4 Dec 2026 20:10:01 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796415001;
+	bh=8Q5kN8S1rpuwnntN7A1+8CNqhmMuzAStIq7meNL19Ag=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=OZ0XsZWHhF6XiE1qmiY92rbYFJfJqSxB3NF1rrTT+Vz5RHHGCUqhS5U8wKzoqXurz
+	 kRf4Gjwrz/lmE4hNE+kPY+gYsbn+ut05msOcg4DVmb81iOuZgJYkX5oSZYoHsn/a8+
+	 kcloPzBogFxu1N499ufxkqbH+2vt5pXB+KnOPdRYpEPgj9sh8VsJ2D/VlP8Js2hi7I
+	 F85TzFG8fjBwojYHHJGgyJf6WedeA4Tm0EoUZ6V8/YDBG4ofzf4LOkQ+4cKQ+AgV2h
+	 HpyKE5OWe3+xhOOGjQ/ld+wYJQ3VLIBp5srJblrptcMHpC57SZomFdLxHDmDeEXzpI
+	 bHHgix+1LskUQ==
+Message-ID: <sashiko-outbox-250602@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2] md: reject inconsistent reshape state during
+ assembly
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Kyuwon Cho" <kyuwoncho18@gmail.com>
+Cc: linux-raid@vger.kernel.org, yukuai@fygo.io
+In-Reply-To: <179637501342.1425433.17124866246346683813@gmail.com>
+References: <179637501342.1425433.17124866246346683813@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Fri, 04 Dec 2026 20:10:01 +0000
 X-Mailing-List: linux-raid@vger.kernel.org
 List-Id: <linux-raid.vger.kernel.org>
 List-Post: <mailto:linux-raid@vger.kernel.org>
@@ -96,121 +59,148 @@ List-Subscribe: <mailto:linux-raid+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-raid+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-raid+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-slot_store() permits a slot below raid_disks + delta_disks while a
-reshape prepares additional slots. The v0.90 and v1.x validators can
-copy a nonzero delta_disks from a superblock whose reshape_position is
-MaxSector. The stale delta lets slot_store() pass an out-of-range slot
-to a personality whose table was allocated for raid_disks only.
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] md: v1.x raid_disks =3D=3D 0 bypasses
+  inactive_reshape_is_consistent()
+- [Low] md: inactive_reshape_is_consistent() misses v1.x flags and RAID0
+  new_layout
+- [Low] md: Fixes trailer cites ba1b41b6b4e3 instead of f67055780caa
+--
 
-KASAN reports:
+commit 500726eaee6390956b12674623d4a55c32568a00
+Author: Kyuwon Cho <kyuwoncho18@gmail.com>
 
-  BUG: KASAN: slab-out-of-bounds in raid10_add_disk (drivers/md/raid10.c:2106)
-  Call Trace:
-   raid10_add_disk (drivers/md/raid10.c:2106)
-   slot_store (drivers/md/md.c:3370)
-   rdev_attr_store (drivers/md/md.c:3788)
+> md: reject inconsistent reshape state during assembly
+>
+> slot_store() permits a slot below raid_disks + delta_disks while a
+> reshape prepares additional slots. The v0.90 and v1.x validators can
+> copy a nonzero delta_disks from a superblock whose reshape_position is
+> MaxSector. The stale delta lets slot_store() pass an out-of-range slot
+> to a personality whose table was allocated for raid_disks only.
+>
+> KASAN reports:
+>
+>   BUG: KASAN: slab-out-of-bounds in raid10_add_disk (drivers/md/raid10.c:=
+2106)
+>   Call Trace:
+>    raid10_add_disk (drivers/md/raid10.c:2106)
+>    slot_store (drivers/md/md.c:3370)
+>    rdev_attr_store (drivers/md/md.c:3788)
+>
+> Validate the freshest superblock's raw reshape tuple before
+> validate_super() commits it to mddev. This makes a failed RUN_ARRAY retry
+> metadata again. Treat an implicit RAID0 layout as the canonical -1 on both
+> sides of the comparison so ordinary RAID0 arrays remain valid.
+>
+> Fixes: ba1b41b6b4e3 ("md: range check slot number when manually adding a =
+spare.")
+> Closes: https://lore.kernel.org/linux-raid/179489219553.3099317.540355729=
+8223708081@gmail.com/
+> Signed-off-by: Kyuwon Cho <kyuwoncho18@gmail.com>
 
-Validate the freshest superblock's raw reshape tuple before
-validate_super() commits it to mddev. This makes a failed RUN_ARRAY retry
-metadata again. Treat an implicit RAID0 layout as the canonical -1 on both
-sides of the comparison so ordinary RAID0 arrays remain valid.
+[Severity: Low]
+Does the Fixes tag point to the right commit?
 
-Fixes: ba1b41b6b4e3 ("md: range check slot number when manually adding a spare.")
-Closes: https://lore.kernel.org/linux-raid/179489219553.3099317.5403557298223708081@gmail.com/
-Signed-off-by: Kyuwon Cho <kyuwoncho18@gmail.com>
----
-Changes in v2:
-- Validate the raw superblock before committing its geometry to mddev, so a
-  failed RUN_ARRAY retry cannot skip the check.
-- Canonicalize an implicit RAID0 layout to -1 on both sides of the comparison.
-- Keep Fixes: ba1b41b6b4e3 because that commit made stale delta_disks expand
-  slot_store()'s accepted index range. These changes address the Sashiko AI
-  review:
-  https://lore.kernel.org/all/sashiko-outbox-248433@kernel.org/
+Commit ba1b41b6b4e3 ("md: range check slot number when manually adding a
+spare.") added the upper bound in slot_store()'s active-array path rather
+than widening it.  Unvalidated v0.91/v1.x reshape loading came from
+f67055780caa ("[PATCH] md: Checkpoint and allow restart of raid5 reshape"):
 
-v1: https://lore.kernel.org/all/179631974158.3729010.8619704387637000613@gmail.com/
+  Fixes: f67055780caa ("[PATCH] md: Checkpoint and allow restart of raid5 r=
+eshape")
 
-The bug was found with an LLM-guided test generator. The original report is at
-https://lore.kernel.org/linux-raid/179489219553.3099317.5403557298223708081@gmail.com/.
-A reproducer is available on request.
+> diff --git a/drivers/md/md.c b/drivers/md/md.c
+> index 47da9edc1c606..c1e64a2aa15a8 100644
+> --- a/drivers/md/md.c
+> +++ b/drivers/md/md.c
+> @@ -3921,6 +3921,57 @@ static struct md_rdev *md_import_device(dev_t newd=
+ev, int super_format, int supe
+>   * Check a full RAID array for plausibility
+>   */
+> =20
+> +static bool inactive_reshape_is_consistent(struct mddev *mddev,
+> +					   struct md_rdev *rdev)
+> +{
 
- drivers/md/md.c | 56 +++++++++++++++++++++++++++++++++++++++++++++++++
- 1 file changed, 56 insertions(+)
+[ ... ]
 
-diff --git a/drivers/md/md.c b/drivers/md/md.c
-index c71c3b043496..519695040e6c 100644
---- a/drivers/md/md.c
-+++ b/drivers/md/md.c
-@@ -3916,6 +3916,57 @@ static struct md_rdev *md_import_device(dev_t newdev, int super_format, int supe
-  * Check a full RAID array for plausibility
-  */
- 
-+static bool inactive_reshape_is_consistent(struct mddev *mddev,
-+					   struct md_rdev *rdev)
-+{
-+	int level, layout, new_level, new_layout;
-+
-+	if (mddev->major_version == 0) {
-+		mdp_super_t *sb = page_address(rdev->sb_page);
-+
-+		if (sb->minor_version < 91 ||
-+		    sb->reshape_position != (sector_t)-1)
-+			return true;
-+
-+		level = sb->level;
-+		layout = level == 0 ? -1 : sb->layout;
-+		new_level = sb->new_level;
-+		new_layout = new_level == 0 ? -1 : sb->new_layout;
-+
-+		return level == new_level &&
-+		       layout == new_layout &&
-+		       sb->chunk_size == sb->new_chunk &&
-+		       sb->delta_disks == 0;
-+	}
-+
-+	if (mddev->major_version == 1) {
-+		struct mdp_superblock_1 *sb = page_address(rdev->sb_page);
-+		u32 features = le32_to_cpu(sb->feature_map);
-+
-+		if (!(features & MD_FEATURE_RESHAPE_ACTIVE) ||
-+		    le64_to_cpu(sb->reshape_position) != (sector_t)-1)
-+			return true;
-+
-+		level = le32_to_cpu(sb->level);
-+		layout = le32_to_cpu(sb->layout);
-+		new_level = le32_to_cpu(sb->new_level);
-+		new_layout = le32_to_cpu(sb->new_layout);
-+		if (!(features & MD_FEATURE_RAID0_LAYOUT)) {
-+			if (level == 0)
-+				layout = -1;
-+			if (new_level == 0)
-+				new_layout = -1;
-+		}
-+
-+		return level == new_level &&
-+		       layout == new_layout &&
-+		       sb->chunksize == sb->new_chunk &&
-+		       sb->delta_disks == 0;
-+	}
-+
-+	return true;
-+}
-+
- static int analyze_sbs(struct mddev *mddev)
- {
- 	struct md_rdev *rdev, *freshest, *tmp;
-@@ -3941,6 +3992,11 @@ static int analyze_sbs(struct mddev *mddev)
- 		return -EINVAL;
- 	}
- 
-+	if (!inactive_reshape_is_consistent(mddev, freshest)) {
-+		pr_warn("md: %s: inconsistent reshape state\n", mdname(mddev));
-+		return -EINVAL;
-+	}
-+
- 	super_types[mddev->major_version].
- 		validate_super(mddev, NULL/*freshest*/, freshest);
- 
+> +	if (mddev->major_version =3D=3D 1) {
+> +		struct mdp_superblock_1 *sb =3D page_address(rdev->sb_page);
+> +		u32 features =3D le32_to_cpu(sb->feature_map);
+> +
+> +		if (!(features & MD_FEATURE_RESHAPE_ACTIVE) ||
+> +		    le64_to_cpu(sb->reshape_position) !=3D (sector_t)-1)
+> +			return true;
+> +
+> +		level =3D le32_to_cpu(sb->level);
+> +		layout =3D le32_to_cpu(sb->layout);
+> +		new_level =3D le32_to_cpu(sb->new_level);
+> +		new_layout =3D le32_to_cpu(sb->new_layout);
+> +		if (!(features & MD_FEATURE_RAID0_LAYOUT)) {
+> +			if (level =3D=3D 0)
+> +				layout =3D -1;
+> +			if (new_level =3D=3D 0)
+> +				new_layout =3D -1;
+> +		}
+> +
+> +		return level =3D=3D new_level &&
+> +		       layout =3D=3D new_layout &&
+> +		       sb->chunksize =3D=3D sb->new_chunk &&
+> +		       sb->delta_disks =3D=3D 0;
+> +	}
+
+[Severity: Low]
+Can a v1.x superblock with MD_FEATURE_RESHAPE_ACTIVE and reshape_position
+=3D=3D MaxSector still leave inconsistent reshape state in mddev or rdev?
+
+This check misses MD_FEATURE_RESHAPE_BACKWARDS and MD_FEATURE_NEW_OFFSET
+with nonzero sb->new_offset.  super_1_validate() then sets
+mddev->reshape_backwards =3D 1, and super_1_load() shifts
+rdev->new_data_offset, breaking later checks in update_raid_disks().
+
+For implicit-layout RAID0 on v0.91 or v1.x without MD_FEATURE_RAID0_LAYOUT,
+canonicalizing new_layout to -1 accepts any sb->new_layout.  However,
+super_90_validate() and super_1_validate() copy raw sb->new_layout into
+mddev->new_layout while resetting only mddev->layout to -1.
+
+[ ... ]
+
+> @@ -3946,6 +3997,11 @@ static int analyze_sbs(struct mddev *mddev)
+>  		return -EINVAL;
+>  	}
+> =20
+> +	if (!inactive_reshape_is_consistent(mddev, freshest)) {
+> +		pr_warn("md: %s: inconsistent reshape state\n", mdname(mddev));
+> +		return -EINVAL;
+> +	}
+> +
+>  	super_types[mddev->major_version].
+>  		validate_super(mddev, NULL/*freshest*/, freshest);
+
+[Severity: Medium]
+Can a second v1.x member disk bypass inactive_reshape_is_consistent() when
+freshest has sb->raid_disks =3D=3D 0?
+
+Unlike super_90_load(), super_1_load() does not reject sb->raid_disks =3D=
+=3D 0
+and only compares set_uuid, level, layout, and chunksize across members.
+If freshest has raid_disks =3D=3D 0 without MD_FEATURE_RESHAPE_ACTIVE,
+super_1_validate() leaves mddev->raid_disks =3D=3D 0.
+
+The rdev_for_each_safe loop then passes the next rdev to super_1_validate(),
+which re-enters its mddev->raid_disks =3D=3D 0 branch and commits that disk=
+'s
+unchecked reshape_position =3D=3D MaxSector and nonzero delta_disks, allowi=
+ng
+slot_store() to trigger the same slab-out-of-bounds in raid10_add_disk().
+
+Hardcoding mddev->major_version checks in analyze_sbs() also bypasses
+super_types[].  Moving the check into super_90_validate() and
+super_1_validate() (and rejecting sb->raid_disks =3D=3D 0 in super_1_load())
+would fix both.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/179637501342.142543=
+3.17124866246346683813@gmail.com?part=3D1
