@@ -1,113 +1,113 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=64.215.233.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1796411861;
-	b=QwzN3RrpOfVXpQo2Eo9E15rxeoU9VXsT/j/KCwlY9dhoN4w9ilWcJDStwNk0gTtxwdXl
-	 blQZlhkF10wM1Q1qM5Nsj98YuNhYCwKAyz9gvqnNnrRPe8KRaE2MrukzOlG6IL33VzU1X
-	 sNFwFtTxwmoAqhaMe/av46Otpxsd8qony4WA3sshKPayPIQ0m88SHJE3rDz1erqFJCZ9J
-	 KYt/+FRNUC//NzkpEt0IBMdKa6+n/SRRVah+/8VaCqkLk3sm9ln5kKsniZEI0FiHf2PNX
-	 jLnTTgo6SxoLVSWH3BDC3Ewex+B/+oY28nQZMd2Ul1ecPgJLr+KHZ3ZdI85g63UMV9w==
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=64.215.233.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796411954;
+	b=UkW3ePjamQzU/l7PclDSAhgdWxbTlHe1lWBFSjtKzWa076vqMpDimHkVUVV0WcyoQPOf
+	 H7IxJBzqiT8BXmUi+gZ7jg89Yatd8uc8iJoqkRDYUaIZ9knR7UvVljnyVDR2wSpIuDrR2
+	 iJ7h/4UFYkGMz6jsL2YItRwTBSfiY7OjKpbJdKJh1fsrAU+U6SYgUdr7Iri/95YLeFrI9
+	 kQkFPnPZsLATKABYhFy823YIcVszWLU0zTEwXdZwkMDOhGOPir2zRA7+LWwC6jzR2Upiu
+	 XzVqb+3Swf27XsGgVsbnGipNVME3moP2epMwMPJFuNYdqaa0GCi71+44u5YcE+V8rIg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796411861;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796411954;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
 	 X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:X-Received:
 	 X-Received:MIME-Version:References:In-Reply-To:From:Date:
 	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type;
-	bh=EDUrpi0T1BflLaDYRH9l+8V62U8g6nOKmKnbiqMKZRQ=;
-	b=HUbd45tpOlfe6lLbkoThf/mXXmGI3kgANWgxM11mj9bFrQ0c/BLhQ7+y/DPoSufeTL+F
-	 YCXPIPKoWVhY/APGHHsA8DfWv6Kzw/4ObFEgOEBOLiHRerCPV5ihKz5KV72brTzU2l3mR
-	 haW1hAiPiAtsoXLvC5yLnwLR/wXn4rm0+kEGAH52x55UCS1lV1S8EVV580u+5TJyOSjJk
-	 UNpqYOI8Ej790El3R+Tm/7sjBtji+Ywi1P/xX+snYN18brVYn7XgES+8A0ADC6BkFyG8J
-	 hvy/nRSQPqob2MypZudzcNvgF3P9SjT1vZf1lu4C8wHB9ESGNVzA47pxpqtiYwvU1sA==
+	bh=AbueKR22CfAsBMhuEN8QlKHC3mZnWmpKinMouxNzwsE=;
+	b=3g2z4mP/8NnTnqKb5L6vOsWHy1p1huq5K7WSK1W4K9dQ0CzZ/LWj8AoUKTeNarpeVs6l
+	 pzNHuFXbnBhjwwskhUIVMiX9sroCZ9hnu3zlbG4+AEkjABFhE4IOjUCrJW9pfErMQMyn8
+	 hCP+mMuI8cmoGcENWm3fSxSymV7Q2i724mUkipm9G9eCMF384walodEgbRsCNlQWhHQ3K
+	 WmSAafPCqdnU/1Ccj5J/M+i7LeG60pJx/DOqu/KK9cJ9RWvqjZVM2LOb8DlAeShljgdR2
+	 lxxPKOv3Ndun0BUSpZWOreaU7KkT81pM69WbkLkWgn3mfQorV3tV5D72VIs5DvKFYug==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=janestreet.com;
 	spf=pass smtp.mailfrom=janestreet.com;
-	dkim=pass header.d=janestreet.com header.i=@janestreet.com header.a=rsa-sha256 header.s=waixah header.b=WvyZA89I;
-	dkim=pass header.d=janestreet.com header.i=@janestreet.com header.a=rsa-sha256 header.s=google header.b=d8Uz8Fr6;
-	arc=fail smtp.remote-ip=64.215.233.18
+	dkim=pass header.d=janestreet.com header.i=@janestreet.com header.a=rsa-sha256 header.s=waixah header.b=Cl6LxyHe;
+	dkim=pass header.d=janestreet.com header.i=@janestreet.com header.a=rsa-sha256 header.s=google header.b=nl36R83b;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=64.215.233.18
 Received: from mxout5.mail.janestreet.com (mxout5.mail.janestreet.com [64.215.233.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85EF8606A322
-	for <linux-raid@vger.kernel.org>; Fri,  4 Dec 2026 19:17:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 85EF8606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1BD19606A322
+	for <linux-raid@vger.kernel.org>; Fri,  4 Dec 2026 19:19:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1BD19606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=janestreet.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=janestreet.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=janestreet.com header.i=@janestreet.com header.a=rsa-sha256 header.s=waixah header.b=WvyZA89I;
-	dkim=pass (1024-bit key) header.d=janestreet.com header.i=@janestreet.com header.a=rsa-sha256 header.s=google header.b=d8Uz8Fr6
+	dkim=pass (2048-bit key) header.d=janestreet.com header.i=@janestreet.com header.a=rsa-sha256 header.s=waixah header.b=Cl6LxyHe;
+	dkim=pass (1024-bit key) header.d=janestreet.com header.i=@janestreet.com header.a=rsa-sha256 header.s=google header.b=nl36R83b
 Received: from mail-ej1-f69.google.com ([209.85.218.69])
  	by mxgoog2.mail.janestreet.com with esmtps (TLS1.3:TLS_AES_128_GCM_SHA256:128)
  	(Exim 4.100.3)
- 	id 1xZYmq-00000002Hs9-2ZjO
+ 	id 1xZYoK-00000002I1V-3stS
  	for linux-raid@vger.kernel.org;
- 	Fri, 04 Dec 2026 14:17:40 -0500
-Received: by mail-ej1-f69.google.com with SMTP id a640c23a62f3a-c5207d70396so100680166b.2
-         for <linux-raid@vger.kernel.org>; Fri, 04 Dec 2026 11:17:40 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796411859; cv=none;
+ 	Fri, 04 Dec 2026 14:19:12 -0500
+Received: by mail-ej1-f69.google.com with SMTP id a640c23a62f3a-c527175bb4aso86013966b.1
+         for <linux-raid@vger.kernel.org>; Fri, 04 Dec 2026 11:19:12 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796411952; cv=none;
          d=google.com; s=arc-20260327;
-         b=VST8r4lIS/ohMp5hO93/I/drFzbBpRwJ82+VYH83KIOZOvDkn1jmr0M/pN/lDhgUxl
-          VqLiyRgOx0F5O64suca7c0zwPNJEzxucPV2F1gKt0I3LsBBjDWZq+fh7FZ5yD7TcdBuj
-          J3SAOq+b7I1ERxL+u8Ee/yFx7+GV+s/bAC0x4eB0DodsY+MGYt40fUUw22mMP8qk97wg
-          efotEkl5jfI90PjfU/3OnlbG/bFh9Z4wSdApOvc/F4CTkK0+BXqFzhzPUp2CKZvNnNdr
-          L4+XOTnMFfsMRVMGqVvS9GCyCqE6/2sz/ay1K/txfxF1M7JsN8lLX6VajBjNSpGM6VrD
-          DOcg==
+         b=V/+1ybB07IBnNWD6GkNmgfmOWx1K6dOdBJFI4jiJWTDlpdG5CRwR/4YnmP8R6GhuTh
+          zdhdo+ZuDn/a18XpEb8a7B99t9sKSYRfBtbag3BAY/lsM32U5pz/mRJ8tDPtJ88CEzhk
+          KLEp7wBIHAvmcYjTwTbmHmNmg4EZPeAXWskBX91x7Aj4NK4LIrBftxibwvrNkhOztVhc
+          /Sg/gW8ujBvwvOGkYnqbT42NJUKB67BeZMwnTp8uY/1QW59hhogLKaC0ZCT2ushQhGnK
+          rArPGzE/sV+TZlZkCrn6tYxhCVTySUSvZ8EYBnbjPHy7ZR3OUzhNO3YqVxVNHAwRixVA
+          /GUg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
          h=cc:to:subject:message-id:date:from:in-reply-to:references
           :mime-version:dkim-signature;
-         bh=EDUrpi0T1BflLaDYRH9l+8V62U8g6nOKmKnbiqMKZRQ=;
+         bh=AbueKR22CfAsBMhuEN8QlKHC3mZnWmpKinMouxNzwsE=;
          fh=zndZNPCVKbbmW8E7yT4NWrtglBEaAwNgHXZBc+/xRQE=;
-         b=grgxWtQVzpm++xl/MgTVmCbZ8xtigZoek0aj7TaDyWqpqUavMI9dlve0GDLZPUvwHT
-          0SqG2dws/izZV1wFRxc6pgZX7m5ahpuzbjvVKCkBsU+FR26UPDD/x5QofbwgjfpkKxwi
-          6QGUZP6tUcjAJd9lo/XGs+0S253xIa/LftS9U/g4c9AUHM/i4dh2dkT7J3pUebYE7nN8
-          OOlRoLWzYfrCn4henFMWOcuHC4xyUDktQmeNwNFHOU7JLkoTPmGmHwAKxsFduqYdjWYY
-          MdWxgeqCXbKRhmeT/3IB1pvufxokmZIEn4mYP8NXGRJSwXsTRk5/X3vNiow91unHos3a
-          adMQ==;
+         b=dF4hXgE0yg+TlA7otstJhTzXF88roM8UypqWd7VpKDja7Kv2J56hX24ecftoDnXdep
+          RMsn8jree10l+NSvDmX3r11QoL3JgSDLQ/V3UR0Y0fcWwUHF6V+MbGj/5mYFoap0NXlU
+          CilFJELk7LljA6TFsZHe3PS826Lkpt99iDzZYx4ttoj6GIaojF1eqwV7XAzOwMHWUu+D
+          ONAH38TbRqgUwudf+pw4oYf45Hw8k9pqRZvi4jKZn53Y2FJJhzLmPnIoxDhyxDnUAp9t
+          G66BYZQ+77FIJCv9L/2xN6OofksITHpn0zZG/gWEP9XtiMRmHbI/ALg/JIXcSbgGZMB7
+          6lxw==;
          darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=janestreet.com;
-  s=waixah; t=1796411860;
-  bh=EDUrpi0T1BflLaDYRH9l+8V62U8g6nOKmKnbiqMKZRQ=;
+  s=waixah; t=1796411952;
+  bh=AbueKR22CfAsBMhuEN8QlKHC3mZnWmpKinMouxNzwsE=;
   h=References:In-Reply-To:From:Date:Subject:To:Cc;
-  b=WvyZA89ISj7kb2yerFCvDc16jfjMoI88AFpohSo7yBCv6030SucLOCi5opGNBI3Fi
-  XvhHMGzQ86B83OXdde1NU5i7w39Yx14Go0ATAnyo5RAEIOmKtjCGay0QBVdLA1DgHA
-  zwasVdv4M+wt5YbtFVd+FL2K5r5GV5yQ9btTYJ3kvfz1KaqttoYPXYkP4yhsu317D0
-  FChibvakyK70PZaOfeykCHWBqM3KOx4RZQS0gzDcB0FIGm0NernBIfsOo+z2Smb+xE
-  WUIsx6Cy8NXRQ2zF82YxUisiyoNF4uZL6jIOnwuiVbDzbTxaU4Kr3vSoB8frZs55xw
-  /nnZy8WXfJXVA==
+  b=Cl6LxyHe2+Dz1bhQRPhvjUCFxGjG2i2hfKNSpgzH7fKKJ+lmvuZYvsUPPc1oeirmZ
+  DtmsND0r6XkHdenLj59zaFm60yQfptxvHgVp3ShEhusJ2vJS6QvMrnrjEdFbgjso+p
+  ESeRykH9ypoIVgLB9IXXwBNDTYhXZieZy3aETB0AhnGK+e+couCndkGrkSU3P57vrx
+  IUKecdeiXLL/Vt8TvMRjSP4w+7hGgha4M1Qlo4cez6jdZKEViM35zDYk97ZyfKdVUw
+  ++zDsxKsVt1u7NOKzZVa1g5o9nxQD2hjP6Dem44pGW9SGKdqMTwp2A98IOHIqAbYMh
+  yjgcmtdBhfUjA==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-         d=janestreet.com; s=google; t=1796411859; x=1797016659; darn=vger.kernel.org;
+         d=janestreet.com; s=google; t=1796411952; x=1797016752; darn=vger.kernel.org;
          h=content-type:cc:to:subject:message-id:date:from:in-reply-to
           :references:mime-version:from:to:cc:subject:date:message-id:reply-to
           :content-type;
-         bh=EDUrpi0T1BflLaDYRH9l+8V62U8g6nOKmKnbiqMKZRQ=;
-         b=d8Uz8Fr6YRXTQRGHhMQGxJJNJwi5VxabCoU6lgiK2dC5zhkXPP2n8vCWJE16O0kOWo
-          GREXy/83CgUyA2ARDmZq+rkOTMOvm3/xFDmhK24xjGbcP3k8YfTITl8N+hnyEV+uhcr3
-          lCH682Ihon6SMni/qDw8xn0eV7etKYy4GR2Ps=
+         bh=AbueKR22CfAsBMhuEN8QlKHC3mZnWmpKinMouxNzwsE=;
+         b=nl36R83buyJp4SP0w8fepmbR6/v0txXLdh7yE2UQ4SlngSxWkQkb0F6EavdF8ld488
+          Di+QARLr9tgdzTnl7bYsA+MpGRtOrVNJpHfLwc+Mhbfo3O+BycucnO0Voh2Xo9xtV0Kn
+          I3LX17y4lE/y7WQVGaNu3j4GVz4RwZA6LuYY0=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-         d=1e100.net; s=20260707; t=1796411859; x=1797016659;
+         d=1e100.net; s=20260707; t=1796411952; x=1797016752;
          h=content-type:cc:to:subject:message-id:date:from:in-reply-to
           :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
           :subject:date:message-id:reply-to:content-type;
-         bh=EDUrpi0T1BflLaDYRH9l+8V62U8g6nOKmKnbiqMKZRQ=;
-         b=pQCLOWYYkdTNkAwqk366bQ2rDsl76Ihy2Smg/hgk1S3kpPuGa/MNoMM7G5EsTAQtOv
-          i2B+uK7LYRB67N9Jr56Uj2fkLpDXMHrrCYs2uuXyNbDFrQKTBE2g7TIhCuACD4WcLc5j
-          ciau0Tf6IHf2V0Kk9utpTZuRXHCGUSzM03IM/xVfehjorevglakxeh/Rp1AeRpy9Ag4Q
-          eaaxTL+dt3XNh7TlG0c/i7o4J/SDOmrcyq6IwgrGQ+10pMPXKu+chbxhIZjBNA7LixL5
-          LGjD1pdeVg7czR3mZ8FpEYXFFcJCNiTKXopAU7pYYyk5ZbWBMXozka61AIYlCzPIgwYC
-          nrJQ==
-X-Gm-Message-State: APuU4Z/9A5EhwDFWKOkRBVc+mLX/fOFZ35yPUWRIH+bdl2Dyf8gfzYCC
- 	WMSIQXnOmHii4l5YL9XlWz9ZAaYm8bWluAJkj5bWqBAjS9taQYp4gHAJTc5I8MxdI+oIA3Y4ZOU
- 	okZ7NUTx+bYLnn8OD9vwoQ5R+R1p8M7xaUyvASN8WJet6xcXX9knIjD45srO2HUBPxlvvEbEkHt
- 	B51KTvu9OZqePEZ2gVqbpiYVl1xyDbQSrsOU8td5zd04rLYHY=
-X-Gm-Gg: AZFdTZcIS1KuyQNmV0k+Nil9qbOKMdaVt0ba9R5Vex/aIkZGbcKSJ2/GQJxWCHxC/pZ
- 	iHCJohF8s81Hp6tFIVAlTa9qVSF//EgKv19BgIBbfSpC1k7jIzfdUMgCMeXgBRAmnOARuD0VNdR
- 	4hJg6qM/cMG8lsKVuA9KOUlcPe26N8q8+fZANckK+AER4vCbVfY4rWRODp
-X-Received: by 2002:a17:907:3f1d:b0:c41:4964:90b6 with SMTP id a640c23a62f3a-c5262542ce8mr229593466b.36.1796411859732;
-         Fri, 04 Dec 2026 11:17:39 -0800 (PST)
-X-Received: by 2002:a17:907:3f1d:b0:c41:4964:90b6 with SMTP id
-  a640c23a62f3a-c5262542ce8mr229592566b.36.1796411859376; Fri, 04 Dec 2026
-  11:17:39 -0800 (PST)
+         bh=AbueKR22CfAsBMhuEN8QlKHC3mZnWmpKinMouxNzwsE=;
+         b=EWeuE1fUWh5wbnfw+wammvl78S+Ieq+ivWo7cj46f2GGByPRpfuD4JNfUyj5H0RUzE
+          b5j0LkQoice3R2KOPK+y7xkO/6ldNq4FtoKxGOfejh6yFEleMKx30V0C+OzFr4hyIb/7
+          bAkfclC76Cr2l2sHjv4OZ0n51D/jMvnPIqApmDLuI4nQM2+RcGJWsRtWH0lEPBwraKza
+          7A5+MqklBMF9K+lij6v8aWP44jf7umMC/h8Qaw3WoGMO6i+HXDBtG0fZX1+Kq2nVPuMH
+          7VS7TFyxE2xl7l+x+b29bTAVL8DuYDqRoDaOmdN9f64f9P1WIjPBsD+VtOTDGg26ttMc
+          bgmQ==
+X-Gm-Message-State: APuU4Z8bsf8qriTysG3B9ashBZEsAhgTyTqjf0QteSA/iKgrnUmX7YJV
+ 	eLETgvU3yJzbOyryxcFpfCPoqbT84CcK6r+dBrEvT/m2prec2dF3E7SauwQK2c5+q/DrhA3diwG
+ 	eST3QNLaqrGZk5ibUUX/ZnVRUT0+EUxdavcx1057cIJbEp5lYVnbCoFjgtpF3K2NRjVJxYidy6M
+ 	FHyk9rvZKvggAuEe5z6BGz1OwK0ONckkhGfBgL
+X-Gm-Gg: AZFdTZdRlzvLfyeukqxy2AC3EhJAHYefBCVPAsVmOjhJXyjAk9LY2R0vyhR3DnW0sqq
+ 	XkuZfy7sTecJhzBFsZbG9aIOb9Cv9Fy2kra8ajYfjlsq3IyOYhmNTJp4ixyByufp1aaD1VIDnf3
+ 	PVnlytkuHyOTNV/MOUfmzUqRsOj4Ub4Hz/RwIXmuwk7y/xFMSe+bgYLiOE
+X-Received: by 2002:a17:907:3ea1:b0:c50:a7c8:9541 with SMTP id a640c23a62f3a-c5262002fc4mr221741866b.2.1796411951994;
+         Fri, 04 Dec 2026 11:19:11 -0800 (PST)
+X-Received: by 2002:a17:907:3ea1:b0:c50:a7c8:9541 with SMTP id
+  a640c23a62f3a-c5262002fc4mr221741266b.2.1796411951735; Fri, 04 Dec 2026
+  11:19:11 -0800 (PST)
 X-Mailing-List: linux-raid@vger.kernel.org
 List-Id: <linux-raid.vger.kernel.org>
 List-Post: <mailto:linux-raid@vger.kernel.org>
@@ -118,57 +118,29 @@ List-Owner: <mailto:linux-raid+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 References: <20261130193139.1401044-1-ehagberg@janestreet.com>
-  <20261204174621.3475573-1-ehagberg@janestreet.com> <20261204174621.3475573-3-ehagberg@janestreet.com>
-  <sashiko-outbox-250398@kernel.org>
-In-Reply-To: <sashiko-outbox-250398@kernel.org>
+  <20261204174621.3475573-1-ehagberg@janestreet.com> <20261204174621.3475573-4-ehagberg@janestreet.com>
+  <sashiko-outbox-250383@kernel.org>
+In-Reply-To: <sashiko-outbox-250383@kernel.org>
 From: Eric Hagberg <ehagberg@janestreet.com>
-Date: Fri, 4 Dec 2026 14:17:28 -0500
-X-Gm-Features: Aa3M54ps2AfZEkMsHSddXCBokZseOd16W42DdDQWYYAApoqsyOuQgAzycNg-ePE
-Message-ID: <CAAH4uRA8SDHyXKmF3mPv99saOmS1M6c6E2LJJFk607dq6LiKjw@mail.gmail.com>
-Subject: Re: [PATCH RESEND 2/3] md/raid10: re-arm in-progress bitmap chunks
-  when recovery is interrupted
+Date: Fri, 4 Dec 2026 14:18:59 -0500
+X-Gm-Features: Aa3M54p9XyqWohYJ7aH3aSBaZdkatd-uUyY1qhRjplsrxhV-KcV-JBpZ-I0Cjw4
+Message-ID: <CAAH4uRC9h401NCjsoH4fkTXJnLHGvWAvC+HNxV1BUj78Pzv4gg@mail.gmail.com>
+Subject: Re: [PATCH RESEND 3/3] md/raid10: keep look-ahead bitmap chunks when
+  resync is interrupted
 To: sashiko-reviews@lists.linux.dev
 Cc: linux-raid@vger.kernel.org, yukuai@fygo.io, 
  	Jason Chu <jaschu@janestreet.com>
 Content-Type: text/plain; charset="UTF-8"
 
 On Fri, Dec 04, 2026, sashiko-bot wrote:
-> [Severity: Medium]
-> Can calling raid10_abort_sync_bitmap(mddev, 0) and skipping close_sync()
-> permanently leave NEEDED_MASK set on already-recovered chunks?
-
-Yes. After an aborted recovery, a chunk whose copies on the recovering
-member all lie below the checkpoint gets NEEDED back, and the resumed
-recovery, which starts at the recovery offset, does not visit it again.
-The chunk then stays dirty until a later resync, check or repair syncs
-it. No data is lost, but the bit and its counter page stay in use, and
-those chunks are copied again after a later unclean shutdown or re-add.
-The commit message ("copied again later") should say that.
-
-A lower bound derived from curr_resync and the layout would leave most
-of those chunks clean. We kept the walk from sector 0 because it is
-simple and cannot skip a copy. If you prefer the tighter bound, or the
-md-bitmap.c approach from question 1 in the cover letter, we will do
-that in v2.
-
 > [Severity: Low]
-> Is this rationale (and the matching note in the commit message) accurate
-> for aborted recovery?
+> Should this look-ahead abort handling live behind struct bitmap_operations
+> in drivers/md/md-bitmap.c instead of extending the raid10-local workaround?
 
-No, it is imprecise. For an aborted recovery llbitmap_end_sync() is
-called with the array offsets that curr_resync maps to, and
-llbitmap_close_sync() leaves the syncing chunks below them dirty.
-Nothing is skipped because llbitmap syncs dirty chunks again while the
-array is degraded. We will fix the comment and the commit message in
-v2. llbitmap was not tested.
-
-> [Severity: Low]
-> Should this range-abort walk live behind struct bitmap_operations in
-> drivers/md/md-bitmap.c instead of raid10.c?
-
-That is question 1 in the cover letter; we would like the maintainers'
-view before changing it. The per-slot end_sync() loop before the walk
-is indeed redundant for the classic bitmap; v2 can skip it.
+This is question 1 in the cover letter. We kept it in raid10.c because
+that is what we tested. If the maintainers prefer an abort-aware close
+in md-bitmap.c that takes the abort position, which would also do it in
+one pass and could serve raid1, we will rework the series that way.
 
 Thanks,
 Eric
