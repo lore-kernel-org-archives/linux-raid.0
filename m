@@ -1,62 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.106
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=64.215.233.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796396457;
-	b=JXoazUvsXsYN2BFLPs0nvwBqTJSQl9+aFze7/r/v3HcXiALM+xdz08AyIEE6qzO4mycr
-	 RBS3B+1kltURbjdzToJGhxBxMAAGP7YG9YXJXBlTkMuNUkA7S07PQ6tl4yp0ojoS3EjCX
-	 j69C/rZIF86jJn1bXfX+9hPEm4wYRg74uw1k47czx+PK8nvsjoakfv3VIjyJJR3kNhR75
-	 uux6krrUx2Aso/9LO4VgUcm0dBH/vltGaEzOxw8KS8q/p/T3IBkW3qZwzY4NWw7zUs/EK
-	 Za92/T6DqZoCRKgYpnnOswcIuieqq7FG1V/sGb6CM1a2l9F+h6kuqOKrgX0T+S0AZwQ==
+	t=1796406389;
+	b=EktY20ZX2S8n6GSEjISdPizpr9SsHjs1UkIWnSHU9M/Io3JWaZK6Nh0OACd/g/6zP9ND
+	 SKrU/7aoB7gxuMD4mEtzAqisu523A2lQNT9uLvrhtQ5xFYZQY0s3riu6IwwQbfWAcSUw8
+	 iazqi4jPfsVNOW34kD4ZgatPof6uI7xxIxDzJejeUp0EsVNqFPt327AO081AWY5D96INf
+	 uTgyXKYZ5/jpg3+cf1twT0tzqJh0fuJLnbT6nsTj1PPptQzzs1e16d0mEtyiwAbBX7K80
+	 zIOWAQuwsgrwXhWPkfJTJrqB/p/0L68UiavwmbXDzwmjg7dxhQGud1buJOq4ONPdYOA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796396457;
-	h=DMARC-Filter:DKIM-Signature:X-Pm-Submission-Id:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=fnKR9FGvHkq1NTnQVJV13O8g1QZWiJkTDJTW2nfjTqA=;
-	b=hhWXlJUq9iQnO6GkJRponm4GaSk1FgdjQXY28Eie/KCy6RCtqDFSd5VyQQ+zwFKzhaAN
-	 y9f0jZWAs0Q+1bNcNGUINVDvfOMk/4oHlpY8jaYaDcQhSjU3r7RtGIoSO9LPyX14ULJXp
-	 Z2JdJxdohTxOeNCyhmvHXUe7MpqPs0BF9uvQDGqPDHHY0TGxwqb5AYMM2OaiT0nJLa6Dy
-	 O1rAjhkrcsuuG+xz0n/OA028ecm9mVrPK58LPXrgKyyWm+Yu63N5TbIC0VaI4Dva6siN8
-	 e81KbCmZb2SZ/IMoPFe4rPDGMW2l6JXVBhwmh8pXqpT133xCa5CoACKToWO4aj5pS8Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796406389;
+	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=B69bkE/1Atz0pLKQ84I83txw6WRkm1aR6nTQd9HZMns=;
+	b=jvPXg7r+Q9guWHiucE47+XS/vI5OMlxyy6842aubVfYnuAviZNkS+rGVqJXx88FyITuh
+	 Lghfp2Qe2ulunfqYQc9WdGRBCx89kmWUejopNUfr75C/Uq5JcWuWQXmXqcFvRrKlgyOq2
+	 GoG5OgsD6d3gA2rTerdn9ozg9E/GpNE/Ze2XCvQLUYXO2XlHb8j8R6JhUiR2dSMRm9cDw
+	 +9zG20C3HEwNGKqUSJWayvOOyVQqqD2bqgEs5/2TxsLETpYILjO/L+sUi24jOk1HgYiKA
+	 llMVBw6cK5Wsztm/3AbMmkXen8j+ZAT3fstaif9Ynh3ymUuu2RFepzahx7FH3RNns2w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=raidlab.org;
-	spf=pass smtp.mailfrom=raidlab.org;
-	dkim=pass header.d=raidlab.org header.i=@raidlab.org header.a=rsa-sha256 header.s=protonmail header.b=1URkgcHA;
-	arc=none smtp.remote-ip=109.224.244.106
-Received: from mail-244106.protonmail.ch (mail-244106.protonmail.ch [109.224.244.106])
+	dmarc=pass header.from=janestreet.com;
+	spf=pass smtp.mailfrom=janestreet.com;
+	dkim=pass header.d=janestreet.com header.i=@janestreet.com header.a=rsa-sha256 header.s=waixah header.b=o1mksB3T;
+	arc=none smtp.remote-ip=64.215.233.18
+Received: from mxout5.mail.janestreet.com (mxout5.mail.janestreet.com [64.215.233.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22665606A322;
-	Fri,  4 Dec 2026 15:00:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 22665606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=raidlab.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=raidlab.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 282A0606A334
+	for <linux-raid@vger.kernel.org>; Fri,  4 Dec 2026 17:46:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 282A0606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=janestreet.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=janestreet.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=raidlab.org header.i=@raidlab.org header.a=rsa-sha256 header.s=protonmail header.b=1URkgcHA
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=raidlab.org;
-	s=protonmail; t=1796396453; x=1796655653;
-	bh=fnKR9FGvHkq1NTnQVJV13O8g1QZWiJkTDJTW2nfjTqA=;
-	h=From:To:Cc:Subject:Date:Message-ID:From:To:Cc:Date:Subject:
-	 Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=1URkgcHA361OKCrt2EvqgriR8oOy0xGaT/3zJBWczuUP1FGu8BFhO2tQAejV2VQm4
-	 Bv2PrUpl0Xl9kP9Td+eTg0JSpC5IhZPx9IO6Pl7J/O7fzar6MKLujbPKP41iDN0Ecs
-	 q7RcTqkwScKZJV0HYzEozJHeXwAw8Wa0p/37NVFnzNmxwjMlGPJxeNEOFb5DEyGUQA
-	 PgcwXmJCcpgb4AoZMpeAtwZ7Y4SiqFOkRgnsZLQNZJ5pbJBy2uy7ARxYtFspXYSlZY
-	 fuunHS5CKyrSMI39bKagu8SlyR5sUIulfIv4tYZfX4JNDytPmreN0Yr0pjmg5xEzbv
-	 +91zqpZL9Ogbw==
-X-Pm-Submission-Id: 4jgvnT3ttlz1DFFS
-From: Miroslav Cimerman <mc@raidlab.org>
+	dkim=pass (2048-bit key) header.d=janestreet.com header.i=@janestreet.com header.a=rsa-sha256 header.s=waixah header.b=o1mksB3T
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=janestreet.com;
+  s=waixah; t=1796406382;
+  bh=B69bkE/1Atz0pLKQ84I83txw6WRkm1aR6nTQd9HZMns=;
+  h=From:To:Cc:Subject:Date:In-Reply-To:References;
+  b=o1mksB3TTUMMrfXPdC62ekZaQRHmn7Np63VlhlMfeS4p4aosypSVvQAZVnPER4Yat
+  SNwzCA/nYNjlW8xTgQXGRtRdtA6kTMnXi9JlfLXrNY5ymuX5n1f9Xya7JPD/zZNaEK
+  /hQNSiNC35wbKvoLP27iKGI06x/dFcv49Z90RcKOKP1AEJX6AhXbvKXyK22pfYl8sI
+  mZjuH4c8kAs/25dw2iPfjneOtY1Hha5Wt4PPN32Jkm4Dw2i9vswXBZFwSnIm1h4gtl
+  b2oZL+GsjFMvzsMZDovqaNzq5euQF8oxCR57YIevqqjwSVncXJj5pNQPiAnAYGlKpX
+  PBus3eNLEpkYA==
+From: Eric Hagberg <ehagberg@janestreet.com>
 To: Song Liu <song@kernel.org>,
-	Yu Kuai <yukuai@fygo.io>
-Cc: Li Nan <magiclinan@didiglobal.com>,
-	Xiao Ni <xiao@kernel.org>,
-	Tomasz Majchrzak <tomasz.majchrzak@intel.com>,
-	Shaohua Li <sh.li@alibaba-inc.com>,
-	linux-raid@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] md/raid5-ppl: flush the member disks for a flush request
-Date: Fri,  4 Dec 2026 15:00:28 +0000
-Message-ID: <20261204150028.170721-1-mc@raidlab.org>
-X-Mailer: git-send-email 2.53.0
+ 	Yu Kuai <yukuai@fygo.io>
+Cc: Jason Chu <jaschu@janestreet.com>,
+ 	Li Nan <magiclinan@didiglobal.com>,
+ 	Xiao Ni <xiao@kernel.org>,
+ 	linux-raid@vger.kernel.org,
+ 	linux-kernel@vger.kernel.org,
+ 	Eric Hagberg <ehagberg@janestreet.com>
+Subject: [PATCH RESEND 2/3] md/raid10: re-arm in-progress bitmap chunks when recovery is interrupted
+Date: Fri,  4 Dec 2026 12:46:19 -0500
+Message-ID: <20261204174621.3475573-3-ehagberg@janestreet.com>
+X-Mailer: git-send-email 2.43.7
+In-Reply-To: <20261204174621.3475573-1-ehagberg@janestreet.com>
+References: <20261130193139.1401044-1-ehagberg@janestreet.com>
+  <20261204174621.3475573-1-ehagberg@janestreet.com>
 X-Mailing-List: linux-raid@vger.kernel.org
 List-Id: <linux-raid.vger.kernel.org>
 List-Post: <mailto:linux-raid@vger.kernel.org>
@@ -68,89 +70,164 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-With PPL, ppl_handle_flush_request() completes an empty flush at once
-and clears REQ_PREFLUSH on a write with data. Neither sends a flush to
-the member disks. Commit 1532d9e87e8b ("raid5-ppl: PPL support for disks
-with write-back cache enabled") did this because "PPL assures all data
-is flushed to disk at request completion". PPL does not do that in two
-cases:
+From: Jason Chu <jaschu@janestreet.com>
 
-- handle_stripe_clean_event() completes the write bios before
-  log_stripe_write_finished() starts the PPL flush of the members.
-- A stripe whose parity disk is not in sync, for example on a degraded
-  array, gets no PPL entry, and PPL starts no flush for it.
+Recovery walks member sectors, but the write-intent bitmap tracks array
+sectors. When raid10_sync_request() finds work at a member sector it
+calls md_bitmap_start_sync() for the array sector that maps to it. With
+the classic bitmap this moves the bitmap chunk from NEEDED to RESYNC. The
+same bitmap chunk can cover copies at member sectors that recovery has
+not reached yet:
 
-In both cases, an fsync can return while the data is still in the
-volatile caches of the members, and a power failure loses it.
+ - With the far layout, a bitmap chunk larger than the raid chunk covers
+   array chunks whose copies on the recovering member are far apart: near
+   the start of the member for one array chunk, and in the far section
+   for the next.
 
-Remove ppl_handle_flush_request(). Flush requests then go to
-md_flush_request(), the same path that raid5 without a log uses.
+ - With two members recovering together, a bitmap chunk is started when
+   the cursor reaches the copy on one member. The copy of the same data
+   on the other member can be at a later member sector.
 
-Found with FuzzyRAID, a fault injection tester for RAID.
+When recovery is interrupted, the final call to raid10_sync_request()
+ends only the chunks that curr_resync maps to, one per slot.
+bitmap_close_sync() then clears RESYNC on all other chunks without
+setting NEEDED, as if their work was done. md saves curr_resync as the
+recovery offset. When recovery resumes from there, start_sync() reports
+those chunks as clean, the remaining copies are skipped, and the member
+is marked In_sync while it holds old data.
 
-Fixes: 1532d9e87e8b ("raid5-ppl: PPL support for disks with write-back cache enabled")
+No device error is needed. Writing "frozen" to sync_action during a
+bitmap based recovery, and then letting recovery continue, is enough.
+
+Reproduced on v7.4-rc5 in a KVM guest with the script in the cover
+letter. Both tests stop recovery with "frozen" while it is paused at
+sync_max, and then let it finish:
+
+  recovery-abort-far (3 members, far=2, one member re-added)
+    before: verdict=FAIL stale_copies_on_readded_member=2/2
+            mismatch_cnt=256
+    after:  verdict=PASS stale_copies_on_readded_member=0/2
+            mismatch_cnt=0
+
+  recovery-abort-offset (3 members, offset=3, two members re-added)
+    before: verdict=FAIL stale_copies=1/6 mismatch_cnt=64
+    after:  verdict=PASS stale_copies=0/6 mismatch_cnt=0
+
+On an aborted recovery with the classic bitmap, do not call close_sync().
+Walk the bitmap and end every chunk as aborted, which turns RESYNC back
+into NEEDED. A chunk whose copies were all finished before the
+interruption stays dirty and is copied again later. That is extra work,
+but no copy is skipped.
+
+The walk steps by the span that end_sync() reports. A counter page that
+is missing or hijacked reports the span of a whole page, and a hijacked
+page has one counter for each half, so the walk also visits the last
+sector of such a span.
+
+llbitmap is left alone: llbitmap_end_sync() already aborts every syncing
+chunk from the given offset to the end of the bitmap. llbitmap was not
+tested.
+
+Fixes: 6cce3b23f6f8 ("[PATCH] md: write intent bitmap support for raid10")
 Cc: stable@vger.kernel.org
-Signed-off-by: Miroslav Cimerman <mc@raidlab.org>
+Signed-off-by: Jason Chu <jaschu@janestreet.com>
+Signed-off-by: Eric Hagberg <ehagberg@janestreet.com>
 ---
-Reproduced on md-7.5 with null_blk members that have a volatile cache:
-a degraded RAID5 with PPL, a 4 KiB O_DIRECT write and fsync to a stripe
-whose parity disk is missing, then a power-off of the members. Without
-this patch, the block reads back zeros. With it, the block keeps the
-new data.
+ drivers/md/raid10.c | 59 +++++++++++++++++++++++++++++++++++++++++++--
+ 1 file changed, 57 insertions(+), 2 deletions(-)
 
-The cost is one more flush per member disk per flush request, the same
-as on raid5 without a log.
-
-Prepared with help from an LLM.
-
- drivers/md/raid5-log.h |  3 ---
- drivers/md/raid5-ppl.c | 10 ----------
- 2 files changed, 13 deletions(-)
-
-diff --git a/drivers/md/raid5-log.h b/drivers/md/raid5-log.h
-index c8332502669e..13668aa9b2c2 100644
---- a/drivers/md/raid5-log.h
-+++ b/drivers/md/raid5-log.h
-@@ -41,7 +41,6 @@ void ppl_write_stripe_run(struct r5conf *conf);
- void ppl_stripe_write_finished(struct stripe_head *sh);
- int ppl_modify_log(struct r5conf *conf, struct md_rdev *rdev, bool add);
- void ppl_quiesce(struct r5conf *conf, int quiesce);
--int ppl_handle_flush_request(struct bio *bio);
- extern struct md_sysfs_entry ppl_write_hint;
- 
- static inline bool raid5_has_log(struct r5conf *conf)
-@@ -107,8 +106,6 @@ static inline int log_handle_flush_request(struct r5conf *conf, struct bio *bio)
- 
- 	if (conf->log)
- 		ret = r5l_handle_flush_request(conf->log, bio);
--	else if (raid5_has_ppl(conf))
--		ret = ppl_handle_flush_request(bio);
- 
- 	return ret;
- }
-diff --git a/drivers/md/raid5-ppl.c b/drivers/md/raid5-ppl.c
-index 0530632f9d2a..1f824f484b96 100644
---- a/drivers/md/raid5-ppl.c
-+++ b/drivers/md/raid5-ppl.c
-@@ -679,16 +679,6 @@ void ppl_quiesce(struct r5conf *conf, int quiesce)
- 	}
+diff --git a/drivers/md/raid10.c b/drivers/md/raid10.c
+index 3ef0143..e42abe7 100644
+--- a/drivers/md/raid10.c
++++ b/drivers/md/raid10.c
+@@ -3071,6 +3071,51 @@ static void raid10_set_cluster_sync_high(struct r10conf *conf)
+ 	conf->cluster_sync_high = conf->cluster_sync_low + window_size;
  }
  
--int ppl_handle_flush_request(struct bio *bio)
--{
--	if (bio->bi_iter.bi_size == 0) {
--		bio_endio(bio);
--		return 0;
--	}
--	bio->bi_opf &= ~REQ_PREFLUSH;
--	return -EAGAIN;
--}
--
- void ppl_stripe_write_finished(struct stripe_head *sh)
- {
- 	struct ppl_io_unit *io;
-
-base-commit: c526b7cd32f75fea6021ffdab287b81cf38ddeb7
++/*
++ * llbitmap's end_sync already aborts every syncing chunk from the given
++ * offset to the end.  The classic bitmap ends one chunk per call.
++ */
++static bool raid10_classic_bitmap(struct mddev *mddev)
++{
++	return mddev->bitmap_id == ID_BITMAP && md_bitmap_enabled(mddev, false);
++}
++
++/*
++ * Re-arm the classic bitmap's in-progress chunks from @start to the end of
++ * the array, so that they are synced again.
++ *
++ * Recovery walks member sectors, but the bitmap tracks array sectors.  A
++ * chunk that was started for one copy can still cover copies that recovery
++ * has not reached: on another returning member, or further into the same
++ * member for the far layout.  An aborted recovery therefore re-arms every
++ * in-progress chunk (@start == 0).  A chunk whose copies are all done may
++ * stay dirty and be copied again, but an unfinished copy is not skipped.
++ */
++static void raid10_abort_sync_bitmap(struct mddev *mddev, sector_t start)
++{
++	/* The bitmap chunk size is a power of two. */
++	sector_t chunk_sectors = mddev->bitmap_info.chunksize >> SECTOR_SHIFT;
++	sector_t limit = mddev->resync_max_sectors;
++	sector_t sector = round_down(start, chunk_sectors);
++
++	while (sector < limit) {
++		sector_t blocks;
++
++		mddev->bitmap_ops->end_sync(mddev, sector, &blocks);
++		blocks = min(blocks, limit - sector);
++		sector += blocks;
++		/*
++		 * Missing and hijacked counter pages report a whole page
++		 * span.  A hijacked page has two counters, one for each
++		 * half.  Visit the last sector of the span as well, in
++		 * case it uses the other counter.
++		 */
++		if (blocks > chunk_sectors)
++			mddev->bitmap_ops->end_sync(mddev, sector - 1, &blocks);
++		cond_resched();
++	}
++}
++
+ /*
+  * perform a "sync" on one "block"
+  *
+@@ -3136,6 +3181,8 @@ static sector_t raid10_sync_request(struct mddev *mddev, sector_t sector_nr,
+ 			return 0;
+ 
+ 	if (sector_nr >= max_sector) {
++		bool aborted = mddev->curr_resync < max_sector;
++
+ 		conf->cluster_sync_low = 0;
+ 		conf->cluster_sync_high = 0;
+ 
+@@ -3154,7 +3201,7 @@ static sector_t raid10_sync_request(struct mddev *mddev, sector_t sector_nr,
+ 			return 0;
+ 		}
+ 
+-		if (mddev->curr_resync < max_sector) { /* aborted */
++		if (aborted) {
+ 			if (test_bit(MD_RECOVERY_SYNC, &mddev->recovery))
+ 				md_bitmap_end_sync(mddev, mddev->curr_resync,
+ 						   &sync_blocks);
+@@ -3182,8 +3229,16 @@ static sector_t raid10_sync_request(struct mddev *mddev, sector_t sector_nr,
+ 			}
+ 			conf->fullsync = 0;
+ 		}
+-		if (md_bitmap_enabled(mddev, false))
++		if (aborted && raid10_classic_bitmap(mddev) &&
++		    !test_bit(MD_RECOVERY_SYNC, &mddev->recovery)) {
++			/*
++			 * close_sync would clear in-progress chunks that
++			 * still have copies outstanding.
++			 */
++			raid10_abort_sync_bitmap(mddev, 0);
++		} else if (md_bitmap_enabled(mddev, false)) {
+ 			mddev->bitmap_ops->close_sync(mddev);
++		}
+ 		close_sync(conf);
+ 		*skipped = 1;
+ 		return 0;
 -- 
-2.53.0
+2.43.7
 
