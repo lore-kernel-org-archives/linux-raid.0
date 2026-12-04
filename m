@@ -1,55 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.111
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796328737;
-	b=diWb71dXRX5X+c8F2JtXYxRnwtVH6JXKw924jdYuu7q+P9cCkcj3UqC9sNH2t5d6sy1s
-	 GpXw0ZOf9nFPuZp+SBF1UdFEM0aQ91QYwEL5mw4CeKQpLb0hK5eT1ZSv9LxhkSQWs60aw
-	 molOsyxvcqxwTH5SKqSSFWSil9f/YX5HpkXiRpeMBcaSe3Q3TXqC1syaYhZjPaZ2qPhX+
-	 PvbR78WFzl+fTccmK1dUzsoQEI6hTZKPoHvUlLrN+K90HOd4saXcBYu8Hm2mQbMBvk0zY
-	 2yPF242hMaASA6qxHof4K1r76r16dTklBswU5jhcJEfuHVKlH3fr/qVRp8T47uVnrtw==
+	t=1796342804;
+	b=aBmn///YJArWlxE009Q6yOJ9ovqnVXpVkA3Cr8ghTmn+wT+gmQ1kI+sSGSGA7ALxwgXO
+	 S8jktGk1joMMdKIrsgCTq/afXkZp46vGfE6/zqpnyFyN7F6z6U+cShKhNGCdX4v1VQsm/
+	 xVwksJl5u7yeVSTRM4TpDDNm+N0ZGy2/Zdw52QhbZqlcMDXJvp2k8ffQRYTFn0LdiSI8+
+	 wiV9A4USOcn9d9zM9/VAAOqTRysyDMQxYrBY3CiOtgsZJSkHn8UkTEvi9yj8AHHeI0wtE
+	 t0Sh3dxAjDgqprTg2BDqY5f0DdGwn+q1tEN5CRLt0dN6Mz3exwxx7tpt6VRB666H13A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796328737;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=6X59gIHQ5e8Q5bAP2vX2NkjehNC5lypRNNyuBzKQDUE=;
-	b=ll0pv2PWrbK66t1N6KaQyADpjM88nKAW+FT+jSvLLzb8q7r2gfE2yB1B4tV/VEkL/UOT
-	 DdLh53hYTY69z6Xxsq4aVl36aua9WV5fzWr+jsdzURZZsWvnnnKKR/ydXC6Z/eFEzVh79
-	 /Clkbydp1SZk3xqWJUrp9zIQlJxVIdyyqzaMUKKWZUKukaQTQvMVCWF7bqtkqpptxFYYL
-	 Yg/diNNqUIkQtV0fqLz8BwXrPL0XNIYpRO95SY3SQZW6+l/thlz03Y1gDTVscKxSt1VHq
-	 XoQYsgwvuNkv6JAltoUUreyhdbyY9im+LLxqvGocUwzx0uq/VTIPebeY4c7uKZOj8/A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796342804;
+	h=DMARC-Filter:DKIM-Signature:X-Pm-Submission-Id:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=gm5PXgDMvRQrRU7s7vzwm5qYfoScSgWiA4bs7ua+/aA=;
+	b=E8fw85xEN+w6PaXDQimwIKYi6Qn9Xc49KCObgmRfGxpism5bA64/5cU8Cu+h26WOqHAB
+	 nQkIzAtNNvHhMv1AXBfSfRC80wleh2brKw44KLhsj8jv4Ea0m7Wz7+8ztTTxHL04Nb+1+
+	 nS3u1AOFjCGYXjOe6i92pyRj5cu05fGfIqALuyqqUqYAzGQ1PfEcR4PyQzV+n4L/nih8+
+	 nr0yX4mLOEh6uzHWTu8Zdn18iMYabt8POpfamppLyYFs+CKBRK3wftExdcoX5EfRtpOPz
+	 3aReCXOVCiy2zlHaxIw7AOHyKbHW+uo9W4lRtEY01UMjfR46H/n04uVFOO3zRu0w9bA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WSXujelb;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=raidlab.org;
+	spf=pass smtp.mailfrom=raidlab.org;
+	dkim=pass header.d=raidlab.org header.i=@raidlab.org header.a=rsa-sha256 header.s=protonmail header.b=pqTwhNxZ;
+	arc=none smtp.remote-ip=79.135.106.111
+Received: from mail-106111.protonmail.ch (mail-106111.protonmail.ch [79.135.106.111])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BA09606A32C
-	for <linux-raid@vger.kernel.org>; Thu,  3 Dec 2026 20:12:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F224F606A32C
+	for <linux-raid@vger.kernel.org>; Fri,  4 Dec 2026 00:06:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F224F606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=raidlab.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=raidlab.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WSXujelb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 275941F000CE;
-	Thu,  3 Dec 2026 20:12:17 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796328737;
-	bh=6X59gIHQ5e8Q5bAP2vX2NkjehNC5lypRNNyuBzKQDUE=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=WSXujelbRzN8dud8VQw3IHleFFfKsyXsphIoFdmTntVjtwzERQPXS9CxSZ3140LBU
-	 Y7UlrIF1Dcy2pSv6qjg9bOAw82nDe4Aq+1KDNPGD7L0fHil4me/maMGbAKDc3iOqRl
-	 1rMDsLQdiWM8P9VZhkQMpz9huP95HgDiqOJ6jiMcF1t/Wmb65YADpbTMjbOHhnNDw3
-	 ykczhfbz/e+vqSSJY5jdrosbDtnD86DwEBBBMsFYuv3PQ92MVRUYvlVdsYXOiCycaJ
-	 jk+s/9hpnUp6saaFGz44H+z6FTj09gRGhrzeFwGw5LsF57AB7Bz7kur7b7SyWPgjlY
-	 sA8zxqBCftf1A==
-Message-ID: <sashiko-outbox-248600@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2] md: validate v1 dev_number while loading superblock
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Kyuwon Cho" <kyuwon.cho@skku.edu>
-Cc: linux-raid@vger.kernel.org, yukuai@fygo.io
-In-Reply-To: <179632352675.3850376.17102584105921885328@skku.edu>
-References: <179632352675.3850376.17102584105921885328@skku.edu>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Thu, 03 Dec 2026 20:12:16 +0000
+	dkim=pass (2048-bit key, unprotected) header.d=raidlab.org header.i=@raidlab.org header.a=rsa-sha256 header.s=protonmail header.b=pqTwhNxZ
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=raidlab.org;
+	s=protonmail; t=1796342800; x=1796602000;
+	bh=gm5PXgDMvRQrRU7s7vzwm5qYfoScSgWiA4bs7ua+/aA=;
+	h=From:To:Cc:Subject:Date:Message-ID:From:To:Cc:Date:Subject:
+	 Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
+	b=pqTwhNxZMvRUv67pCVmj2qFFwLncinEHhSwo6yJ4MtbqOgopVrZX11/EcGQsw32Pk
+	 /7UbYBKkydJytB8cLxTh7YZsAt/1BaFHvUAisKwlBpAEkznTc2OH0sX/FHMfPh9tO0
+	 YTxFN6tBwWR8p931DNrBlGqbzFxwksBhmwIOQvsF0DJSR3lILVjP+rHIx8EJRIo6dt
+	 OqAsl9sLkoOAPxNBbIyFjMYfvd2LnotGCuRWt29MArNP12T3GoazNNzwu/QkMBPDqp
+	 8wKjqdW9dSErzYYHAVYL6ufNZM97CCbXav5YslkqoEoklnzvai9dRH1WFaTd2xZxAt
+	 i4RAzMb4in+Ag==
+X-Pm-Submission-Id: 4jgWxl6ktKz2ScNb
+From: Miroslav Cimerman <mc@raidlab.org>
+To: Song Liu <song@kernel.org>,
+	Yu Kuai <yukuai@fygo.io>
+Cc: Li Nan <magiclinan@didiglobal.com>,
+	Xiao Ni <xiao@kernel.org>,
+	Logan Gunthorpe <logang@deltatee.com>,
+	Jens Axboe <axboe@kernel.dk>,
+	linux-raid@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] md: don't update curr_resync_completed when curr_resync is ACTIVE
+Date: Fri,  4 Dec 2026 00:03:39 +0000
+Message-ID: <20261204000339.1209921-1-mc@raidlab.org>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-raid@vger.kernel.org
 List-Id: <linux-raid.vger.kernel.org>
 List-Post: <mailto:linux-raid@vger.kernel.org>
@@ -58,52 +65,54 @@ List-Subscribe: <mailto:linux-raid+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-raid+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-raid+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] md: super_1_load() mutates rdev before rejecting invalid
-  dev_number
---
+MD_RESYNC_ACTIVE (3) in curr_resync marks a sync that has started but
+has done nothing yet. If the sync is interrupted before the first
+->sync_request() call, md_do_sync() takes this marker as a position
+and stores it in curr_resync_completed. md_update_sb() then saves 3 as
+recovery_offset of the new member, and the next recovery skips its
+sectors 0-2.
 
-commit a0eec6cd1d25c6793206a833b9ec2bf2f91c3491
-Author: Kyuwon Cho <kyuwon.cho@skku.edu>
+Update curr_resync_completed only when curr_resync is above
+MD_RESYNC_ACTIVE.
 
-md: validate v1 dev_number while loading superblock
+Found with FuzzyRAID, a fault injection tester for RAID.
 
-This commit checks that sb->dev_number is less than sb->max_dev in
-super_1_load() before assigning rdev->desc_nr, returning -EINVAL if it is
-out of range.
+Fixes: eac58d08d493 ("md: Use enum for overloaded magic numbers used by mddev->curr_resync")
+Cc: stable@vger.kernel.org # 7.0+
+Signed-off-by: Miroslav Cimerman <mc@raidlab.org>
+---
+7.0+ because cc0dab317acb made the bug reachable by removing the
+MD_RECOVERY_INTR check.
 
-> diff --git a/drivers/md/md.c b/drivers/md/md.c
-> index 47da9edc1c606..27b0fedfbec87 100644
-> --- a/drivers/md/md.c
-> +++ b/drivers/md/md.c
-> @@ -1913,8 +1913,10 @@ static int super_1_load(struct md_rdev *rdev, stru=
-ct md_rdev *refdev, int minor_
->  	    && rdev->new_data_offset < sb_start + (rdev->sb_size/512))
->  		return -EINVAL;
-> =20
-> -	rdev->desc_nr =3D le32_to_cpu(sb->dev_number);
-> +	if (le32_to_cpu(sb->dev_number) >=3D le32_to_cpu(sb->max_dev))
-> +		return -EINVAL;
-> =20
-> +	rdev->desc_nr =3D le32_to_cpu(sb->dev_number);
+Arrays that already saved 3 as recovery_offset are not repaired by this
+patch.
 
-[Severity: Medium]
-Should this check happen before super_1_load() overwrites rdev fields?
+Tested on md-7.5 with RAID1 on null_blk members, the recovery
+interrupted by writing "frozen" to sync_action or by a member failure:
+stale sectors 0-2 (512 B blocks) or failing reads (4 KiB blocks) on
+stock, everything copied with the fix.
 
-Earlier in super_1_load(), rdev->data_offset, rdev->new_data_offset, and
-rdev->sb_size are already updated from the incoming superblock.  In cluster=
-ed
-md, process_metadata_update() -> md_reload_sb() -> read_rdev() reloads a li=
-ve
-member and only restores rdev->sb_page and rdev->sb_loaded on error.
+ drivers/md/md.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-If the rejected superblock had a different data_offset or smaller max_dev,
-subsequent bios use the overwritten data_offset and later super_1_sync()
-writes can use an rdev->sb_size inconsistent with the restored superblock.
-Moving this check alongside the max_dev header check avoids mutating rdev.
+diff --git a/drivers/md/md.c b/drivers/md/md.c
+index c71c3b043496..5c5d867c59ec 100644
+--- a/drivers/md/md.c
++++ b/drivers/md/md.c
+@@ -10060,7 +10060,7 @@ void md_do_sync(struct md_thread *thread)
+ 	wait_event(mddev->recovery_wait, !atomic_read(&mddev->recovery_active));
+ 
+ 	if (!test_bit(MD_RECOVERY_RESHAPE, &mddev->recovery) &&
+-	    mddev->curr_resync >= MD_RESYNC_ACTIVE) {
++	    mddev->curr_resync > MD_RESYNC_ACTIVE) {
+ 		/* All sync IO completes after recovery_active becomes 0 */
+ 		mddev->curr_resync_completed = mddev->curr_resync;
+ 		sysfs_notify_dirent_safe(mddev->sysfs_completed);
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/179632352675.385037=
-6.17102584105921885328@skku.edu?part=3D1
+base-commit: c526b7cd32f75fea6021ffdab287b81cf38ddeb7
+-- 
+2.53.0
+
