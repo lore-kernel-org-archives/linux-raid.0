@@ -1,48 +1,48 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=64.215.233.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=64.215.233.21
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796406390;
-	b=WKso47HvP4Zpr71pvXCMtowx8eZCkkOmmOI/iJbuuIOihu3TEW6v1DqnLCgiOit8G2+x
-	 pCwopLEX4eIm1F7bb/Uaz+jSQiEsqsnSYfrDOTFZMAOCqpBcRnEtXOqveZkpWQVp9eFbx
-	 jIoIrlwueFQxwAgEhqfGVpGNd+SidisFxTlCNtLhnV4n08wd5L0/Q8yRcDe+wmYSMMV3P
-	 AN334m9OZmuBtSChvTel0f1nNYL4ym5Ql9GJyig58o6joY+P3ABvhGPq0d39GKYZ8W3hW
-	 E1nR1PPVKIuf2ox1NuanYbFWgWcNrdZKtm+QWqHsNcYofOlCezJFsKHkjsOErvlD0rQ==
+	b=AhfxaW4rWAtOVqdA+BCKU2/r4xDijQLecrq3m1Fd/P9Xgbio/OU4IHLkXT7jw1XjdKhY
+	 DIG8x+KjMgp49QsbwnPm9FOFw4bsalA3sYoMT2kKYIMuVyog6dAJBoIDpXNuQcq/mpetl
+	 BoE3x2ikA7DgAOswpqgEVoLp+kTzXp0RC3Hohli0DvebjdODD/bwlpLzWelrUPHH/jcpW
+	 SC2ABP0Vx1A2472HqZR/rhGi5CZbmhsvcUE2t+8RTfrb7u29UYnH9C+6ZWIWFvOt5aOLs
+	 /h95kgvC2ZHrEnGAYsmnZeGjgfRbBhG9f2Uok63b9NtE1i3OaNCGiCvSytJUdgZ4wlQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796406390;
 	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=as+VssU3VKaE/QcRGjt1/vTRN1SyvSefLJ7VeCIkduY=;
-	b=fDIHGp0HUx91JIkojQ7d+PBoVnrFk+6AUSiVokHnZOeIzI0kwdGvLLtj20up5PVDCLJF
-	 xP4Ipof7fWflBeODp293SK3KyJT9eML37ZPN3LGSjOrDIaIMBY07jCqUPMP7mWveE9cgt
-	 c8c4WbYs7aoTXIdcS5oE+SJ1IGRwhwxjl1rQIDw0OrVFdiNyLXnV6g8+4fPX2ocDbjoSw
-	 P7pE9kcQR29n8Ii/DTKfd42CZkbLWdIdyv0KzydCcJQjsMXyLx6pbbe8re8FVyyoKij7P
-	 4nJ4OYplsjVyl4ziZq3ePEMUoUvUaRzhtuEvyHgLPhJitgoBJb84wXME8PDOhOJiYvg==
+	bh=DGm5VVQ4c+Dd6fQv/CNECPDzzCBEOxDKO76qh/SYGo4=;
+	b=n7Yig8lZBl3cvks4izKzY3cEtcD7zdmCKlWVx3LAMxYs81o7CMvVp5bMKfg9KurKsg91
+	 bCfyQjCccx07nOz1VNXU8gWFHNmXrVoSvKUaS4Wwg8AM6hbJI9Iimk3xPKrPATjMNBJYA
+	 jnsoFl+woBLNvKjaVuULPS0ZsQnORlPBPRBhUokWSyG4o8ca3VOYeaI7Wxjb3r8KU+UBS
+	 E7IEO6z13ghq68dodsQZKcHFfgmKRZTh4+pdhGHZEcYsvjqNl9u/c9TUOyjHTi9Yy8963
+	 F0sK7Hh4f0iAvOr9HjEx424/ZSdL6prwSbsTbAHEipYIUf7+cV+fwN+HomyzEdSqKaw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=janestreet.com;
 	spf=pass smtp.mailfrom=janestreet.com;
-	dkim=pass header.d=janestreet.com header.i=@janestreet.com header.a=rsa-sha256 header.s=waixah header.b="yy2Cmc/X";
-	arc=none smtp.remote-ip=64.215.233.18
-Received: from mxout5.mail.janestreet.com (mxout5.mail.janestreet.com [64.215.233.18])
+	dkim=pass header.d=janestreet.com header.i=@janestreet.com header.a=rsa-sha256 header.s=waixah header.b=PQkJwlXa;
+	arc=none smtp.remote-ip=64.215.233.21
+Received: from mxout6.mail.janestreet.com (mxout6.mail.janestreet.com [64.215.233.21])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28095606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26E67606A32C
 	for <linux-raid@vger.kernel.org>; Fri,  4 Dec 2026 17:46:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 28095606A32D
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 26E67606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=janestreet.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=janestreet.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=janestreet.com header.i=@janestreet.com header.a=rsa-sha256 header.s=waixah header.b=yy2Cmc/X
+	dkim=pass (2048-bit key) header.d=janestreet.com header.i=@janestreet.com header.a=rsa-sha256 header.s=waixah header.b=PQkJwlXa
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=janestreet.com;
   s=waixah; t=1796406382;
-  bh=as+VssU3VKaE/QcRGjt1/vTRN1SyvSefLJ7VeCIkduY=;
+  bh=DGm5VVQ4c+Dd6fQv/CNECPDzzCBEOxDKO76qh/SYGo4=;
   h=From:To:Cc:Subject:Date:In-Reply-To:References;
-  b=yy2Cmc/XHeepXU7lmP0W7E3e19yEOIyNe+4TENlP8cjW31mzVp/5VBF1n/0JTE16T
-  K3mIqtDU/cau5tn2dfsMRdg/SNTWPoVuVrNzDOSinqlWjJASgTvTREGdxgLCGXVXBZ
-  JTlfnDZqNm28MfM3uMVIA4BTaf9dBgArcx+ZMTHRwY03+hi1gOU4JbeJlBr0kVrIog
-  QUBkxca9TexCGi8mTVQ7KdFbX2IOZZzlb7clrzRgBaysSkHCD78F5oDnYofPfKXhto
-  cgjq7FFRJJc7BCu6Abs3DNj2PUE0HdCpk7ixAl1swraOiHcFQbakIOvJg6ngFhnCig
-  Kx4Mw0ENzDZkQ==
+  b=PQkJwlXaj1kj+Q5+1kI6Yqovb+A+zWX4fcA8fwrJTmQtf9IRvvyXPCgDnn7s3Y4uS
+  qWnqswXhyiNzCeHwujoe7cju4RdtIMhtqKjrUMJj1jUKJUR0mbJagumUlSC2tq3Zny
+  X1Cf3MBwnNB0mESTpfk7n7qvqHITSXA1x6ZtycDLhgvK3pZIboJsRPTf5Mnj+dm6y1
+  V+eOAfC2efjTrRsOZO2uE0/YjMGHuHUNXB6d3hxBh8XoFwACR/hOArIyzX/TeX+nq7
+  mFSHbGYrXrdqSm/E7FBhqqBw4jwq6182CHL4FAsa9Bd5jDoRMNIqY6gUBkB1BL9BUB
+  7tkw8RdRVszuQ==
 From: Eric Hagberg <ehagberg@janestreet.com>
 To: Song Liu <song@kernel.org>,
  	Yu Kuai <yukuai@fygo.io>
@@ -52,9 +52,9 @@ Cc: Jason Chu <jaschu@janestreet.com>,
  	linux-raid@vger.kernel.org,
  	linux-kernel@vger.kernel.org,
  	Eric Hagberg <ehagberg@janestreet.com>
-Subject: [PATCH RESEND 1/3] md/raid10: do not skip past the range that sync_request examined
-Date: Fri,  4 Dec 2026 12:46:18 -0500
-Message-ID: <20261204174621.3475573-2-ehagberg@janestreet.com>
+Subject: [PATCH RESEND 3/3] md/raid10: keep look-ahead bitmap chunks when resync is interrupted
+Date: Fri,  4 Dec 2026 12:46:20 -0500
+Message-ID: <20261204174621.3475573-4-ehagberg@janestreet.com>
 X-Mailer: git-send-email 2.43.7
 In-Reply-To: <20261204174621.3475573-1-ehagberg@janestreet.com>
 References: <20261130193139.1401044-1-ehagberg@janestreet.com>
@@ -72,96 +72,95 @@ Content-Transfer-Encoding: 8bit
 
 From: Jason Chu <jaschu@janestreet.com>
 
-When a range needs no I/O, raid10_sync_request() returns the number of
-sectors that md may skip. Before it looks at a range it lowers max_sector
-to resync_max and, if near_copies < raid_disks, to the end of the current
-chunk, because the mapping between member sectors and array sectors
-changes at every chunk boundary. The bitmap and the bad block lists are
-then consulted for that range only.
+bitmap_start_sync() always covers at least one page worth of sectors from
+the offset it is given. If fewer sectors than that remain in the bitmap
+chunk that holds the offset, it also moves the next chunk from NEEDED to
+RESYNC. Call this the look-ahead.
 
-Since commit 7435b73f05fb ("md/raid10: cleanup skip handling in
-raid10_sync_request") the two "nothing to do here" paths return max_sync.
-max_sync is limited by what the bitmap says about the array sector that
-sector_nr maps to, and by bad blocks, but not by max_sector. It can be as
-large as RESYNC_BLOCK_SIZE, which is 64KiB.
+A resync reaches such an offset when a bad block has shortened an earlier
+window, so that the cursor is no longer page aligned. From reading the
+code, it also does so whenever the bitmap chunk is smaller than a page.
 
-During recovery of an array with near_copies < raid_disks and a chunk
-size below 64KiB, one clean chunk therefore makes md advance over the
-following chunks of the same member. Those chunks hold other array
-sectors, and the bitmap is never asked about them. If they are dirty
-their copies are not rebuilt, the member is still marked In_sync, and
-reads from it return old data.
+If the resync is interrupted while the cursor is still inside the first
+chunk, the final call to raid10_sync_request() ends the chunk at
+curr_resync only. bitmap_close_sync() then clears RESYNC on the
+look-ahead chunk without setting NEEDED. The restarted resync skips that
+chunk as clean, and copies that differ inside it are not made equal.
 
-Before that commit the giveup path limited the skip to the examined
-range:
+Reproduced in a KVM guest with the "resync-abort" test of the script in
+the cover letter: 2 members, near=2, 4KiB chunks, 1MiB bitmap chunks,
+bitmap chunks 0 and 1 dirty, one bad block on member 0 five sectors
+before the end of bitmap chunk 0, and the two copies of one sector in
+bitmap chunk 1 different. The test holds the I/O of one member to stop
+the resync with its cursor between the bad block and the end of bitmap
+chunk 0, then restarts the resync and lets it finish:
 
-	if (sector_nr + max_sync < max_sector)
-		max_sector = sector_nr + max_sync;
+  v7.4-rc5 with the two previous patches:
+    verdict=FAIL stopped_at=2044 copies_of_sector_3048=differ
+    mismatch_cnt=128
+  with this patch:
+    verdict=PASS stopped_at=2044 copies_of_sector_3048=equal
+    mismatch_cnt=0
 
-	sectors_skipped += (max_sector - sector_nr);
+On an aborted resync with the classic bitmap, re-arm the in-progress
+chunks from the one that holds curr_resync to the end, then call
+close_sync() as before. md has waited for all resync I/O before the
+final call, so the chunks below curr_resync are complete and can be
+closed. A resync that is interrupted and restarted again and again
+therefore still makes progress.
 
-Reproduced on v7.4-rc5 in a KVM guest with the "recovery-small-chunk" test
-of the script in the cover letter: 3 members, near=2, 4KiB chunks, 64KiB
-bitmap chunks; member 1 is removed, eight 64KiB regions are written, and
-member 1 is re-added. Recovery is not interrupted.
+curr_resync can hold one of the MD_RESYNC_* markers instead of a sector
+when the resync is interrupted before its first step. Walk from sector 0
+in that case.
 
-  before: verdict=FAIL stale_regions_read_without_member0=8/8
-          mismatch_cnt=320
-  after:  verdict=PASS stale_regions_read_without_member0=0/8
-          mismatch_cnt=0
+The cost is a second walk over the bitmap counters when a resync is
+aborted.
 
-The same test passes on 6.12.117, which does not have 7435b73f05fb.
-
-Return the smaller of max_sync and the examined range from the recovery
-path. Do the same in the resync path that is taken when fewer than two
-copies are readable: its bad block lookups are for the member addresses of
-the current chunk, and it must not pass resync_max either. The resync
-path was changed by reading the code; the reproducer covers the recovery
-path only.
-
-Two other returns are not changed. The clean-bitmap return in the resync
-path ("We can skip this block") can still move the cursor past
-resync_max, without doing I/O there. The return after a failed
-bio_add_page() still returns max_sync.
-
-Fixes: 7435b73f05fb ("md/raid10: cleanup skip handling in raid10_sync_request")
+Fixes: 1187cf0a3c8b ("md: Allow write-intent bitmaps to have chunksize < PAGE_SIZE")
 Cc: stable@vger.kernel.org
 Signed-off-by: Jason Chu <jaschu@janestreet.com>
 Signed-off-by: Eric Hagberg <ehagberg@janestreet.com>
 ---
- drivers/md/raid10.c | 11 +++++++++--
- 1 file changed, 9 insertions(+), 2 deletions(-)
+ drivers/md/raid10.c | 19 +++++++++++++++++++
+ 1 file changed, 19 insertions(+)
 
 diff --git a/drivers/md/raid10.c b/drivers/md/raid10.c
-index 066c431..3ef0143 100644
+index e42abe7..2de4ec1 100644
 --- a/drivers/md/raid10.c
 +++ b/drivers/md/raid10.c
-@@ -3457,8 +3457,14 @@ static sector_t raid10_sync_request(struct mddev *mddev, sector_t sector_nr,
- 				rb2->master_bio = NULL;
- 				put_buf(rb2);
- 			}
+@@ -3090,6 +3090,12 @@ static bool raid10_classic_bitmap(struct mddev *mddev)
+  * member for the far layout.  An aborted recovery therefore re-arms every
+  * in-progress chunk (@start == 0).  A chunk whose copies are all done may
+  * stay dirty and be copied again, but an unfinished copy is not skipped.
++ *
++ * Resync looks ahead: bitmap start_sync puts at least a page worth of
++ * sectors from the cursor in progress, which can include the chunk after
++ * the one that holds the cursor.  An aborted resync re-arms the chunks from
++ * the one that holds the cursor onward.  The caller then closes the chunks
++ * behind it, whose I/O has completed, so that progress is kept.
+  */
+ static void raid10_abort_sync_bitmap(struct mddev *mddev, sector_t start)
+ {
+@@ -3236,6 +3242,19 @@ static sector_t raid10_sync_request(struct mddev *mddev, sector_t sector_nr,
+ 			 * still have copies outstanding.
+ 			 */
+ 			raid10_abort_sync_bitmap(mddev, 0);
++		} else if (aborted && raid10_classic_bitmap(mddev)) {
++			sector_t start = mddev->curr_resync;
++
++			/* An MD_RESYNC_* marker, or within the first sectors. */
++			if (start <= MD_RESYNC_ACTIVE)
++				start = 0;
 +			/*
-+			 * Only this range was examined: it ends at
-+			 * resync_max and at the chunk boundary where the
-+			 * mapping changes.
++			 * All resync I/O below curr_resync has completed.
++			 * Re-arm the look-ahead from there, then close the
++			 * chunks behind it as a completed sync would.
 +			 */
- 			*skipped = 1;
--			return max_sync;
-+			return min_t(sector_t, max_sync,
-+				     max_sector - sector_nr);
++			raid10_abort_sync_bitmap(mddev, start);
++			mddev->bitmap_ops->close_sync(mddev);
+ 		} else if (md_bitmap_enabled(mddev, false)) {
+ 			mddev->bitmap_ops->close_sync(mddev);
  		}
- 	} else {
- 		/* resync. Schedule a read for every block at this virt offset */
-@@ -3575,7 +3581,8 @@ static sector_t raid10_sync_request(struct mddev *mddev, sector_t sector_nr,
- 			}
- 			put_buf(r10_bio);
- 			*skipped = 1;
--			return max_sync;
-+			return min_t(sector_t, max_sync,
-+				     max_sector - sector_nr);
- 		}
- 	}
- 
 -- 
 2.43.7
 
