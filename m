@@ -1,56 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.35.52.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796533407;
-	b=blJvRf5v4BPn/LfFzlrKOof6SaqPh/1XY9yjss9f8nVQJrP3Ml2P8UH9bJSxAq8NNxlm
-	 TjqQoOJJuNHVJccCTvt1cPbuFdO4wCdvx+ctrjubp15UfHYRZ5T/XzS+a36uFl42XJ/+N
-	 7Qqo/u+gI4E5tElrj0SilXc5FmBvL10BiT2ESfaxQpUiEFQpyJqvfem+32peH2sL12oM/
-	 XS8cze+OwESFbmhU7Jl0Log6cO+4cSfXGyB13a0fIfXighWWFU1pttBHdtestsIZjRuUK
-	 c376WWXfcuaAf3kxw4gne0bl9JwvTgbsjkQ3R4xMMgjVRDr3SJgupDsyCnx3Q7LX68g==
+	t=1796544450;
+	b=qAOVjfCASsJikaLQKadQRUSe3AbWN0oBcI1Ay0REGpMtrLG/7SZ/vv2gA0Eyv/7i0Nac
+	 GlpylUPTHrRMm/DUZtd7+KJZrg0Y+zEt8F1HzPQzSvvh/c6mg8DBfUyjq0wDfmqK06J41
+	 gBJSXiVoATwh3xgDK6WfStmCeVvSrS/uW7D3YZpQgIXDS4dKBiUYOLixC6M44hVgbMV/u
+	 zfq01WRLEnH/2a3lrnk7PG1h06hNCfTXWFB+RyZFmsnY0A5qNB+Ncwvjcn8RIRE77A2JM
+	 i7YKJcruoJL/nVhclC3aOy6/F3PsQY36igvvPaP0kdaEg+MMIHB3JPFjh7LcumSfkKQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796533407;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=fOOTfM8e7MKIzIa/nupDgc/dhUzqff/MtvrQlSe+B3Y=;
-	b=XETZh7U21ymzo9NLA+nNNdbQrzQ6F0ZFsT+q3bEzp15LQgul4FRIhsPT9beYOwGdWwjr
-	 NvbLd1JvXMwZnBEEoMhbJ8KQ1KLc8UeqlqgySJrLFctYeVvgDCkuw0NfGoAvb+k5gqJyM
-	 3aUxN3rUBB8/J3ms/dxBY2VbumtHsEvdzpO6UXuS2kdOy4Epm12p3SI/HshyYGvC3+Pil
-	 iWIToTCZZ3BgXnUx9t9WdnM0SFxSrw3AaA+muxvqN9nrgSvNqTVoWT6qsc2NvhULXHrWa
-	 IIeV8CqfSOk27zef9QdrZMkvVZK8050DKEgYlNx+HVDnBopZ/IBXnVBsMpfN3MoVcQQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796544450;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:X-Operating-System:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=dVQ6RsWh6DxDNPotAvkGwbdg3KOJscl+8tbeTbjD/MU=;
+	b=p9z8q6QTU5ipwQmw3uQj7TO+2+9UQYM1y2mCtfcgEgHPqfwIEmxn7luEDwdzOrAxPOaX
+	 lP3FmwSbtIqKrh7WH6zQyB8KZdD+xa26/aSHpWh+NBH9CYd4pyy9sqB2elhwWQUT0To7r
+	 HWCEYpz5Z2rtckTLhG7KvBpkMJwbZe4SKShWWfqxCrsrGtuNEFXB4eo1OUt6WhWUSCsiL
+	 X9fgyhKycECpVk2U/uBZzDEIApKV+n7vVLkVdvakSiDUot1XxdJyg5wsYkjR5mPdS5b/T
+	 7CbljFJ0Ue7Ew5J9ZVEuidkX3PMlIPSO5nb74oTshOxkE7QrlL8MQ7k2rIpWwjf9NLA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HdfXvr85;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=gunderson.no;
+	spf=pass smtp.mailfrom=gunderson.no;
+	dkim=pass header.d=gunderson.no header.i=@gunderson.no header.a=rsa-sha256 header.s=legacy header.b=rXWVj9U4;
+	arc=none smtp.remote-ip=193.35.52.50
+Received: from pannekake.samfundet.no (pannekake.samfundet.no [193.35.52.50])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86B7F606A31F
-	for <linux-raid@vger.kernel.org>; Sun,  6 Dec 2026 05:03:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A8EB606A31F;
+	Sun,  6 Dec 2026 08:07:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1A8EB606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=gunderson.no
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gunderson.no
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HdfXvr85
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E80661F0092B;
-	Sun,  6 Dec 2026 05:03:26 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796533407;
-	bh=fOOTfM8e7MKIzIa/nupDgc/dhUzqff/MtvrQlSe+B3Y=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=HdfXvr85/UCwR94meXBaqvXCPJHp3AABihx5I1dXPc3OtkBvzrGhz2AvTXn2NUeQY
-	 KNf4HtJq5egDqPTRkDhHPgua8GPpoj18ZIKn0471bdJi4Vx0jkVMgAGFvonSB9+Lhl
-	 ygShkFKTrRh2bzd+u2BoabgYv64B0ZyKLkaPoUieAIi3PxF6wIP1U5ag883lTAG5m7
-	 j04sSYNq0GJP7uTsUIZcM8XV34B3CGIWPZKNOndT1MZAgUtk9qlRe8ZbRljDRHOViq
-	 e6TGPNBtVMYtswqfIAUQ4rZhI0xIzkAtxjUoFWec2ENWH6+R322OM2ocnzx2V+ZKnj
-	 zdJQ+fYfP8UEA==
-Message-ID: <sashiko-outbox-252155@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3] md: reject inconsistent reshape state during
- assembly
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Kyuwon Cho" <kyuwoncho18@gmail.com>
-Cc: linux-raid@vger.kernel.org, yukuai@fygo.io
-In-Reply-To: <179643369147.1996725.14454060339934285854@gmail.com>
-References: <179643369147.1996725.14454060339934285854@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Sun, 06 Dec 2026 05:03:26 +0000
+	dkim=pass (2048-bit key, unprotected) header.d=gunderson.no header.i=@gunderson.no header.a=rsa-sha256 header.s=legacy header.b=rXWVj9U4
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=gunderson.no; s=legacy; h=In-Reply-To:Content-Type:MIME-Version:References:
+	Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:Content-Transfer-Encoding:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
+	List-Subscribe:List-Post:List-Owner:List-Archive;
+	bh=dVQ6RsWh6DxDNPotAvkGwbdg3KOJscl+8tbeTbjD/MU=; b=rXWVj9U4oaoMhJ5MVBzg9buL04
+	j5nc5ImrCXGZN2tDEsFypLWJa50Q6jUjANXb2IkT7zG6qCEUVZKn6fQhK8/DspPWKWNHSew5QFCtA
+	w3QMrhqsHT0tihy2M0bOhubNyrI3TMzR8NXIe/9V8dO3RWIMwPxn6X8AGiQC6uVef7gi8BjjAXVDn
+	zvZZmKuuHkKtYExLqQXXWJTX0Y+NaeUm35H3IS4k+mM8WvdSMMOlDn2ANjGa7SUk1IbAm0nc6nqhm
+	0qhULxXIDiPEXuHrIro9N/IDumdIqOzU81vp5gVxZUllp5j1h/959jXRwsTeJACASzOJD7w5qmkZP
+	RmOzA2pg==;
+Received: from sesse by pannekake.samfundet.no with local (Exim 4.98.2)
+	(envelope-from <steinar+bounces@gunderson.no>)
+	id 1xa7HA-00000005OBG-1Hks;
+	Sun, 06 Dec 2026 09:07:21 +0100
+Date: Sun, 6 Dec 2026 09:07:16 +0100
+From: "Steinar H. Gunderson" <steinar+kernel@gunderson.no>
+To: Dave Chinner <dgc@kernel.org>
+Cc: linux-xfs@vger.kernel.org, linux-raid@vger.kernel.org
+Subject: Re: Hung I/O
+Message-ID: <vmccwkkqdilxilhoy7akdexmlldpwpdyzrmt5vsgoxngf5w56u@cj4mruurim6q>
+X-Operating-System: Linux 7.3.6 on a x86_64
+References: <sh2gykmlybrlf77d6mp76pddecwl47pxoookx2sbo74y6ffme4@gcu2kqu7q4o2>
+ <awc-vvNFH3vfYLWv@dread>
+ <w7gmeo5scvyud6uzggjcdegitwh3r4jnj3bl4ozivdzfwcrxda@tfafi2wvvnmx>
+ <awiXpKJTg0RvIGE1@dread>
+ <xwmbrziug3hpwq25v2u5dfqevqjctjok2xcm5saz2oi3cdh7ak@qv7vlu36cvdo>
+ <zgkcnxmefetg4rkkk35zdumrxzbdkcd7tmon24crrxpj4ptkuu@i2yadg3iskrr>
 X-Mailing-List: linux-raid@vger.kernel.org
 List-Id: <linux-raid.vger.kernel.org>
 List-Post: <mailto:linux-raid@vger.kernel.org>
@@ -59,58 +70,53 @@ List-Subscribe: <mailto:linux-raid+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-raid+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-raid+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <zgkcnxmefetg4rkkk35zdumrxzbdkcd7tmon24crrxpj4ptkuu@i2yadg3iskrr>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] md: Fixes trailer cites ba1b41b6b4e3 instead of f67055780caa
---
+On Wed, Dec 02, 2026 at 05:59:02PM +0100, Steinar H. Gunderson wrote:
+> To sum up: My system (kernel 7.3.6, but 7.4.0-rc4 was also affected)
+> has started getting processes stuck in D state on XFS-related operations.
+> It seems to be correlated with me mmap-ing a big file (~1TB) and reading
+> from it (it doesn't seem to require writes), although the actual working set
+> at most times (~120GB) is likely to be less than the amount of RAM (256GB).
+> It doesn't seem to be XFS-exclusive; I get the same thing if I make an ext4
+> filesystem instead.
 
-commit d43e112cbe49427a0afdd161f5effdf4bbe6470e
-Author: Kyuwon Cho <kyuwoncho18@gmail.com>
+I'm still seeing this, so I took a look at some latency statistics. Here's a
+particularly bad snapshot:
 
-> md: reject inconsistent reshape state during assembly
->
-> slot_store() permits a slot below raid_disks + delta_disks while a
-> reshape prepares additional slots. The v0.90 and v1.x validators can
-> copy a nonzero delta_disks from a superblock whose reshape_position is
-> MaxSector. The stale delta lets slot_store() pass an out-of-range slot
-> to a personality whose table was allocated for raid_disks only.
->
-> KASAN reports:
->
->   BUG: KASAN: slab-out-of-bounds in raid10_add_disk (drivers/md/raid10.c:=
-2106)
->   Call Trace:
->    raid10_add_disk (drivers/md/raid10.c:2106)
->    slot_store (drivers/md/md.c:3370)
->    rdev_attr_store (drivers/md/md.c:3788)
->
-> Validate each metadata format's raw reshape state while loading the
-> superblock, before it can be copied into rdev or mddev. Reject zero-disk
-> v1.x metadata and inactive reshape state that carries changed geometry,
-> direction, or data-offset fields.
->
-> Fixes: ba1b41b6b4e3 ("md: range check slot number when manually adding a =
-spare.")
-> Closes: https://lore.kernel.org/linux-raid/179489219553.3099317.540355729=
-8223708081@gmail.com/
-> Signed-off-by: Kyuwon Cho <kyuwoncho18@gmail.com>
+    avg-cpu:  %user   %nice %system %iowait  %steal   %idle
+               0,10    0,00    0,05   22,74    0,00   77,10
 
-[Severity: Low]
-Should the Fixes tag cite f67055780caa ("[PATCH] md: Checkpoint and allow
-restart of raid5 reshape") instead of ba1b41b6b4e3 ("md: range check slot
-number when manually adding a spare.")?
+    Device            r/s     rkB/s   rrqm/s  %rrqm r_await rareq-sz     w/s     wkB/s   wrqm/s  %wrqm w_await wareq-sz     d/s     dkB/s   drqm/s  %drqm d_await dareq-sz     f/s f_await  aqu-sz  %util
+    md0              0,00      0,00     0,00   0,00    0,00     0,00    0,00      0,00     0,00   0,00    0,00     0,00    0,00      0,00     0,00   0,00    0,00     0,00    0,00    0,00    0,00   0,00
+    md1             59,00  11140,00     0,00   0,00   63,32   188,81  402,00   1608,00     0,00   0,00 2242,71     4,00    0,00      0,00     0,00   0,00    0,00     0,00    0,00    0,00  905,30 100,00
+    md2             45,00    204,00     0,00   0,00    3,64     4,53    3,00     60,00     0,00   0,00    5,33    20,00    0,00      0,00     0,00   0,00    0,00     0,00    0,00    0,00    0,18  17,60
+    md3              0,00      0,00     0,00   0,00    0,00     0,00    0,00      0,00     0,00   0,00    0,00     0,00    0,00      0,00     0,00   0,00    0,00     0,00    0,00    0,00    0,00   0,00
+    sda              8,00   1804,00     1,00  11,11   15,12   225,50    5,00      8,00     0,00   0,00   22,80     1,60    0,00      0,00     0,00   0,00    0,00     0,00    5,00    6,00    0,26  14,00
+    sdb             10,00   1472,00     1,00   9,09    9,10   147,20    5,00      8,00     0,00   0,00    9,60     1,60    0,00      0,00     0,00   0,00    0,00     0,00    5,00    0,60    0,14   8,40
+    sdc             23,00    108,00     0,00   0,00    6,65     4,70    5,00     56,00     0,00   0,00    3,80    11,20    0,00      0,00     0,00   0,00    0,00     0,00    3,00    1,33    0,17  16,40
+    sdd              0,00      0,00     0,00   0,00    0,00     0,00    0,00      0,00     0,00   0,00    0,00     0,00    0,00      0,00     0,00   0,00    0,00     0,00    0,00    0,00    0,00   0,00
+    sde            120,00   2676,00     0,00   0,00 1226,48    22,30    8,00      8,00     0,00   0,00  832,38     1,00    0,00      0,00     0,00   0,00    0,00     0,00    5,00  381,00  155,74 100,00
+    sdf              9,00   1116,00     1,00  10,00   11,11   124,00    5,00      8,00     0,00   0,00    0,80     1,60    0,00      0,00     0,00   0,00    0,00     0,00    5,00    0,40    0,11   2,80
+    sdg             79,00    968,00     1,00   1,25 1308,78    12,25    7,00      4,00     0,00   0,00  905,43     0,57    0,00      0,00     0,00   0,00    0,00     0,00    4,00  709,25  112,57 100,00
+    sdh              5,00   2152,00     1,00  16,67   15,20   430,40    5,00      8,00     0,00   0,00   10,80     1,60    0,00      0,00     0,00   0,00    0,00     0,00    5,00   10,60    0,18   9,60
+    sdi             22,00     96,00     0,00   0,00    0,50     4,36    4,00      4,00     0,00   0,00    0,75     1,00    0,00      0,00     0,00   0,00    0,00     0,00    3,00    0,67    0,01   1,60
+    sdj             10,00   2280,00     1,00   9,09   18,40   228,00    5,00      8,00     0,00   0,00    2,60     1,60    0,00      0,00     0,00   0,00    0,00     0,00    5,00    2,20    0,21  10,80
+    sdk              2,00    972,00     0,00   0,00    9,50   486,00    5,00      8,00     0,00   0,00    3,20     1,60    0,00      0,00     0,00   0,00    0,00     0,00    5,00    3,00    0,05   2,80
 
-Before that commit, the active-array branch of slot_store() calling
-pers->hot_add_disk() -> raid10_add_disk() had no upper-bound check on slot
-at all.  It narrowed the active-array range and only relaxed the check in
-the inactive-array branch, which does not call hot_add_disk().
+The interesting part is that sde and sdg are somehow slow (high w_await,
+aqu-sz, %util). Both are parts of md1, the RAID-6. They're the same model,
+which is _nearly_ the same as sdk (and different from the others).
+So this could explain some of the slowness, although it's funny that I've
+never seen this before (the disks are >5 years old).
 
-This patch does not touch slot_store(); it validates inactive reshape
-metadata in super_90_load() and super_1_load() before super_90_validate()
-and super_1_validate() copy it, which is behavior introduced by
-f67055780caa ("[PATCH] md: Checkpoint and allow restart of raid5 reshape").
+However: This still does not explain why md2, the RAID-0 on SSDs (sdi and
+sdc), is similarly slow? SSHing in can take minutes, against an XFS root
+volume that is on an LV that only maps to md2.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/179643369147.199672=
-5.14454060339934285854@gmail.com?part=3D1
+/* Steinar */
+-- 
+Homepage: https://www.sesse.net/
