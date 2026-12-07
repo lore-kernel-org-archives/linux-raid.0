@@ -1,87 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796657556;
-	b=h39t4IReAgqdPwWT44rAO9LzQmdyk4Ebn5TAZbShRzwNi79cTbeikI+tC2yViIjOds+q
-	 kHsoOdp2BeC4DcGAL4FU/XhXJl/M79RbtyBq1USbjkIC7gNJ0AoeAHvwYjpvlJo7Nf2i6
-	 D82MkvNL/g5PQooPu9z9AXKqjC63uM0bOPBsC/X8E8cZRm0y/c3tw0WkkqQKLP2+vzKRg
-	 KIeptJH7+VPib/GEv8Mjl+k84nKaEA1bK/2bX1kses0eAnxK7IkbuETQ3g2SscxL0p+Oj
-	 d6QNr17OvE+kTfEAQamw3TiQZivfUimWGu5K2lEWSuXn9DMTSqi3SuI1wFWMDaHYt/Q==
+	t=1796660933;
+	b=i/9OIMv17RIrZ2PPzpY7zGVLQEZ5Cgx822u+pL5IM0pes4LRtdqUIsWBO3bcohz/SmWb
+	 itFAVdGnbXXbyzaPZeq6K60XNgheu2JgbusgXarnkoHYdIPDiMP8np7l2oT5A6yOm4C6S
+	 FdO1KuX+RB29BvllMvx755hZh3bv11sEyLcEHT3GTACM0yG8yXIaCbY28szomboasQ0uw
+	 ry7PCy3cxyuiHRna4GGMgyrCpb/bdp4Ab8S0p+mfDWm/VFNfrOlJXJSG8cAFk6FkRTZ7n
+	 CsWv5BQTcLvYvYaF/hbK4aU2u8c285J3h9frcI+wu6tlNt7v8bz/40UjqlWP5i38kEw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796657556;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Subject:From:To:Cc:
-	 Date:Message-ID;
-	bh=oYPY2Q5njKf74m/db6G7CrrRC8YdSLNMH8IVZ+hEzxw=;
-	b=UaGqo37DIXW5EkZRZzSG2mMY4p/dYoJvEnaEInxjRwzbNYTutTOY395nwM+QYh1RfjCl
-	 R5sSEZ29dw1d8/SdX77d/0kXcEVA44VPWFfUFDpwgDVlc2jDbBFIn90TyGv91oKTIpAya
-	 G0EVLsJhDrh2gi8/PjXZMuV+NW9CvKUVX0DaDqB3pESa6cQD7ZFn5qD/hQCXsbqES0Vuo
-	 hf26qAeNyBDn6v1XhN8JqCGTY5tUIV3JYHotIs6cDq+zcJhnD8mnKm0XwW88zlAEfJ2Rj
-	 CUvzEm40T+CW9sZugvVg6Mhou2iib/mrTkyoRp1Q3nMh2hS0n+TeNONRWQDXQ8tBSAw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796660933;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=hB3PQfjYvAXVi/PLrILOpLOf7FoT1NqpiEnYwBJKC9M=;
+	b=uJxYuXaxjTOV1BQj9cgshgcfHkK6wrnKeKHyHwu1MNGBmaY8cmu9t+rtSNc2zdWmw9q4
+	 7dL43xXCdE7Pl0H5GP7Tn1fpTYT2dtr3DRUB3XRTnpDE4086gRugQSIHXstq+U1J2OWWz
+	 3MxhOcOoUg/jNZ2JWne5i1wCaSX0rY3xLqwcIQC6Mb77S0jUioBNX3qk9XW6kzYs6H/tB
+	 4x5R+kVrkpg5S8SfI4tuOyvtj2NR71Kn6vnlRUmqBr2VjAhXHKZxXJX7w1pBDUPs9Pq2D
+	 olgRNUmVlFd5D6URkd73h7dpjJUZFyc9jAYI/DKfGSVzLZ0zInhcdI2zQMNhLamMKRA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=So2CEaSw;
-	arc=none smtp.remote-ip=209.85.214.172
-Received: from mail-pl1-f172.google.com (mail-pl1-f172.google.com [209.85.214.172])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iWA5u5nE;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54836606A687
-	for <linux-raid@vger.kernel.org>; Mon,  7 Dec 2026 15:32:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 54836606A687
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC5B3606A321
+	for <linux-raid@vger.kernel.org>; Mon,  7 Dec 2026 16:28:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=So2CEaSw
-Received: by mail-pl1-f172.google.com with SMTP id d9443c01a7336-2efddf749e5so20565235ad.1
-        for <linux-raid@vger.kernel.org>; Mon, 07 Dec 2026 07:32:34 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796657553; x=1797262353; darn=vger.kernel.org;
-        h=message-id:date:cc:to:from:subject:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=oYPY2Q5njKf74m/db6G7CrrRC8YdSLNMH8IVZ+hEzxw=;
-        b=So2CEaSwIdO5gokoNKEfGKvrdN3jnDnxVDCWSkTSchZlH+nHQ+Tc4qzb5DncaItR8W
-         KWIObAWBz5xubmgKXwPqtsjYTVVmgo0y/6KlStZRkkiBoPRUum/yqDSn/isKYLDv7b06
-         I9bBQ1dUmpoelgj6gAW63RbFEmPCUpEzuCiPV4xkITBD8OH4p/zIat3dJc44QWFpRTkl
-         qIkvD46T3fpbdTLslW1zO9hN7eZfVTGJaKu1HiufMDzISr+jT7xLjS+w6fOJdmWdvIuU
-         V2vVTxVbHbuYdgPXNKeW8xQUCXuhSiAvMo6s1TZiOY+0lfrq9s6VwMkmXUztEUUEKhHN
-         qpKA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796657553; x=1797262353;
-        h=message-id:date:cc:to:from:subject:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=oYPY2Q5njKf74m/db6G7CrrRC8YdSLNMH8IVZ+hEzxw=;
-        b=qOwfbGZxdA5pYCVNBHiHX0XLP48p8pjfzg4FTYBgg8wA7sg8olPte9Ko7T6iGUUrF8
-         FwlkinRqG+Hu91/72j8DqTrSivB8Vsbi4PX4XwX5Hy7gYyYYZcQR6tGCGf+bkLW7ro61
-         RoguIgbn9i9LnSKPtnjRBxGc7OcvT/LjHdKVvGlRImwtqF0Us21qr7Q4A72ex1MaRYb9
-         H9qM7B2wgzvqUwHa6M/v4Wpw0RqoV+eitBIJ5fXndjIjjA+MZCc/D8eeo5OMcbZsLvgW
-         C9gElZ/M/gxWBBKroeI+GbBJZDkFj5Nqe/WJV0w1kKqXLLQyPRQf/M9ZMHDfnMTwX8/H
-         XiWg==
-X-Gm-Message-State: AB4q+uG0Bgyv57sKGC8QRjHBe10EUPygJ/QdY1iZiWIFU+bSRBeh+4FI
-	ZSi0f4u7ev/u8r5PrrXNtHZBLKY1jP6920RHSLAIcMq6KbDbV1fDjRE1
-X-Gm-Gg: AZFdTZdwEnthhCN0sIgIQd4Cf/GFygA0WFGwVlvhPRUTDmJktkyvntwg09Bn1MyOiOK
-	MsmS0rEpCnljJJFPSFVRerANHj5bFWWTYdZFgcy5+nV0joRLktQoWEe3Q0iBSJsorFLPMkIbwAQ
-	OcTOQZNuaAzWHoIsNG5K3gPtYFB+4JNF4bB8crK9dpItWM+ShSemNXYuKgE3ph5CVJcYrsLB00z
-	RSH2sv8RLCnBu7kD7H2ttAW8m/PGcZAjOuIs7Hn32GHLhN44+xdhsO8RWXRpyE3sIqp8dEqv06g
-	ZMdXw5qaDnoXMSFbHepSdCpC25VrCU7ZbN3nCqVBcLZIbT6gQ1NedyyDAYgJk0XX/enYVSpgW7W
-	t0ZfDVgqP1JcRon1SGMZuqquQk7JoYD1rFwe6z44lHw6LbxxZg55pasF00oauHwxa7+76kx5NiP
-	Bfm18U89b3WQoTdZJUPGc97DX+nFFrLssLIc26gerclttxYp+rsUIsrgDdBvKCwA9Cty2bJSesi
-	WIo/Mt47K/FmO7J8uaW9Fc8ngh/s0ZwIqrl5Vojzxe2g1Vc8+psjDVphCqfG0EG2BIZGmsfkkxJ
-	aJB19a7Zv6Z9PS7b4Cv+ql2OfYV4bIIFwOdjndGy
-X-Received: by 2002:a17:902:f78e:b0:2f1:83a2:7276 with SMTP id d9443c01a7336-2f197196604mr105440465ad.34.1796657553200;
-        Mon, 07 Dec 2026 07:32:33 -0800 (PST)
-Received: from [127.0.1.1] ([2a01:4ff:2f0:3b85::1])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b79422f6sm51416705ad.53.2026.12.07.07.32.31
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 07:32:32 -0800 (PST)
-Subject: [PATCH] md: Clear MD_CLOSING when array_state_store() fails to take
- the lock
-From: Alex Guo <alexguo1023@gmail.com>
-To: Song Liu <song@kernel.org>, Yu Kuai <yukuai@fygo.io>,
- Li Nan <magiclinan@didiglobal.com>, Xiao Ni <xiao@kernel.org>
-Cc: linux-raid@vger.kernel.org, linux-kernel@vger.kernel.org
-Date: Mon, 07 Dec 2026 15:32:27 +0000
-Message-ID: <179665754767.1181434.2769941940308082551@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iWA5u5nE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 214FA1F00A10;
+	Mon,  7 Dec 2026 16:28:53 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796660933;
+	bh=hB3PQfjYvAXVi/PLrILOpLOf7FoT1NqpiEnYwBJKC9M=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=iWA5u5nEdDXAKeVaJIsQyxEv+5IAEBheW2qyJBAfl4DzgLqDcMBT73eW3UnPLmYaN
+	 BPoM/rnAQiYg0Fo+29QgTBnblJx/pNqAgKqf64pwwBqEbyLbtEkn9weUIdwT2sFTJx
+	 Tivo673bG9baMSsT4t7a/4ZVb1u0C2xqgYXwRJ3h9X5SIeaeW5aDV3b0lrHlTFug3Y
+	 X4ZjHPsFhhKKIa6xI490PFZiG72M67KrSxlflgHyuglAwOVTw71WEnbheRDJEpxR2Y
+	 8LFws4rZNteCeUoTjoJzBJxrTPEhWy8H5e7sdc+grITBZbHG9QubN5RZB76+Y0HG6Y
+	 mXkbdBteY7YnA==
+Message-ID: <sashiko-outbox-254474@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] md: Clear MD_CLOSING when array_state_store() fails to
+ take the lock
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Alex Guo" <alexguo1023@gmail.com>
+Cc: linux-raid@vger.kernel.org, yukuai@fygo.io
+In-Reply-To: <179665754767.1181434.2769941940308082551@gmail.com>
+References: <179665754767.1181434.2769941940308082551@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 07 Dec 2026 16:28:52 +0000
 X-Mailing-List: linux-raid@vger.kernel.org
 List-Id: <linux-raid.vger.kernel.org>
 List-Post: <mailto:linux-raid@vger.kernel.org>
@@ -91,55 +60,87 @@ List-Unsubscribe: <mailto:linux-raid+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-raid+owner@vger.kernel.org>
 Precedence: list
 
-array_state_store() sets MD_CLOSING through
-mddev_set_closing_and_sync_blockdev() for the "clear", "readonly",
-"inactive" and "read-auto" requests, and clears it again at the end of the
-function. The early return when mddev_lock() fails skips that. mddev_lock()
-uses mutex_lock_interruptible(), so a signal sent to the writer while
-another operation holds reconfig_mutex makes it return -EINTR with
-MD_CLOSING still set.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] md: array_state_store() clears unowned MD_CLOSING on
+  mddev_lock() failure
+- [Low] md: commit message references nonexistent SET_READONLY ioctl
+--
 
-The array stays live but can no longer be opened (md_open() returns
--ENODEV when MD_CLOSING is set), and later array_state writes and the
-STOP_ARRAY and SET_READONLY ioctls fail with -EBUSY. The array is stuck
-until it is reassembled or the machine is rebooted.
+commit 911f58dd25e307579353cbb9920e50447f6030d0
+Author: Alex Guo <alexguo1023@gmail.com>
 
-Jump to the existing clear at the end of the function when mddev_lock()
-fails, as md_ioctl() does for its own error exits.
+md: Clear MD_CLOSING when array_state_store() fails to take the lock
 
-Fixes: 99b902ac1725 ("md: sync blockdev before stopping raid or setting readonly")
-Signed-off-by: Alex Guo <alexguo1023@gmail.com>
----
+This commit changes array_state_store() to jump to a new out_closing
+label instead of returning directly when mddev_lock() fails, so that
+MD_CLOSING is cleared on lock failure.
 
-Similar fixes:
-  9674f54e41ff md: Don't clear MD_CLOSING when the raid is about to stop
-    (same flag, same exit-path discipline)
-  md_ioctl() clears MD_CLOSING at its out: label (md.c:8567) for its error paths.
+> The array stays live but can no longer be opened (md_open() returns
+> -ENODEV when MD_CLOSING is set), and later array_state writes and the
+> STOP_ARRAY and SET_READONLY ioctls fail with -EBUSY.
 
- drivers/md/md.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+[Severity: Low]
+This isn't a bug, but there is no SET_READONLY ioctl; the ioctl paired
+with STOP_ARRAY in md_ioctl() is STOP_ARRAY_RO.
 
-diff --git a/drivers/md/md.c b/drivers/md/md.c
-index 03e35386a802..d9643692e636 100644
---- a/drivers/md/md.c
-+++ b/drivers/md/md.c
-@@ -4719,7 +4719,7 @@ array_state_store(struct mddev *mddev, const char *buf, size_t len)
- 	}
- 	err = mddev_lock(mddev);
- 	if (err)
--		return err;
-+		goto out_closing;
- 
- 	switch (st) {
- 	case inactive:
-@@ -4792,6 +4792,7 @@ array_state_store(struct mddev *mddev, const char *buf, size_t len)
- 	}
- 	mddev_unlock(mddev);
- 
-+out_closing:
- 	if (st == readonly || st == read_auto || st == inactive ||
- 	    (err && st == clear))
- 		clear_bit(MD_CLOSING, &mddev->flags);
--- 
-2.43.0
+> diff --git a/drivers/md/md.c b/drivers/md/md.c
+> index 47da9edc1c606..de5e31f3abece 100644
+> --- a/drivers/md/md.c
+> +++ b/drivers/md/md.c
+> @@ -4730,7 +4730,7 @@ array_state_store(struct mddev *mddev, const char *=
+buf, size_t len)
+>  	}
+>  	err =3D mddev_lock(mddev);
+>  	if (err)
+> -		return err;
+> +		goto out_closing;
+> =20
+>  	switch (st) {
+>  	case inactive:
+> @@ -4803,6 +4803,7 @@ array_state_store(struct mddev *mddev, const char *=
+buf, size_t len)
+>  	}
+>  	mddev_unlock(mddev);
+> =20
+> +out_closing:
+>  	if (st =3D=3D readonly || st =3D=3D read_auto || st =3D=3D inactive ||
+>  	    (err && st =3D=3D clear))
+>  		clear_bit(MD_CLOSING, &mddev->flags);
 
+[Severity: Medium]
+Can this clear MD_CLOSING when the current array_state_store() call
+never set it?
+
+Unlike md_ioctl(), array_state_store() skips
+mddev_set_closing_and_sync_blockdev() when !mddev->pers, or for readonly
+and read_auto when !md_is_rdwr(mddev).  When mddev_lock() then fails,
+jumping to out_closing clears MD_CLOSING unconditionally for those
+states:
+
+CPU0                                 CPU1
+array_state_store("clear")
+  mddev_set_closing_and_sync_blockdev()
+  mddev_lock()
+  do_md_stop()
+                                     array_state_store("readonly")
+                                       !md_is_rdwr() -> skip set_closing
+                                       mddev_lock() -> -EINTR
+                                       goto out_closing
+                                       clear_bit(MD_CLOSING)
+                                         <-- clears CPU0's bit
+    __md_stop()
+
+Once MD_CLOSING is cleared during do_md_stop(), md_open() can succeed
+and submit I/O while __md_stop() tears down mddev->private and
+mddev->pers, risking a use-after-free or NULL pointer dereference.  The
+same jump also clears the MD_CLOSING bit preserved by md_clean() when
+mddev_lock() returns -ENODEV on a deleted array.
+
+Tracking whether this call set MD_CLOSING in a local bool and gating
+clear_bit() at out_closing on it would avoid clearing another caller's
+flag.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/179665754767.118143=
+4.2769941940308082551@gmail.com?part=3D1
