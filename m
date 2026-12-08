@@ -1,65 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.231.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796701544;
-	b=zH/MM7PB8z+ybv4vGyG9s83cEoI5xDU1c+BJsSSK4U74GbCcVUUllKiRr9MolofMPKwY
-	 uDAvj5o65TXuU2TicclLsQWvcURp88y/32a0q36m18XyEBtjEXyxF1o/nK9bShUoFeoXA
-	 iKrkGodIBykBkeTOx7mhNR4OmqniS7InofONRajOoqLcXEpN3QbHKv36zvfM7MwX3A845
-	 NRaQrXPdp8UNpBoKT0ZNKraaJ88+EV+lhP5VD5siC6NjqUW39V0zlUgAyuOYf1XWDa03K
-	 mnyZokkvl+2oSo6f/L9H2zkqEO+YkG9lZowwNhRccuKDBUCXXecmjllU+2TQ7Z5jO8g==
+	t=1796703092;
+	b=t/eZXWI+5AoTVxWAVIbuRt3LN2/5PUC2BoxXDEfXVKkDbMLT6eGjHYfTvQ67wWXJr2pv
+	 HghO+C5s6kNLeaKHijxsxPI/5jprlXUeHctakxYi5PtI5z123pQDteGCwMfC0HGvQuecP
+	 KlIWeKLU6zC5TZObEBL85F6Y8M36wo25bxZF5OR1Wq/Sh/DJPwN1aSrqMwdH1b56hi41i
+	 gOQH3I4n1W3ARJx3OMN8f4LelkapToO7kWkucE/Mx1lpcXI7LLSyoW0WKYTdqr6+ZS8VW
+	 mO4wl9Oba5mzFtzFZeeZ88GsAqPxLhepe/zkJJyfI5EcIPM2WkT4QD338ktGtJQN/Gg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796701544;
-	h=DMARC-Filter:DKIM-Signature:To:Cc:X-Lms-Return-Path:In-Reply-To:
-	 Content-Type:From:Subject:Content-Transfer-Encoding:Reply-To:
-	 References:Received:User-Agent:Date:Message-Id:Mime-Version:
-	 X-Original-From;
-	bh=5yoz3fgD6nVWy+tNWAUyTJK+srNAvFPdOb5uKWydYvo=;
-	b=mPc1P1VBDtE+4xs9pb5Fat5Q7gzYxOA7iS9Gr39dX8PJbVb7bH10NktaJ7B2HZolaOC9
-	 q6E9c4yjPI3JNrHjL2RakpNLHDu6wcu0TKwaeA03+wJZ/embyTPqSYJY83Hd3zptVdJZZ
-	 BcHGxJOyKGDz1a/LbSzmI/pQYyV76D0KipSNDA8kMQCQJ87t3z/nuGXUdR6tBH9aY90bj
-	 THmYhLKGzT90tg50F/9WMn4O8bXKT35XDwbDfPBEQ5p7zOql1KAZroumKHeYN0UgYvG9H
-	 oU90KqO4l+2fHMhnL7Q4F/7hjexTQfNnHMAxAOq9Nqi1gI6UiAYb8gh2abtGoQZUu8A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796703092;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version;
+	bh=OkD+31PJ7SZ2tp74VGtGqn57RvVrfTI8UY4Rc+rTdVA=;
+	b=5QIJJP3EYaN6tuKjLcTUyJpgU7tRh8geh1owzSGmWieLa1ct6mzfzfUXuCe7oK6vW9NU
+	 g3zZYaRlPH6Dt/nfzp5oCfJ5MnNsJ1MAqhheNr1v8Ltvn/nsJRCTLEk++utyb+NWlZqTU
+	 DvR2W//tUMrYy7sW3OJQ4SxEEM7rG7OUFoB+Utzetu0K1iSvnHV6SPBfv1aRvjg7FbP/2
+	 Vx0eMfKciK3U8TPfV9QFwDy9FITBX/ZjTLd9w9UUiLEQeo70M9TEcKNiuXDrLNIw35AIs
+	 R33TeFgetJAVCB53EXs1BXxLQSqp3RXmT8U+Fsf3SgiEp53WxWsIAl5cjGu+SG7G8xw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=fygo.io;
-	spf=pass smtp.mailfrom=fygo.io;
-	dkim=pass header.d=fygo-io.20200929.dkim.larksuite.com header.i=@fygo-io.20200929.dkim.larksuite.com header.a=rsa-sha256 header.s=s1 header.b=ieFloQdo;
-	arc=none smtp.remote-ip=209.127.231.43
-Received: from va-2-43.ptr.blmpb.com (va-2-43.ptr.blmpb.com [209.127.231.43])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vdDZh8wE;
+	arc=none smtp.remote-ip=209.85.214.170
+Received: from mail-pl1-f170.google.com (mail-pl1-f170.google.com [209.85.214.170])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C66CE606A334
-	for <linux-raid@vger.kernel.org>; Tue,  8 Dec 2026 03:45:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C66CE606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=fygo.io
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fygo.io
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F351C606A31D
+	for <linux-raid@vger.kernel.org>; Tue,  8 Dec 2026 04:11:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F351C606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=fygo-io.20200929.dkim.larksuite.com header.i=@fygo-io.20200929.dkim.larksuite.com header.a=rsa-sha256 header.s=s1 header.b=ieFloQdo
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- s=s1; d=fygo-io.20200929.dkim.larksuite.com; t=1796701533;
-  h=from:subject:mime-version:from:date:message-id:subject:to:cc:
- reply-to:content-type:mime-version:in-reply-to:message-id;
- bh=5yoz3fgD6nVWy+tNWAUyTJK+srNAvFPdOb5uKWydYvo=;
- b=ieFloQdoHjqOSAD6arf2BCQO9dVqxvRlSYIYeUKKvsrJVJcu0Zfz4mWEgauyFnaCkPFQh0
- zYGpPRXanUqMrlAYb0aixbyeiSHA1EH3ojRDwyO7Xg924y7GxH0YB6TgkhNmlzodWgVC6l
- Q1cbUVMheTd4LVa0+Gdd72r42KTEIkh0XKeDLNrYGLJDRJwl3Z5jOMBZIzx0fJmQYaS8iV
- RMZXYV6lf/f3di7iLTXvQgTz9/onRMwNj+km0Aj5qT33CkJvC9U8OwpIeoDsesKcFXy/8V
- GfbERyZoTwDgkip3yJlBPz9CT1FUhgHJsoQAhVoR0aKkg0z43W9x/pXkpAw8xw==
-To: "Miroslav Cimerman" <mc@raidlab.org>, "Song Liu" <song@kernel.org>, 
-	"yu kuai" <yukuai@fygo.io>
-Cc: "Li Nan" <magiclinan@didiglobal.com>, "Xiao Ni" <xiao@kernel.org>, 
-	<linux-raid@vger.kernel.org>, <linux-kernel@vger.kernel.org>
-X-Lms-Return-Path: <lba+26b177d5c+9beac6+vger.kernel.org+yukuai@fygo.io>
-In-Reply-To: <20261204015835.1258975-1-mc@raidlab.org>
-Content-Type: text/plain; charset=UTF-8
-From: "yu kuai" <yukuai@fygo.io>
-Subject: Re: [PATCH] md: suspend the array before slot_store() removes a device
-Content-Transfer-Encoding: quoted-printable
-Reply-To: yukuai@fygo.io
-References: <20261204015835.1258975-1-mc@raidlab.org>
-Received: from [192.168.1.104] ([39.182.0.152]) by smtp.larksuite.com with ESMTPS; Tue, 08 Dec 2026 03:45:31 +0000
-User-Agent: Mozilla Thunderbird
-Date: Tue, 8 Dec 2026 11:45:28 +0800
-Message-Id: <bf5720be-d3cb-4b06-ad59-c3537a73c18f@fygo.io>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vdDZh8wE
+Received: by mail-pl1-f170.google.com with SMTP id d9443c01a7336-2f045b921caso28336995ad.3
+        for <linux-raid@vger.kernel.org>; Mon, 07 Dec 2026 20:11:31 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796703091; x=1797307891; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:content-type:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=OkD+31PJ7SZ2tp74VGtGqn57RvVrfTI8UY4Rc+rTdVA=;
+        b=vdDZh8wE7M4KHh1AXOfOXeoSs3QMm1nmvBrWyNFOpIS7oh+/H2MXHGSJNAjFIIqSEa
+         BbSIJ6KbPfBKAoP6YAxV5g2diTKFQL73+VFUEGEyJ5o1mUk3LjzBz8Pyiz01sf7CbThJ
+         fWpojci/iiiNkk54q0FIvUBZi4FS55Dbo4evJfllg54qclApkzuwv/MduNjb2H4leVug
+         EofmNhMn36re+CbVNibN+VvTJdUKoPAgFYnJhwuadHfmftoLlYlj2GJPnOt2p7HERgK7
+         FIfyQT2tTBN1gyVfx3esqhI2ZsQTjiOtH6iEB/mizd2Hh8K4EF138vGAnwW1VM301CgF
+         xYtA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796703091; x=1797307891;
+        h=mime-version:content-transfer-encoding:content-type:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=OkD+31PJ7SZ2tp74VGtGqn57RvVrfTI8UY4Rc+rTdVA=;
+        b=p5MRUEsh4Km5lkhoPpXuXtlf4Ie6JQN5p/HdkrC3Ws/iweQTtTJcCZ2v96rGa4gwEe
+         xssscFc+MqAgxyofa0K3Olrdzp2UasOgIK4Wq2JoeLAyXVceTVbdWVZRplunqDY5KCA4
+         56Nn3tYo0JsmCQn2SUbWg1rwHeGnDuK8OYvlh0KuPNGhhPIrwgsq0necLE729L+BDJ/c
+         zftrdYrdDMQe30IrgdrfsPnCIyuCbsKi/+p1NTasayIkqsnm7hGKtZpdQvYx842LG0aA
+         CLtOXcP11Kl5w6rm82CIPKRh9gkih+Ln4hneyYNhti3lbANrZgRejbWvwZU9n3x08A6g
+         dyvg==
+X-Forwarded-Encrypted: i=1; AL+hErH7qI8uTuusWpx8A1Fy+KKkzarhyruvNmMcWVP2kmpkqko6odWGHaEw+IgwOaMKKX9H0+eSywguLfR3@vger.kernel.org
+X-Gm-Message-State: AB4q+uGnNDgp7zP+c0gjvMEWNjVdnrl8dDhOtD9NAzaAXmaoXbR88mpz
+	jDMRHEyXgjcbJL6R78zpKcppbbaqtGRMohdNL/yWQgqrOJW1M3Nf2VbwnyqER+ZV
+X-Gm-Gg: AZFdTZeQUkA6z1L/5kG4W09ujHpZVWYd1fHuV9qJ2EaR17zVWEdCNcUrqPjxZw5PIub
+	5YpO1CxYngDB2gQZsJirAhkUvIuK6R9AlGWttaRC/X+B+Q7QYWXy2fSCXumfFL3+R4yplkZSUCQ
+	644v3ne/DnJoM5yZWbnFl/tjs/mHML6mQr95m2CK2QGEjVPKVkMT/IwW1YQ2RGgdpt/FpFDfrPi
+	8goxzu5XMcoMJMkENoHBsXosOifs799uLYNGbvqS47W8znYfV7x9B/LwnXbmPajd80WYCWO896t
+	mvUmnfKBWiFo0/eOtJeTZGtZtxYhYOWBcUbbqz0eV1I+DFNp4jkEzENY0HJmCQ2fdmadCFTc43U
+	wqqvs9cSxLW+gv44ySzvxsAIFz9FK52cmPNyb2M3S3K2K9D6UHkkf53tEK/cHc/oybQ/N77UcEG
+	mNnZ5v994bYTBgV8G680o1LpKOoXMy93Y1D678xMSxZk4O8R+jO1JO/lhzoLxjO6idG7llmTt7C
+	ALB0BacyX6w9slQsgAsMjroxn3vqMbqXDEXM+cuzxHYjIaiCWpRbkNRZMfY9uuuK0juCtQ0/MYt
+	6Qnuy4xial31t3CfG6z0zZ/4yYQNCmHC26Kd3hB5
+X-Received: by 2002:a17:903:298b:b0:2eb:1dd7:3aa4 with SMTP id d9443c01a7336-2f1ba184575mr121776405ad.34.1796703091121;
+        Mon, 07 Dec 2026 20:11:31 -0800 (PST)
+Received: from [127.0.1.1] ([2a01:4ff:2f0:3b85::1])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b7961aa5sm59172815ad.61.2026.12.07.20.11.29
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 20:11:30 -0800 (PST)
+From: Alex Guo <alexguo1023@gmail.com>
+To: yukuai@fygo.io
+Cc: song@kernel.org, linux-raid@vger.kernel.org
+Subject: Re: [PATCH] md: Clear MD_CLOSING when array_state_store() fails to
+ take the lock
+Date: Tue, 08 Dec 2026 04:11:27 +0000
+Message-ID: <179670308749.1329169.16168270480211966823@gmail.com>
+In-Reply-To: <179665754767.1181434.2769941940308082551@gmail.com>
+References: <179665754767.1181434.2769941940308082551@gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: linux-raid@vger.kernel.org
 List-Id: <linux-raid.vger.kernel.org>
 List-Post: <mailto:linux-raid@vger.kernel.org>
@@ -68,40 +98,16 @@ List-Subscribe: <mailto:linux-raid+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-raid+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-raid+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-X-Original-From: yu kuai <yukuai@fygo.io>
+MIME-Version: 1.0
 
-=E5=9C=A8 2026/12/4 9:58, Miroslav Cimerman =E5=86=99=E9=81=93:
+Hi Kuai,
 
-> Writing "none" to a member's slot removes the device without suspending
-> the array. raid1 and raid10 rely on suspend to keep a device in its
-> slot while a write uses it. A write that read the device before the
-> removal takes its reference after it. The write then dereferences the
-> cleared slot, which is NULL.
+> Already fixed:
 >
-> Suspend the array for "none", as rdev_attr_store() already does when
-> "remove" is written to the state.
->
-> Fixes: c891f1fd90e6 ("md: remove flag RemoveSynchronized")
-> Reported-by: sashiko-bot<sashiko-bot@kernel.org>
-> Closes:https://sashiko.dev/#/patchset/20261127003231.1180197-1-mc@raidlab=
-.org?part=3D7
-> Cc:stable@vger.kernel.org
-> Signed-off-by: Miroslav Cimerman<mc@raidlab.org>
-> ---
-> The new check uses strncmp() like slot_store(), so the array is
-> suspended for every input that removes the device. Would you prefer
-> cmd_match() in both places instead or is this ok?
->
-> Reproduced on md-7.5 with a test-only delay before the write takes the
-> reference: KASAN NULL pointer dereference without this patch.
->
-> Prepared with help from an LLM.
->
->   drivers/md/md.c | 6 ++++++
->   1 file changed, 6 insertions(+)
-Applied
+> [PATCH v4] md: don't leak MD_CLOSING when array_state write is
+> interrupted - Jack Wang
 
---=20
+Thanks, I missed that one. Please drop this patch.
+
 Thanks,
-Kuai
+Alex
