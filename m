@@ -1,95 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.231.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796703092;
-	b=t/eZXWI+5AoTVxWAVIbuRt3LN2/5PUC2BoxXDEfXVKkDbMLT6eGjHYfTvQ67wWXJr2pv
-	 HghO+C5s6kNLeaKHijxsxPI/5jprlXUeHctakxYi5PtI5z123pQDteGCwMfC0HGvQuecP
-	 KlIWeKLU6zC5TZObEBL85F6Y8M36wo25bxZF5OR1Wq/Sh/DJPwN1aSrqMwdH1b56hi41i
-	 gOQH3I4n1W3ARJx3OMN8f4LelkapToO7kWkucE/Mx1lpcXI7LLSyoW0WKYTdqr6+ZS8VW
-	 mO4wl9Oba5mzFtzFZeeZ88GsAqPxLhepe/zkJJyfI5EcIPM2WkT4QD338ktGtJQN/Gg==
+	t=1796708970;
+	b=VM1J8cQB6jtbcXSsjeTkEHwJ4OkY7X4etCKbcCBoJh/KFkHo7jgnonCEYNGGEP/joiDw
+	 ePvrPJdc8XEbrjtS4siygOaQu4g+MvsC38cuTcyejzV2qw8SrHp9U+s6K4WVXZex5GqJN
+	 jFc2tdFBhCRxOEHu3JFgam5hHJ29r6sVvGy3L3tYTBAKvMCZsxFJ71lLSUIzCVY6lDYoK
+	 oWCUsEwqX+xWAoMrwlvODSwBbj+3yOgs2hSACl9GQ1Afz8rnZitAY/p2VoIToez5EhKFd
+	 /xCP5xsDrWUx+l/MZaQso7m++IH6Upwk5j9ATRwyKrEW3LLXjm89LZ4G2+vU3EaC7JQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796703092;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version;
-	bh=OkD+31PJ7SZ2tp74VGtGqn57RvVrfTI8UY4Rc+rTdVA=;
-	b=5QIJJP3EYaN6tuKjLcTUyJpgU7tRh8geh1owzSGmWieLa1ct6mzfzfUXuCe7oK6vW9NU
-	 g3zZYaRlPH6Dt/nfzp5oCfJ5MnNsJ1MAqhheNr1v8Ltvn/nsJRCTLEk++utyb+NWlZqTU
-	 DvR2W//tUMrYy7sW3OJQ4SxEEM7rG7OUFoB+Utzetu0K1iSvnHV6SPBfv1aRvjg7FbP/2
-	 Vx0eMfKciK3U8TPfV9QFwDy9FITBX/ZjTLd9w9UUiLEQeo70M9TEcKNiuXDrLNIw35AIs
-	 R33TeFgetJAVCB53EXs1BXxLQSqp3RXmT8U+Fsf3SgiEp53WxWsIAl5cjGu+SG7G8xw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796708970;
+	h=DMARC-Filter:DKIM-Signature:To:Cc:Message-Id:X-Original-From:
+	 Received:References:Subject:Content-Type:Date:In-Reply-To:Reply-To:
+	 From:Mime-Version:X-Lms-Return-Path:User-Agent:
+	 Content-Transfer-Encoding;
+	bh=aCmQsYqfa6qntoDNLmq7Y+04xkJtdlgkG2vWNIOh2X0=;
+	b=DQZo1MgdIBwTnH+g/mUkCofnFU6rWPB6gIHXWiALLeoevznyIIIMX2AFQN3uLFvInfS4
+	 SJFvkcfcwHr93dflfoi6zFxC6i+qK1U2wheS38YtDdn4zYGJfS4QV99ERPWPHzcLN9djh
+	 24m055KQ4w3LCQuniCg5ApxY0FqTS8a015EM75qlse1D4qLLln5MwK0tZ6beVRh4Q9EwH
+	 h5hSDmzguUX8OX6MEeC8cqzwC6hnoUDasASV+Kms1ouddo1y6U5kD8WInqQO8I//GDC4c
+	 arEwFBcOzv+XlaSDLrcHg2brHhlQoV8X/wOrhfDQIGTzSgxcbAUxItXUjop3qrxaCpQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vdDZh8wE;
-	arc=none smtp.remote-ip=209.85.214.170
-Received: from mail-pl1-f170.google.com (mail-pl1-f170.google.com [209.85.214.170])
+	dmarc=pass header.from=fygo.io;
+	spf=pass smtp.mailfrom=fygo.io;
+	dkim=pass header.d=fygo-io.20200929.dkim.larksuite.com header.i=@fygo-io.20200929.dkim.larksuite.com header.a=rsa-sha256 header.s=s1 header.b=NiI7Fv9E;
+	arc=none smtp.remote-ip=209.127.231.18
+Received: from va-2-18.ptr.blmpb.com (va-2-18.ptr.blmpb.com [209.127.231.18])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F351C606A31D
-	for <linux-raid@vger.kernel.org>; Tue,  8 Dec 2026 04:11:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F351C606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89F4B606A32D
+	for <linux-raid@vger.kernel.org>; Tue,  8 Dec 2026 05:49:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 89F4B606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=fygo.io
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fygo.io
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vdDZh8wE
-Received: by mail-pl1-f170.google.com with SMTP id d9443c01a7336-2f045b921caso28336995ad.3
-        for <linux-raid@vger.kernel.org>; Mon, 07 Dec 2026 20:11:31 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796703091; x=1797307891; darn=vger.kernel.org;
-        h=mime-version:content-transfer-encoding:content-type:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=OkD+31PJ7SZ2tp74VGtGqn57RvVrfTI8UY4Rc+rTdVA=;
-        b=vdDZh8wE7M4KHh1AXOfOXeoSs3QMm1nmvBrWyNFOpIS7oh+/H2MXHGSJNAjFIIqSEa
-         BbSIJ6KbPfBKAoP6YAxV5g2diTKFQL73+VFUEGEyJ5o1mUk3LjzBz8Pyiz01sf7CbThJ
-         fWpojci/iiiNkk54q0FIvUBZi4FS55Dbo4evJfllg54qclApkzuwv/MduNjb2H4leVug
-         EofmNhMn36re+CbVNibN+VvTJdUKoPAgFYnJhwuadHfmftoLlYlj2GJPnOt2p7HERgK7
-         FIfyQT2tTBN1gyVfx3esqhI2ZsQTjiOtH6iEB/mizd2Hh8K4EF138vGAnwW1VM301CgF
-         xYtA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796703091; x=1797307891;
-        h=mime-version:content-transfer-encoding:content-type:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=OkD+31PJ7SZ2tp74VGtGqn57RvVrfTI8UY4Rc+rTdVA=;
-        b=p5MRUEsh4Km5lkhoPpXuXtlf4Ie6JQN5p/HdkrC3Ws/iweQTtTJcCZ2v96rGa4gwEe
-         xssscFc+MqAgxyofa0K3Olrdzp2UasOgIK4Wq2JoeLAyXVceTVbdWVZRplunqDY5KCA4
-         56Nn3tYo0JsmCQn2SUbWg1rwHeGnDuK8OYvlh0KuPNGhhPIrwgsq0necLE729L+BDJ/c
-         zftrdYrdDMQe30IrgdrfsPnCIyuCbsKi/+p1NTasayIkqsnm7hGKtZpdQvYx842LG0aA
-         CLtOXcP11Kl5w6rm82CIPKRh9gkih+Ln4hneyYNhti3lbANrZgRejbWvwZU9n3x08A6g
-         dyvg==
-X-Forwarded-Encrypted: i=1; AL+hErH7qI8uTuusWpx8A1Fy+KKkzarhyruvNmMcWVP2kmpkqko6odWGHaEw+IgwOaMKKX9H0+eSywguLfR3@vger.kernel.org
-X-Gm-Message-State: AB4q+uGnNDgp7zP+c0gjvMEWNjVdnrl8dDhOtD9NAzaAXmaoXbR88mpz
-	jDMRHEyXgjcbJL6R78zpKcppbbaqtGRMohdNL/yWQgqrOJW1M3Nf2VbwnyqER+ZV
-X-Gm-Gg: AZFdTZeQUkA6z1L/5kG4W09ujHpZVWYd1fHuV9qJ2EaR17zVWEdCNcUrqPjxZw5PIub
-	5YpO1CxYngDB2gQZsJirAhkUvIuK6R9AlGWttaRC/X+B+Q7QYWXy2fSCXumfFL3+R4yplkZSUCQ
-	644v3ne/DnJoM5yZWbnFl/tjs/mHML6mQr95m2CK2QGEjVPKVkMT/IwW1YQ2RGgdpt/FpFDfrPi
-	8goxzu5XMcoMJMkENoHBsXosOifs799uLYNGbvqS47W8znYfV7x9B/LwnXbmPajd80WYCWO896t
-	mvUmnfKBWiFo0/eOtJeTZGtZtxYhYOWBcUbbqz0eV1I+DFNp4jkEzENY0HJmCQ2fdmadCFTc43U
-	wqqvs9cSxLW+gv44ySzvxsAIFz9FK52cmPNyb2M3S3K2K9D6UHkkf53tEK/cHc/oybQ/N77UcEG
-	mNnZ5v994bYTBgV8G680o1LpKOoXMy93Y1D678xMSxZk4O8R+jO1JO/lhzoLxjO6idG7llmTt7C
-	ALB0BacyX6w9slQsgAsMjroxn3vqMbqXDEXM+cuzxHYjIaiCWpRbkNRZMfY9uuuK0juCtQ0/MYt
-	6Qnuy4xial31t3CfG6z0zZ/4yYQNCmHC26Kd3hB5
-X-Received: by 2002:a17:903:298b:b0:2eb:1dd7:3aa4 with SMTP id d9443c01a7336-2f1ba184575mr121776405ad.34.1796703091121;
-        Mon, 07 Dec 2026 20:11:31 -0800 (PST)
-Received: from [127.0.1.1] ([2a01:4ff:2f0:3b85::1])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b7961aa5sm59172815ad.61.2026.12.07.20.11.29
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 20:11:30 -0800 (PST)
-From: Alex Guo <alexguo1023@gmail.com>
-To: yukuai@fygo.io
-Cc: song@kernel.org, linux-raid@vger.kernel.org
-Subject: Re: [PATCH] md: Clear MD_CLOSING when array_state_store() fails to
- take the lock
-Date: Tue, 08 Dec 2026 04:11:27 +0000
-Message-ID: <179670308749.1329169.16168270480211966823@gmail.com>
-In-Reply-To: <179665754767.1181434.2769941940308082551@gmail.com>
-References: <179665754767.1181434.2769941940308082551@gmail.com>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+	dkim=pass (2048-bit key) header.d=fygo-io.20200929.dkim.larksuite.com header.i=@fygo-io.20200929.dkim.larksuite.com header.a=rsa-sha256 header.s=s1 header.b=NiI7Fv9E
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+ s=s1; d=fygo-io.20200929.dkim.larksuite.com; t=1796708959;
+  h=from:subject:mime-version:from:date:message-id:subject:to:cc:
+ reply-to:content-type:mime-version:in-reply-to:message-id;
+ bh=aCmQsYqfa6qntoDNLmq7Y+04xkJtdlgkG2vWNIOh2X0=;
+ b=NiI7Fv9EAPPpBUuOEpc1WpDGEh16rLqKk8nNJYWZXlmBqdjn9m7X09zFwVKlkBLARTy3LC
+ sQ62G8p70oukp7jp53ypaFSTTQf6N96EZYFJs4KUNdLxHZxeOlyyMErRuYSykCX3QWNVcZ
+ epELVZKSfipn4gmAd7Nlm4Rz+0ummcS+e3oP+XK1i960hSi3HtEg+CUvSeoumEGCHXYLM3
+ Qy1GAoNbInKhqKK+1OO5QENDvkt++GhDP+p/fwiCEMq5PDqb8yWlz3aIB9Hp/ZCM8oeDmS
+ Ph7qxO7wOkwT3Yde7mGScwQwbfXAhLkJmU0/V//jO2DCW3BRFaHiLT8R+kpflQ==
+To: "Miroslav Cimerman" <mc@raidlab.org>, "Song Liu" <song@kernel.org>, 
+	"yu kuai" <yukuai@fygo.io>
+Cc: "Li Nan" <magiclinan@didiglobal.com>, "Xiao Ni" <xiao@kernel.org>, 
+	<linux-raid@vger.kernel.org>, <linux-kernel@vger.kernel.org>
+Message-Id: <7c43ea07-24c3-4a56-b0cc-32019db85eed@fygo.io>
+X-Original-From: yu kuai <yukuai@fygo.io>
+Received: from [192.168.1.104] ([39.182.0.152]) by smtp.larksuite.com with ESMTPS; Tue, 08 Dec 2026 05:49:17 +0000
+References: <20261205190740.1519480-1-mc@raidlab.org>
+Subject: Re: [PATCH] md/raid10: don't take a recovering member as the resync source
+Content-Type: text/plain; charset=UTF-8
+Date: Tue, 8 Dec 2026 13:49:14 +0800
+In-Reply-To: <20261205190740.1519480-1-mc@raidlab.org>
+Reply-To: yukuai@fygo.io
+From: "yu kuai" <yukuai@fygo.io>
 X-Mailing-List: linux-raid@vger.kernel.org
 List-Id: <linux-raid.vger.kernel.org>
 List-Post: <mailto:linux-raid@vger.kernel.org>
@@ -98,16 +66,147 @@ List-Subscribe: <mailto:linux-raid+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-raid+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-raid+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
+Mime-Version: 1.0
+X-Lms-Return-Path: <lba+26b179a5e+3464fc+vger.kernel.org+yukuai@fygo.io>
+User-Agent: Mozilla Thunderbird
+Content-Transfer-Encoding: quoted-printable
 
-Hi Kuai,
+Hi,
 
-> Already fixed:
+=E5=9C=A8 2026/12/6 3:07, Miroslav Cimerman =E5=86=99=E9=81=93:
+> A power failure during a recovery can leave the array dirty. At the
+> next assembly the recovering member keeps its slot, without In_sync
+> and with the recovery offset from its superblock. This holds for a new
+> spare and for a member re-added with a write-intent bitmap. md resyncs
+> a dirty array before it recovers, so raid10 resyncs with the member in
+> its slot.
 >
-> [PATCH v4] md: don't leak MD_CLOSING when array_state write is
-> interrupted - Jack Wang
+> The resync reads every copy of a row whose member is present and not
+> Faulty. sync_request_write() takes the first copy that read without
+> error as the source, and overwrites every copy that differs from it.
+> When the recovering member holds the first copy of a row past its
+> recovery offset, its old content overwrites the other copy. For a
+> spare:
+>
+>    assembly after the power failure
+>      array dirty, so md starts with a resync
+>      spare in its slot, not In_sync, recovery_offset from the superblock
+>    resync, every row past the recovery offset
+>      raid10_sync_request(): reads the spare and the surviving copy
+>      sync_request_write(): fbio =3D read from the spare,
+>        overwrites the surviving copy with its data
+>    recovery
+>      skipped, the resync cleared conf->fullsync
+>      the spare becomes In_sync
+>
+> Every such row then reads back the spare's old content from both
+> copies, and md reports the array in sync. For a re-added member, the
+> resync covers only the regions its bitmap marks dirty. The surviving
+> copy gets the member's old content there.
+>
+> read_balance() never reads a member that is not In_sync above its
+> recovery_offset, and raid1_sync_request() only writes to such a member.
+> Apply the same rule in sync_request_write(): such a copy is never the
+> source, and it is always overwritten with the source. The resync then
+> rewrites the recovering member as well.
+>
+> Found with FuzzyRAID, a fault injection tester for RAID.
+>
+> Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+> Cc: stable@vger.kernel.org # 6.12+
+> Signed-off-by: Miroslav Cimerman <mc@raidlab.org>
+> ---
+> 6.12+ because 4b10a3bc67c1 ("md: ensure resync is prioritized over
+> recovery") made the bug reachable. Before it, md recovered the member
+> first, and the recovery reads only In_sync copies. 4b10a3bc67c1 is in
+> 6.15, 6.12.y and 6.14.y. In the tests below, its parent loses nothing,
+> and 4b10a3bc67c1 loses the same as md-7.5.
+>
+> Reproduced on md-7.5 with null_blk members that have a volatile cache:
+> RAID10 near=3D2 over 4 members with 126 MiB of data, and a power-off of
+> the members after a 4 KiB write at 31% of a recovery. With a spare
+> added after a failed member, 86 of the 126 MiB read back wrong after
+> the assembly, every MiB from MiB 40 on (mismatch_cnt 87808 sectors).
+> MiB 40 of the array is the spare's recovery offset of 20 MiB. The lost
+> rows were written and flushed before the member failed, and the one
+> write before the power-off read back correctly. The same happened with
+> a write-intent bitmap, with the far=3D2 layout, and with a member
+> re-added with a bitmap. Without the write, the array stays clean and
+> nothing is lost. With this patch, all data read back intact in every
+> case.
+>
+> If the only valid copy of a row fails to read, the row still reads
+> back the member's old content without an error. I have a follow-up
+> patch ready that marks such a row bad on the member.
+>
+> Prepared with help from an LLM.
+>
+>   drivers/md/raid10.c | 26 ++++++++++++++++++++++++--
+>   1 file changed, 24 insertions(+), 2 deletions(-)
+>
+> diff --git a/drivers/md/raid10.c b/drivers/md/raid10.c
+> index 68f42cad32a5..2139c7030bfe 100644
+> --- a/drivers/md/raid10.c
+> +++ b/drivers/md/raid10.c
+> @@ -2292,6 +2292,19 @@ static void end_sync_write(struct bio *bio)
+>   	end_sync_request(r10_bio);
+>   }
+>  =20
+> +/*
+> + * A member that is not In_sync holds valid data only below its
+> + * recovery_offset, see read_balance().
+> + */
+> +static bool sync_copy_valid(struct r10conf *conf, struct r10bio *r10_bio=
+,
+> +			    int i)
+> +{
+> +	struct md_rdev *rdev =3D conf->mirrors[r10_bio->devs[i].devnum].rdev;
+> +	sector_t end =3D r10_bio->devs[i].addr + r10_bio->sectors;
+> +
+> +	return test_bit(In_sync, &rdev->flags) || end <=3D rdev->recovery_offse=
+t;
+> +}
+> +
+>   /*
+>    * Note: sync and recover and handled very differently for raid10
+>    * This code is for resync.
+> @@ -2320,7 +2333,8 @@ static void sync_request_write(struct mddev *mddev,=
+ struct r10bio *r10_bio)
+>  =20
+>   	/* find the first device with a block */
+>   	for (i=3D0; i<conf->copies; i++)
+> -		if (!r10_bio->devs[i].bio->bi_status)
+> +		if (!r10_bio->devs[i].bio->bi_status &&
+> +		    sync_copy_valid(conf, r10_bio, i))
+>   			break;
 
-Thanks, I missed that one. Please drop this patch.
+What if there are no valid copy after the new checking? Before this patch s=
+ync_request_write() will
+only be called when at least one read succeed.
 
+>  =20
+>   	if (i =3D=3D conf->copies)
+> @@ -2349,7 +2363,15 @@ static void sync_request_write(struct mddev *mddev=
+, struct r10bio *r10_bio)
+>   		tpages =3D get_resync_pages(tbio)->pages;
+>   		d =3D r10_bio->devs[i].devnum;
+>   		rdev =3D conf->mirrors[d].rdev;
+> -		if (!r10_bio->devs[i].bio->bi_status) {
+> +		if (!r10_bio->devs[i].bio->bi_status &&
+> +		    !sync_copy_valid(conf, r10_bio, i)) {
+> +			/*
+> +			 * Not recovered yet: don't compare, write the source
+> +			 * to it, unless this is a check.
+> +			 */
+> +			if (test_bit(MD_RECOVERY_CHECK, &mddev->recovery))
+> +				continue;
+> +		} else if (!r10_bio->devs[i].bio->bi_status) {
+>   			/* We know that the bi_io_vec layout is the same for
+>   			 * both 'first' and 'i', so we just compare them.
+>   			 * All vec entries are PAGE_SIZE;
+>
+> base-commit: c526b7cd32f75fea6021ffdab287b81cf38ddeb7
+
+--=20
 Thanks,
-Alex
+Kuai
