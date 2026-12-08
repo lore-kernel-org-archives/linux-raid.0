@@ -1,56 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.231.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.231.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796698300;
-	b=3xGAYE/U04J23rhOHDkQlsUnLecQFT+Ik08+8vJdN73NOpKxuhB8HEflX/hPLfFY7Rj9
-	 l+X14U3Uj6SjoNIlKTg7CqFIqYHaI4VMCgxkUT+UA5QOxbyJaDxICqiDQffiIAJE4ogFg
-	 7XF/RvI5tW8PFWu/TNQxBlEvpHc5QZbcFtYUhTahq6oo30hbIqJwYzSsvP4Ho6JvDJ/sE
-	 8pKWD27vmNuRb/zRNlHts6+8QruMm7V1kEF4pIQFHVbK2flWOSOykucEKtL4TEFqwTyLz
-	 w1EtXh+Mpyr0SGIQcLkXPTFe3sqRrusScRJ3+zrLf0lsJ/Y2V9Qku3Cg5AxDXBeKHbw==
+	t=1796700196;
+	b=FsJFG7YuIVNZl+SWykUaSoGbTuCXtKx8XYXEqPIMJ9x6UP0FoIGZw8Xmhk0tLvfhv4rS
+	 kF/CLVpjCYBeFqFM53iiNz9c1CqHzN+Mdf0WKuzFqxpYDdpdswigMiH8KB4xVXOR50LA3
+	 SqMCi6TdkNcvz+UvcC04tW/ppk02e3odu/w4KmLXR33biqeMGj54FIax8VwXKsrBqFubQ
+	 DX6UAa/ckyLz8psBQRIZdBjDVYh3hlJxHBbLmvNgJ3x9lCQYsRMVM5FGcGP5IB61Tg9MP
+	 nG/0crZruia/Yp6L/uZJifG+s/JlaErfU3ObB7/MbfTBv1txx1p/Ju+gaRS6zxw5yEw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796698300;
-	h=DMARC-Filter:DKIM-Signature:To:Cc:Subject:X-Lms-Return-Path:Received:
-	 From:Message-Id:Mime-Version:In-Reply-To:Content-Transfer-Encoding:
-	 User-Agent:Content-Type:X-Original-From:Reply-To:Date:References;
-	bh=HKhnOSrEZqEdK2A5nEkbQtBk0Zk4yhM+DeADEWO79Ts=;
-	b=f34Huy7AgNYD9J7QeeeULJP4tZD/SpOCwAc2ddPFHe4VLXVvJnQhRLeZGQqOEQFt0F1e
-	 Nwl5G0DyrX5WmIDwLx5l5TWyNJGXafGGyPvOVlybdlmFn81DGpRxBP5L3IbquaRQndnNA
-	 xmaN+LGTu24Wjqq6/jLOdIf/HPeN3GKKpCCEN9RYY/HEg+Vj59vT/4CzLJXnyZHO98lWT
-	 tAcokoUeS1PSSzH3QJ6yd4Q+UoSJ+M6UG3tXJU3YjRnd0lgkh/bJCMjEDo35D72QJwusb
-	 WGwunDQPN20miILbVzEaySCD52XolefhbKLiMnCSprQOrfWko9roTcaElvl4sXM1zVQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796700196;
+	h=DMARC-Filter:DKIM-Signature:Mime-Version:Received:Message-Id:
+	 Content-Type:From:Date:References:User-Agent:
+	 Content-Transfer-Encoding:In-Reply-To:X-Lms-Return-Path:Cc:Subject:
+	 X-Original-From:Reply-To:To;
+	bh=tQ1FeaT2oKZ3bAI5X+hykqr40yyfs1R8AUBqL2bPa2w=;
+	b=yQmH++3B4dbbZqIOGigvVCQCMuzBBNY8CIek9pximi1QuuZgE/w7nQxNGuVCujgjx9zj
+	 gA9FvEXx/1fi+x3o42Nj5sgjsJBv1DxDN0lhK9x4ey5VdD6l0KuBufPLDLakRxA2cdxPU
+	 MpkMafZX20VA7LqX8JI6mj3UnaerYyCdPbfFzaZtdY8PAaMuAVwXOVy39jDrBWsfSNtV3
+	 Zh70KBje+gquFi5B1OaBk6asxIr6PM5mMwEiKhjYf6z9rwHYyumt0CdKiv8cclwEh9SUv
+	 o/sIk0NcfpgMgUe6mcWgbqKi7011NK18VbaephlRiTQ0ab86ZxBNa7C1OrJcYoIirdQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=fygo.io;
 	spf=pass smtp.mailfrom=fygo.io;
-	dkim=pass header.d=fygo-io.20200929.dkim.larksuite.com header.i=@fygo-io.20200929.dkim.larksuite.com header.a=rsa-sha256 header.s=s1 header.b=Qtp2PwJg;
-	arc=none smtp.remote-ip=209.127.231.44
-Received: from va-2-44.ptr.blmpb.com (va-2-44.ptr.blmpb.com [209.127.231.44])
+	dkim=pass header.d=fygo-io.20200929.dkim.larksuite.com header.i=@fygo-io.20200929.dkim.larksuite.com header.a=rsa-sha256 header.s=s1 header.b=an7aQcLn;
+	arc=none smtp.remote-ip=209.127.231.55
+Received: from va-2-55.ptr.blmpb.com (va-2-55.ptr.blmpb.com [209.127.231.55])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47043606A32D
-	for <linux-raid@vger.kernel.org>; Tue,  8 Dec 2026 02:51:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 47043606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4EAA9606A31D
+	for <linux-raid@vger.kernel.org>; Tue,  8 Dec 2026 03:23:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4EAA9606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=fygo.io
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fygo.io
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=fygo-io.20200929.dkim.larksuite.com header.i=@fygo-io.20200929.dkim.larksuite.com header.a=rsa-sha256 header.s=s1 header.b=Qtp2PwJg
+	dkim=pass (2048-bit key) header.d=fygo-io.20200929.dkim.larksuite.com header.i=@fygo-io.20200929.dkim.larksuite.com header.a=rsa-sha256 header.s=s1 header.b=an7aQcLn
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- s=s1; d=fygo-io.20200929.dkim.larksuite.com; t=1796698288;
+ s=s1; d=fygo-io.20200929.dkim.larksuite.com; t=1796700185;
   h=from:subject:mime-version:from:date:message-id:subject:to:cc:
  reply-to:content-type:mime-version:in-reply-to:message-id;
- bh=HKhnOSrEZqEdK2A5nEkbQtBk0Zk4yhM+DeADEWO79Ts=;
- b=Qtp2PwJgpUHs/jh28p4B3oTGkphvpGQqzQAkiYZ9fYHpOGadb3i6eQW/mYzxdhY0mbt88U
- C4BHzfp5MK6z/zt/RnGyQ1pnrtNRPZ3kyx0AGE2kiQeKbmCRlGdI8acyDhOackyauMTNTK
- PV54V4rNyKmlORQhKzYbO7QABXWf1ezyYwigZPw7A0ifq5JQNmL4qCETOP5QqtZon7FTfv
- e8pLwYi1mgZimOIX3saIUv6Cguat8hthGoYQgOLCrPgXlDZ2cXQMjortuTavvFl6PYzJNh
- BxN/bV5y6V4c51UbgR/WNRPkErDx5CYFF3NnNjUxTdgy4eLn9cTW1MKQfiZi8A==
-To: <sashiko-reviews@lists.linux.dev>, "Kyuwon Cho" <kyuwoncho18@gmail.com>, 
-	"yu kuai" <yukuai@fygo.io>
-Cc: <linux-raid@vger.kernel.org>
-Subject: Re: [PATCH v3] md: reject inconsistent reshape state during assembly
-X-Lms-Return-Path: <lba+26b1770b0+b15933+vger.kernel.org+yukuai@fygo.io>
-Received: from [192.168.1.104] ([39.182.0.152]) by smtp.larksuite.com with ESMTPS; Tue, 08 Dec 2026 02:51:27 +0000
-From: "yu kuai" <yukuai@fygo.io>
-Message-Id: <498c353d-0314-41fb-a36d-334b68999b72@fygo.io>
+ bh=tQ1FeaT2oKZ3bAI5X+hykqr40yyfs1R8AUBqL2bPa2w=;
+ b=an7aQcLnmqLmA1n4i8TocO/64kvkl3A4nqKrq3z/ZBQYg6CLEnAtaf45xqB0xHA20CifLb
+ TwI1Alg24uIJlLj67SOnJM9qteO8urXHHEG0xOuOPAT4K+XdaF8KI8NS5AzncRHiLBYCQ1
+ j44YUMv50iAo4fNE6/NCJjlNOJTlfZXQ3+s8yzHDXRqhZnvnnjqAnMeihwbyGqX8OmOmqN
+ ll2mUC1CzODoq0tQKPZ4qLlm13MZ8jJG/0XM/NmGe/gv5WIIuxbqSE82R7YR0s50w20jSP
+ sxeyEFMsSAygt0RlRFEkNKDPZgL+Bw6bd8wOveC0NBscVn+KbMuwhBxpqVwbRA==
 X-Mailing-List: linux-raid@vger.kernel.org
 List-Id: <linux-raid.vger.kernel.org>
 List-Post: <mailto:linux-raid@vger.kernel.org>
@@ -60,71 +53,52 @@ List-Unsubscribe: <mailto:linux-raid+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-raid+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
-In-Reply-To: <sashiko-outbox-252155@kernel.org>
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Mozilla Thunderbird
+Received: from [192.168.1.104] ([39.182.0.152]) by smtp.larksuite.com with ESMTPS; Tue, 08 Dec 2026 03:23:03 +0000
+Message-Id: <a64b3417-f6dc-4570-973e-329b3ba58224@fygo.io>
 Content-Type: text/plain; charset=UTF-8
+From: "yu kuai" <yukuai@fygo.io>
+Date: Tue, 8 Dec 2026 11:22:59 +0800
+References: <20261207073357.3260613-1-x-professor@outlook.com>
+User-Agent: Mozilla Thunderbird
+Content-Transfer-Encoding: quoted-printable
+In-Reply-To: <20261207073357.3260613-1-x-professor@outlook.com>
+X-Lms-Return-Path: <lba+26b177818+e38730+vger.kernel.org+yukuai@fygo.io>
+Cc: "Li Nan" <magiclinan@didiglobal.com>, "Xiao Ni" <xiao@kernel.org>, 
+	"Mikulas Patocka" <mpatocka@redhat.com>, 
+	"linux-raid@vger.kernel.org" <linux-raid@vger.kernel.org>, 
+	"dm-devel@lists.linux.dev" <dm-devel@lists.linux.dev>, 
+	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH] md: check major_version before indexing super_types[] in analyze_sbs()
 X-Original-From: yu kuai <yukuai@fygo.io>
 Reply-To: yukuai@fygo.io
-Date: Tue, 8 Dec 2026 10:51:24 +0800
-References: <179643369147.1996725.14454060339934285854@gmail.com> <sashiko-outbox-252155@kernel.org>
+To: "Yingjie Wang" <x-professor@outlook.com>, "Song Liu" <song@kernel.org>, 
+	"yu kuai" <yukuai@fygo.io>
 
-Hi,
+=E5=9C=A8 2026/12/7 15:33, Yingjie Wang =E5=86=99=E9=81=93:
 
-=E5=9C=A8 2026/12/6 13:03, sashiko-bot@kernel.org =E5=86=99=E9=81=93:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Low] md: Fixes trailer cites ba1b41b6b4e3 instead of f67055780caa
-> --
+> analyze_sbs() indexes super_types[] with mddev->major_version without
+> checking it.  The metadata_version sysfs attribute and SET_ARRAY_INFO
+> only accept versions that have an entry, but dm-raid sets major_version
+> to 2 for its own metadata.  dm-raid normally never gets here, because
+> md_run() only calls analyze_sbs() when mddev->raid_disks is 0.
 >
-> commit d43e112cbe49427a0afdd161f5effdf4bbe6470e
-> Author: Kyuwon Cho <kyuwoncho18@gmail.com>
+> A crafted dm-raid superblock with num_devices =3D=3D 0 does get here.
+> analyze_sbs() then reads past the end of the two entries of
+> super_types[] and calls through whatever follows them.  With KASAN and
+> UBSAN, this shows up as an out-of-bounds read of super_types[2],
+> followed by a call to address 0.
 >
->> md: reject inconsistent reshape state during assembly
->>
->> slot_store() permits a slot below raid_disks + delta_disks while a
->> reshape prepares additional slots. The v0.90 and v1.x validators can
->> copy a nonzero delta_disks from a superblock whose reshape_position is
->> MaxSector. The stale delta lets slot_store() pass an out-of-range slot
->> to a personality whose table was allocated for raid_disks only.
->>
->> KASAN reports:
->>
->>    BUG: KASAN: slab-out-of-bounds in raid10_add_disk (drivers/md/raid10.=
-c:2106)
->>    Call Trace:
->>     raid10_add_disk (drivers/md/raid10.c:2106)
->>     slot_store (drivers/md/md.c:3370)
->>     rdev_attr_store (drivers/md/md.c:3788)
->>
->> Validate each metadata format's raw reshape state while loading the
->> superblock, before it can be copied into rdev or mddev. Reject zero-disk
->> v1.x metadata and inactive reshape state that carries changed geometry,
->> direction, or data-offset fields.
->>
->> Fixes: ba1b41b6b4e3 ("md: range check slot number when manually adding a=
- spare.")
->> Closes: https://lore.kernel.org/linux-raid/179489219553.3099317.54035572=
-98223708081@gmail.com/
->> Signed-off-by: Kyuwon Cho <kyuwoncho18@gmail.com>
-> [Severity: Low]
-> Should the Fixes tag cite f67055780caa ("[PATCH] md: Checkpoint and allow
-> restart of raid5 reshape") instead of ba1b41b6b4e3 ("md: range check slot
-> number when manually adding a spare.")?
+> dm-raid is fixed separately to reject such superblocks ("dm raid:
+> validate superblock num_devices and raid10 group size").  Also make
+> analyze_sbs() fail for a major_version it does not know, as
+> sync_super() already does with a BUG_ON().
 >
-> Before that commit, the active-array branch of slot_store() calling
-> pers->hot_add_disk() -> raid10_add_disk() had no upper-bound check on slo=
-t
-> at all.  It narrowed the active-array range and only relaxed the check in
-> the inactive-array branch, which does not call hot_add_disk().
->
-> This patch does not touch slot_store(); it validates inactive reshape
-> metadata in super_90_load() and super_1_load() before super_90_validate()
-> and super_1_validate() copy it, which is behavior introduced by
-> f67055780caa ("[PATCH] md: Checkpoint and allow restart of raid5 reshape"=
-).
-This make sense, apply with the new fixtag.
->
+> Signed-off-by: Yingjie Wang<x-professor@outlook.com>
+> ---
+>   drivers/md/md.c | 7 +++++++
+>   1 file changed, 7 insertions(+)
+Applied
+
 --=20
 Thanks,
 Kuai
