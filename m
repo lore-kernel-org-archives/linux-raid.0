@@ -1,57 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796778415;
-	b=qFk8gLOq4VFasjZi1Ykv99EGplOdkKc3vj7Nty6IgkXRxWr6hvmN9oL4lo54KScaHT2q
-	 mFu+2bpR5Vn5x/RpdHh8wNxd4VUbwfLmfNXAiS5EKrkPEBs7zdxt+UR1fGER3fH+1lisc
-	 lpwfA1Ha8E7WPdDhe6F9TuiPdFiJJMB1xajx+jU2mjj/dQQ5n9SmL7vxN154dk2Ra15Bm
-	 djciCbiRyuBG9U479k8GsaWMHkNm//jsEOPyAt0zqGEBpybdt9NKwahaBIejjwU/khJfm
-	 JeWOHXInBRtRv9xXefAmWVs+SZWcxJlGrP/AhdwIVNAjOj9ZAkdCoXEr6//tRpjjOww==
+	t=1796783673;
+	b=bxVWpGd2I4herc3njkSAvMc394z+W4VJe0QpZurshayILnWhoHCqTw28JglkE0B6OBc8
+	 uF6atAeqei3bBgLfYsBuolMdnp7ctIqMSpaY9Z1xT50WMiThkMQnX369FB2tG2yJKmoH9
+	 fLauAoUmpUBOCv65/HmECiIKpmaHuJ75U4tchmYxxP2f0dMiKTCH5u+q9jAAm83drinWy
+	 JhcJT3eF1w1mv8vJdyc3C/xMXakRFCiXg4Ysl+2odHLGhHYRCRUXr9z4/y8jcej3DmSEz
+	 fDPu9dBYaT/rHmOyIaJoJbfWisecWWWCGvwfQabBYiUptRn/osz4TsXGK05UAd6LEoQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796778415;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=GnM4TCOs6EGoTFV3a8654DG/BOqrk57Uop5oOf/1fVc=;
-	b=TQ0OmSggCC3ciP+Kfc3HLB8iDYBr3hGGHDBAm3hhJlPrL+uIwNt4YjXwEMcrM2bnDZMb
-	 0FvGbqzxGA3tEljhaI9uSEliMZ4RFivjOzC9OKhl8pQBspAJumVIGyL0kxTksqXxiu/Gf
-	 2LIqD+va0TJp6/ETP+zsQmxbkTtBU/if4ToTjbBN7r46tJh6VBZ2HWnmuflAQKt8NLJaH
-	 xUkMGfcFSatAKBA+rCrt+b85KezqSfiw9sb7NjZAX43yS0LziOjve5cGsqL0igm0eeeYn
-	 HfWD6Y6uxRJHCd9lLXMXioNQ1BbExcqGspn0yYDAh+nwG6kNltitpFJvaF3JM0ZaxqQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796783673;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=XK8j4u3b53n180lRHczWrljgynjsYUS9Qddi/3Ya/m8=;
+	b=4U6Heseo7D+oFVey6/3sZXyeSlkuVS99sgjM29iL5mhfvG2A5iJzrtASc6dxyqf8ytrl
+	 MA+TE5Q32V8TZRIMkpCIl3+AuchC7+UiuYmSiZcXqBxqqCr+FGIDbUyRrnEHVabg1PFfP
+	 jw9Owt0S9vDnxGcM1OZtQGweUJhZJcoDmueYy9C2FYjnhMzlBPAYj7eCXZTeNYVnxQ6nm
+	 SsJbTNJjNk9VdvKNDZW9IIfrzkVyKeHL+MwJqwB3aEp1wkxrdYgS5EJEVKa93U+IOErxH
+	 3N9QAg7rIx/FWiNP6JOkA8ZowJC3GQqPULLmyg4axIPV+YWlfew4EN9m6szyF16RRjw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VfsGFi8A;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YsVmE4gG;
+	arc=none smtp.remote-ip=209.85.221.45
+Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3DAEA606A31D
-	for <linux-raid@vger.kernel.org>; Wed,  9 Dec 2026 01:06:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D39C606A31D
+	for <linux-raid@vger.kernel.org>; Wed,  9 Dec 2026 02:34:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5D39C606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VfsGFi8A
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A13FA1F00A11;
-	Wed,  9 Dec 2026 01:06:54 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796778414;
-	bh=GnM4TCOs6EGoTFV3a8654DG/BOqrk57Uop5oOf/1fVc=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=VfsGFi8A9183ru0/pJ/ibPfO95gRESGHiesJPFY78dXk7ZXiWpZdsM75OlmpZCpAV
-	 Bw+5lnP55Kw+QKWtWcA6niudhS7JjjdpRkesMAR/tQftiVzo7YIiQaYEj+N3cUbxK+
-	 xH6bKv1ETjrPIoPV6SLcWrFY5d+MyjI6IzqHgrs+uQoHaFVSiCRSrXgIC8oaYfED9o
-	 gS6l5NCh2QeEYJP1fYZ7RS10RwGm2KoAZoH9b9SH9U2DeGZGZK2NuNZgP+kENs2sDW
-	 ALNj2068dKmYwiJjdBfm2JCl5t5r7tzS398C4nqrLr6zzg8MUYbBXiPkWHKsni5DT0
-	 31/bRGbPUfjIw==
-Message-ID: <sashiko-outbox-257756@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] md/raid10: don't create an r10bio pool whose elements
- kmalloc can't serve
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Shuai Liu" <847807867@qq.com>, linux-raid@vger.kernel.org
-Cc: yukuai@fygo.io
-In-Reply-To: <tencent_BDECC9A73581E10E88354FB4BBA748E7B00A@qq.com>
-References: <6b154105.7375a9b9.1d867b.1105.GAE@google.com>
- <tencent_BDECC9A73581E10E88354FB4BBA748E7B00A@qq.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YsVmE4gG
+Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-4a68190a2a7so364155f8f.1
+        for <linux-raid@vger.kernel.org>; Tue, 08 Dec 2026 18:34:33 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796783672; x=1797388472; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=XK8j4u3b53n180lRHczWrljgynjsYUS9Qddi/3Ya/m8=;
+        b=YsVmE4gGBrbj0+xpTWcGwTp0lDCM+Ht7UsXNhu4w1BQyjZIZ8eKwCgNxY1jSK4AW7+
+         UQ+u/gEqZzB09Ay5zCUSreiZl7yvpsVzZi7kS+dBJFNPOQjkBuKqmLnLQWLmi6NU/sh+
+         hcB7k779u9bzmTDcqnyjkAn92hW66qaFFO7JejZwI/miQEtH57VrcP0760U6YaNPVoCT
+         cIIxjQBvfAwZ48kFVSFkuW/3BaOB9BguemRdYUTZSB+zNaajhH5sIFxCcJLBZUlXCLj/
+         rNZVZ0Ytbsy0u444u+gOEQPDRln+syY42HWV7vv5EAnRMB2ZE7P3AcjHtsrOQ0+Utm7s
+         KEQA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796783672; x=1797388472;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=XK8j4u3b53n180lRHczWrljgynjsYUS9Qddi/3Ya/m8=;
+        b=RG6StHvhyy2OmuvSt8+N1+Jj1LmdhRwwnGsZgicLb3ZXCR81tVCmXTr2vdZqZQkf7/
+         PsYgX9ExH1LMYX1dxz42RZzL9+p/SIFKXWMuKU1AuqWSfS+SZwTWpdr1Ty9ZK3JHiMXB
+         70kILu5pAnaf20MX307WKoVrKt6gE8DUyzAtNk89sLmr4Nb+P2bWcukmfcaFPRqxVqjE
+         32GLCbXMoT56GUg4yGsLNBOJoQHK4FRLutCgUrdw2XpAbywmy2MlCmBkn4gtG588Dx2t
+         iTprGKz6ggbO2OLoa2WtPV0EyzX7KDY3xK/WtPMLTLxtmr7dU2P5s7PCkYjI1QjuweOZ
+         ULYg==
+X-Gm-Message-State: AB4q+uFgX5jaCICILtBwQKB5PtJkShA6GILpinGu7iVDOs3jUHazTyoB
+	I5vEA2Z74jaxHg0xmSa4ITDjQ2nWVWdmexMyl9Z9OjLSZyCzaRdMfTFBhw0hw1mwTJ4=
+X-Gm-Gg: AZFdTZdotBun0B1MYhwHr5h60v47as7JLf/7YQSKTU1ygOSJKaCaCo+CHuIACQ9p6vk
+	HEnaIDkChfMIGUnZl5Yl9a2xfE5MkoXZru1bCuGwuHcPsqYVuGTvG+Gej9bvVbV2lA7x1hRSa2E
+	8DLAFYWZYZGlsi30kLrIAI13W6ZUThs2RbPCL3NKZQuUNfJGKfzGYZNqYe8bIVzoOdaj6STRZdB
+	MAe029MACj88CetrDn6iiWxyLB9zh1FHQlNySsP2lG/BQc7YYUomkZwDxi0p8ahkk8FZ6CLpMGo
+	7DvEUrOL1bvh2e00vhkzGaN1fTVEjcvYxDVe1vqaO+XgjOlJ364Dqf+NvO05diWSJNNqzX+AWBG
+	mLzHc3B8gMLZr69gwRJpyRslNzfBWgzD3bzAbrcEIM0xI/hxOPFlx+e2QMfoyb+psJp3bKr9LXr
+	iCq9F1gtGN5XkZPOFCndItJuP24BzlY2+oyYBR491O7obRfwvhWAxUTn6nIzOMM7Td3s7arGDbz
+	kSXNrGWjvtsbovRzpv9ykrCmBJlFRKyRxbaYuWq3JUIBUVXAa1EvDL823/FXfNDlE42vKGo9gr1
+	L1WWojWPy+2g3RIUCtnAInkn8W0gH/lC0XRaPxviz9mffFpk0IUmYQA9Uc07aa8uusNyeQZEqQ=
+	=
+X-Received: by 2002:a05:6000:288b:b0:4a8:eed3:760 with SMTP id ffacd0b85a97d-4e04888e953mr2232169f8f.31.1796783671458;
+        Tue, 08 Dec 2026 18:34:31 -0800 (PST)
+Received: from DESKTOP-OL07BOP.localdomain ([87.116.178.237])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e027be5dc3sm2539403f8f.14.2026.12.08.18.34.30
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 18:34:31 -0800 (PST)
+From: Hristos Nenkov <nenkov2004@gmail.com>
+To: linux-raid@vger.kernel.org
+Cc: Song Liu <song@kernel.org>,
+	Yu Kuai <yukuai@fygo.io>,
+	Li Nan <magiclinan@didiglobal.com>,
+	Xiao Ni <xiao@kernel.org>
+Subject: [PATCH] lib/raid: check RAID6 RMW parity against a scalar reference
+Date: Wed,  9 Dec 2026 03:32:08 +0100
+Message-ID: <20261209023208.454450-1-nenkov2004@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-raid@vger.kernel.org
 List-Id: <linux-raid.vger.kernel.org>
 List-Post: <mailto:linux-raid@vger.kernel.org>
@@ -61,49 +95,112 @@ List-Unsubscribe: <mailto:linux-raid+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-raid+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 01:06:54 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] md/raid10: create_r10bio_pool() bypasses and duplicates
-  calc_r10bio_size()
---
+The RAID6 KUnit suite exercises read-modify-write with randomly chosen
+ranges. The P+Q recovery check regenerates parity through the selected
+backend. Add a deterministic check with a separate scalar reference so
+the expected result does not depend on that backend's parity generator.
 
-commit 1a63cf6838a435a9cd69942b06aed2b6b5544356
-Author: Shuai Liu <847807867@qq.com>
+Test updates to the first disk, a middle range, the last disk and the
+full data stripe. Recompute P with XOR and Q with the RAID6 field
+polynomial, then check both buffers byte for byte. Preserve the existing
+randomized recovery and RMW coverage.
 
-md/raid10: don't create an r10bio pool whose elements kmalloc can't serve
+The RAID6 KUnit suite passed on x86_64 using QEMU TCG with -cpu qemu64,
+GCC 13.3.0 and recovery backend intx1. The sse2x1, sse2x2, sse2x4 and
+int64x1 cases passed. The optional benchmark was skipped by configuration.
 
-This commit rejects r10bio mempool creation in create_r10bio_pool() when the
-computed element size exceeds KMALLOC_MAX_SIZE, computing the size in size_t
-instead of int.
+The separate userspace harness completed 72 parity comparisons across
+nine SSE2, AVX2 and AVX-512 assembly variants from the base commit. It
+reported mismatches when either P or Q was deliberately left stale.
 
-> diff --git a/drivers/md/raid10.c b/drivers/md/raid10.c
-> index 066c431544974..7603fd03247c3 100644
-> --- a/drivers/md/raid10.c
-> +++ b/drivers/md/raid10.c
-> @@ -110,7 +110,10 @@ static inline int calc_r10bio_size(unsigned int raid=
-_disks)
-> =20
->  static mempool_t *create_r10bio_pool(unsigned int raid_disks)
->  {
-> -	int size =3D calc_r10bio_size(raid_disks);
-> +	size_t size =3D offsetof(struct r10bio, devs[raid_disks]);
-> +
-> +	if (size > KMALLOC_MAX_SIZE)
-> +		return NULL;
-> =20
->  	return mempool_create_kmalloc_pool(NR_RAID_BIOS, size);
->  }
+Assisted-by: Codex:GPT-6
+Signed-off-by: Hristos Nenkov <nenkov2004@gmail.com>
+---
+ lib/raid/raid6/tests/raid6_kunit.c | 64 ++++++++++++++++++++++++++++++
+ 1 file changed, 64 insertions(+)
 
-[Severity: Low]
-Could calc_r10bio_size() be updated to return size_t (for example using
-struct_size_t()) and reused here instead of duplicating the calculation?
+diff --git a/lib/raid/raid6/tests/raid6_kunit.c b/lib/raid/raid6/tests/raid6_kunit.c
+index 7d0a1ec98..a7f5d1fe1 100644
+--- a/lib/raid/raid6/tests/raid6_kunit.c
++++ b/lib/raid/raid6/tests/raid6_kunit.c
+@@ -222,12 +222,76 @@ static void raid6_test_one(struct kunit *test)
+ 		test_rmw(test, nr_buffers, len);
+ }
+ 
++static void test_rmw_parity(struct kunit *test)
++{
++	enum { nr_data = 4, nr_disks = nr_data + 2, len = 512 };
++	const struct test_args *ta = test->param_value;
++	static const struct {
++		int first;
++		int last;
++	} ranges[] = {
++		{ 0, 0 }, { 1, 2 }, { 3, 3 }, { 0, 3 },
++	};
++	u8 *p = test_recov_buffers[0];
++	u8 *q = test_recov_buffers[1];
++	void *ptrs[nr_disks];
++	unsigned int i;
++	int d, off;
++
++	if (!ta->gen->xor_syndrome)
++		return;
++
++	memcpy(ptrs, test_buffers, sizeof(ptrs));
++	for (i = 0; i < ARRAY_SIZE(ranges); i++) {
++		int first = ranges[i].first;
++		int last = ranges[i].last;
++
++		for (d = 0; d < nr_data; d++) {
++			u8 *data = ptrs[d];
++
++			for (off = 0; off < len; off++)
++				data[off] = (off + d * 19) ^ (off >> 4);
++		}
++
++		ta->gen->gen_syndrome(ARRAY_SIZE(ptrs), len, ptrs);
++		ta->gen->xor_syndrome(ARRAY_SIZE(ptrs), first, last, len, ptrs);
++		for (d = first; d <= last; d++) {
++			u8 *data = ptrs[d];
++
++			for (off = 0; off < len; off++)
++				data[off] ^= 0xa7 + d * 17 + (off >> 3);
++		}
++		ta->gen->xor_syndrome(ARRAY_SIZE(ptrs), first, last, len, ptrs);
++
++		/* Recompute P and Q over GF(2^8), modulo x^8 + x^4 + x^3 + x^2 + 1. */
++		for (off = 0; off < len; off++) {
++			u8 px = 0, qx = 0;
++
++			for (d = nr_data - 1; d >= 0; d--) {
++				const u8 *data = ptrs[d];
++				u8 reduction = (qx & 0x80) ? 0x1d : 0;
++
++				px ^= data[off];
++				qx = (qx << 1) ^ reduction ^ data[off];
++			}
++			p[off] = px;
++			q[off] = qx;
++		}
++
++		KUNIT_EXPECT_MEMEQ_MSG(test, p, ptrs[nr_data], len,
++				       "RMW range %d..%d: P mismatch", first, last);
++		KUNIT_EXPECT_MEMEQ_MSG(test, q, ptrs[nr_data + 1], len,
++				       "RMW range %d..%d: Q mismatch", first, last);
++	}
++}
++
+ static void raid6_test(struct kunit *test)
+ {
+ 	int i;
+ 
+ 	for (i = 0; i < RAID6_KUNIT_NUM_TEST_ITERS; i++)
+ 		raid6_test_one(test);
++	test_rmw_parity(test);
+ }
+ 
+ static void raid6_benchmark(struct kunit *test)
 
-Bypassing calc_r10bio_size() duplicates the size formula across two
-adjacent functions and leaves calc_r10bio_size() returning a truncated int
-for its sole remaining caller, alloc_r10bio().
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/tencent_BDECC9A7358=
-1E10E88354FB4BBA748E7B00A@qq.com?part=3D1
+base-commit: b83b037f934ea2bca81cc159e11e6814bb435ac7
