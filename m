@@ -1,99 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796789680;
-	b=IVi3xL5SYvvRuP7Z9ijxhpqKRMDfHMHHSfljcQ1MI8TKcsfO+xIVLzlt3+Br7gQDFXwt
-	 9om2kTaicpLPeQF5G+P9zKT52ZWy2+NgajsHv7k4p/WzeRCemDYgyPWuo06c8h3CdTEaI
-	 uaJ3nzXSXXEy+QwiR0wCBSM9JcxzSKhsGhpuQjPZZ/ipMI0l+zDQoOe4SapXE2MWLSJyt
-	 WE4I3k2lerL4b9zo2JPc0hnIEjJHGUlNkQZYNdskn5ePi4H870Zk8dFw+FD3IkHr5ySEZ
-	 Qs8jPmIBj2XeMXxvfn6FcaKJxTHRE8RXRsGR18tJlsD3oZw/9xAItMuRssRrROfCugA==
+	t=1796798218;
+	b=VXcA1Hl2MpSzUduPBJHiSJpYN3uyChZjaMu4gBC2K4iLhUvAf65VxUauhdRTD8yZdqQ9
+	 I0OU4sPHLbW3Io2yyIygRC5oUnEG1VCmNGTJO/xoERiuA6cSG4eOoNCCfuxuebOOxBZJU
+	 wqwsy0Qk1+1glCj9oU7CH8vc5WeUkBQdzb3LFiPSXfRMSIJl2Kcl93s/M8abKIQbz6DHW
+	 Qnho3JfiSnHd/+YXA+KyCeH6T7QftiMloIKpL6NFqjDL0j3pzsaAM57tC2+/cujENaM9x
+	 lDg+LRRxg2EPhtR7ntWyDwWNXF1tNHE+n7oGK9CwIp+xTdBy2k2ll8LJThcHAd4eKCg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796789680;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=sUYLrElNuE/8i6/NNdq9ZuhoRQoWcIYKFou5C+XztPQ=;
-	b=CJPoSmZkYcctoe+DvZIZLYXiixkgpNkrE/tgj/cG7Dl8wa2aH0GOr3MBEMTnNYLuFIeI
-	 3XCWvyJnppSNQc7W3W9rxf6i7GA9MgMstHPMd5jBQuBnRNlMc9AoGsJjIfS3LYVrLqeXt
-	 9HmQTjr9mjSzpiwggBRtaeKZ3OanWImnaWizPBkXj9ziaSIxqsywTWJzkXvmmTjBm4/Hw
-	 GDdFABAMmi/j+urKyr96uqUG/Lk0Jm+gFtSfYkDnySh1BFsDSjh7b6G+k+NVVen2cZgrc
-	 OPBsTxLV3fJ9gGzyKXnhtvnG+iGLX+zGubXBmwxU2JOy+sVpJ42ZvIsgSksmpySA1zw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796798218;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=O3gWdMasMjkD1q9wOBBdJsPa/XTKdKDMJO5gvR+6f2k=;
+	b=Mi1XyvOVEZrlgEjQrRWYsPRuCR2jmOZcVQW2cLzv4HTcVBqSIOj8cpPNtgVK1f1/BVy/
+	 A0VaiQognUP6dpg7r4+8Yj6/6GsnZI+fZqglMcg93q/jHOqj1pAueFqoMiLI50M2xqGEf
+	 SM7hMlp4mHjZo2izlJwLtjg+Uu7AmWfF0XM/O+gjyL+G0zyeV0+kzD6dFSv1xeRVjkHZE
+	 Nm/YMi7e340efrF91of9UeBRQTNjjLRwAlSkogJR84V81Is/SUYb3YPVyRzwsmXIImn+x
+	 KagDeugjNXZ9V1eopUZdNKe3EFnO8Qyvh/3gbdSpxCXwAEct1YzXVcU5T/m/z3+IYMw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZdeTVsI8;
-	arc=none smtp.remote-ip=209.85.210.178
-Received: from mail-pf1-f178.google.com (mail-pf1-f178.google.com [209.85.210.178])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="JXkjNC/n";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2ADF606A31D
-	for <linux-raid@vger.kernel.org>; Wed,  9 Dec 2026 04:14:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D2ADF606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65F42606A31D;
+	Wed,  9 Dec 2026 06:36:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZdeTVsI8
-Received: by mail-pf1-f178.google.com with SMTP id d2e1a72fcca58-8dfe501002eso356477b3a.0
-        for <linux-raid@vger.kernel.org>; Tue, 08 Dec 2026 20:14:39 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796789679; x=1797394479; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=sUYLrElNuE/8i6/NNdq9ZuhoRQoWcIYKFou5C+XztPQ=;
-        b=ZdeTVsI8RY97WdzP/UHQQV0qmYYOQYWp7YOprrsoGaaiIRxc3FxDOznzjHZq0FIMAr
-         ZO7jIyukZ5NriKwRUH/77lSuwbDDtMlIe34N9bXyqNWThiCsy1uC7i58Frac20McFYyu
-         CMKtkQZPCAYsgPHPPmmyOcnHQvn9oOxy2UqFrwkHrJubMgaTmx+VDfZivhEBzgqaVUu+
-         UtwF9FwqrVgQ5ZvBDgA4VJenl41GzfSHuHjXDfr6objQmM1VQqJvem8EMyHldCaVr+nd
-         cda28Ne0rs2uaFJCzbqMZw5ewNJAuU4N+89A19oml383olmHmmlI/6/k3XLIKcFeu1OC
-         jIYQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796789679; x=1797394479;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=sUYLrElNuE/8i6/NNdq9ZuhoRQoWcIYKFou5C+XztPQ=;
-        b=1vwAUhip9XFbrIadc/71kLDH2oaBAuyUFVO5KwZcsp5NjvzxdYQtsl1E8h0PQUgssh
-         bZFWuIg303m5m4SvZ9v2pxuoPGZso8eIYmUgQR2zlSmwY6xilnikKaub1eVgt7p2E2tW
-         ZXU7awswX/1FUKBstuqs3z7MrtWweUpPWGEiLNYflyMirXhLeLWnv6n7Vwffbow1QqI+
-         02Dud5CriYhBb7mWOjQj2EyiDRnKzU+gTP/9ueSlu/P72ErfsOFPClafoqcRFB/g5OxF
-         NvgJV03y1jrqSMLylimH7LL3j2tLt8sVlVE44qsgj8WUmcD6uMT3+5akTAQL9uZl8Aoc
-         xbBA==
-X-Forwarded-Encrypted: i=1; AL+hErFjpNVRcGO13rmYm8AJn+tdFI6pxwRQddXab7Suc0K3La0q5L7f01yPMpC0OOkPAF6EDxJN18Un48xW@vger.kernel.org
-X-Gm-Message-State: AB4q+uHdElMXIezu/3oGjOEFJLZi4ukd7z2aylxjyYMqYNPrHbYa6ceu
-	YDRBWn9ifc7CmhtMvU0h2GRlHLto9nh7DR9YQxkruvXkrMXG6QPQwD91
-X-Gm-Gg: AZFdTZfZIQ4iLjdHayozXXt1KyZB7IwXDp90tNBPVG8fpFzxibG0UBrzV27C6VXPqPy
-	u/4hx7m/r6LrTDUlE9AwBp5+f+nFkrIC7D8tVIPRshSGeWJGmlaDkbugscCThAZI5PfzAfw9VdF
-	rsVfqtn6C8aX1XPBnFEO5pGj6R7pWc4gjHxnGWK/eoy+lw2LFWVkoY1urViGMSpP3hP3OSA4DdA
-	O4HGKPZ2bacdg7byZnJKP+iTNhgYePPyd5DeU0qpwS8Fwzv5Xq84Qpwl3BRBgsl/FYByeDgBvUI
-	7I8be6j9Z8h1viDOKILtAwDMC1mlLlRph3yYzJSBtnOvL1I3XnmK3YKO9ySdBvH6lwrQv0VCcWx
-	ubpGolBvZ7H1i+JrunmNq6vb+QizlJT/RicLlvN5eDYeRs1vyv+qb9YDsxzzIRBLyq0HGWVSR6o
-	mVwhuTIk2reEDkZUvCdyfxbSppEjwR9MlXSBYW5quz1nEKtBUhlJpf3qqYfyZ7HLttEfyg8jOlI
-	EYHZgsTSGcQUQl/XH658jl6kwsEXYth36FKGjg5nu55gtt8jyuFasvMOCiUFh8ERaFUOrbwQY8r
-	EBYquvv9lJf7uRNdtqFGLXufn3SOPbtqmJIb3+rOfaCojrzeal65D6SgP+wz+8apwiRk5A==
-X-Received: by 2002:a05:6a00:21cb:b0:89e:b291:89c1 with SMTP id d2e1a72fcca58-8e4fe62a338mr2046858b3a.53.1796789678974;
-        Tue, 08 Dec 2026 20:14:38 -0800 (PST)
-Received: from eric-N-A (61-220-246-151.hinet-ip.hinet.net. [61.220.246.151])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8e4fbf8cf25sm807604b3a.33.2026.12.08.20.14.36
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 20:14:38 -0800 (PST)
-From: Eric Yun Lin Chiang <ericyunlinchiang@gmail.com>
-To: Eric Hagberg <ehagberg@janestreet.com>
-Cc: Song Liu <song@kernel.org>,
-	Yu Kuai <yukuai@fygo.io>,
-	Li Nan <magiclinan@didiglobal.com>,
-	Xiao Ni <xiao@kernel.org>,
-	Jason Chu <jaschu@janestreet.com>,
-	linux-raid@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	regressions@lists.linux.dev
-Subject: Re: [PATCH RESEND 0/3] md/raid10: fix old data left by skipped and interrupted sync
-Date: Wed,  9 Dec 2026 12:14:00 +0800
-Message-ID: <20261209041400.1839664-1-ericyunlinchiang@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261204174621.3475573-1-ehagberg@janestreet.com>
-References: <20261130193139.1401044-1-ehagberg@janestreet.com> <20261204174621.3475573-1-ehagberg@janestreet.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JXkjNC/n
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 41FB51F0092B;
+	Wed,  9 Dec 2026 06:36:57 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796798218;
+	bh=O3gWdMasMjkD1q9wOBBdJsPa/XTKdKDMJO5gvR+6f2k=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=JXkjNC/ngyXMhQJQSyAQagA2GnjWOrDChO9PwSg/wpNsHlhlbVsFYFRiw1mx/MPGu
+	 6u0Wjv3v4FJpbkVe48eIYGxDiqS+1hyNZS6iFhCySsln20WRd6jZ2J24nmRoKcySle
+	 o9dfM8QUGhqgE+krIGOlQz/uPTfJ5MJ1KCRsOtieM4foC1wvcsPvPzMDh1vsHjwPDN
+	 nlcpFUm36NFILFaiDhtEQVLSm3rMq19NILy57WcqwxFZL2s0Zo6Kj34Z8DZhCITpFg
+	 tNJeEFyNdx5H1ivF7ZTyghyVnIK4Q1tTyqhlJ0SXg1Zewwj6btwMh2eN2rNgtuhhUu
+	 pgz0b2QRO5/+A==
+Date: Tue, 8 Dec 2026 22:36:55 -0800
+From: Eric Biggers <ebiggers@kernel.org>
+To: Frank.Li@oss.nxp.com
+Cc: Alasdair Kergon <agk@redhat.com>, Mike Snitzer <snitzer@kernel.org>,
+	Mikulas Patocka <mpatocka@redhat.com>,
+	Benjamin Marzinski <bmarzins@redhat.com>,
+	Song Liu <song@kernel.org>, Yu Kuai <yukuai@fygo.io>,
+	Li Nan <magiclinan@didiglobal.com>, Xiao Ni <xiao@kernel.org>,
+	Dan Williams <djbw@kernel.org>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	"David S. Miller" <davem@davemloft.net>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>, dm-devel@lists.linux.dev,
+	linux-kernel@vger.kernel.org, linux-raid@vger.kernel.org,
+	linux-crypto@vger.kernel.org, linux-doc@vger.kernel.org,
+	Anatolij Gustschin <agust@denx.de>,
+	Saeed Bishara <saeed@marvell.com>,
+	Rameshwar Prasad Sahu <rsahu@apm.com>,
+	Thomas Petazzoni <thomas.petazzoni@free-electrons.com>,
+	Anup Patel <anup.patel@broadcom.com>, imx@lists.linux.dev,
+	Frank Li <Frank.Li@nxp.com>
+Subject: Re: [PATCH v2 0/4] async_tx/md: Remove async_tx framework
+Message-ID: <20261209063655.GH2380@sol>
+References: <20261208-asycn_tx_remove-v2-0-5378f7c78431@nxp.com>
 X-Mailing-List: linux-raid@vger.kernel.org
 List-Id: <linux-raid.vger.kernel.org>
 List-Post: <mailto:linux-raid@vger.kernel.org>
@@ -103,43 +73,105 @@ List-Unsubscribe: <mailto:linux-raid+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-raid+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261208-asycn_tx_remove-v2-0-5378f7c78431@nxp.com>
 
-You asked for a check, so here is an independent run, including ARM32.
-I ran your script unchanged on v7.4-rc6 without and with the three
-patches, in QEMU (TCG, 2 CPUs) on x86_64 (q35) and on ARM32
-(ast2600-evb, Cortex-A7), with mdadm 4.2 and a busybox userspace, loop
-devices on tmpfs.
+Hi Frank,
 
-                          x86_64          ARM32
-                          base   +1,2,3   base   +1,2,3
-  far-recovery            PASS   PASS     PASS   PASS
-  recovery-small-chunk    FAIL   PASS     FAIL   PASS
-  recovery-abort-far      FAIL   PASS     FAIL   PASS
-  recovery-abort-offset   FAIL   PASS     FAIL   PASS
-  resync-abort            FAIL   PASS     -      -
+On Tue, Dec 08, 2026 at 03:40:49PM -0500, Frank.Li@oss.nxp.com wrote:
+> This RFC is collecting more feedbacks to device when is good time to remove
+> whole async_tx framework and how to remove it safely. And is overall
+> direction correction.
+> 
+> Little to no real hardware acceleration usage:
+>   Most systems run RAID5/6 parity calculations on the CPU using optimized
+>   XOR/PQ implementations, while DMAEngine-backed async_tx acceleration is
+>   rarely present or exercised.
+> 
+> Added abstraction and maintenance cost:
+>   async_tx introduces an extra layer between MD RAID and parity operations,
+>   making the code harder to understand, debug, and maintain.
+> 
+> Modern CPUs outperform DMA offload:
+>   SIMD implementations (SSE/AVX/NEON and architecture-specific RAID
+>   routines) often provide better performance than DMA descriptor setup and
+>   completion handling overhead.
+> 
+> Obsolete hardware dependencies:
+>   Many async_tx acceleration backends were designed for older DMA/XOR
+>   engines that are no longer common in contemporary systems.
+> 
+> Complex asynchronous execution model:
+>   Dependency chains, callback handling, and DMA transaction management
+>   increase code complexity without corresponding performance benefits on
+>   typical deployments.Simplifies RAID code paths: Removing async_tx allows
+>   direct use of synchronous XOR/PQ helpers, reducing indirection in raid5.c
+>   source code [linux/drivers/md/raid5.c].
+> 
+> Reduces testing burden:
+>   Eliminates rarely used code paths that are difficult to validate and more
+>   likely to accumulate latent bugs.
+> 
+> Aligns implementation with actual usage:
+>   The vast majority of MD RAID deployments already rely on software parity
+>   generation rather than DMA offload.
+> 
+> Current dmaengine support xor is
+> 
+> Driver File		Driver Name			First Added Date
+> ==========================================================================
+> mv_xor.c		Marvell XOR Engine (mv_xor)	2008-07-08
+> ppc4xx/adma.c		ppc440spe ADMA (PPC4xx)		2009-12-11
+> fsl_raid.c		Freescale RAID Engine (fsl_re)	2015-03-03
+> xgene-dma.c		APM X-Gene DMA			2015-03-18
+> ioat/init.c		Intel IOAT DMA (ioatdma)	2015-08-11
+> mv_xor_v2.c		Marvell XOR Engine v2		2016-06-16
+> bcm-sba-raid.c		BCM SBA RAID (Broadcom)		2017-05-15
 
-The verdicts match your v7.4-rc5 column, and the failure counts on base
-are the same on both architectures (small-chunk 8/8, abort-far 2/2,
-abort-offset 1/6, as the script prints them: stale regions or copies
-found / checked). resync-abort was not run on ARM32 (no dmsetup in
-that initramfs). One run per cell, no KASAN or lockdep.
+This looks great from a design / architecture perspective.
 
-On your first question, one data point for raid1: I added a raid1
-version of recovery-abort-far (two members, 256 KiB bitmap chunks,
-64 KiB written at the start and at the end of chunk 0 while one member
-was removed, then the member re-added; recovery paused at sync_max=256
-sectors, mid-chunk, frozen there as in your test, and restarted; the
-kernel logged "md: md127: recover interrupted." and later "recover
-done."). It passes on base and with the series on both architectures,
-one run each. A control run on base (x86_64 and ARM32, once each) that
-is frozen at the pause and not restarted finds the end-of-chunk block
-still old on the re-added member, so the test does see stale copies;
-after the restart it is current. This is one scenario only, and I did
-not test raid5. I can send the test if it is useful.
+The actual patches could use some work, at least to fix the Sashiko
+comments (it found quite a few issues).
 
-Tested-by: Eric Yun Lin Chiang <ericyunlinchiang@gmail.com> # x86_64 and ARM32 QEMU; resync-abort not run on ARM32
+There is also debris that should be cleaned up as part of these patches:
 
--- 
-This reply was prepared with the help of an AI coding assistant
-(Claude); I reviewed it.
+- drivers/dma/ppc4xx/adma.c:20: #include <linux/async_tx.h> (build
+  break), plus the now-unused ppc440spe_async_tx_find_best_channel()
+  (drivers/dma/ppc4xx/adma.c:1368-1414).
+
+- arch/powerpc/include/asm/async_tx.h: Entire file (only included by
+  include/linux/async_tx.h).
+
+- lib/Kconfig.debug:2481-2492: config ASYNC_RAID6_TEST (references
+  deleted ASYNC_RAID6_RECOV, ASYNC_MEMCPY, and
+  crypto/async_tx/raid6test.c).
+
+- drivers/dma/Kconfig:145-146: select ASYNC_TX_DISABLE_XOR_VAL_DMA and
+  select ASYNC_TX_DISABLE_PQ_VAL_DMA in BCM_SBA_RAID (both symbols were
+  deleted).
+
+- MAINTAINERS:4296-4302: ASYNCHRONOUS TRANSFERS/TRANSFORMS (IOAT) API
+  entry pointing to the deleted files.
+
+- Documentation/driver-api/dmaengine/client.rst:7-8 and
+  Documentation/driver-api/dmaengine/provider.rst:98: Broken references
+  to deleted Documentation/crypto/async-tx-api.rst.
+
+- arch/m68k/configs/*_defconfig (12 files) and
+  arch/powerpc/configs/ppc64_defconfig: CONFIG_ASYNC_RAID6_TEST=m.
+
+- Stale comments in drivers/md/ referencing async_gen_syndrome,
+  ASYNC_TX_XOR_DROP_DST, ASYNC_TX_XOR_ZERO_DST, async_tx.
+
+Those fall within the scope of these patches, IMO.
+
+Follow-up patches should remove:
+
+- The dead async_tx plumbing in dmaengine
+
+- The leftover async scaffolding in drivers/md/raid5.c
+
+- Likely CONFIG_XGENE_DMA, CONFIG_AMCC_PPC440SPE_ADMA,
+  CONFIG_BCM_SBA_RAID, CONFIG_FSL_RAID, CONFIG_MV_XOR, CONFIG_MV_XOR_V2,
+  as well as parts of CONFIG_INTEL_IOATDMA.
