@@ -1,65 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.62.57.64
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796763714;
-	b=HVjwjOIXr8+/LWZYE08OntZMhkhVl8m/H/6ubGLVWQXbONt8PtjwE1hjXG1d/vEJ9rzi
-	 aFKE5OPImAxYMwv6+w1/wvGQyrruZuFYj8xBVFZ4hYjQ3zBiSEVL+Z6+pNRFvEoZrp+tu
-	 8Q8uFYHZx04WhP+M7jia/TaH1emapHNm/695WSV6P9tYbWHNjVVVpwIr79yptRpcd23yg
-	 bHTisrFZg6VaGOipnqjd1DkgMDpaD9nDYE4Ei6a7+uDAf6cWty7o3/JT11CHf7qweHxIQ
-	 /BEcc3BtbiWSDlFv5hqv76XT1V7oR0XIGROvLRcbHShEB42Xm3M2CzrsoEKaAzuUnCQ==
+	t=1796777425;
+	b=Y/Fp93p09gqfYnsrIJf3nKWhtvRILRuupnVyT/cotOj0gxit8tvwKzT+gBf0oivI5w1O
+	 ZAr5Ujb59NfEWfBf6dIb6DttntvXmiKzjC4e1oLOHNXHjTSRdldfygXDNuchfCCSGZeag
+	 4bk7P4yChyOF9vi+IH0B88KmqOOGoygOwDjwWtYTsQy62OZd/guEHENfrJoWRjcsx632f
+	 Iq36VrtFsO6OsMLkp/aoKNZ0+vSdxlK/EHsDYRkPRbIoCTnvTfDbnV0a7j+5p52frPuwu
+	 Tcr4Z1tL4PdDdiw3jC4apljQ5Uq+Ork+Xdjn62/ypB/yEI0rUiaxEX3r0+FxRGwPEJA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796763714;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=58cK/INw8bjy3G2pYfJvzcrGbTiOzjIz4Y4S/m6P2Hw=;
-	b=hh6ZzfLhT/bu2BUMWtlThn2Kda03oqC4eRqBKPEAasuDJ4jtRTzgiMUPWmrA/hkwklWm
-	 PgUamU18u6lJ5FQ1p7POfVizt9rihgVzmf3M8IgsPWVCo+KOgtQFZoWPTSTeHkr7yF4+u
-	 OwS9UWs2GJUYGBMPKm0lMsxQ17YdhhQvFJUjdNL5qA8z3tIHn7NXDLo+bcfv4A3PjweTg
-	 zz5S4LDXW8tRYHQ2vvoY2EDWCCSt06SPqjwgRhhsTQC/kLswEsUHRwETqb9bP89zKTOaw
-	 N0U+//e5KjdN/OZQzfvia4uvB/hZPq5myyX2YLZ8olImSkD0jVgv3S8zJm7fRL+knBA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796777425;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=84PDdJvBnB9BoOhSjS7vuW8jw82nIAa7aDX0NPQPVgs=;
+	b=Ipx9rtoRkjL9wjxQBvq9AjN/kubWP37LXcNSGdel/C/w0rFBCSJYZTvXNjz7LF1F5pCf
+	 QlJMywmW2buC2Vf4AgufyO73Wmm/MrhyFlLkpO0eBdi3wtV45Nxsko3YG/qNcAhyHI25i
+	 VJOggdA4I79VuJnz4ml/BD/pKBg/8c4GMP7RIeziKAp6mzPh5QSiv0h4dOW/T+Jys9tPf
+	 bc0Nl6G2vqNnzDdAuFjUfqeNceY3xcw7mZLuHdXeZhv5h2TSFc16n1texLmeD2YHV+NvH
+	 WDNtg3Y08tyJLbnJrNyqvGOXjFn26V0HpLg85LtaKfGd3xEjGTfqfpUDUgIOvYRCmIw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ALUIeSme;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=qq.com;
+	spf=pass smtp.mailfrom=qq.com;
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b="RSEFzr/s";
+	arc=none smtp.remote-ip=162.62.57.64
+Received: from out162-62-57-64.mail.qq.com (out162-62-57-64.mail.qq.com [162.62.57.64])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BA0A606A31D;
-	Tue,  8 Dec 2026 21:01:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4CB0606A31D
+	for <linux-raid@vger.kernel.org>; Wed,  9 Dec 2026 00:50:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B4CB0606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ALUIeSme
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D2FB41F0092B;
-	Tue,  8 Dec 2026 21:01:52 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796763713;
-	bh=58cK/INw8bjy3G2pYfJvzcrGbTiOzjIz4Y4S/m6P2Hw=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=ALUIeSmeS3YvZfUfrbL3xgMzv3GBprkAD1BNsnfdbglap/KF8OeazF5u5hv2AeBzg
-	 Yyxu5PMNJlZHaoJ88G/X3cfhGSkLvn7uLMmhMbQPkogGptl5W2wEPXaQcbZZJ/C50x
-	 BrYrpsMcRZXcA9H0QF280drbKB7w//JTRW2rWapv/xgwcN3mT6ZjnVvnwUWCOM2DaU
-	 4vnP6zpAzMmYx2e9/Igbta2LJQRNCG72ytalsJ9cpIydYCMyKaXa0Gm/SNGXU7evaM
-	 QKQpFPDzFRmBEnuKyr+Upi6AhvSkc+0YLivKoy+twnvaiHJGt6chyjrMfVwtcka7gj
-	 d59uumszmgo4w==
-Message-ID: <sashiko-outbox-257465@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 3/4] md/raid5: replace async_tx with synchronous
- xor/pq operations
-Reply-To: sashiko-reviews@lists.linux.dev
-To: Frank.Li@oss.nxp.com, "Alasdair Kergon" <agk@redhat.com>, "Mike Snitzer" <snitzer@kernel.org>, "Mikulas
- Patocka" <mpatocka@redhat.com>, "Benjamin Marzinski" <bmarzins@redhat.com>, "Song
- Liu" <song@kernel.org>, "Yu Kuai" <yukuai@fygo.io>, "Li Nan" <magiclinan@didiglobal.com>, "Xiao
- Ni" <xiao@kernel.org>, "Dan Williams" <djbw@kernel.org>, "Herbert Xu" <herbert@gondor.apana.org.au>, "David
- S. Miller" <davem@davemloft.net>, "Jonathan Corbet" <corbet@lwn.net>, "Shuah
- Khan" <skhan@linuxfoundation.org>, "Randy Dunlap" <rdunlap@infradead.org>
-Cc: dm-devel@lists.linux.dev, linux-raid@vger.kernel.org, linux-crypto@vger.kernel.org, "Anatolij
- Gustschin" <agust@denx.de>, "Saeed Bishara" <saeed@marvell.com>, "Rameshwar
- Prasad Sahu" <rsahu@apm.com>, "Thomas Petazzoni" <thomas.petazzoni@free-electrons.com>, "Anup
- Patel" <anup.patel@broadcom.com>, imx@lists.linux.dev, "Frank Li" <Frank.Li@nxp.com>, Frank.Li@kernel.org
-In-Reply-To: <20261208-asycn_tx_remove-v2-3-5378f7c78431@nxp.com>
-References: <20261208-asycn_tx_remove-v2-0-5378f7c78431@nxp.com>
- <20261208-asycn_tx_remove-v2-3-5378f7c78431@nxp.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=RSEFzr/s
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
+	t=1796777392; bh=84PDdJvBnB9BoOhSjS7vuW8jw82nIAa7aDX0NPQPVgs=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=RSEFzr/s2Z+qZS5kcD4MS+WwH+oLFekJW7X0hdtCdTK3TLlHtW1EVUR32DU15njWF
+	 JvPn6NFacSJzOpe3yxI0YwSWZFKGSSp4o2UaVCTyoFZxtSnxybCjFs9QY+iPai7ofx
+	 kDCNqleTNTFCfhtnuDZihH47aTYfDmOyQ3Z71lPY=
+Received: from shuai-VMware-Virtual-Platform.. ([39.165.245.102])
+	by newxmesmtplogicsvrszc50-0.qq.com (NewEsmtp) with SMTP
+	id C7236456; Wed, 09 Dec 2026 08:49:50 +0800
+X-QQ-mid: xmsmtpt1796777390tcems8m7b
+Message-ID: <tencent_BDECC9A73581E10E88354FB4BBA748E7B00A@qq.com>
+X-QQ-XMAILINFO: MeukCuWaRbQlrUKUZFRG1b93Uj0/YN4A8uRLgA3tzPdLwaL5uj5sMrFvPuLZoB
+	 Hw3/Y7JoeSscB1gZCPGmMxwSfNXOC8aD9Tr6ILDgHo2wXm7xXT8XmePvIuib9MdaLX3rUrG4MCmc
+	 5dl8BWagnCdusZaSyyPqUd6wHGJuUcDLpyn1GE930VLVtxF6FGKayFqRhQwLWZYlJTjBB+HxTRrn
+	 1E7WFf4FEmRyJnPEvCTVNz3pEJUGO9eTUYaWtOTrmg17bQF4UTPN/ujUJZ0Qr1V8BnAW5jhyQQRY
+	 crQzNx9NC6MC7X3FMx+0CjqJUfqwmipJLUdjy8q+todQ0CKpnHEDowY9t5r6Q+yN8IwmthK8Cavm
+	 VF8M+ZxBzeZSMX4W5I/kv3KWms90g5N1XZyC1mAipVAA2XwEiJnCsQKScewQwseOS68LCZ3FIr+Y
+	 ZfExnBR9axtrJYs0YAO56GRSTeO8nLt7Lppl6Wgg5UD/0/q1QIJrG0tr4nkkA/FUjI1Lzj7vfNGK
+	 xeUzmb/ItUKZzobu9gnDwoyKpxmPov7acats7saE5DnLET0rAUb2WyFfWzZTty6WIaEXKEY6xYty
+	 V4vuvMeLCteHA3DLWeFUB+lp9wci0u/kYzG3oDl9B7F4YhKj687DEs4iSjxzBE2pZThvRz4xpJfo
+	 6ZONoIysjFJLBXh51DWZqzMdvd121PKF4jgZ1+w38fHm8P0TQ9egQa3ylLfbn7azfhVffosfNgQs
+	 nS+pF9QIoQNlbNr4kUtK8XueMGHIbIOV8OzLnNVS9UYcghz+gK3zniI2v79yDT9XqS8fk7VMae8P
+	 0FzNjfUaAegoxbpxnVX9iXHAFXlNSPa2BIdAUPOG/8upIUy0qU3SLc4IqjEhE5BfvqRmJNcJp3WG
+	 Xr0NbIPYccvjIzqOeIENutuuZLQrpczfJQ4k0aQJCTOc+8QFVoKiGph+Im/kvqrEoi5cwPotfCOY
+	 3udj0fZnoR2d0cFoPoV+k9xxUdm1/lUwO5axutHVTCcc46whMUWQH1c8Oyv5CAzi8m01QgpZTmQC
+	 Hjy6V5O9+fxA057tFBOcbWPqUIkp1cBgjYUhMASn3CC7kb5lzw
+X-QQ-XMRINFO: MPJ6Tf5t3I/ylTmHUqvI8+Wpn+Gzalws3A==
+From: Shuai Liu <847807867@qq.com>
+To: linux-raid@vger.kernel.org
+Cc: song@kernel.org,
+	yukuai@fygo.io,
+	magiclinan@didiglobal.com,
+	xiao@kernel.org,
+	colyli@suse.de,
+	syzbot+0b6aa84041fda6dffa9d@syzkaller.appspotmail.com
+Subject: [PATCH] md/raid10: don't create an r10bio pool whose elements kmalloc can't serve
+Date: Wed,  9 Dec 2026 08:49:49 +0800
+X-OQ-MSGID: <20261209004950.2051232-1-847807867@qq.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <6b154105.7375a9b9.1d867b.1105.GAE@google.com>
+References: <6b154105.7375a9b9.1d867b.1105.GAE@google.com>
 X-Mailing-List: linux-raid@vger.kernel.org
 List-Id: <linux-raid.vger.kernel.org>
 List-Post: <mailto:linux-raid@vger.kernel.org>
@@ -69,164 +83,52 @@ List-Unsubscribe: <mailto:linux-raid+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-raid+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 21:01:52 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [Critical] md/raid5: NULL P pointer passed to raid6_gen_syndrome()
-- [Critical] md/raid5: NULL source pointers passed to raid6 helpers
-  instead of ZERO_PAGE
-- [High] md/raid5: NULL deref via page_address() on HIGHMEM skip_copy
-  bio pages
-- [Low] md/raid5: commit message contradicts DROP_DST handling and raid6
-  recov names
---
+SET_ARRAY_INFO accepts an unbounded raid_disks value and raid10_run()
+sizes each r10bio mempool element with it: 72 bytes of header plus
+32 bytes per device.  With raid_disks = 0x20003 the element size is
+0x4000a8, above KMALLOC_MAX_SIZE (4 MB), so the eager element
+allocation performed by mempool_create_kmalloc_pool() hits the
+WARN_ON_ONCE_GFP(size > KMALLOC_MAX_SIZE) in ___kmalloc_large_node()
+before the run fails with -ENOMEM as it otherwise would have.
 
-commit 97b0eda95ed9bb9b3cbbf9efd8381095faca241a
-Author: Frank Li <Frank.Li@nxp.com>
+Mempool elements can only come from kmalloc (there is no vmalloc
+fallback), so make create_r10bio_pool() return NULL once the element
+size exceeds KMALLOC_MAX_SIZE and let setup_conf() and
+raid10_start_reshape() fail through their existing -ENOMEM paths.
+Computing the size in size_t instead of int also keeps the helper
+honest for raid_disks values whose real size no longer fits in an
+int.
 
-md/raid5: replace async_tx with synchronous xor/pq operations
+Verified on QEMU x86_64: with the reproducer the baseline kernel
+prints the warning on every run, with this patch RUN_ARRAY fails
+with -ENOMEM and no warning.
 
-This commit removes async_tx usage from drivers/md/raid5.c and replaces the
-parity, syndrome, recovery, and copy operations with synchronous CPU-based
-equivalents.
+Reported-by: syzbot+0b6aa84041fda6dffa9d@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=0b6aa84041fda6dffa9d
+Fixes: c2968285925a ("md/raid10: extend r10bio devs to raid disks")
+Signed-off-by: Shuai Liu <847807867@qq.com>
+---
+ drivers/md/raid10.c | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-> - async_xor_offs() DROP_DST -> xor_gen() (dest included in src ptrs)
-> - async_gen_syndrome()  -> raid6_gen_syndrome()
-> - async_gen_syndrome() PQ_XOR_DST -> raid6_xor_syndrome()
-> - async_raid6_datap_recov() -> raid6_datap_recov()
-> - async_raid6_2data_recov() -> raid6_2data_recov()
+diff --git a/drivers/md/raid10.c b/drivers/md/raid10.c
+index 066c431544974..7603fd03247c3 100644
+--- a/drivers/md/raid10.c
++++ b/drivers/md/raid10.c
+@@ -110,7 +110,10 @@ static inline int calc_r10bio_size(unsigned int raid_disks)
+ 
+ static mempool_t *create_r10bio_pool(unsigned int raid_disks)
+ {
+-	int size = calc_r10bio_size(raid_disks);
++	size_t size = offsetof(struct r10bio, devs[raid_disks]);
++
++	if (size > KMALLOC_MAX_SIZE)
++		return NULL;
+ 
+ 	return mempool_create_kmalloc_pool(NR_RAID_BIOS, size);
+ }
+-- 
+2.43.0
 
-[Severity: Low]
-Are these descriptions in the commit message accurate?
-
-ops_run_prexor5() and ops_run_reconstruct5() exclude dest (entry 0) from
-ptrs rather than including it, since xor_gen() computes dst ^=3D srcs[].
-Also, ops_run_compute6_2() calls raid6_recov_datap() and
-raid6_recov_2data(), not raid6_datap_recov() and raid6_2data_recov().
-
-> diff --git a/drivers/md/raid5.c b/drivers/md/raid5.c
-> index 3243f2168aa2f..01511bf935994 100644
-> --- a/drivers/md/raid5.c
-> +++ b/drivers/md/raid5.c
-
-[ ... ]
-
-> @@ -1698,14 +1682,19 @@ ops_run_compute6_1(struct stripe_head *sh, struct=
- raid5_percpu *percpu)
->  	if (target =3D=3D qd_idx) {
->  		count =3D set_syndrome_sources(blocks, offs, sh, SYNDROME_SRC_ALL);
->  		blocks[count] =3D NULL; /* regenerating p is not necessary */
-> -		BUG_ON(blocks[count+1] !=3D dest); /* q should already be set */
-> -		init_async_submit(&submit, ASYNC_TX_FENCE, NULL,
-> -				  ops_complete_compute, sh,
-> -				  to_addr_conv(sh, percpu, 0));
-> -		tx =3D async_gen_syndrome(blocks, offs, count+2,
-> -				RAID5_STRIPE_SIZE(sh->raid_conf), &submit);
-> +		/* q should already be set */
-> +		WARN_ON_ONCE(blocks[count + 1] !=3D dest);
-> +		for (i =3D 0; i < count + 2; i++) {
-> +			if (blocks[i])
-> +				ptrs[i] =3D page_address(blocks[i]) + offs[i];
-> +			else
-> +				ptrs[i] =3D NULL;
-> +		}
-> +		raid6_gen_syndrome(count + 2, len, ptrs);
-
-[Severity: Critical]
-Will passing ptrs[count] =3D NULL to raid6_gen_syndrome() cause an immediate
-NULL pointer dereference?
-
-raid6_gen_syndrome() unconditionally writes P parity to ptrs[disks - 2]
-without checking for NULL (async_gen_syndrome() previously substituted
-pq_scribble_page when P was omitted).  Every RAID-6 single-Q reconstruction
-will crash here.
-
-ops_run_check_pq() has the same regression when validating Q
-(srcs[count] =3D NULL).  While ops_run_compute6_1() can redirect P to
-percpu->spare_page, ops_run_check_pq() already uses percpu->spare_page for
-Q and must keep sh->dev[pd_idx].page intact, so it needs a second scratch
-page.
-
-[ ... ]
-
-> +static void ops_run_prexor6(struct stripe_head *sh, struct raid5_percpu =
-*percpu)
->  {
-
-[ ... ]
-
-> +	/* PQ_XOR_DST: use xor_syndrome to fold in only the changed disks */
-> +	for (i =3D 0; i < count; i++) {
-> +		if (blocks[i]) {
-> +			if (start < 0)
-> +				start =3D i;
-> +			stop =3D i;
-> +		}
-> +		if (blocks[i])
-> +			ptrs[i] =3D page_address(blocks[i]) + offs[i];
-> +		else
-> +			ptrs[i] =3D NULL;
-> +	}
-> +	/* P slot */
-> +	ptrs[count] =3D blocks[count] ? page_address(blocks[count]) + offs[coun=
-t] : NULL;
-> +	/* Q slot */
-> +	ptrs[count + 1] =3D blocks[count + 1] ?
-> +			  page_address(blocks[count + 1]) + offs[count + 1] : NULL;
-> +
-> +	if (start >=3D 0 && raid6_can_xor_syndrome())
-> +		raid6_xor_syndrome(count + 2, start, stop, len, ptrs);
-> +	else
-> +		raid6_gen_syndrome(count + 2, len, ptrs);
-
-[Severity: Critical]
-Can raid6_xor_syndrome() dereference a NULL slot in ptrs[] here?
-
-raid6_xor_syndrome() reads every pointer from start through stop and
-requires unchanged data slots to point to page_address(ZERO_PAGE(0)), which
-do_sync_gen_syndrome() previously substituted.  A RAID-6 RMW write updating
-two non-adjacent data disks leaves a NULL hole between start and stop and
-crashes the kernel.
-
-The same missing ZERO_PAGE(0) substitution in ops_run_reconstruct6(),
-ops_run_compute6_1(), ops_run_compute6_2(), and ops_run_check_pq() also
-crashes on DDF-layout RAID-6 arrays, where raid6_idx_to_slot() leaves NULL
-holes in the data slots for P and Q.
-
-[ ... ]
-
-> @@ -2113,45 +2116,58 @@ ops_run_reconstruct5(struct stripe_head *sh, stru=
-ct raid5_percpu *percpu,
-
-[ ... ]
-
-> +	{
-> +		void **ptrs =3D (void **)xor_srcs;
-> +		void *dst =3D page_address(xor_dest) + off_dest;
-> +
-> +		if (unlikely(count =3D=3D 1)) {
-> +			/*
-> +			 * With prexor the only source is the destination
-> +			 * itself, so there is nothing to do.
-> +			 */
-> +			if (!prexor)
-> +				memcpy(dst, page_address(xor_srcs[0]) + off_srcs[0], len);
-
-[Severity: High]
-Can page_address(xor_srcs[0]) return NULL here when skip_copy is enabled on
-a CONFIG_HIGHMEM kernel?
-
-sync_copy_data() aliases a full-stripe bio_page directly into dev->page
-without checking !PageHighMem(bio_page).  On a 2-disk RAID-4/5 array
-(count =3D=3D 1), async_memcpy() previously used kmap_atomic() and handled
-highmem pages safely, whereas page_address() returns NULL and triggers a
-NULL pointer dereference.
-
-Guarding the skip_copy alias in sync_copy_data() with
-!PageHighMem(bio_page) or mapping xor_srcs[0] with kmap_local_page() avoids
-the crash.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208-asycn_tx_r=
-emove-v2-0-5378f7c78431@nxp.com?part=3D3
