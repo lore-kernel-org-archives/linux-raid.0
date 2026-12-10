@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796892888;
-	b=KuGNFsQ0NXnJrC20hyfK2z8sGfPQNuXtVQ5EcjJ8kNgyxiWv6CpTg2rGJUK9zJJdbvQw
-	 ZQ5BD4F7IsOdBEsEH3+dtQcgHzouTd54eFpK8GrP1kipqK3em8qstCftl323lmTfwEuSC
-	 zU3ub8V/gxlOTezonEPgRuervWS9y1Rp46tcJyHdFM+igozgqtPbUsPtQ9waQHN/fCeq6
-	 dpO3ud/Rn+vFiMZnvd9+WhTejl2PjY7ZnB8dNnhU5x87U7SdcbGB4w4iHkYj1LcXfUB2u
-	 WiMHJhUX/N/gW8vCPNjVfKENJH8oqo3GcvrsyH7n66Hweb7F4poUI9Z9iHLRGJDvx0Q==
+	t=1796892890;
+	b=VPjxhBZepmqwZyWcC0suEDtSF7q3yF30E2Clu5KYvMLG8rZJAZEL7fPGQspS4Xhh/8Co
+	 w/N6JShg4QR9BYmqxQ111TPWk0sDOK5UDriGTvxPNlauSLyP6oiySfE/YgE7+6BsjzL0j
+	 XyzFbr5CNskfuT5Ea+AegGpkGI7A72Lnnkc3plGRYDx/sbHIIPVAwNB1B6dJ8EDsxpe2a
+	 AEjEtdP7B7cVkfIEZpfsy9dEMi91dbczBpbfB6N77xRBWiflsJqA4m6J+NqkEXPNWsLnM
+	 qDCUs4WDSxIRC8K2npPR8X2faUP/4cHioYp2ARURyIwfvkZkZUFio+Be0CCjw+0ZwlQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796892888;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796892890;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=sZmjbS1+ZZ/g3lTT95VdnL9aUauFZFfValDEa8fzfPo=;
-	b=Lpo+SgOEGu8JVkdLLeOe+0eKgBFJzUd6JQ/2hdt6aib6/QJKZH+OuqY1Igq8KZh0PD/+
-	 cvH50EyscI1rWJvRwx/PCBd3A2dzaoa45zX6Or2ewNEluKmg+m19s/FKf3sNDjE5h20ee
-	 sykn+Ip6190dckUtG4vEPi2JQOKy3cKTIGsWfKxI44MYB8DFoAeIQIDTextLTWlZ+FkLc
-	 CejwxxSG6diWs5u51tYsCVqXV+kTKHzFxBuUc4KbHcVDT6hQsX/Cg60GaLFI3RyJJORKz
-	 HiDhBeRF/MnEjnfhPiDytcNibuqzAUYey429ixRDHW/ESv2YSEzcujSadBm3DPhiVXQ==
+	bh=Ku3D8ai5I4hyPP3ms2a14fLv0Aa+KlDPQgKpzWYyEF4=;
+	b=clBYrHUmdz/UOtfi+TEkeMugDG2ZnoUbaKW6rEM6DyehGJ/b7Hi2VolBCjq6Yy7FqCLa
+	 +fGpdZsNHjZfg5WinC8hqpGE+0fTdBIt53fFavHCUto3hStXRHiiGrGRjVP1axHmZwTmE
+	 tRwbpKjD0j5CwTxoLAHY3WdCUPPY9NMsmzWPcu/nj+G1f3hKz4py4oWjFmWho53DWUw0x
+	 uhKLD2JahNHFzZ17usDKInt2zusXiCVco1ZrWRcWiRwtw+8sCCa590dhTtQHsGlsrgwXS
+	 L+LZdjXrqkBeiD5v5IT9gVya9j+rmDpRGXyhRuiDF6I+tbWR/+fah9vnQJK0CoJLHvw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jf+1MHh8;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SEO5hHy9;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2490C60A383E;
-	Thu, 10 Dec 2026 08:54:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44F7B60A3802;
+	Thu, 10 Dec 2026 08:54:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jf+1MHh8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2802D1F00A15;
-	Thu, 10 Dec 2026 08:54:45 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SEO5hHy9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 469C81F00A04;
+	Thu, 10 Dec 2026 08:54:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796892887;
-	bh=sZmjbS1+ZZ/g3lTT95VdnL9aUauFZFfValDEa8fzfPo=;
+	s=k20260515; t=1796892889;
+	bh=Ku3D8ai5I4hyPP3ms2a14fLv0Aa+KlDPQgKpzWYyEF4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Jf+1MHh8lP7M9ysit7LeD78KrPB3tvz5/fzPqhqfBcilZj0DuEJPnsjJWcpoNQZqR
-	 pD7wy8yAEh2/OT9WW3c3tfftgBg4RIKvUowCfScr4WtKRuWO7WB2H/9G+2CE/NSbdX
-	 Kr6iE7AE1urzpPna+NHpKUJSW9JBqAvBKhpr6QRrhZ0KqmkfS2Ur44Cx/4Uvr1o2Kj
-	 KQdHgqd4BYoa2y94cwjElDOKkKbMQSihekAX/7bgbrj53QHpOkfL/ljxWbvGpNTZTy
-	 JCmKsEx2CqaONKEi5hvSustpPVmUgwxh0UjNDnMkYpZkqUrbPBSLkvLNEIO35peyVD
-	 kfITSusmZqAUw==
+	b=SEO5hHy9ZW0ieWFslhHJGAJcFTDCGSAXt+TWncqKvpArka3PJgjtcXCAMxB3YPGud
+	 vlUwq4yWwavRv4R6hbeORsKREBUh6mwDBq/pSasD4oMvgEZC3F69osIyk45FMboia3
+	 VrB5cknUfrg/rrlVMfuxelnHkZNiGDcyvaTTJ7rxc0tERX6iy+sCIGctsOO4fcDxN6
+	 InBNLLewCiFNO3lLRDOXMygE/2ASuJo9LarAg2ZSU3D2+esmkW64nyA03JNSQxuDIu
+	 0RfgF+u+fLMd/iDOZ3bHQjAveo1V24hBsiuZUkw4oPLrSPkNLLwTjSLcrjjGaqbPmM
+	 c58wcNBVKKSkQ==
 From: Yu Kuai <yukuai@kernel.org>
 To: Song Liu <song@kernel.org>,
 	Yu Kuai <yukuai@fygo.io>,
@@ -46,9 +46,9 @@ To: Song Liu <song@kernel.org>,
 	Ni Xiao <nixiao@fygo.io>
 Cc: linux-raid@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH] md/raid5: use core discard handling for RAID5 and RAID6
-Date: Thu, 10 Dec 2026 16:53:53 +0800
-Message-ID: <20261210085356.413116-23-yukuai@kernel.org>
+Subject: [PATCH] md: require unlimited write zeroes unmap support
+Date: Thu, 10 Dec 2026 16:53:54 +0800
+Message-ID: <20261210085356.413116-24-yukuai@kernel.org>
 X-Mailer: git-send-email 2.51.0
 In-Reply-To: <20261210085356.413116-1-yukuai@kernel.org>
 References: <20261210085356.413116-1-yukuai@kernel.org>
@@ -65,85 +65,126 @@ Content-Transfer-Encoding: 8bit
 
 From: Yu Kuai <yukuai@fygo.io>
 
-RAID5 and RAID6 currently process discard requests through the stripe
-engine even when a request covers complete data stripes and can be
-translated directly for every member.
+MD_HAS_WRITE_ZEROES currently accepts any nonzero write zeroes unmap
+limit. Require every active member's limit to be UINT_MAX so the RAID456
+discard path only uses disks with unlimited unmap support.
 
-Add a ->map_sector() callback that maps full-stripe array boundaries to
-the corresponding member chunk. This lets the MD core submit the mapped
-discard directly to each active member.
+llbitmap initialization also checks member capabilities and zeroes every
+disk before marking the bitmap BitCleanUnwritten. Newly created arrays
+in this workflow are always formatted, and mkfs discards already use the
+MD core's write-zeroes-with-unmap handling and update the bitmap state.
+
+Remove the llbitmap capability check, whole-device zeroing helper and
+initialization branch. Rely on the existing initialization states and let
+mkfs discards establish BitCleanUnwritten through the MD core instead.
 
 Signed-off-by: Yu Kuai <yukuai@fygo.io>
 ---
- drivers/md/raid5.c | 20 ++++++++++++++++++++
- 1 file changed, 20 insertions(+)
+ drivers/md/md-llbitmap.c | 53 ----------------------------------------
+ drivers/md/md.c          |  3 ++-
+ 2 files changed, 2 insertions(+), 54 deletions(-)
 
-diff --git a/drivers/md/raid5.c b/drivers/md/raid5.c
-index 3a2222d66089..18894ca32494 100644
---- a/drivers/md/raid5.c
-+++ b/drivers/md/raid5.c
-@@ -8453,10 +8453,13 @@ static int raid5_run(struct mddev *mddev)
+diff --git a/drivers/md/md-llbitmap.c b/drivers/md/md-llbitmap.c
+index 38525c479d76..2d2cdc6aa285 100644
+--- a/drivers/md/md-llbitmap.c
++++ b/drivers/md/md-llbitmap.c
+@@ -971,53 +971,10 @@ static int llbitmap_alloc_pages(struct llbitmap *llbitmap)
  
- 	ret = log_init(conf, journal_dev, raid5_has_ppl(conf));
- 	if (ret)
- 		goto abort;
- 
-+	assign_bit(MD_FAST_DISCARD, &mddev->flags,
-+		   !conf->log && !raid5_has_ppl(conf));
-+
+ 	llbitmap_count_bits(llbitmap);
  	return 0;
- abort:
- 	md_unregister_thread(mddev, &mddev->thread);
- 	print_raid5_conf(conf);
- 	free_conf(conf);
-@@ -9412,20 +9415,36 @@ static sector_t raid5_bitmap_array_sectors(struct mddev *mddev, bool previous)
- 		return raid5_size(mddev, mddev->dev_sectors,
- 				  conf->previous_raid_disks);
- 	return raid5_size(mddev, mddev->dev_sectors, conf->raid_disks);
  }
  
-+static sector_t raid5_map_sector(struct mddev *mddev, struct md_rdev *rdev,
-+				 sector_t offset)
-+{
-+	struct r5conf *conf = mddev->private;
-+	sector_t stripe_sectors = conf->chunk_sectors *
-+				 (conf->raid_disks - conf->max_degraded);
-+	sector_t stripe = offset;
-+
-+	if (sector_div(stripe, stripe_sectors))
-+		return MaxSector;
-+
-+	/* A complete data stripe occupies one chunk on every member. */
-+	return stripe * conf->chunk_sectors + rdev->data_offset;
-+}
-+
- static struct md_personality raid6_personality =
+-/*
+- * Check if all underlying disks support write_zeroes with unmap.
+- */
+-static bool llbitmap_all_disks_support_wzeroes_unmap(struct llbitmap *llbitmap)
+-{
+-	struct mddev *mddev = llbitmap->mddev;
+-	struct md_rdev *rdev;
+-
+-	rdev_for_each_active(rdev, mddev) {
+-		if (bdev_write_zeroes_unmap_sectors(rdev->bdev) == 0)
+-			return false;
+-	}
+-
+-	return true;
+-}
+-
+-/*
+- * Issue write_zeroes to all underlying disks to zero their data regions.
+- * This ensures parity consistency for RAID-456 (0 XOR 0 = 0).
+- * Returns true if all disks were successfully zeroed.
+- */
+-static bool llbitmap_zero_all_disks(struct llbitmap *llbitmap)
+-{
+-	struct mddev *mddev = llbitmap->mddev;
+-	struct md_rdev *rdev;
+-	sector_t dev_sectors = mddev->dev_sectors;
+-	int ret;
+-
+-	rdev_for_each_active(rdev, mddev) {
+-		ret = blkdev_issue_zeroout(rdev->bdev,
+-					   rdev->data_offset,
+-					   dev_sectors,
+-					   GFP_KERNEL, 0);
+-		if (ret) {
+-			pr_warn("md/llbitmap: failed to zero disk %pg: %d\n",
+-				rdev->bdev, ret);
+-			return false;
+-		}
+-	}
+-
+-	return true;
+-}
+-
+ static void llbitmap_mark_range(struct llbitmap *llbitmap,
+ 				unsigned long start,
+ 				unsigned long end,
+ 				enum llbitmap_state state)
  {
- 	.head = {
- 		.type	= MD_PERSONALITY,
- 		.id	= ID_RAID6,
- 		.name	= "raid6",
- 		.owner	= THIS_MODULE,
- 	},
+@@ -1071,25 +1028,15 @@ llbitmap_rmerge_state(struct llbitmap *llbitmap,
+ 	return BitUnwritten;
+ }
  
- 	.make_request	= raid5_make_request,
-+	.map_sector	= raid5_map_sector,
- 	.run		= raid5_run,
- 	.start		= raid5_start,
- 	.free		= raid5_free,
- 	.status		= raid5_status,
- 	.error_handler	= raid5_error,
-@@ -9455,10 +9474,11 @@ static struct md_personality raid5_personality =
- 		.name	= "raid5",
- 		.owner	= THIS_MODULE,
- 	},
+ static void llbitmap_init_state(struct llbitmap *llbitmap)
+ {
+-	struct mddev *mddev = llbitmap->mddev;
+ 	enum llbitmap_state state = BitUnwritten;
+ 	unsigned long i;
  
- 	.make_request	= raid5_make_request,
-+	.map_sector	= raid5_map_sector,
- 	.run		= raid5_run,
- 	.start		= raid5_start,
- 	.free		= raid5_free,
- 	.status		= raid5_status,
- 	.error_handler	= raid5_error,
+ 	if (test_and_clear_bit(BITMAP_CLEAN, &llbitmap->flags)) {
+ 		state = BitClean;
+-	} else if (raid_is_456(mddev) &&
+-		   llbitmap_all_disks_support_wzeroes_unmap(llbitmap)) {
+-		/*
+-		 * All disks support write_zeroes with unmap. Zero all disks
+-		 * to ensure parity consistency, then set BitCleanUnwritten
+-		 * to skip initial sync.
+-		 */
+-		if (llbitmap_zero_all_disks(llbitmap))
+-			state = BitCleanUnwritten;
+ 	}
+ 
+ 	for (i = 0; i < llbitmap->chunks; i++)
+ 		llbitmap_write(llbitmap, state, i);
+ }
+diff --git a/drivers/md/md.c b/drivers/md/md.c
+index 038444bf0915..0eaa7d77c081 100644
+--- a/drivers/md/md.c
++++ b/drivers/md/md.c
+@@ -468,11 +468,12 @@ void md_update_rdev_capabilities(struct mddev *mddev)
+ 	bool discard = false;
+ 
+ 	lockdep_assert_held(&mddev->reconfig_mutex);
+ 
+ 	rdev_for_each_active(rdev, mddev) {
+-		write_zeroes &= bdev_write_zeroes_unmap_sectors(rdev->bdev) > 0;
++		write_zeroes &=
++			bdev_write_zeroes_unmap_sectors(rdev->bdev) == UINT_MAX;
+ 		discard |= bdev_max_discard_sectors(rdev->bdev) > 0;
+ 	}
+ 
+ 	assign_bit(MD_HAS_WRITE_ZEROES, &mddev->flags, write_zeroes);
+ 	assign_bit(MD_NO_DISCARD, &mddev->flags, !discard);
 -- 
 2.51.0
