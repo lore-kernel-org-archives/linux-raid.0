@@ -1,100 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.214.174
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.216.47
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796901249;
-	b=Tbxot/jPV2QAOuwY1yYH8bdXyV9T2eRGqvQOr4dNNZV0sVEPTG0BrCT5+4OvHjOouGkS
-	 1yjcXbm4NkCKv1Ed3q5GCdnL2xfsnm2nNUExqP6RqIDrWdoJq/L+xA71VRZU7zNFgrEyh
-	 J9mrZJSnD0MsqoUzHku38klBzHyKTHEi2gRK11MXd2je3zMgTjYFgEyV9SWcvOaZr40Qr
-	 a6RMJvqAwdusWl79PRLx8bH2mmf4RvYpRAi1sNiS/LN7C3+/IU4cL1tP4r1nXAZNOmee7
-	 6+tO609NhRkC8kYI16XPutabs0sc0VBOGxnmXfmQFwxUeYLY0ECL4cKFwnlIVr8YkDQ==
+	t=1796901298;
+	b=f7Z+SjNAa3lGTs05UbiUoeWqfLB3nr9+eVj1zuJ9jE+wwXSBNVMrwZHprWZeJvpWDTWE
+	 b6XFLRjjfhX2T/5PrCRDl44sX922poYMjB6ASHIwHA9eK83L11SyylZBxzMG1xLgJ3L+a
+	 aF8yHu6lgBQlDibJYsrRbMPufIoRZyuR1NofpPkv7TBQcpwSagvSDEl0Ys2w2CmKZ4jhW
+	 fmeyQ9Z0Ay0qJlXv0xlSFQxhfd56JeK7isQV/exmghT+Ukz+6Bf3AfdP5wJOlMcePAJug
+	 unFIJOJ5BJ3EbnOzUATb048SjFeodPNwN5NinIjRKyjn+7yK7KA9mqinm9RJJvkKREw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796901249;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796901298;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
 	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
 	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=V4acWYJQ/8w6LdqH7NIM6KtKtS8rXMwrtZgR04j32HY=;
-	b=PrGnaeBabOqIoOSVyZxDwPC/GdPgFBFzKb8+7hXjaDLIKeauuYm8XtClVFlVfyvJTjMf
-	 z1033xKnugNyVygkfpG/ywjTa8pcqWpT4xb1Kx+QS3+lh2DrVuLbQA81a5DqDO4nBm8ML
-	 y/g+b1ZmJJh2fQNupSv4nc7tXRtWcKStB1jNhAj0784kbaka+B/eUlMlW2P7DHFF5HOsp
-	 X0Wfy4g+31SroDQpBcoSz1Nq6+28uuSMBBW8YuPBluK19XzzptmY8st6ZCQ1I7DgGkrzY
-	 SfP0DNqCMr3kNsJq0FyzV56FTYMKxJEN1YNRRSbqIL7ffl0+1mThoMJt44Us2K1x9IQ==
+	bh=cFbIQxU8QERIdxz8Ks02N4MdbHkLdSRU+jiMnhXWIqU=;
+	b=Xnn1oyJ/z8R6cJafj3uxFd1ncxYD7/9rZS3x3Pk/UGhk2U1TPcAHc4QDA0TIyvcbq49X
+	 oHcJUBCfQGn4KCDMYgS8zZ/2y0bEng3/ORy+IGxMdY5lGZ/DXfhcbCFzZ66LdJdDRmM2E
+	 pC0DqLaCAH4yu6yxy+396Ku7XuyHNvRdV7UHXUxRR36A04GGPgHAgNyDLjwSZZ3pmzboX
+	 cvyoqxFLiC59pYkTtrnXuJQwyHhOpwDQzS9OaNPomFkIR1EUjeL+sQpmUw8M/rYvxt8kB
+	 dLftDcgb1aDfgdiwJxNAtLYQGl03b64GVapmB5ve+Zoku91wlxDMQPXKoPZxn0q6sjw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="gr/4QJN/";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.214.174
-Received: from mail-pl1-f174.google.com (mail-pl1-f174.google.com [209.85.214.174])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RGn0OLuI;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.216.47
+Received: from mail-pj1-f47.google.com (mail-pj1-f47.google.com [209.85.216.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73F15606A31A
-	for <linux-raid@vger.kernel.org>; Thu, 10 Dec 2026 11:14:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 73F15606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7547606A31A
+	for <linux-raid@vger.kernel.org>; Thu, 10 Dec 2026 11:14:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B7547606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gr/4QJN/
-Received: by mail-pl1-f174.google.com with SMTP id d9443c01a7336-2f037bc348dso16817165ad.0
-        for <linux-raid@vger.kernel.org>; Thu, 10 Dec 2026 03:14:09 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796901249; cv=none;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RGn0OLuI
+Received: by mail-pj1-f47.google.com with SMTP id 98e67ed59e1d1-3b44bdcea8aso526525a91.1
+        for <linux-raid@vger.kernel.org>; Thu, 10 Dec 2026 03:14:57 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796901297; cv=none;
         d=google.com; s=arc-20260327;
-        b=QNw2J+VadAbjkmSxrm9/KfRrphF2uyxf3f5dJEQyp+jVt7Fg3V8Pep2aXdkL6nNZIR
-         rRcjyhPKQlY9fsLrZiwK64wUWlO7dWA7eqBQw8xH/j8joacnH3HzKKSl6As6iGLnPiGT
-         ibVCTmnl6sWtSLRuODvG87YK4iIT1KACCHZkWhxZKscKPNW9yMrhpl8AMHyax4F0gT6p
-         Pcu8oZRfsxgf26ioLgTVVJ79uFshS4hiJqCH4mzYpybY1magojE4GiAtrTxwsgHFVzD8
-         rNrnTuArlkwiLzcQPzwDeyzFvuDKEjJT3A/3b/Gk3V8ZPenhHdMuprIEqLlVYtP+1VHO
-         JB5g==
+        b=mPJdB4gpWz6CsSXgsHZ/JFDVLNJVHTCUYwySU7M4IPl2LezZ8f5AvFP/ZuTCuvqjZs
+         PNFfnsUZt/yIiloQ5pFPobYCJizdEkjr1PSg3GY47EZUMNGRxV2+z3uEUDATaxMYE3eS
+         pkEFAciKwI0F7dNHW72UrEGcfHDZsIyhAqDpulGNWfGGUSXFOxrThcQKLA/t6RYBsC7x
+         LlmzCISi9RuY4RihRVFiAh4k3AGpRSuPt1nPq62zbicl28pmHfu5GPYBhfohj3opP1md
+         OmFfx+b3krJmZQccwpmvhe9Uaevsv/A0MxAdouq0MF+o/F7k2RosatHcTZCwIZA70gQi
+         uY9A==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=cc:to:subject:message-id:date:from:in-reply-to:references
          :mime-version:dkim-signature;
-        bh=V4acWYJQ/8w6LdqH7NIM6KtKtS8rXMwrtZgR04j32HY=;
-        fh=sBMB1G09trdjsqLxoEliFT+joHfCoELConJ8Pg3+g5g=;
-        b=T7yhXhaKSv7mV+mS6Do8N58HHDiLrOJJs1cdINj9O4WjBX6oKtHy6/6MXmzSMgSD46
-         LkyckJU8vNs7A9ZZviwr/jj5iXA+46Ywg3QFC84J1MwWCW7EV/i01F67/2OPevAADxjM
-         xu2v+w5EJRXlyV4aftda/Mvm2vxX51BEuKH0IdnBxNunRRALRJPcySh73ZdZJ90o6x/7
-         PUdHlrtdxs60s19WlNljvVPbF8c+MwlNgx4XjihQLve9Qm04A12xFq8G4abC5oVDCloR
-         exDHigllj7EeNRrx9AiN1X90NhkyJpn6F9fPat1Dl9MxRwYpPRBAlXfvFqrgqiJu3vsF
-         fXtw==;
+        bh=cFbIQxU8QERIdxz8Ks02N4MdbHkLdSRU+jiMnhXWIqU=;
+        fh=VN4NVj28qy1x4RSMxTZObT0122keS3I9yQRpvZd3neE=;
+        b=YZqkQm94Bvi//jFCRN4e8Xve6TrqJCXjxIfZVZ0B+0VvMxJeM9ogltWVejn9AEapBG
+         yccTXo77QOhAVu7c+kYUofJZ/7EoyIuN+3vhR5NY2us8MBtPvmVUmOO+AQwQQM4wdRVq
+         4JuIN2EJk8rg+q7a2RWabwRrLFPWuR4HG8HM0/GasrDegU+ay0uKKkCZ4uVRhaHcNSYq
+         6YNTyl4oSl85l3DqsulUGVGXEpGd3sk1YOo7ohq26d5Fh/9uYq5e4UAN7VzHSL2xRM0x
+         xb09e3WArgter2Z1DNbC9RtPqUrOQQND5R7bJwlINb5/Zj7hwLp+GWJRWNlnPDGrdIav
+         FVMg==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796901249; x=1797506049; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796901297; x=1797506097; darn=vger.kernel.org;
         h=content-type:cc:to:subject:message-id:date:from:in-reply-to
          :references:mime-version:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=V4acWYJQ/8w6LdqH7NIM6KtKtS8rXMwrtZgR04j32HY=;
-        b=gr/4QJN/ZGyTBidFZfZp/UPUHPdOkl2uiy7va4KaX16jxUuBpJHXgFCwQkk8BSr9ub
-         aIWgibEIZyS9riT1BhL6PPPAv8ttlqAxhrqnmLK90WHM+a8wtRO/3PrHZs4AhVB/A6Bp
-         arbakuA/cPNrFfqZAk1DTP++R65GH8N3VjvKre8Rk15pdAk0R6PU6EQ/yfzFdcAqazMx
-         unLSNT5/RhaxlUdQua54mhxZPM/faioTOI53h8Uy3wvUsiomSgNWYH9PZuTJopfiTo4M
-         C6Qtj46rGnX6ZPQmjSPp5dEtpvgh2otUNsG/i1PR7MNz1rhUUprZz5WPwtsFH+rkhCbc
-         4sBg==
+        bh=cFbIQxU8QERIdxz8Ks02N4MdbHkLdSRU+jiMnhXWIqU=;
+        b=RGn0OLuIwu70+pVqyb2lJHz3fCbpjcgp6IzV5b5Qw8+uefO+/FYihpudWDyJR6jx1c
+         Ek5aROYZiooFwODclxdbeuZ4fXbMfuX+wc0tFEYAm2wEG6V3PShy+sAE56MdScVJt9AD
+         bs4YM1/X+z+Vh4ZidobQbqMYOJyFkODEjtitrIOHHAK3Fyhw8syx2OllrXfdqBM/p4va
+         bsmbvyxaL2eMC18TWjiXBYqoGNjEWquWHSkzvs1hkp3wxcjH4Yn+KPaA1+5b1jtQCXJr
+         /rFgnaG0f8erg9ViZ4xFIViOkwBgKFoDBAL/1ACodw3NQLNl6i1uSScncNakNGN8ItYN
+         AybA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796901249; x=1797506049;
+        d=1e100.net; s=20260707; t=1796901297; x=1797506097;
         h=content-type:cc:to:subject:message-id:date:from:in-reply-to
          :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=V4acWYJQ/8w6LdqH7NIM6KtKtS8rXMwrtZgR04j32HY=;
-        b=LuDdLRcZVAhHnBd0RnFtKLvpKckgbdVoGV0x1rZ44e9MeGDsoXn8RN2VLDOGW277MJ
-         lyfVB3zLGzEm2xS6GYd3s/EwTqqFphJE/AmDC5EEL99el0lgRk+xQtypQYvhWjGyXLfx
-         WCLXV2Xf9Y90Fp/K/zXvNHM9T56gVCB/ZLwPlQzWwXG5rIukbBXQJ0CW6xw5p57sxJK5
-         MvgnCKj057f+kVa/994XRddbuxxG6/rG9BC1Qn+qVJ/IS26DZn0NDSVVgKndRChnWfb4
-         bbqMT8aBL7JGDkl8c1cdOzabvTu2os6u93833xbbDNRw+Aut0R7yt7399R27qs1Pr9Sa
-         GpwQ==
-X-Forwarded-Encrypted: i=1; AL+hErH+XLvbQ70BVR3QFqzzWXatGo7JKTQR+MtrVkbfMDSwwsclcGVoP6a5scRXsHYLQjtankQLJvyndkli@vger.kernel.org
-X-Gm-Message-State: AB4q+uHUwVsYi34vm42R/3A5IwwGQI/+WGg8Lu142QSPhKH+Nz/l0D6T
-	Hq/tNwJW1Teq/EdtIm8n/5rbsit7hiKIfZjgtGiXtiZY/biDuehpqLgOV+IkFuhMNTzN1bnvMLo
-	+m8e6AlVEiCPFe5W2rek/3OVc2qE3ozQ6l7WEIEY=
-X-Gm-Gg: AZFdTZeVS2OZtmWzEpqUzlvx763r3bRihUPYXLpazSWGbFefT5cmhu66tDkNQdluTBy
-	TgPzNBOHF+QKqjQx9tg9bX7poCU7TvMF4XIlpa1KSc1QCZgXSNUj1BfU1S8ZqXG8VeRAY9Djzbo
-	N2k1kleigeIfK6Qqv1iYppPOZil7vdImEFL0TROcxzCRlOiwZvBD0Wj3zyBCpBX+Eqwpz2A5ygz
-	cr6yxdlNts7vTnyVlQRjpAclV84i8iocQfxPu97dayoACNBmeJyqdSHjpF3p7GvGK/AXU34VZDR
-	rLkmZ7m39o1IrlHcYkX6tJBfyxH8HR+ekRSRkHby0BGhOs3+ZVGo6M3Ecnlb45tEU/GExoVjNOK
-	Ibkb7F4Cb7NVLfzmESi4uEJR3vh1oz5y9C23FA9lNR3KXAZBLEdxm1SyW5Vj1inF0ZQ18AH85ua
-	I5a4t/pjRbgMIMPwkCzEcb8kDZY6RC
-X-Received: by 2002:a17:903:1a67:b0:2f1:4cb0:78db with SMTP id
- d9443c01a7336-2f42c5559e9mr58499985ad.35.1796901248715; Thu, 10 Dec 2026
- 03:14:08 -0800 (PST)
+        bh=cFbIQxU8QERIdxz8Ks02N4MdbHkLdSRU+jiMnhXWIqU=;
+        b=qtZ0BimW30zfg0HwwJZEGBJIX9Uk/xLF+s10N16RYxCWCNlq3o/Dro1fiKbXdfNvw5
+         7bSD3pE93iOXoXBS+PMzU5BNBgPjM6XvwUKN4qbgWFZlhzJV9mjhDyHZl4Sparrlvds/
+         3cXNK0pUZ3BJdvF4T/h4Uoaio+PNYvX0MZFFvxCSpPsiaNzTOBmg4++fc06zv9/yZ9YU
+         aBHgq+96TkUwQeFi5pwYki0h85rDpZuSDnIhe7t66h1QD1M3NS/uaUwVKjyNPLfnd4UU
+         r40ckMeXuvphhlDAaxdET1CDlx/iGMlO7ca+jVxiuq2wqUHwqDEW+nGI7LbyuR/1MThu
+         R+yA==
+X-Forwarded-Encrypted: i=1; AL+hErExHnUczbmm8DXovYuhqWtinSEK7E9ce+aZjUkK7txqPff8l3GTpfWxrbRMmxOrforcVEwg2C3HvyTE@vger.kernel.org
+X-Gm-Message-State: AB4q+uGDNHdHQUvaneDkVlyTmzfWtGQL5UvxVr0qmR3/79mdDnDvoNeC
+	u0dCafbAw8QD1UDDm6wGe+u+GewQ2+o6BqY/ZII74H5syPmuiTaXYtH6D9s4tU8XNTHBrBNSQYI
+	+pQTWry2YEBh5BRevSXw+6KMCYpsotRCFslyWQO4=
+X-Gm-Gg: AZFdTZctOO2a1duFLMAhuN8BltLpejTNTyRWHr6HtwzdCtp6CyCg3BDG1qXb33BD/wo
+	hVPnesQJGBGt1GXALA10qXqLVx6ZCgdbS/RyMut+cYthNjqxYQP5uDss1JmI9UjZs7w7GYwOOZ7
+	Jnpus10b5n6tGikyOHTRl8xsTFfoxxxbrl9X+Nam3eLxIY7j2H+xsPRaq7LXX63yyRQLYldiuYh
+	kKW8RKwuo9uvcf7v0HKIoj8jwMQvZpsr+/5G+MdwpfBx0FzLsvcJNK0pn7vRBKrJ5c7hObeHwkx
+	cETer2lnMX2JMUGClCzO47E8JdWl1BJcacEUB5g6Kdj2dhhNH60n69Jr/FvMQF1wUTa39VqYHpm
+	vazF5SXkG5p2vk4xK5ZwVc09knvH/CdMaSQj70O5Qgn9v+UQAsRWw+J2Qc4B+rpFshmpTmA9FPY
+	/2E5IFzjKlyUyfEtBOlU+2xgPhH+jY
+X-Received: by 2002:a17:90b:2d0d:b0:3b3:b414:9aaf with SMTP id
+ 98e67ed59e1d1-3b89cfde295mr1469796a91.27.1796901296867; Thu, 10 Dec 2026
+ 03:14:56 -0800 (PST)
 X-Mailing-List: linux-raid@vger.kernel.org
 List-Id: <linux-raid.vger.kernel.org>
 List-Post: <mailto:linux-raid@vger.kernel.org>
@@ -105,115 +105,110 @@ List-Owner: <mailto:linux-raid+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 References: <CAHce4T3V_TfLxCe6zVoBLkqO8TvNgyQzPz7x1kg5NYYJ+2q=HA@mail.gmail.com>
- <CAHce4T1TkiWU0WoT5drhWJxSNnRADKBaemQbNhGGgp79mSoqfg@mail.gmail.com>
-In-Reply-To: <CAHce4T1TkiWU0WoT5drhWJxSNnRADKBaemQbNhGGgp79mSoqfg@mail.gmail.com>
+ <CAHce4T0jFcEd0vn=YkKkYFOrkdhz4H3gD2Y1+QBEO4s-nM=kvA@mail.gmail.com>
+In-Reply-To: <CAHce4T0jFcEd0vn=YkKkYFOrkdhz4H3gD2Y1+QBEO4s-nM=kvA@mail.gmail.com>
 From: Chris Taylor <chris.taylor.98@gmail.com>
-Date: Thu, 10 Dec 2026 21:13:56 +1000
-X-Gm-Features: Aa3M54qiB9sM2HEpoSRGDdTRJUajXqOCRa4IOjlRhV_MUH8W2MW6qSMsvG2X1OE
-Message-ID: <CAHce4T2SmPdeop6spQXNnMZYO8gvkFZ_BrdQ32JvTNAX7wZDfA@mail.gmail.com>
-Subject: [PATCH 1/2] md: use dedicated workqueue for mddev_delayed_delete
+Date: Thu, 10 Dec 2026 21:14:45 +1000
+X-Gm-Features: Aa3M54rQ5Jztd-XybZAHMsuMkNwl4uqpu3mF1Dim41DnhmQ1samZ_wWtDoVg61g
+Message-ID: <CAHce4T3SfB6sfU14Z4p_QYPuo81WKRJBEVHhefNKF9kdK9FGhg@mail.gmail.com>
+Subject: [PATCH 2/2] md: replace reconfig_mutex with completion in md_alloc()
 To: Song Liu <song@kernel.org>, Yu Kuai <yukuai@fygo.io>, Li Nan <magiclinan@didiglobal.com>
 Cc: Xiao Ni <xiao@kernel.org>, linux-raid@vger.kernel.org, 
 	syzbot+13eb8132f7693fe21d7d@syzkaller.appspotmail.com
 Content-Type: text/plain; charset="UTF-8"
 
-md_alloc() runs from md_probe() under major_names_lock (acquired by
-blk_probe_dev()) and calls flush_workqueue(md_misc_wq) to wait for any
-pending mddev_delayed_delete() (del_work) to finish.
+After moving del_work off md_misc_wq, testing with CONFIG_PROVE_LOCKING
+exposes a second lockdep cycle through md_alloc():
 
-However, md_misc_wq also executes md_start_sync() (sync_work), which
-acquires mddev->reconfig_mutex, while md_ioctl(ADD_NEW_DISK) holds
-reconfig_mutex and calls md_import_device() -> bdev_file_open_by_dev()
--> blk_probe_dev() (major_names_lock). This forms a 3-way lock cycle:
+  reconfig_mutex -> major_names_lock -> disks_mutex -> reconfig_mutex
 
-  reconfig_mutex -> major_names_lock -> flush(md_misc_wq)
-    -> sync_work -> reconfig_mutex
+md_alloc() runs under major_names_lock (from blk_probe_dev()) and
+acquires disks_mutex followed by mddev_lock_nointr(mddev) around
+add_disk() and kobject_add() solely to keep early md_ioctl() callers
+from observing an uninitialized mddev->kobj. Meanwhile,
+md_ioctl(ADD_NEW_DISK) holds reconfig_mutex while calling
+md_import_device() -> bdev_file_open_by_dev() -> blk_probe_dev()
+(major_names_lock).
 
-Move del_work onto a dedicated workqueue (md_del_wq) that never
-acquires reconfig_mutex, and flush md_del_wq instead of md_misc_wq in
-md_alloc().
+Replace the reconfig_mutex acquisition in md_alloc() with a completion
+(mddev->kobj_ready):
+- Initialize and mark it completed in mddev_init() so callers that
+  bypass md_alloc() (such as dm-raid) never block.
+- Reinitialize it right before add_disk() in md_alloc() and call
+  complete_all() on both the add_disk() error path and after
+  kobject_add().
+- Wait interruptibly on mddev->kobj_ready in md_ioctl() before
+  acquiring reconfig_mutex.
 
-Fixes: db5e653d7c9f ("md: delay choosing sync action to md_start_sync()")
+Fixes: d1472ca2ca5d ("md: don't hand out the array before md_alloc()
+has added mddev->kobj")
 Reported-by: syzbot+13eb8132f7693fe21d7d@syzkaller.appspotmail.com
 Closes: https://syzkaller.appspot.com/bug?extid=13eb8132f7693fe21d7d
 ---
- drivers/md/md.c | 24 +++++++++++++++++++-----
- 1 file changed, 19 insertions(+), 5 deletions(-)
+ drivers/md/md.c | 15 ++++++++++-----
+ drivers/md/md.h |  1 +
+ 2 files changed, 11 insertions(+), 5 deletions(-)
 
 diff --git a/drivers/md/md.c b/drivers/md/md.c
-index 03e35386a..5626dd1fa 100644
+index 5626dd1fa..a37fe613a 100644
 --- a/drivers/md/md.c
 +++ b/drivers/md/md.c
-@@ -86,14 +86,21 @@ static const struct kobj_type md_ktype;
- static DECLARE_WAIT_QUEUE_HEAD(resync_wait);
+@@ -816,6 +816,8 @@ int mddev_init(struct mddev *mddev)
 
- /*
-- * This workqueue is used for sync_work to register new sync_thread, and for
-- * del_work to remove rdev, and for event_work that is only set by dm-raid.
-+ * md_misc_wq is used for sync_work to register new sync_thread, and for
-+ * event_work that is only set by dm-raid.
-  *
-  * Noted that sync_work will grab reconfig_mutex, hence never flush this
-- * workqueue whith reconfig_mutex grabbed.
-+ * workqueue with reconfig_mutex grabbed or from md_alloc() under
-+ * major_names_lock.
+  INIT_WORK(&mddev->sync_work, md_start_sync);
+  INIT_WORK(&mddev->del_work, mddev_delayed_delete);
++ init_completion(&mddev->kobj_ready);
++ complete_all(&mddev->kobj_ready);
+
+  return 0;
+
+@@ -6414,19 +6416,20 @@ struct mddev *md_alloc(dev_t dev, char *name)
+
+  /*
+  * add_disk() makes the array openable before mddev->kobj exists.
+- * Hold reconfig_mutex until kobject_add() is done so that ioctls
+- * issued in between wait instead of using an uninitialised kobj.
++ * Use kobj_ready instead of reconfig_mutex so ioctls issued in
++ * between wait without introducing a major_names_lock ->
++ * disks_mutex -> reconfig_mutex lock ordering inversion.
   */
- static struct workqueue_struct *md_misc_wq;
-
-+/*
-+ * Dedicated workqueue for mddev_delayed_delete (del_work), which never
-+ * acquires reconfig_mutex and can be safely flushed from md_alloc().
-+ */
-+static struct workqueue_struct *md_del_wq;
-+
- static int remove_and_add_spares(struct mddev *mddev,
-  struct md_rdev *this);
- static void mddev_detach(struct mddev *mddev);
-@@ -665,7 +672,7 @@ static void __mddev_put(struct mddev *mddev)
-  * Call queue_work inside the spinlock so that flush_workqueue() after
-  * mddev_find will succeed in waiting for the work to be done.
-  */
-- queue_work(md_misc_wq, &mddev->del_work);
-+ queue_work(md_del_wq, &mddev->del_work);
- }
-
- static void mddev_put_locked(struct mddev *mddev)
-@@ -6350,7 +6357,7 @@ struct mddev *md_alloc(dev_t dev, char *name)
-  * Wait for any previous instance of this device to be completely
-  * removed (mddev_delayed_delete).
-  */
-- flush_workqueue(md_misc_wq);
-+ flush_workqueue(md_del_wq);
-
-  mutex_lock(&disks_mutex);
-  mddev = mddev_alloc(dev);
-@@ -10790,6 +10797,11 @@ static int __init md_init(void)
-  md_misc_wq = alloc_workqueue("md_misc", WQ_PERCPU, 0);
-  if (!md_misc_wq)
-  goto err_misc_wq;
-+ md_del_wq = alloc_workqueue("md_del", WQ_PERCPU, 0);
-+ if (!md_del_wq) {
-+ destroy_workqueue(md_misc_wq);
-+ goto err_misc_wq;
-+ }
-
-  ret = __register_blkdev(MD_MAJOR, "md", md_probe);
-  if (ret < 0)
-@@ -10809,6 +10821,7 @@ static int __init md_init(void)
- err_mdp:
-  unregister_blkdev(MD_MAJOR, "md");
- err_md:
-+ destroy_workqueue(md_del_wq);
-  destroy_workqueue(md_misc_wq);
- err_misc_wq:
-  md_llbitmap_exit();
-@@ -11118,6 +11131,7 @@ static __exit void md_exit(void)
+- mddev_lock_nointr(mddev);
++ reinit_completion(&mddev->kobj_ready);
+  error = add_disk(disk);
+  if (error) {
+- mddev_unlock(mddev);
++ complete_all(&mddev->kobj_ready);
+  goto out_put_disk;
   }
-  spin_unlock(&all_mddevs_lock);
 
-+ destroy_workqueue(md_del_wq);
-  destroy_workqueue(md_misc_wq);
-  md_bitmap_exit();
- }
+  kobject_init(&mddev->kobj, &md_ktype);
+  error = kobject_add(&mddev->kobj, &disk_to_dev(disk)->kobj, "%s", "md");
+- mddev_unlock(mddev);
++ complete_all(&mddev->kobj_ready);
+  if (error) {
+  /*
+  * The disk is already live at this point.  Clear the hold flag
+@@ -8429,6 +8432,8 @@ static int md_ioctl(struct block_device *bdev,
+blk_mode_t mode,
+  if (!md_is_rdwr(mddev))
+  flush_work(&mddev->sync_work);
+
++ if (wait_for_completion_interruptible(&mddev->kobj_ready))
++ return -ERESTARTSYS;
+  suspend = md_ioctl_need_suspend(cmd);
+  err = suspend ? mddev_suspend_and_lock(mddev) : mddev_lock(mddev);
+  if (err) {
+diff --git a/drivers/md/md.h b/drivers/md/md.h
+index 6440da292..4052f1ff7 100644
+--- a/drivers/md/md.h
++++ b/drivers/md/md.h
+@@ -425,6 +425,7 @@ struct mddev {
+  struct gendisk *dm_gendisk; /* dm-raid gendisk */
+
+  struct kobject kobj;
++ struct completion kobj_ready;
+  int hold_active;
+ #define UNTIL_IOCTL 1
+ #define UNTIL_STOP 2
 --
 2.47.3
