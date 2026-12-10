@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796893854;
-	b=zSRgIwxuYxPcHIg5Wtq+nFkd1/QMeF3IfIsnF48Ovofcf0vfvLQtdgWlL7UJYMJ4gWHS
-	 VQxl8XQr+cUQwa0C7G36b3Lg21RfQ7Ma68L541ewgUlgWXL6XdwD3FFChkJVceRDbQDBT
-	 fcZ4Si4tCejiALRx2JsijTt4z3sjDnups/LRi1BDkARshGRpWBe1/Q8mfCoErU6jxB4EK
-	 61HxwqkQHvSt6fngaW0FgcT97bMC5SLU+nuLwSLgwyteSHzeE2tYSWAUEYmSh3KVqmfmG
-	 fZp6BitbuEf8DikHCsRDF+fLVpgiQh9VHmoS3b02B+ypRTwRrim/x1JuRVa55jQ3f1g==
+	t=1796893925;
+	b=Q054YIMGjNoiDnI6Nl1C7duzS/feOcCYpepGrPBeL4ikcak15QZtaVn7U7AVEfnECVet
+	 xIrbF+54+utk/8Xfz9c60waf8uDr4XtF4yOXYKH96nBQzuO/f+v/+OYJVd2ogayNPlH1E
+	 4E1jwWxRIYBtiKmghz975dpYR/tcrDMp5g8IKPf7a/E1ltJBWYAt6W+aCNesjWycQrvVg
+	 9nvMSOKgaVgRpUqjH7ERLuCcOtQXYxH3M1sisSs5g9szJziL7UG07Xob3XHdBB0LX/rpf
+	 wIkpgv35HiClvBQuIwpHxpG/7RAsud/N83+x5Ve5n2IAfnTTXZluKgEeCDoxAJ+r6dg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796893854;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796893925;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=8ISeo6SgOCcRZgVsnZlPIZT0z3gLzrdXfd3lle50QtI=;
-	b=Bxwe2OVi7gwyKQfI9I2fEgfsnlF+r+vC/nu0V4vofNlAliCketAwoYRohsjpko1fYAJ4
-	 wyZsf6BjXdncf6hYgBrfrEbksUKOIyO1174BVJHsa2PxN9kWdTY31z5ZoVR5TCLZqiJMJ
-	 G7q+M/q8NLXtG2hteEfBNgYUGSen95Bv1cr43SE9BAvkEMmMWhOvBmCoQ3sEAJseiB+oL
-	 QwuEAumhzFb5qY0q62fYEhnN60wYZvBontR1hvjJQ8lrX4UVOx0L7Xsvoybu/flbUMGcz
-	 wrfBS2oObfhyI+ItHntGKxp11ZqW/FNS8xWMGzLu2MVSDLfEm1HGs1S8k4JKHj5j9eQ==
+	bh=DbSSNeyIDogxdqQEwf589BbebXuPebDD0qgRdBw9Rvc=;
+	b=1aP+TejifWt+WfbW05OFBwkuSBZDPHbdehAk/gerd+41EDDP8yslK6PDg3hTOB/z7Cjn
+	 YJhA/+xNPpGsPphJRvubtZRkVaQDsq7t1+aWkukGK7Hq0bUaQ2HEryir+5KufZ5y82b/z
+	 iOU39SyouE27DNH1ft3ylqmcEjVuChoVe5NgmbFMI8kexJIuLK+nipXceB7R2ilNwMYz3
+	 tAtJu96ak6GgdcwdWaPwOnbcFr8CRK8kuHOgzq1f9b3YUjDAI0cEq1IkXyVJi0CzxweSc
+	 gXwIP4psNJE04WzuDCB78b2OcnGer9ZN4Z7cQx7hcIx5G+aR9jj5D9ZulYrVl9HY5Ag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hGZBreO6;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SMsaunc8;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D17D1606A327
-	for <linux-raid@vger.kernel.org>; Thu, 10 Dec 2026 09:10:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82826606A31A
+	for <linux-raid@vger.kernel.org>; Thu, 10 Dec 2026 09:12:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hGZBreO6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C259E1F0092B;
-	Thu, 10 Dec 2026 09:10:52 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SMsaunc8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 097E11F0092B;
+	Thu, 10 Dec 2026 09:12:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796893854;
-	bh=8ISeo6SgOCcRZgVsnZlPIZT0z3gLzrdXfd3lle50QtI=;
+	s=k20260515; t=1796893925;
+	bh=DbSSNeyIDogxdqQEwf589BbebXuPebDD0qgRdBw9Rvc=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=hGZBreO6uFmZXOWp4tB1XZW+4NYdTxdroUGyPl7rRhfJjQC9XiCyxd7LVzsD+Nn9E
-	 QP1Er7ZnaeXIfHKv2u7cfCjqcqySTZolGIxQDXY73gvuP4D16zeMck/kIOq92Fdp1F
-	 XM2BDOWnCokbJv7CR19v/CTS7r3Xhr1HuUu8kVJkkP0Ln1xaYXeEBMaNyLtdlTKGmx
-	 MrZvpL0VeDJm88qb2aK9bn57z2jKVQZFNMcpHgun0kA5ksZ6JtID1r+QqPPk6ZMI5f
-	 g/2Q87gw6VYZOFPfrN3pWCoYfiFEpdBEThwYofpV8nceU2dzXDFKkLY/OeEe/SMZqJ
-	 VsD0AO37ENpaA==
-Message-ID: <sashiko-outbox-260633@kernel.org>
+	b=SMsaunc8b4hL7osOuvd7Facf3U+SEZNlIFE+heQdNC66fb+Mq+7B6Rr2SMybE4Z1L
+	 XDxMPjLNOVr1scl5iPc60iVvFcQOy4rsq1utdUCFhjL/dEEIMedhU/6EAnT2HYop1L
+	 Ds9Z0RJ/zaWE/k4whqGbLs2meyurC4SfNlQ71HGTml2ZwLA8puWvrP8Ve3sZJpO+Fy
+	 Ru5n1nEPoibtLrbjx/r7SX8Jq+3YpUwTseBbrX0dhYlwIOeNF0lukolvt3DEw1QJT3
+	 O1DrWeNpHi8ObUGZDjHxLC537nYyI/BOeQhQjiuzgvN2tHmmGmY3pb7b+dBWiRo5le
+	 VMcupH0GNEOeQ==
+Message-ID: <sashiko-outbox-260638@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] md/raid1: limit no-write-target skips to one llbitmap
- range
+Subject: Re: [PATCH] md/raid1: use core discard handling
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Yu Kuai" <yukuai@kernel.org>
 Cc: linux-raid@vger.kernel.org, yukuai@fygo.io
-In-Reply-To: <20261210085356.413116-5-yukuai@kernel.org>
+In-Reply-To: <20261210085356.413116-21-yukuai@kernel.org>
 References: <20261210085356.413116-1-yukuai@kernel.org>
- <20261210085356.413116-5-yukuai@kernel.org>
+ <20261210085356.413116-21-yukuai@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-raid@vger.kernel.org
@@ -61,104 +60,120 @@ List-Unsubscribe: <mailto:linux-raid+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-raid+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 09:10:50 +0000
+Date: Thu, 10 Dec 2026 09:12:04 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 5 potential
 issues to consider:
-- [Medium] md/raid1: O(chunks) barrier drain loop on no-write-target
-  llbitmap scans
-- [Low] md/raid1: missing Fixes trailer for llbitmap interaction bug fix
+- [High] md/raid1: build failure due to missing MD_FAST_DISCARD and
+  map_sector
+- [High] md/raid1: mddev_is_clustered() is always false in raid1_run()
+- [High] md/raid1: core discard bypasses RAID1 barriers, freeze_array(),
+  and serialize
+- [Medium] md/raid1: MD_FAST_DISCARD not cleared on takeover, stop, or
+  run failure
+- [Medium] md/raid1: MD_FAST_DISCARD bypasses MD_SERIALIZE_POLICY
+  serialization
 --
 
-commit 2c056cd76d784b2c2f6d155f0195032c140d3c2f
+commit f9a149926a4998c2e9f0ee5b8b99519d0e96138a
 Author: Yu Kuai <yukuai@fygo.io>
 
-> md/raid1: limit no-write-target skips to one llbitmap range
->
-> A RAID1 array can have an in-sync read target without a write target,
-> for example when it is configured with one device. raid1_sync_request()
-> probes the bitmap at sector_nr, but the no-write-target path then returns
-> every sector up to max_sector. This advances md_do_sync() past bitmap
-> ranges that were never started.
->
-> With llbitmap, the probe starts one NeedSync chunk. Returning the full
-> remaining range jumps md_do_sync() to the end, where close_sync finds
-> more NeedSync chunks and schedules another resync. A one-device array
-> with 16,352 dirty chunks consequently starts and completes resync 16,352
-> times after crash recovery.
->
-> For llbitmap, use the sync_blocks extent established by the existing
-> bitmap probe as the no-I/O skip length instead of deriving it from
-> max_sector. Shorten the range only for an earlier bad-block boundary.
-> Keep the existing full remaining-range skip for legacy or disabled
-> bitmaps and arrays without a bitmap. This lets one md_do_sync()
-> invocation process every llbitmap chunk in a single pass.
->
-> Signed-off-by: Yu Kuai <yukuai@fygo.io>
+md/raid1: use core discard handling
 
-[Severity: Low]
-This fixes a bug in how raid1_sync_request() interacts with llbitmap.
-Should this include:
-
-  Fixes: 5ab829f1971d ("md/md-llbitmap: introduce new lockless bitmap")
+This commit enables MD_FAST_DISCARD for non-clustered RAID1 arrays in
+raid1_run() and adds a linear raid1_map_sector() callback so the MD core
+can submit discard requests directly to active mirror members.
 
 > diff --git a/drivers/md/raid1.c b/drivers/md/raid1.c
-> index 894efb50c6d58..aaddaa460718b 100644
+> index 894efb50c6d58..90fd45b60e1b6 100644
 > --- a/drivers/md/raid1.c
 > +++ b/drivers/md/raid1.c
+> @@ -3225,6 +3225,8 @@ static int raid1_run(struct mddev *mddev)
+>  	rcu_assign_pointer(conf->thread, NULL);
+>  	mddev->private =3D conf;
+>  	set_bit(MD_FAILFAST_SUPPORTED, &mddev->flags);
+> +	assign_bit(MD_FAST_DISCARD, &mddev->flags,
+> +		   !mddev_is_clustered(mddev));
+
+[Severity: High]
+Can mddev_is_clustered(mddev) ever be true during raid1_run()?
+
+In md_run(), pers->run(mddev) runs before md_bitmap_create(mddev), which
+is where md_bitmap_read_sb() sets mddev->bitmap_info.nodes and calls
+md_setup_cluster() -> join() to assign mddev->cluster_info.
+!mddev_is_clustered(mddev) therefore always evaluates to true here,
+enabling MD_FAST_DISCARD on clustered RAID1 arrays; dynamic clustered
+bitmap attach or detach in update_array_info() and location_store() also
+leaves the flag stale.
+
+Once core fast-discard dispatch is active, discards on clustered RAID1
+arrays will bypass raid1_write_request() and its
+cluster_ops->area_resyncing() wait, racing with remote-node resync and
+causing mirror divergence or data corruption.
+
+[Severity: High]
+Does routing RAID1 discards directly through the MD core bypass RAID1's
+private synchronization in struct r1conf?
+
+raid1_sync_request() uses raise_barrier() rather than mddev_suspend(), and
+relies on raid1_write_request() calling wait_barrier() to track active I/O
+in conf->nr_pending[].  A core discard neither increments conf->nr_pending[]
+nor waits on conf->barrier[]:
+
+CPU0 (raid1_sync_request)         CPU1 (core discard)
+raise_barrier(conf, sector)
+read old data from mirror 0
+                                  map_sector() -> submit discard
+                                    unmap mirror 0 and mirror 1
+write old data to mirror 1        <-- mirror divergence
+
+freeze_array() likewise drains only conf->nr_pending[], leaving core
+discards invisible to handle_read_error() / fix_read_error(), replacement
+promotion in raid1_remove_disk(), raid1_reshape(), and raid1_quiesce().
+
+Direct core discards also bypass WriteErrorSeen bad-block avoidance and
+raid1_add_bio_to_plug() bitmap-before-data ordering in
+raid1_write_request().
+
+[Severity: Medium]
+Is MD_FAST_DISCARD cleared on personality takeover, stop, or run failure?
+
+raid1_free() and the md_integrity_register() error path in raid1_run()
+leave MD_FAST_DISCARD set, and UNSUPPORTED_MDDEV_FLAGS in
+drivers/md/raid0.c and drivers/md/raid5.c does not include it.  After a
+live takeover from RAID1 to RAID0 or RAID5, MD_FAST_DISCARD remains set
+on an array whose personality does not implement map_sector, which can
+cause a NULL pointer dereference or misrouted discards in core discard
+dispatch.
+
+[Severity: Medium]
+What keeps discards serialized with overlapping writes when
+MD_SERIALIZE_POLICY is enabled?
+
+Previously, discard bios went through raid1_write_request() and called
+wait_for_serialization(), releasing the range in raid1_end_write_request().
+Setting MD_FAST_DISCARD here ignores MD_SERIALIZE_POLICY, and
+serialize_policy_store() in drivers/md/md.c enables MD_SERIALIZE_POLICY at
+runtime without clearing MD_FAST_DISCARD.  Overlapping writes and discards
+can then execute in different orders across mirrors, causing silent mirror
+divergence.
 
 [ ... ]
 
-> @@ -2913,16 +2914,24 @@ static sector_t raid1_sync_request(struct mddev *=
-mddev, sector_t sector_nr,
->  		write_targets +=3D read_targets-1;
+> @@ -3418,6 +3426,7 @@ static struct md_personality raid1_personality =3D
+>  	},
 > =20
->  	if (write_targets =3D=3D 0 || read_targets =3D=3D 0) {
-> -		/* There is nowhere to write, so all non-sync
-> -		 * drives must be failed - so we are finished
-> +		sector_t blocks =3D max_sector - sector_nr;
-> +
-> +		/*
-> +		 * There is no valid read/write target pair, either because
-> +		 * non-sync drives failed or the array has only one data disk.
-> +		 * No I/O is needed.
->  		 */
-> -		sector_t rv;
-> -		if (min_bad > 0)
-> -			max_sector =3D sector_nr + min_bad;
-> -		rv =3D max_sector - sector_nr;
-> +		if (md_bitmap_enabled(mddev, false) &&
-> +		    mddev->bitmap_id =3D=3D ID_LLBITMAP) {
-> +			blocks =3D sync_blocks;
-> +			if (min_bad > 0 && min_bad < blocks)
-> +				blocks =3D min_bad;
-> +		} else if (min_bad > 0) {
-> +			blocks =3D min_bad;
-> +		}
->  		*skipped =3D 1;
->  		put_buf(r1_bio);
-> -		return rv;
-> +		return blocks;
->  	}
+>  	.make_request	=3D raid1_make_request,
+> +	.map_sector	=3D raid1_map_sector,
 
-[Severity: Medium]
-Can unconditionally clamping the skip to sync_blocks turn no-I/O scans into
-an O(chunks) barrier-drain loop on degraded arrays or during check/repair?
+[Severity: High]
+Does this build without a missing prerequisite MD core patch?
 
-On a degraded RAID1 array, llbitmap_skip_sync_blocks() returns 0 for written
-chunks even though llbitmap_state_machine() never restarts resync when
-mddev->degraded is set.  The same happens during a check/repair scrub
-(MD_RECOVERY_REQUESTED) on clean chunks.
-
-Because raid1_sync_request() checks write_targets =3D=3D 0 only after
-schedule_timeout_uninterruptible(1), cond_end_sync(), and raise_barrier(),
-returning one chunk at a time drains the 64 MiB barrier bucket and can sleep
-a jiffy on every 64 KiB chunk under concurrent I/O while doing no sync I/O.
-
-Could the per-chunk skip be limited to non-degraded resyncs without
-MD_RECOVERY_REQUESTED, or the no-write-target path handled before
-raise_barrier()?
+Neither MD_FAST_DISCARD in enum mddev_flags nor map_sector in struct
+md_personality exists in drivers/md/md.h, and md_handle_request() in
+drivers/md/md.c still dispatches all requests through ->make_request().
+Building with CONFIG_MD_RAID1 enabled fails to compile.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210085356.4131=
-16-5-yukuai@kernel.org?part=3D1
+16-21-yukuai@kernel.org?part=3D1
