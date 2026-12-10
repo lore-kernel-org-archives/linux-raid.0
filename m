@@ -1,57 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796894075;
-	b=d9LFow3YAPvjWd0fG4iaNdkKIKad6YPNFYiMK25WIwq8dVs380PJ8Y5pv3S1SJ8STnNA
-	 vN6DhsuF+jL93MlQVoZZM5j0VonPSGuhhlSo1GfdSWfb4NQ8LEcOnoXZpK2LAClcvN3X+
-	 lsPOQXxz1pK4laEsj3M2GZd+7J1NCojQiZ5IfQsb4q0eJCXwJmA/SqIhYVx+0Nh3wg0z9
-	 BQDiPQDwvMncMgi5cLy3kNLs8ohgO6z+XAy2cZ1hTTImvjgQHY2suVu9o0vRT3RYzauYP
-	 2zj500yFYEBw3llCBge9cBsMOpAFgaZ9vuYVpnFl42gmnFqpG2IglN+AY9cv5RoW1ug==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796894075;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=iFpdvZrbGXdcBm63lgsqyeLpbRg8A4DEB4u6RRmpYj8=;
-	b=BXgXT76wLZmfGpulBZpQkE6L84lUsZZiQSB6T1XXrwARWR3NxAmJwmZ464y1eFQ+WnbO
-	 xo1cj/j9kb0MpqN5XtgVz/zsiwDodsHUt/2Qkh9eXlWvnPbwsQeFHk1zp4/dlO5PE/YXd
-	 mWR1kp5bbRExFpNpDlO5eTAtoNpdN66bSMzaY+9ZRXFEHcUbyAbDluL7xTpCK8wjLsjkO
-	 YLuyveXpcqAZchF/ir+qjusLpTDoNKce55qZ5kOO41hj+9nKOS9se4etM/sibsOsGwjA3
-	 LQe4+TBBVyvF9XJgJW0giBqRtYSfzPZp8+uDxkuERvDlxZ6mPOqXg19MKvbQgTDIZ0A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="d/16h7vi";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.214.173
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796901162;
+	b=dS17F/5uD2R+x1IlO0K62sZ4sLf0cIkZwcYqLY/0+jrJzEC7A3UwpBA0DN7ERwckxqh0
+	 enFokXEZJf0PsfzFrPXQTBDI0mswBo52gWjipSFTyX6SLqQZxVs5VTcE0OOlUYcp/dZcG
+	 pUSRcg0m0RKJ1G/YsfuDp8jahL3V1GNx9hl34hEIh7gWpzXHwL6VSrbnEQ0OLnuZSgqrT
+	 xgHkGpCLI9jVCl2EoHsqh/xtRGnkuuHKlnY81B8k0Mm/x6lNCQ66wTQu1UnAve1NIWxp9
+	 +n8p7d+Ff4Vh+pyzH2BHL/hNk4zaPs0HF69MUmz5ScbFfQ2ztE7xlPVCMChViYOg2Ug==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796901162;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=qBgqqka7tgXDHpEIwPwV1BGn3fHP7vR7/QmPbdesE6o=;
+	b=U08att5bYwkP7cfpiZgmSoK2RxslTTDENhV3YYxgj/7bYQXIyKWHQFIZr0NGdyW6tqOm
+	 jrmpwXnyhJdo0wtU5BwhtLKEB9ErILorPmkUfco1bBtHb/1W9EvK0y6SC3VryKAGEx44j
+	 bjx5GH8t/fAio3egRjIK15idN4hcywTO36YGAVwDHSEVxwCcdqIpNz48cpq7kuHcx1ZCR
+	 mp3cQdyElqsDdryncOhIEO2ePGmMTMRkX+H6rqh9GUzGT+O/XcBWbdRzYz34L9DC7a8bV
+	 HUPekTT2eiVNOoSqFjkWDYvfNHD8QjEHf+TpvHUneF6LrEc9ejo7hEx/MWWD9wAZiow==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=y7igiUjz;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.214.173
+Received: from mail-pl1-f173.google.com (mail-pl1-f173.google.com [209.85.214.173])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0FA6606A334
-	for <linux-raid@vger.kernel.org>; Thu, 10 Dec 2026 09:14:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A2FB606A31A
+	for <linux-raid@vger.kernel.org>; Thu, 10 Dec 2026 11:12:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8A2FB606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d/16h7vi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2C32D1F0092B;
-	Thu, 10 Dec 2026 09:14:35 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796894075;
-	bh=iFpdvZrbGXdcBm63lgsqyeLpbRg8A4DEB4u6RRmpYj8=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=d/16h7vinMWfj+3JVm0Y7uX2CcHwj6E9ZJoKjCgT6On69jf9wbd1hyRnnVRrl1KSF
-	 mfIq/Df28IksuSpNB6h4x/GGyR+zpZIMnPhr+zUA4lR0RvSlAnoZVbN7GFknPwW4NX
-	 CKuetpZPO8iIMoN+zjKIhleFywUoelG8SdrPV+cMn6THUyDAjgkfydO1z26Tgjy2QF
-	 tWERwDBuU8jexFZmQWvZuHsYjqBVYMZ/5tj7Qdw0uuOPlxywpwy29BLZQo+Cbv1ELI
-	 so8XqrKUQnJkX1DxiguhswBB3PPNppYAMKFUX3ko4F5hvd8pUWiC3aIGDuhTdskHO3
-	 rSsGppfw2Ca2Q==
-Message-ID: <sashiko-outbox-260643@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] md/md-llbitmap: clear CleanUnwritten before skipping
- recovery
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Yu Kuai" <yukuai@kernel.org>
-Cc: linux-raid@vger.kernel.org, yukuai@fygo.io
-In-Reply-To: <20261210085356.413116-2-yukuai@kernel.org>
-References: <20261210085356.413116-1-yukuai@kernel.org>
- <20261210085356.413116-2-yukuai@kernel.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=y7igiUjz
+Received: by mail-pl1-f173.google.com with SMTP id d9443c01a7336-2f1a4443407so10440665ad.3
+        for <linux-raid@vger.kernel.org>; Thu, 10 Dec 2026 03:12:42 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796901162; cv=none;
+        d=google.com; s=arc-20260327;
+        b=A4H61WxF2731drNMuYMM+QIcL5NbphK0ywub3ayKQSmpf1RALYAFeBTFBjBGY3+37K
+         0F0F39L4h2KArxcltz6JbZB8ziFJBatCnK6QLae8k9V/g3nHTy8ww4aw2vECqIeE3dmI
+         MA4uNAK74p4e8QCjwEeBO6lx3NVDdZF3YMFzDR5p55DYeRHwFBUAI7O5PsbzBJhsYsG0
+         gy1GqUxTRLeAot5Wvt3Ilqkwbv7Wvl4tKnoMa/udeO+u2U2bgb6ReIru/B4a6w3PXUEE
+         ccgshvcAQ6WGgugUXs15UwXxrK1W7bKIkIBopchvuPygMqCO4up1FY0rU1HcuqHLPsZP
+         SzTA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=qBgqqka7tgXDHpEIwPwV1BGn3fHP7vR7/QmPbdesE6o=;
+        fh=R2qpgcpuMmhFkYMylqZkQpJ71T/G72d4N2YseS1kw/g=;
+        b=VPLk9m0jPBS8D08b5X8dS8LTtPg4hpWr6sC2+DwJO0EapDOlK3ncJQGFXDZ1Bx0Sld
+         vFIsRBQXx9OJv3AA7dWTXBueDMjhFb9WCXmtXokaZ9NGaStoAwrZFOsBGTEmSCjiJUbF
+         MQG0BWF7h4a5tKHzt9JAhMjpiz8FvwCOJ/GDX1V89n0FAeHThdkWxwPk9zEH/Qjeyfe1
+         WxMKZ6iTt3W/ghoX3wPXsNmjwuH08vL3PA1uAG9xZSqHUV4zzlzD/QVQPzzVELsdHLA7
+         pwIO64LMJlux5b6F5cPWZP8u27XhAdiMuAab7HuwtBp/rZfPsIgrPZYdLu5lriT6pQZw
+         Yeqw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796901162; x=1797505962; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=qBgqqka7tgXDHpEIwPwV1BGn3fHP7vR7/QmPbdesE6o=;
+        b=y7igiUjzYKoJFY/0HYHkBIhhsiaaQvjRT6GnqVfUpQdOvw94LoX4QNWW8GtWpw4v4m
+         uUoQggtqf8uXwechaaR88oq+ygZeHGxzCu3eCt5iu0PSP9ke4rBA+RwmP3/5XZPAUiXv
+         IsYxbnYkAFOKcAbFm9BcnT/LklzmHCFD5vv/pwugiJtFAywIhhzTNnq6lSsdaDc/om0h
+         VSiIbYj9kxBJf+T7NqJZxp135x1l0YZvM7i9m9NwuZW02QMxHX2aYiKNUL5CrE10Aonr
+         N0rxcsWjF8U5DV3TP4spX1OHsK/FjzzeCCm8sZ3KPmRbWLwMHWiwu/5J1bry9WmBEHjl
+         ZuhA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796901162; x=1797505962;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=qBgqqka7tgXDHpEIwPwV1BGn3fHP7vR7/QmPbdesE6o=;
+        b=t5obXBpEE+thJHPvtFygS/b6hFA2PxX3gbRU1ymtc9bSWlFd9P9wRQZPBYpku0LJob
+         Td2ojCs1V00azF73eRY4eaYkMUhOG177A5EkcCMSvNFkJoVNaRNPhkts0hxhl04Pq6iX
+         77gfox0dlrjdG2XptQdyDwP7iueHA9GG1P4FbHZopMOdfhXrG4SXxotRfq1Sif8LLSU/
+         dHbLDJW51+5+Bacme/rkMHbqeHEzcPmYW4ulkZDMCsgdpP26312c5f2dAW/q7F6031en
+         +QHMYLFnPUAdbF961ViptB2rXeOaOBHBRuiez2IcgskmNa2LzKiG+Zlvff4AtmumH1kA
+         E5Vg==
+X-Forwarded-Encrypted: i=1; AL+hErFb2DfQodIL21lFqoL3aCfsmSnRQQHVnRae2Rw4RT+LcDgyoY0FlYqKYrI9mt7DoKPLaueXuOMMW5FQ@vger.kernel.org
+X-Gm-Message-State: AB4q+uG4XqNFbVIu0L/RrdWxdD8sQFpybTIsn+aVOO/RzHY9omb+pGg8
+	rF8xLznRx7v6LdLZRoTUWbb3U9J2C85dVePLWF/y5Lz5gZ8qF/EKQMaHy0np6HIE1NgLiP12dbl
+	LVX6I2KSO2TTigWd5Ikiit34aWWHtWDo=
+X-Gm-Gg: AZFdTZc9GeY6RjPiKrKvNtlUx5s7FGo3chL7GDgIR4vTRtNDXSc9R3L83FcJquEoMK0
+	MHGceyuTYyaOsg/cnsXsuhRodV0378SNizXfX/go/HW3gughhzznx5qCdPbgYqDFudHF8Qtnsmp
+	abaBoM0ILNfckd+jv2gqaIeg9H7opzIT4SRwcUrQMZm/k14g4XXKFfatvbnzGcHKxSXCBNXs6a4
+	IoZSQElWwm4e3xPdFzPg0nrNfygedsOLiMKuMHl8+L/+3JvKtF9XntWOYZv86kKXqe1tQ6wcUS6
+	wOSuIL5a8SOsm21TIBbM7kWlaKliTbP/o9Kiw212v8geqTf8KtgqNlyfjwoL/wvuQi16n5L3qyw
+	mBt/dbbSrlFgTIawLgZJCDQSZpKgCgiSDddEre0T3nsZy6+0/5mbjB1VaGy1SPRxOmtJwiCp9qZ
+	i1w/p7xbwCxQ1WumZnM5an1OyuEMlI
+X-Received: by 2002:a17:902:e5cb:b0:2f1:ac49:7e28 with SMTP id
+ d9443c01a7336-2f42c58ce40mr60504305ad.43.1796901161811; Thu, 10 Dec 2026
+ 03:12:41 -0800 (PST)
 X-Mailing-List: linux-raid@vger.kernel.org
 List-Id: <linux-raid.vger.kernel.org>
 List-Post: <mailto:linux-raid@vger.kernel.org>
@@ -61,81 +104,54 @@ List-Unsubscribe: <mailto:linux-raid+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-raid+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 09:14:34 +0000
+References: <CAHce4T3V_TfLxCe6zVoBLkqO8TvNgyQzPz7x1kg5NYYJ+2q=HA@mail.gmail.com>
+In-Reply-To: <CAHce4T3V_TfLxCe6zVoBLkqO8TvNgyQzPz7x1kg5NYYJ+2q=HA@mail.gmail.com>
+From: Chris Taylor <chris.taylor.98@gmail.com>
+Date: Thu, 10 Dec 2026 21:12:30 +1000
+X-Gm-Features: Aa3M54o8pB9ELGofqAmWzAbIAiWutlo6Pb-vMPKKD5Ucx12QdYUlngbpKF6NcgI
+Message-ID: <CAHce4T2hMLcyE772+Dt5j1bO8YW7axj=EeGBF2ELMocG-+8vUQ@mail.gmail.com>
+Subject: [PATCH 0/2] md: fix lockdep deadlocks between md_alloc() and reconfig_mutex
+To: Song Liu <song@kernel.org>, Yu Kuai <yukuai@fygo.io>, Li Nan <magiclinan@didiglobal.com>
+Cc: Xiao Ni <xiao@kernel.org>, linux-raid@vger.kernel.org, 
+	syzbot+13eb8132f7693fe21d7d@syzkaller.appspotmail.com
+Content-Type: text/plain; charset="UTF-8"
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [High] md: llbitmap_skip_sync_blocks() clears CleanUnwritten without
-  flushing to disk
-- [High] md: llbitmap_skip_sync_blocks() sets MD_RECOVERY_SYNC on
-  RAID-1/10 replacement
---
+This 2-patch series resolves the syzbot-reported circular locking
+dependency involving md_alloc(), md_misc_wq (md_start_sync),
+major_names_lock, and mddev->reconfig_mutex:
 
-commit d7e53ad81dcfad9471a8c2c11ca17a1c1f7b8631
-Author: Yu Kuai <yukuai@fygo.io>
+  https://syzkaller.appspot.com/bug?extid=13eb8132f7693fe21d7d
 
-md/md-llbitmap: clear CleanUnwritten before skipping recovery
+Patch 1/2 moves mddev_delayed_delete (del_work) onto a dedicated
+md_del_wq so md_alloc() no longer flushes sync_work (md_start_sync)
+while holding major_names_lock.
 
-This commit moves the BitmapActionClearUnwritten transition from
-llbitmap_start_sync() to llbitmap_skip_sync_blocks() at offset 0 so
-non-lazy recovery clears BitCleanUnwritten before skipping ranges.
+Patch 2/2 replaces mddev_lock_nointr(mddev) around add_disk() and
+kobject_add() in md_alloc() with a completion (mddev->kobj_ready),
+resolving the second lockdep cycle (major_names_lock -> disks_mutex ->
+reconfig_mutex) exposed once Patch 1/2 is applied.
 
-> diff --git a/drivers/md/md-llbitmap.c b/drivers/md/md-llbitmap.c
-> index 1c9fcc746ec69..212f266d4f60e 100644
-> --- a/drivers/md/md-llbitmap.c
-> +++ b/drivers/md/md-llbitmap.c
-> @@ -1752,6 +1752,11 @@ static sector_t llbitmap_skip_sync_blocks(struct m=
-ddev *mddev, sector_t offset)
->  	int blocks =3D llbitmap->chunksize - (offset & (llbitmap->chunksize - 1=
-));
->  	enum llbitmap_state c;
-> =20
-> +	if (offset =3D=3D 0 && test_bit(MD_RECOVERY_RECOVER, &mddev->recovery) =
-&&
-> +	    !test_bit(MD_RECOVERY_LAZY_RECOVER, &mddev->recovery))
-> +		llbitmap_state_machine(llbitmap, 0, llbitmap->chunks - 1,
-> +				       BitmapActionClearUnwritten);
-> +
->  	if (p >=3D llbitmap->chunks)
->  		return 0;
->  	c =3D llbitmap_read(llbitmap, p);
+Verification:
+- Built on Linux 7.4.0-rc6 (commit 07aa4b02b) with CONFIG_PROVE_LOCKING=y,
+  CONFIG_MD=y, CONFIG_MD_RAID1=y, CONFIG_BLK_DEV_RAM=y.
+- Unpatched kernel reproduces the lockdep circular locking warning in
+  QEMU (~7.1s).
+- Patch 1/2 alone still triggers the second lockdep cycle through
+  disks_mutex -> reconfig_mutex (~7.4s).
+- Patches 1/2 + 2/2 pass both a deterministic 3-edge md_ioctl/RAID1
+  reproducer and a 30s soak of syzbot's C reproducer with 0 lockdep
+  warnings and 0 build warnings.
+- Note: dm-raid runtime testing was not performed; mddev_init() marks
+  kobj_ready completed so dm-raid paths that bypass md_alloc() do not
+  block.
 
-[Severity: High]
-Does clearing BitCleanUnwritten here leave the updated bitmap pages
-unflushed on disk when the entire array is skipped?
+Tooling disclosure (Documentation/process/generated-content.rst):
+- An AI coding assistant (Google Antigravity) assisted with lockdep
+  trace analysis, drafting the patches and QEMU reproducer, and
+  formatting the changelogs. All patches were compiled, booted, and
+  verified under QEMU with CONFIG_PROVE_LOCKING=y, and reviewed by
+  the submitter before adding Signed-off-by.
 
-llbitmap_write() only marks pages dirty for BitDirty, BitNeedSync, and
-BitNeedSyncUnwritten, so writing BitUnwritten only updates memory.  Once
-every chunk becomes BitUnwritten, llbitmap_skip_sync_blocks() skips the
-whole array in md_do_sync(), bypassing llbitmap_cond_end_sync().
-
-At completion, llbitmap_close_sync() does not flush bitmap pages, and
-md_reap_sync_thread() -> md_update_sb() -> llbitmap_write_sb() only
-writes page 0 while updating sb->events and marking the replacement disk
-In_sync.
-
-After a crash or power loss and reassembly, pages beyond page 0 reload
-stale BitCleanUnwritten bits.  RAID-4/5/6 then treats uninitialized
-parity on the replacement disk as valid, causing silent data corruption
-on later writes.
-
-[Severity: High]
-Can calling BitmapActionClearUnwritten unconditionally set
-MD_RECOVERY_SYNC during RAID-1 or RAID-10 disk replacement?
-
-llbitmap_state_machine() scans every chunk and sets need_resync when
-mddev->degraded is 0 and any chunk is BitNeedSync.  For non-RAID-456
-arrays, it then sets MD_RECOVERY_SYNC in mddev->recovery.
-
-On a healthy RAID-1 or RAID-10 array undergoing online disk replacement,
-mddev->degraded is 0.  Once MD_RECOVERY_SYNC is set,
-llbitmap_skip_sync_blocks() immediately skips all BitClean and BitDirty
-chunks instead of copying them to the replacement disk.
-
-md_reap_sync_thread() then promotes the incomplete replacement disk to
-In_sync and drops the original disk, causing silent data loss.  Should
-this transition be guarded by raid_is_456(mddev)?
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210085356.4131=
-16-2-yukuai@kernel.org?part=3D1
+  drivers/md/md.c | 39 +++++++++++++++++++++++++++++----------
+  drivers/md/md.h |  1 +
+  2 files changed, 30 insertions(+), 10 deletions(-)
