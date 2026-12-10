@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796892881;
-	b=T0NWInDIuVKSEL6s31aLgi2MEmr1hFjCPAbhXAAvkyqoA7gPpkUS9N6WcaUpihCKTh58
-	 dXM7tn5kaMhOjbw8g5uDFHrp8P4bGYQjhEzR4Iz3mhsJZtm3DTywG318hi2fAsuBgB8P0
-	 hyfNU650chtdBfTtvJtjxrrjfLqDIi1xvb95jDl3QJt+99zjmdfISWmcrI4YKApIYUOqr
-	 rGBAVBdlAIq6K1DvavgkaIgOaqZj3mj7J2nOcZaVKljII+cCa3+y3BVIhX1SnTMgHe9o9
-	 jFpmgHvBEEgervM8IfN19Qk6SITD8RnDc1C02xN12EYf6bHYNm2Hf+POuF89RnXN9Sw==
+	t=1796892888;
+	b=KuGNFsQ0NXnJrC20hyfK2z8sGfPQNuXtVQ5EcjJ8kNgyxiWv6CpTg2rGJUK9zJJdbvQw
+	 ZQ5BD4F7IsOdBEsEH3+dtQcgHzouTd54eFpK8GrP1kipqK3em8qstCftl323lmTfwEuSC
+	 zU3ub8V/gxlOTezonEPgRuervWS9y1Rp46tcJyHdFM+igozgqtPbUsPtQ9waQHN/fCeq6
+	 dpO3ud/Rn+vFiMZnvd9+WhTejl2PjY7ZnB8dNnhU5x87U7SdcbGB4w4iHkYj1LcXfUB2u
+	 WiMHJhUX/N/gW8vCPNjVfKENJH8oqo3GcvrsyH7n66Hweb7F4poUI9Z9iHLRGJDvx0Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796892881;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796892888;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=Cwd03Lrdppm+wsm0Wn89OkHRLbjoCNzOLJzr6pQnCNI=;
-	b=22pp3zV5BiLjlDwWV8ay67jrOIEYSSXSVQJqktWF7jiOkt0lxZtNImcWb3P+TVjBhvnS
-	 wVxBazFBqOo1atxxxlfz0jNC1UiPfP2mVxRHDz/K+4RsV5+e560vaNcP2iK4KMFUaSwM5
-	 yCpM7xt5oyNSvGODPtPVPtOLulfcsALUyZ9rnnjUGnjTMh6Tm0ZvuPtxXnJkwRXP2LLWy
-	 seGl+MCywpJKimCf6VPFpryiyMWiQVAa1ES1ZgQDNvGcgm7CzH9YkdoG4GToy7cugWDH7
-	 OLAEKDS+ZJmay9TnlsaR/ywh65XlCiGMgbu6rjePbqJWJNFrzEgEv+UT/5RJqubzo4A==
+	bh=sZmjbS1+ZZ/g3lTT95VdnL9aUauFZFfValDEa8fzfPo=;
+	b=Lpo+SgOEGu8JVkdLLeOe+0eKgBFJzUd6JQ/2hdt6aib6/QJKZH+OuqY1Igq8KZh0PD/+
+	 cvH50EyscI1rWJvRwx/PCBd3A2dzaoa45zX6Or2ewNEluKmg+m19s/FKf3sNDjE5h20ee
+	 sykn+Ip6190dckUtG4vEPi2JQOKy3cKTIGsWfKxI44MYB8DFoAeIQIDTextLTWlZ+FkLc
+	 CejwxxSG6diWs5u51tYsCVqXV+kTKHzFxBuUc4KbHcVDT6hQsX/Cg60GaLFI3RyJJORKz
+	 HiDhBeRF/MnEjnfhPiDytcNibuqzAUYey429ixRDHW/ESv2YSEzcujSadBm3DPhiVXQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YclkcqNi;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jf+1MHh8;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBFF4606A6AB;
-	Thu, 10 Dec 2026 08:54:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2490C60A383E;
+	Thu, 10 Dec 2026 08:54:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YclkcqNi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C0E6D1F00A15;
-	Thu, 10 Dec 2026 08:54:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jf+1MHh8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2802D1F00A15;
+	Thu, 10 Dec 2026 08:54:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796892881;
-	bh=Cwd03Lrdppm+wsm0Wn89OkHRLbjoCNzOLJzr6pQnCNI=;
+	s=k20260515; t=1796892887;
+	bh=sZmjbS1+ZZ/g3lTT95VdnL9aUauFZFfValDEa8fzfPo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=YclkcqNiUit75bfJrAGHr8PdFlAh7zLtw94HHKeTM/dI/7OIlahz2F/upYJihdQmT
-	 +H37PyZ76szJz0nW7W1b/hOVUWSS0rkP0XaJLRWCbsdtWmJvaMXC/IrKsqyCVOh7W2
-	 LbG+MZOmdHLpKYyuMHjHIY4TQ9EwzTFK+s8b4EF6wlvXkj9kkpApukm+Rxdn0sbsQ+
-	 mIeH6i7SEtenTXuBFloJqfvsbH2KxJ0zAyIUaZP+ST9ICbV5Wjoe6OvC/aOp1+ttSt
-	 RDkgvlgMT1blC7/r0ks68mHlDZcIf34kI831vEK145AhcF9Gj5cvZWDfBglAnz2jtD
-	 r1W6c146ANLwA==
+	b=Jf+1MHh8lP7M9ysit7LeD78KrPB3tvz5/fzPqhqfBcilZj0DuEJPnsjJWcpoNQZqR
+	 pD7wy8yAEh2/OT9WW3c3tfftgBg4RIKvUowCfScr4WtKRuWO7WB2H/9G+2CE/NSbdX
+	 Kr6iE7AE1urzpPna+NHpKUJSW9JBqAvBKhpr6QRrhZ0KqmkfS2Ur44Cx/4Uvr1o2Kj
+	 KQdHgqd4BYoa2y94cwjElDOKkKbMQSihekAX/7bgbrj53QHpOkfL/ljxWbvGpNTZTy
+	 JCmKsEx2CqaONKEi5hvSustpPVmUgwxh0UjNDnMkYpZkqUrbPBSLkvLNEIO35peyVD
+	 kfITSusmZqAUw==
 From: Yu Kuai <yukuai@kernel.org>
 To: Song Liu <song@kernel.org>,
 	Yu Kuai <yukuai@fygo.io>,
@@ -46,9 +46,9 @@ To: Song Liu <song@kernel.org>,
 	Ni Xiao <nixiao@fygo.io>
 Cc: linux-raid@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH] md: handle discard requests in the core
-Date: Thu, 10 Dec 2026 16:53:50 +0800
-Message-ID: <20261210085356.413116-20-yukuai@kernel.org>
+Subject: [PATCH] md/raid5: use core discard handling for RAID5 and RAID6
+Date: Thu, 10 Dec 2026 16:53:53 +0800
+Message-ID: <20261210085356.413116-23-yukuai@kernel.org>
 X-Mailer: git-send-email 2.51.0
 In-Reply-To: <20261210085356.413116-1-yukuai@kernel.org>
 References: <20261210085356.413116-1-yukuai@kernel.org>
@@ -65,313 +65,85 @@ Content-Transfer-Encoding: 8bit
 
 From: Yu Kuai <yukuai@fygo.io>
 
-Discard handling currently lives in each personality even though MD
-already owns request suspension, accounting, bitmap updates and
-lower-device submission.
+RAID5 and RAID6 currently process discard requests through the stripe
+engine even when a request covers complete data stripes and can be
+translated directly for every member.
 
-Use ->map_sector() to map both boundaries of a discard range for each
-active rdev. Account the array range before walking the members so
-llbitmap records RAID1 and RAID10 discards even when no member supports
-discard. Treat those requests as normal writes for bitmap purposes;
-discard-specific unwritten states are only meaningful for RAID4, RAID5
-and RAID6.
-
-Submit mapped operations through a small per-rdev helper. Each child bio
-pins its rdev until completion, unsupported discard members are skipped
-individually, and errors from submitted lower-device operations are
-propagated to the parent without failing an array member.
-
-Enter the MD write lifecycle before handling the discard. Take an
-additional writes_pending reference for every submitted child so the
-array cannot become clean until all direct member operations complete.
-
-For RAID5 and RAID6, never issue native discard because it can make a
-synced data area read as non-zero and leave parity inconsistent. Require
-write zeroes with unmap on every active member before issuing
-lower-device I/O, and report unsupported otherwise.
-
-Normalize native RAID5 and RAID6 requests to the full-stripe size
-advertised in chunk_sectors. Keep dm-raid on its existing personality
-request path because its queue limits do not provide the native MD stripe
-geometry used by the core handler.
+Add a ->map_sector() callback that maps full-stripe array boundaries to
+the corresponding member chunk. This lets the MD core submit the mapped
+discard directly to each active member.
 
 Signed-off-by: Yu Kuai <yukuai@fygo.io>
 ---
- drivers/md/md.c | 172 +++++++++++++++++++++++++++++++++++++++++++++++-
- drivers/md/md.h |   3 +
- 2 files changed, 173 insertions(+), 2 deletions(-)
+ drivers/md/raid5.c | 20 ++++++++++++++++++++
+ 1 file changed, 20 insertions(+)
 
-diff --git a/drivers/md/md.c b/drivers/md/md.c
-index 6408ad9a80a4..038444bf0915 100644
---- a/drivers/md/md.c
-+++ b/drivers/md/md.c
-@@ -391,10 +391,24 @@ static bool is_suspended(struct mddev *mddev, struct bio *bio)
- 	if (bio_end_sector(bio) < READ_ONCE(mddev->suspend_lo))
- 		return false;
- 	return true;
+diff --git a/drivers/md/raid5.c b/drivers/md/raid5.c
+index 3a2222d66089..18894ca32494 100644
+--- a/drivers/md/raid5.c
++++ b/drivers/md/raid5.c
+@@ -8453,10 +8453,13 @@ static int raid5_run(struct mddev *mddev)
+ 
+ 	ret = log_init(conf, journal_dev, raid5_has_ppl(conf));
+ 	if (ret)
+ 		goto abort;
+ 
++	assign_bit(MD_FAST_DISCARD, &mddev->flags,
++		   !conf->log && !raid5_has_ppl(conf));
++
+ 	return 0;
+ abort:
+ 	md_unregister_thread(mddev, &mddev->thread);
+ 	print_raid5_conf(conf);
+ 	free_conf(conf);
+@@ -9412,20 +9415,36 @@ static sector_t raid5_bitmap_array_sectors(struct mddev *mddev, bool previous)
+ 		return raid5_size(mddev, mddev->dev_sectors,
+ 				  conf->previous_raid_disks);
+ 	return raid5_size(mddev, mddev->dev_sectors, conf->raid_disks);
  }
  
-+static bool md_handle_discard_request(struct mddev *mddev, struct bio *bio);
-+
-+static bool md_should_handle_discard_fastpath(struct mddev *mddev)
++static sector_t raid5_map_sector(struct mddev *mddev, struct md_rdev *rdev,
++				 sector_t offset)
 +{
-+	if (mddev_is_dm(mddev) || !mddev->pers || !mddev->pers->map_sector ||
-+	    mddev->bitmap_id != ID_LLBITMAP)
-+		return false;
++	struct r5conf *conf = mddev->private;
++	sector_t stripe_sectors = conf->chunk_sectors *
++				 (conf->raid_disks - conf->max_degraded);
++	sector_t stripe = offset;
 +
-+	if (!test_bit(MD_FAST_DISCARD, &mddev->flags))
-+		return false;
++	if (sector_div(stripe, stripe_sectors))
++		return MaxSector;
 +
-+	return true;
++	/* A complete data stripe occupies one chunk on every member. */
++	return stripe * conf->chunk_sectors + rdev->data_offset;
 +}
 +
- bool md_handle_request(struct mddev *mddev, struct bio *bio)
+ static struct md_personality raid6_personality =
  {
- check_suspended:
- 	if (unlikely(md_cloned_bio(mddev, bio))) {
- 		/*
-@@ -426,17 +440,24 @@ bool md_handle_request(struct mddev *mddev, struct bio *bio)
- 		 */
- 		bio_io_error(bio);
- 		percpu_ref_put(&mddev->active_io);
- 		return true;
- 	}
-+
-+	if (unlikely(bio_op(bio) == REQ_OP_DISCARD &&
-+		     md_should_handle_discard_fastpath(mddev)) &&
-+	    md_handle_discard_request(mddev, bio))
-+		goto out;
-+
- 	if (!mddev->pers->make_request(mddev, bio)) {
- 		percpu_ref_put(&mddev->active_io);
- 		if (mddev_is_dm(mddev) && mddev->pers->prepare_suspend)
- 			return false;
- 		goto check_suspended;
- 	}
+ 	.head = {
+ 		.type	= MD_PERSONALITY,
+ 		.id	= ID_RAID6,
+ 		.name	= "raid6",
+ 		.owner	= THIS_MODULE,
+ 	},
  
-+out:
- 	percpu_ref_put(&mddev->active_io);
- 	return true;
- }
- EXPORT_SYMBOL(md_handle_request);
+ 	.make_request	= raid5_make_request,
++	.map_sector	= raid5_map_sector,
+ 	.run		= raid5_run,
+ 	.start		= raid5_start,
+ 	.free		= raid5_free,
+ 	.status		= raid5_status,
+ 	.error_handler	= raid5_error,
+@@ -9455,10 +9474,11 @@ static struct md_personality raid5_personality =
+ 		.name	= "raid5",
+ 		.owner	= THIS_MODULE,
+ 	},
  
-@@ -9507,17 +9528,16 @@ void md_write_end(struct mddev *mddev)
- 			  mddev->safemode_delay);
- }
- 
- EXPORT_SYMBOL(md_write_end);
- 
--/* This is used by raid0 and raid10 */
- void md_submit_discard_bio(struct mddev *mddev, struct md_rdev *rdev,
- 			struct bio *bio, sector_t start, sector_t size)
- {
- 	struct bio *discard_bio = NULL;
- 
--	/* Discard is optional, so silently skip members that do not support it. */
-+	/* Discard is optional, so silently skip unsupported members. */
- 	if (unlikely(!bdev_max_discard_sectors(rdev->bdev)))
- 		return;
- 
- 	__blkdev_issue_discard(rdev->bdev, start, size, GFP_NOIO, &discard_bio);
- 	if (!discard_bio)
-@@ -9691,10 +9711,158 @@ void md_account_bio(struct mddev *mddev, struct bio **bio)
- 	md_account_bio_range(mddev, bio, (*bio)->bi_iter.bi_sector,
- 			     bio_sectors(*bio));
- }
- EXPORT_SYMBOL_GPL(md_account_bio);
- 
-+static void md_end_discard_io(struct bio *bio)
-+{
-+	struct md_io_clone *io = bio->bi_private;
-+	struct bio *parent = io->orig_bio;
-+
-+	if (bio->bi_status && !parent->bi_status)
-+		parent->bi_status = bio->bi_status;
-+
-+	rdev_dec_pending(io->rdev, io->mddev);
-+	md_write_end(io->mddev);
-+	bio_put(bio);
-+	bio_endio(parent);
-+}
-+
-+static bool md_handle_discard_rdev(struct mddev *mddev, struct md_rdev *rdev,
-+				   struct bio *parent, sector_t array_start,
-+				   sector_t array_end, blk_opf_t opf)
-+{
-+	sector_t start = mddev->pers->map_sector(mddev, rdev, array_start);
-+	sector_t end = mddev->pers->map_sector(mddev, rdev, array_end);
-+	struct md_io_clone *io;
-+	struct bio *bio;
-+
-+	if (start == MaxSector || end == MaxSector || end <= start)
-+		return false;
-+
-+	if (opf == REQ_OP_DISCARD &&
-+	    unlikely(!bdev_max_discard_sectors(rdev->bdev)))
-+		return true;
-+
-+	bio = bio_alloc_bioset(rdev->bdev, 0, opf, GFP_NOIO,
-+			       &mddev->io_clone_set);
-+	io = container_of(bio, struct md_io_clone, bio_clone);
-+	io->rdev = rdev;
-+	io->mddev = mddev;
-+	io->orig_bio = parent;
-+
-+	bio->bi_private = io;
-+	bio->bi_end_io = md_end_discard_io;
-+	bio->bi_iter.bi_sector = start;
-+	bio->bi_iter.bi_size = (end - start) << SECTOR_SHIFT;
-+
-+	atomic_inc(&rdev->nr_pending);
-+	md_write_inc(mddev, bio);
-+	bio_inc_remaining(parent);
-+	bio_clone_blkg_association(bio, parent);
-+	mddev_trace_remap(mddev, bio, array_start);
-+	submit_bio_noacct(bio);
-+	return true;
-+}
-+
-+static bool md_handle_discard_range(struct mddev *mddev, struct bio *bio,
-+				    sector_t array_start, sector_t array_end,
-+				    blk_opf_t opf)
-+{
-+	struct md_rdev *rdev;
-+	bool handled = false;
-+
-+	md_account_bio_range(mddev, &bio, array_start, array_end - array_start);
-+	if (opf == REQ_OP_DISCARD && test_bit(MD_NO_DISCARD, &mddev->flags)) {
-+		bio->bi_status = BLK_STS_NOTSUPP;
-+		bio_endio(bio);
-+		return true;
-+	}
-+
-+	rdev_for_each_active(rdev, mddev)
-+		handled |= md_handle_discard_rdev(mddev, rdev, bio, array_start,
-+						  array_end, opf);
-+
-+	if (!handled) {
-+		md_end_clone_io_result(bio, MD_BITMAP_DISCARD_FAILED);
-+		return false;
-+	}
-+
-+	bio_endio(bio);
-+	return true;
-+}
-+
-+static bool md_handle_raid56_discard(struct mddev *mddev, struct bio *bio)
-+{
-+	sector_t stripe_sectors =
-+		bdev_get_queue(bio->bi_bdev)->limits.chunk_sectors;
-+	sector_t array_start, array_end;
-+
-+	if (WARN_ON_ONCE(!stripe_sectors)) {
-+		bio_io_error(bio);
-+		return true;
-+	}
-+
-+	array_start = roundup(bio->bi_iter.bi_sector, stripe_sectors);
-+	array_end = rounddown(bio_end_sector(bio), stripe_sectors);
-+	if (array_start >= array_end) {
-+		bio_endio(bio);
-+		return true;
-+	}
-+
-+	/*
-+	 * Never issue REQ_OP_DISCARD to a RAID56 member. It can make a
-+	 * synced data area read as non-zero, leaving the parity stripe
-+	 * inconsistent. Use write zeroes with unmap.
-+	 */
-+	if (!test_bit(MD_HAS_WRITE_ZEROES, &mddev->flags)) {
-+		md_account_bio_range(mddev, &bio, array_start,
-+				     array_end - array_start);
-+		md_mark_discard_unsupported(bio);
-+		bio->bi_status = BLK_STS_NOTSUPP;
-+		bio_endio(bio);
-+		return true;
-+	}
-+
-+	if (!md_handle_discard_range(mddev, bio, array_start, array_end,
-+				     REQ_OP_WRITE_ZEROES))
-+		bio_endio(bio);
-+	return true;
-+}
-+
-+static bool md_handle_discard_request(struct mddev *mddev, struct bio *bio)
-+{
-+	bool handled;
-+
-+	if (unlikely(bio->bi_opf & REQ_PREFLUSH) &&
-+	    md_flush_request(mddev, bio))
-+		return true;
-+
-+	if (!bio_sectors(bio)) {
-+		bio_endio(bio);
-+		return true;
-+	}
-+
-+	if ((raid_is_456(mddev) || mddev->level == ID_RAID10) &&
-+	    mddev->reshape_position != MaxSector) {
-+		bio_endio(bio);
-+		return true;
-+	}
-+
-+	md_write_start(mddev, bio);
-+	if (raid_is_456(mddev))
-+		handled = md_handle_raid56_discard(mddev, bio);
-+	else
-+		handled = md_handle_discard_range(mddev, bio,
-+						  bio->bi_iter.bi_sector,
-+						  bio_end_sector(bio),
-+						  REQ_OP_DISCARD);
-+	md_write_end(mddev);
-+
-+	return handled;
-+}
-+
- /* md_allow_write(mddev)
-  * Calling this ensures that the array is marked 'active' so that writes
-  * may proceed without blocking.  It is important to call this before
-  * attempting a GFP_KERNEL allocation while holding the mddev lock.
-  * Must be called with mddev_lock held.
-diff --git a/drivers/md/md.h b/drivers/md/md.h
-index 3ef5434a8d65..0bd7387e4b83 100644
---- a/drivers/md/md.h
-+++ b/drivers/md/md.h
-@@ -348,10 +348,11 @@ struct md_cluster_operations;
-  * @MD_FAILLAST_DEV: Allow last rdev to be removed.
-  * @MD_SERIALIZE_POLICY: Enforce write IO is not reordered, just used by raid1.
-  * @MD_DM_SUSPENDING: This DM raid device is suspending.
-  * @MD_HAS_WRITE_ZEROES: All active members support write zeroes with unmap.
-  * @MD_NO_DISCARD: No active member supports discard.
-+ * @MD_FAST_DISCARD: Use the core fast discard path for this personality.
-  *
-  * change UNSUPPORTED_MDDEV_FLAGS for each array type if new flag is added
-  */
- enum mddev_flags {
- 	MD_ARRAY_FIRST_USE,
-@@ -370,10 +371,11 @@ enum mddev_flags {
- 	MD_FAILLAST_DEV,
- 	MD_SERIALIZE_POLICY,
- 	MD_DM_SUSPENDING,
- 	MD_HAS_WRITE_ZEROES,
- 	MD_NO_DISCARD,
-+	MD_FAST_DISCARD,
- };
- 
- enum mddev_sb_flags {
- 	MD_SB_CHANGE_DEVS,		/* Some device status has changed */
- 	MD_SB_CHANGE_CLEAN,	/* transition to or from 'clean' */
-@@ -895,10 +897,11 @@ struct md_thread {
- 	void			*private;
- };
- 
- struct md_io_clone {
- 	struct mddev	*mddev;
-+	struct md_rdev	*rdev;
- 	struct bio	*orig_bio;
- 	unsigned long	start_time;
- 	sector_t	offset;
- 	unsigned long	sectors;
- 	enum stat_group	rw;
+ 	.make_request	= raid5_make_request,
++	.map_sector	= raid5_map_sector,
+ 	.run		= raid5_run,
+ 	.start		= raid5_start,
+ 	.free		= raid5_free,
+ 	.status		= raid5_status,
+ 	.error_handler	= raid5_error,
 -- 
 2.51.0
