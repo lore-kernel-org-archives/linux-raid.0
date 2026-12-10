@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796892855;
-	b=oBQYFHIPYlORq9RZszE1MIgI6F/763I5ee9+6uWKJbGDUK5w9GZo6XdYB+igMIuaIVpM
-	 qOQLEwgf47EuO51j3CgFkVagMpHzeDnan+uXVwXGTFynNNSzaBWnoCbDEBvI0MjpbaioV
-	 iDqmg5twxJyGuzcIkoFLJrN6OkKnh5vemj+RMd3lKUQdnv+73f/zOV3AUDu9Z8+alGzIB
-	 HLlUnu6k5g38Y0XRP41rjx4Mkob+JcAvx/wNz+pa7xiheS1dnWA53Qt776wlm5UJI2SOA
-	 xFY7oykHPGq0EGWLJWxACNr04tiChViCbIvzBjbl0TVMUoON9cEVEHufBdUc+CHy+aA==
+	t=1796892851;
+	b=hLq9USAobI+TUySAxx715aUChJKEzlMhJQTybMjU27LZCBzJ6KtJybD2zSKgyIjaDJuc
+	 vYRkXaXXSO9sfFXMH5O5znPbTuBIKkH3v9jzJ54ApqxZ/moLYeLFY1FdCXPpaMF9YxADH
+	 7OqhapHqwcNxDYHRFTcwWXYtm3qGrG5SxRzRzmxFC/cWolC91Pj18iDeYQ+VS6QCjp5Vt
+	 z+ZTECh7cKSad1/dafMwhYRoQ3aL/nTnmybkFZ53MgmgGGGtPgC7DgyKrVWjXOPXucIxU
+	 vr1B/ZJZB1t92YCrY3G+EAeU1RPJ5YHHhqic4FlKi/X2P3ZIswKL6rt8bAwDOffp3nQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796892855;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796892851;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=uYISMfW6my3nuoB9RIU6YdswMqGBVqQ5/fzICkY9vC8=;
-	b=mtQi9r7fOcEWtQhc61/zk8opanj4XTN1SI0Azp2q2Ml0V6Z/6YAE8dKTTDHolYfVSpCE
-	 hjEnfRShY5RDEDpUQT46Kb97UQ2juI6cEJWur4zFGa0jsTqZXpTju/XBki9s9MwK49CNo
-	 AS8n3KkXroh4zjuc4rsULdE8qHQJRf+X6DnOG+VWyk2Hw0yIyBwIBOlrRaRWImmO+7AM4
-	 Gzl0/Gt5rf4B6Geg/9AQZFbgm8fpPMNtjnLq9xX3oYqJOvqu/62HEj8ZwFbOoCoj3+RKV
-	 tK0n7RBsdR4jUeXsOj5iSAh1fjiz5f+NHPP07HWut7KHHJVAPCKnwvG52oTTsA9LNCw==
+	bh=PFrDt1ciOuBq0/02emz1PqMgAkGtT6O8i9SwzadJH+c=;
+	b=YKm6R6e69tK/m8LsYj6ypHkX2rBXNkH2DFu9J7zLPquSsskJ8RhblkTnb2u6VYxQmXba
+	 uVghrQ9IQgCqhlc9tgEWtM/5nahUKODnrUOAYFbJiVF8anLCecsNIT2IBX8I3pfOz98p4
+	 sbu9eAhK5w1EHcjgzsHFKz8e5EKjKXDpzALgWXYLH/pt8HKbHSvW2otsyOu6pUrHJwyBW
+	 pyObFIPSKwzfwVCwoTlPZPlGXO79YIjF4dQT74lW7L4fIUVw1hasKRhAqopTGFvyZI3Qe
+	 I3SsmfgynpiTbtXhNdcZqdZ8RX9BdVO3L7CvjjPzA/gCcenYVHhWmlO6CjglPHr7MkQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dNbkMvRC;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gCNTl3WP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A320D606A698;
-	Thu, 10 Dec 2026 08:54:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0471606A68F;
+	Thu, 10 Dec 2026 08:54:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dNbkMvRC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 65D081F00A20;
-	Thu, 10 Dec 2026 08:54:13 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gCNTl3WP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 280831F00A13;
+	Thu, 10 Dec 2026 08:54:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796892855;
-	bh=uYISMfW6my3nuoB9RIU6YdswMqGBVqQ5/fzICkY9vC8=;
+	s=k20260515; t=1796892850;
+	bh=PFrDt1ciOuBq0/02emz1PqMgAkGtT6O8i9SwzadJH+c=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=dNbkMvRCtDi+hdFxwVPvjGzrC+efe2DT01i19UOMUnHA7aV/0hSrNCVh1F1X/FNCd
-	 NdgAJ8NjyKZ1Q7U4d8yg7QkVn6/V8UgpfNYmFSMVBN+2v8WOlok5kUTMLJ4/qkTqAU
-	 NaawyHABXQmuXupkCmYu6ykfJziG4LN8Ej/NJJ/5TN3hEF6Z6V3BXTB9WLuSREA0xj
-	 K9FXBvNuyqmaV9VRr+SzB+SV94Zw8vAWhONZUygLQdvJptHGC8K37JlRQRcCBAhFPk
-	 F32l31DZbdGGrpeMkzcS5r7UBQwnHGsULgnyYJEUYRYc4SupUE8CkEs9HUijHpFVjx
-	 RAFILwHg51XiA==
+	b=gCNTl3WP7c+g3YuxpaabJI1lHgELIv0yGEcIbnDC8gu24lSn8esdVuwUjBkpRXr/I
+	 P3mQ7PsqWG9g9RfI0SpsYuFn7LgqkkYnSLFy4JsYlWWpV9FtbwH/C0ywn1SMsXbFSz
+	 m6fX74OdwPvdGtyAGZKJLETqmOAFCoLhMUJeBXexKNj1J4d2zaBFsuorg0+KHxhh50
+	 62hAP8rIUwWezjfGPiiJf5ZxPLMMM0vjD7CUKDuobNmLY9wTf07x/1mqwLnQzYYWWu
+	 r2Ff8/FSGpkiGoM8G1u1S49NBTz9x05RTfUR2PAMEK1IKLiVRFDqF9/G9+MscSIlxE
+	 AVzudvT6w6pGQ==
 From: Yu Kuai <yukuai@kernel.org>
 To: Song Liu <song@kernel.org>,
 	Yu Kuai <yukuai@fygo.io>,
@@ -46,9 +46,9 @@ To: Song Liu <song@kernel.org>,
 	Ni Xiao <nixiao@fygo.io>
 Cc: linux-raid@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH] md: add array-to-rdev sector mapping callback
-Date: Thu, 10 Dec 2026 16:53:38 +0800
-Message-ID: <20261210085356.413116-8-yukuai@kernel.org>
+Subject: [PATCH] md/md-llbitmap: skip load state walk for single-disk RAID1
+Date: Thu, 10 Dec 2026 16:53:36 +0800
+Message-ID: <20261210085356.413116-6-yukuai@kernel.org>
 X-Mailer: git-send-email 2.51.0
 In-Reply-To: <20261210085356.413116-1-yukuai@kernel.org>
 References: <20261210085356.413116-1-yukuai@kernel.org>
@@ -65,39 +65,37 @@ Content-Transfer-Encoding: 8bit
 
 From: Yu Kuai <yukuai@fygo.io>
 
-A common MD request path needs to ask each personality how an array
-sector maps to a specific member device without moving request handling
-into the personality.
+llbitmap_load() walks all chunks with BitmapActionReload, or with
+BitmapActionStale when the bitmap was marked stale. For a RAID1 array
+configured with one disk, there is no redundant member to recover from,
+so changing chunk states to schedule recovery during load is unnecessary.
 
-Add ->map_sector() to translate one array offset to an rdev offset. No
-personality implements the callback yet.
+Skip the load-time state-machine walk for single-disk RAID1. Keep
+bitmap initialization and the existing load behavior for multi-disk RAID1
+and all other levels unchanged.
 
 Signed-off-by: Yu Kuai <yukuai@fygo.io>
 ---
- drivers/md/md.h | 7 +++++++
- 1 file changed, 7 insertions(+)
+ drivers/md/md-llbitmap.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/md/md.h b/drivers/md/md.h
-index 403496ab34b6..f006f51f0274 100644
---- a/drivers/md/md.h
-+++ b/drivers/md/md.h
-@@ -748,10 +748,17 @@ extern void mddev_unlock(struct mddev *mddev);
- struct md_personality
- {
- 	struct md_submodule_head head;
+diff --git a/drivers/md/md-llbitmap.c b/drivers/md/md-llbitmap.c
+index 81e05ab92fd2..210db965af33 100644
+--- a/drivers/md/md-llbitmap.c
++++ b/drivers/md/md-llbitmap.c
+@@ -1498,11 +1498,12 @@ static int llbitmap_load(struct mddev *mddev)
+ 	ret = llbitmap_expand_pages(llbitmap, llbitmap->chunks);
+ 	if (ret) {
+ 		mutex_unlock(&mddev->bitmap_info.mutex);
+ 		return ret;
+ 	}
+-	llbitmap_state_machine(llbitmap, 0, llbitmap->chunks - 1, action);
++	if (mddev->level != ID_RAID1 || mddev->raid_disks != 1)
++		llbitmap_state_machine(llbitmap, 0, llbitmap->chunks - 1, action);
+ 	mutex_unlock(&mddev->bitmap_info.mutex);
+ 	return 0;
+ }
  
- 	bool __must_check (*make_request)(struct mddev *mddev, struct bio *bio);
-+	/*
-+	 * Map an array-relative @offset to the corresponding rdev-relative
-+	 * sector on @rdev, including @rdev->data_offset. Return MaxSector if
-+	 * @offset is not mapped to @rdev.
-+	 */
-+	sector_t (*map_sector)(struct mddev *mddev, struct md_rdev *rdev,
-+			       sector_t offset);
- 	/*
- 	 * start up works that do NOT require md_thread. tasks that
- 	 * requires md_thread should go into start()
- 	 */
- 	int (*run)(struct mddev *mddev);
+ static void llbitmap_destroy(struct mddev *mddev)
 -- 
 2.51.0
