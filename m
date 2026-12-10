@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796892844;
-	b=qk39Iri3BYjdJsj3Ttllc6dJ4KZf6hSZzRCBuPL7iRw2T2pD98wR1Bv/1mouZxzOi/BE
-	 ZlvGUvX8iWn/a+PqVRk4BYgbe1NLdJEuq1o4iLUmlXoNEgzmsqYLh1+qMaAWAJQ+y9S8B
-	 Bj3xY4RtmUijvgzWffZm+tI9Zu6GQjw0jyLxOgdBhiwuy3txuI+SvvOTJYrNBCF+O3QGi
-	 JnYg/AXxH3mKGSdj0GfHyq/9nQE2iCpdQNwV2aiJATXaredlqmnKUT7HtYrDRCWmeE/Vq
-	 cy++RSN1ahESxeQwuHY9a0R9mKhGU4DNrUFDzEzOclAbj0bxsFYYvZyHMC8RXkq5mqw==
+	t=1796892853;
+	b=XuCtesBfLppI+BufE0UO32QxYm3by0esQYOIfzC+H3PHdHnBtZjAfn8QJz7aILJGF1yz
+	 yoLHznIiZD7OsxNC4gjHTStG6U34GruLJfV8eThVX1lCiEssel4e9n1eocnMVQ/bFQIzr
+	 JYM511wgmto6cSfRjjkyhlgQobr2rJ4DOq0+/Qum4JuWom/Ni710nF2lXI9cVKvg0m/kg
+	 UwX9tUCgiC7mjNnXy8xMOTe20PS+ixuf585UiNMRZ94j4B/ID1nK/p8rgZGq8/Au59ZqX
+	 5/NGxpF+zJULJ+WVZ42xnxKGoI5kQy6mYsu2E22ma+uAybWFUpDhaKVATiYvg+nZ39g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796892844;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796892853;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=rkqIaoSBPcVvF6WI293pNzHeQFiNghQhBVWC07T1SWk=;
-	b=P0mcGa1wol16c1pmYJ3wlClqN3hUOj43CrOybEUbpJ6HytEEHbAJM96z9yF7Ujzgh7XR
-	 G6uLy3zFxWdVZHco0SmklQ/T1QgAMVP7aKPMwzEsMHAl/WPCdjCyQylo+SAL8tNAQSz0g
-	 yaM2PaZLi5yK1+vgmOQZsi+53PAD94Ws7L/O6ws+qqeJgnW9pr4KXGWI2N9kuLcQStQfu
-	 /RxImutyCG+GjBLL26l3uFaG3ldJMzFDQbW+6zs4eho8kyjcd+WLvtpRgRPTE+BC3WraW
-	 G2q8s7h43wqVcJoOkYa53eTFuGke3ZR9pa1J15hmFHS2S0TC+U205BN+wQXHdA55xHw==
+	bh=n7S/oKv1nR4D4i+2kejsxe7vEY0sZvw0O5IyNW00FT0=;
+	b=NKzl56ljyef731+F9iQ19BU40bKNfOYQRmqRYA/OEg5WlqfzF/Rn+jTdMZuORuV2sS9F
+	 7ObHt/h7dPgW40Di50n+1OYcSSSVaqpO0CeaOuadlhKA+32JuQOp/pMt4qm6NB+dXY7c6
+	 HsCPuRhOUuX+FD6a588sO/K1guly/U5sTIlMZ/QTJG0Iy7pB3vuFZQstbIS5ElGDPvEJc
+	 PVRx+8qSu0sWopPv4RA4CXrOPFnvF6SJ7bII6TP0iG1viBmo7esOg59jpVSzgMmU6OhgW
+	 IRBf8PIEphFAtcj8UxR0ZOqlDn8iBpxDx/qdhODmJlcqyVSPA+8D/txIN7yjdqiLFKw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NQkmjGBN;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CSnv0M0i;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 985D0606A330;
-	Thu, 10 Dec 2026 08:54:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23CA5606A697;
+	Thu, 10 Dec 2026 08:54:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NQkmjGBN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BFB761F00A04;
-	Thu, 10 Dec 2026 08:54:02 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CSnv0M0i
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 48C701F00A20;
+	Thu, 10 Dec 2026 08:54:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796892844;
-	bh=rkqIaoSBPcVvF6WI293pNzHeQFiNghQhBVWC07T1SWk=;
+	s=k20260515; t=1796892852;
+	bh=n7S/oKv1nR4D4i+2kejsxe7vEY0sZvw0O5IyNW00FT0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=NQkmjGBNZtHemY4b2syio0pyx42FLpu9BRA1iSZVxOZWfSGS+nnKcn4Ow076TGkyo
-	 5tN8MDsmqDw1JWpkrQowrsU7dRAm4rhr002GOQqbp6wjfN/dl2rNg48rcQKzVX0adt
-	 4lj0GMayahnH7+COMQX60/wAuOyF7OqP7ql5ISTI/Lfe2JlKlzZCyxKrI5ZX1RGXG7
-	 r95vRXWOOYnlJ7/upwMBL8E4reYyu1LfN6VBeGnJBdOGbK5rommuHUgZiJADJSXvqK
-	 mxnNV53kZvC+3N4DnvMMOPyTdzxYvRGjXDuN22xCrdW2doLus5hywpHdC9UENvlPs8
-	 z6JIvYVkY9Eew==
+	b=CSnv0M0iivTBjR3rOtPQ1QKMi0ITLbuZ/5G7g+ujgqOiNDoKFxWWsT5zmJ59iacoZ
+	 solDIaOxP2MbTLlI2gnCqubSoXnyH7UwlZvTWHgLJsq0C3Anz3Qa8qnak8kJXIbfPJ
+	 6/cRxytN7Rl2cJesT7HhxVHHAUQDicvMDEQJGf6o22eQ9GEGUsASCmlrkrh42A0g2X
+	 hEeNeBfrjyU1JrpqNvhyvBmEbzpDM6gv5q2qpjI87WxiWN1DGufPRlUsRS2wSOjto0
+	 +G+PU/uECanwBsujrTu6E2SckK/ePlvqHh7XMzHXJJr2aZUP8bxSAXqWfh/tDbv/E1
+	 Sd49qADeaE00Q==
 From: Yu Kuai <yukuai@kernel.org>
 To: Song Liu <song@kernel.org>,
 	Yu Kuai <yukuai@fygo.io>,
@@ -46,9 +46,9 @@ To: Song Liu <song@kernel.org>,
 	Ni Xiao <nixiao@fygo.io>
 Cc: linux-raid@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH] md: use resync for llbitmap data synchronization
-Date: Thu, 10 Dec 2026 16:53:33 +0800
-Message-ID: <20261210085356.413116-3-yukuai@kernel.org>
+Subject: [PATCH] md/md-llbitmap: rerun sync if writes race close_sync
+Date: Thu, 10 Dec 2026 16:53:37 +0800
+Message-ID: <20261210085356.413116-7-yukuai@kernel.org>
 X-Mailer: git-send-email 2.51.0
 In-Reply-To: <20261210085356.413116-1-yukuai@kernel.org>
 References: <20261210085356.413116-1-yukuai@kernel.org>
@@ -65,301 +65,88 @@ Content-Transfer-Encoding: 8bit
 
 From: Yu Kuai <yukuai@fygo.io>
 
-llbitmap requests RAID456 data synchronization through lazy recovery.
-md_sync_position() provides a recovery target by clearing In_sync on a
-healthy member. A normal write to a newly created array can therefore
-leave that member unavailable as an in-sync source until recovery ends,
-although no device has failed.
+llbitmap can end a sync pass with chunks still left in need_sync state.
+This happens when writes race with the final Endsync transition in
+llbitmap_close_sync().
 
-The bitmap already distinguishes ranges needing synchronization from
-clean and unwritten ranges. Request normal bitmap-guided resync instead,
-so parity initialization does not take a healthy member out of sync.
-Keep the reconstruct-write requirement for regions whose parity has not
-yet been initialized.
+When that happens md finalizes the resync thread even though llbitmap
+still has pending sync work, so no new pass is scheduled and users can
+observe need_sync bits that never transition to syncing until some later
+manual action retriggers synchronization.
 
-Remove MD_RECOVERY_LAZY_RECOVER, its target selection, and the RAID5
-special case now that llbitmap no longer requests artificial recovery.
-Actual member replacement still clears CleanUnwritten before bitmap
-skip decisions, while proactive parity initialization uses resync and
-retains those bits.
+Only do this while the array is not degraded. Once a member is missing,
+those chunks should be handled by the real recovery path when a spare is
+added, not by keeping the sparse resync pass artificially alive.
 
-Fixes: 5ab829f1971d ("md/md-llbitmap: introduce new lockless bitmap")
+Detect leftover llbitmap sync work after BitmapActionEndsync and keep the
+sync operation open so md schedules another pass immediately on healthy
+arrays.
+
 Signed-off-by: Yu Kuai <yukuai@fygo.io>
 ---
- drivers/md/md-llbitmap.c | 22 +++++--------------
- drivers/md/md.c          | 47 +---------------------------------------
- drivers/md/md.h          |  2 --
- drivers/md/raid5.c       | 21 +++++-------------
- 4 files changed, 12 insertions(+), 80 deletions(-)
+ drivers/md/md-llbitmap.c | 35 +++++++++++++++++++++++++++++++++++
+ 1 file changed, 35 insertions(+)
 
 diff --git a/drivers/md/md-llbitmap.c b/drivers/md/md-llbitmap.c
-index 212f266d4f60..95514d621885 100644
+index 210db965af33..ff9cec0dd09f 100644
 --- a/drivers/md/md-llbitmap.c
 +++ b/drivers/md/md-llbitmap.c
-@@ -79,11 +79,11 @@
-  *
-  * 2.2) write new data to raid456:
-  * Unwritten --StartWrite--> NeedSync
-  *
-  * Because the initial recover for raid456 is skipped, the xor data is not built
-- * yet, the bit must be set to NeedSync first and after lazy initial recover is
-+ * yet, the bit must be set to NeedSync first and after bitmap-guided resync is
-  * finished, the bit will finally set to Dirty(see 5.1 and 5.4);
-  *
-  * 2.3) cover write
-  * Clean --StartWrite--> Dirty
-  *
-@@ -105,14 +105,13 @@
-  * By default, the old bitmap framework will recover all data, and llbitmap
-  * implements this by a new helper, see llbitmap_skip_sync_blocks:
-  *
-  * skip recover for bits other than dirty or clean;
-  *
-- * 5.4) lazy initial recover for raid5:
-- * By default, the old bitmap framework will only allow new recover when there
-- * are spares(new disk), a new recovery flag MD_RECOVERY_LAZY_RECOVER is added
-- * to perform raid456 lazy recover for set bits(from 2.2).
-+ * 5.4) lazy parity initialization for raid5:
-+ * Bitmap-guided resync initializes the set bits from 2.2 without temporarily
-+ * taking a healthy member out of sync.
-  *
-  * 6. special handling for degraded array:
-  *
-  * - Dirty bits will never be cleared, daemon will just do nothing, so that if
-  *   a disk is readded, Clean bits can be skipped with recovery;
-@@ -1001,11 +1000,10 @@ static enum llbitmap_state llbitmap_state_machine(struct llbitmap *llbitmap,
- {
- 	struct mddev *mddev = llbitmap->mddev;
- 	enum llbitmap_state state = BitNone;
- 	bool level_456 = raid_is_456(llbitmap->mddev);
- 	bool need_resync = false;
--	bool need_recovery = false;
+@@ -990,10 +990,32 @@ static void llbitmap_init_state(struct llbitmap *llbitmap)
  
- 	if (test_bit(BITMAP_WRITE_ERROR, &llbitmap->flags))
- 		return BitNone;
- 
- 	if (action == BitmapActionInit) {
-@@ -1065,18 +1063,11 @@ static enum llbitmap_state llbitmap_state_machine(struct llbitmap *llbitmap,
- 				  jiffies + mddev->bitmap_info.daemon_sleep * HZ);
- 
- 		start++;
- 	}
- 
--	if (need_resync && level_456)
--		need_recovery = true;
--
--	if (need_recovery) {
--		set_bit(MD_RECOVERY_NEEDED, &mddev->recovery);
--		set_bit(MD_RECOVERY_LAZY_RECOVER, &mddev->recovery);
--		md_wakeup_thread(mddev->thread);
--	} else if (need_resync) {
-+	if (need_resync) {
- 		set_bit(MD_RECOVERY_NEEDED, &mddev->recovery);
- 		set_bit(MD_RECOVERY_SYNC, &mddev->recovery);
- 		md_wakeup_thread(mddev->thread);
- 	}
- 
-@@ -1750,12 +1741,11 @@ static sector_t llbitmap_skip_sync_blocks(struct mddev *mddev, sector_t offset)
- 	struct llbitmap *llbitmap = mddev->bitmap;
- 	unsigned long p = offset >> llbitmap->chunkshift;
- 	int blocks = llbitmap->chunksize - (offset & (llbitmap->chunksize - 1));
- 	enum llbitmap_state c;
- 
--	if (offset == 0 && test_bit(MD_RECOVERY_RECOVER, &mddev->recovery) &&
--	    !test_bit(MD_RECOVERY_LAZY_RECOVER, &mddev->recovery))
-+	if (offset == 0 && test_bit(MD_RECOVERY_RECOVER, &mddev->recovery))
- 		llbitmap_state_machine(llbitmap, 0, llbitmap->chunks - 1,
- 				       BitmapActionClearUnwritten);
- 
- 	if (p >= llbitmap->chunks)
- 		return 0;
-diff --git a/drivers/md/md.c b/drivers/md/md.c
-index a5230cd5b762..7a64251b26b4 100644
---- a/drivers/md/md.c
-+++ b/drivers/md/md.c
-@@ -9688,43 +9688,10 @@ static sector_t md_sync_max_sectors(struct mddev *mddev,
- 	default:
- 		return 0;
- 	}
+ 	for (i = 0; i < llbitmap->chunks; i++)
+ 		llbitmap_write(llbitmap, state, i);
  }
  
--/*
-- * If lazy recovery is requested and all rdevs are in sync, select the rdev with
-- * the higest index to perfore recovery to build initial xor data, this is the
-- * same as old bitmap.
-- */
--static bool mddev_select_lazy_recover_rdev(struct mddev *mddev)
--{
--	struct md_rdev *recover_rdev = NULL;
--	struct md_rdev *rdev;
--	bool ret = false;
--
--	rcu_read_lock();
--	rdev_for_each_rcu(rdev, mddev) {
--		if (rdev->raid_disk < 0)
--			continue;
--
--		if (test_bit(Faulty, &rdev->flags) ||
--		    !test_bit(In_sync, &rdev->flags))
--			break;
--
--		if (!recover_rdev || recover_rdev->raid_disk < rdev->raid_disk)
--			recover_rdev = rdev;
--	}
--
--	if (recover_rdev) {
--		clear_bit(In_sync, &recover_rdev->flags);
--		ret = true;
--	}
--
--	rcu_read_unlock();
--	return ret;
--}
--
- static sector_t md_sync_position(struct mddev *mddev, enum sync_action action)
- {
- 	sector_t start = 0;
- 	struct md_rdev *rdev;
- 
-@@ -9752,18 +9719,10 @@ static sector_t md_sync_position(struct mddev *mddev, enum sync_action action)
- 		rdev_for_each_rcu(rdev, mddev)
- 			if (rdev_needs_recovery(rdev, start))
- 				start = rdev->recovery_offset;
- 		rcu_read_unlock();
- 
--		/*
--		 * If there are no spares, and raid456 lazy initial recover is
--		 * requested.
--		 */
--		if (test_bit(MD_RECOVERY_LAZY_RECOVER, &mddev->recovery) &&
--		    start == MaxSector && mddev_select_lazy_recover_rdev(mddev))
--			start = 0;
--
- 		/* If there is a bitmap, we need to make sure all
- 		 * writes that started before we added a spare
- 		 * complete before we start doing a recovery.
- 		 * Otherwise the write might complete and (via
- 		 * bitmap_endwrite) set a bit in the bitmap after the
-@@ -10330,30 +10289,28 @@ static bool md_choose_sync_action(struct mddev *mddev, int *spares)
- 		    mddev->pers->check_reshape(mddev) != 0)
- 			return false;
- 
- 		set_bit(MD_RECOVERY_RESHAPE, &mddev->recovery);
- 		clear_bit(MD_RECOVERY_RECOVER, &mddev->recovery);
--		clear_bit(MD_RECOVERY_LAZY_RECOVER, &mddev->recovery);
- 		return true;
++static bool llbitmap_chunk_has_sync_work(struct llbitmap *llbitmap,
++					 unsigned long chunk)
++{
++	enum llbitmap_state state = llbitmap_read(llbitmap, chunk);
++
++	return state == BitNeedSync || state == BitSyncing ||
++	       state == BitNeedSyncUnwritten ||
++	       state == BitSyncingUnwritten;
++}
++
++static bool llbitmap_has_sync_work(struct llbitmap *llbitmap)
++{
++	unsigned long chunk;
++
++	for (chunk = 0; chunk < llbitmap->chunks; chunk++) {
++		if (llbitmap_chunk_has_sync_work(llbitmap, chunk))
++			return true;
++	}
++
++	return false;
++}
++
+ /* The return value is only used from resync, where @start == @end. */
+ static enum llbitmap_state llbitmap_state_machine(struct llbitmap *llbitmap,
+ 						  unsigned long start,
+ 						  unsigned long end,
+ 						  enum llbitmap_action action)
+@@ -1844,10 +1866,23 @@ static void llbitmap_close_sync(struct mddev *mddev)
+ 		WRITE_ONCE(pctl->expire, jiffies);
  	}
  
- 	/* Check if resync is in progress. */
- 	if (mddev->resync_offset < MaxSector) {
- 		remove_spares(mddev, NULL);
- 		set_bit(MD_RECOVERY_SYNC, &mddev->recovery);
- 		clear_bit(MD_RECOVERY_RECOVER, &mddev->recovery);
--		clear_bit(MD_RECOVERY_LAZY_RECOVER, &mddev->recovery);
- 		return true;
- 	}
+ 	llbitmap_state_machine(llbitmap, 0, llbitmap->chunks - 1,
+ 			       BitmapActionEndsync);
++	if (!mddev->degraded && llbitmap_has_sync_work(llbitmap)) {
++		/*
++		 * Writes can race with the final Endsync transition and leave
++		 * sync work behind the just-finished pass. Keep the sync
++		 * operation open so md will schedule another pass instead of
++		 * finalizing this one as complete.
++		 */
++		if (test_bit(MD_RECOVERY_SYNC, &mddev->recovery))
++			mddev->resync_offset = 0;
++		mddev->curr_resync = MD_RESYNC_ACTIVE;
++		set_bit(MD_RECOVERY_NEEDED, &mddev->recovery);
++		md_wakeup_thread(mddev->thread);
++	}
+ }
  
- 	/*
- 	 * Remove any failed drives, then add spares if possible. Spares are
- 	 * also removed and re-added, to allow the personality to fail the
- 	 * re-add.
- 	 */
- 	*spares = remove_and_add_spares(mddev, NULL);
--	if (*spares || test_bit(MD_RECOVERY_LAZY_RECOVER, &mddev->recovery)) {
-+	if (*spares) {
- 		clear_bit(MD_RECOVERY_SYNC, &mddev->recovery);
- 		clear_bit(MD_RECOVERY_CHECK, &mddev->recovery);
- 		clear_bit(MD_RECOVERY_REQUESTED, &mddev->recovery);
- 
- 		/* Start new recovery. */
-@@ -10619,11 +10576,10 @@ void md_check_recovery(struct mddev *mddev)
- 				set_bit(MD_RECOVERY_RUNNING, &mddev->recovery);
- 				queue_work(md_misc_wq, &mddev->sync_work);
- 			}
- 
- 			clear_bit(MD_RECOVERY_RECOVER, &mddev->recovery);
--			clear_bit(MD_RECOVERY_LAZY_RECOVER, &mddev->recovery);
- 			clear_bit(MD_RECOVERY_NEEDED, &mddev->recovery);
- 			clear_bit(MD_SB_CHANGE_PENDING, &mddev->sb_flags);
- 
- 			goto unlock;
- 		}
-@@ -10724,11 +10680,10 @@ void md_reap_sync_thread(struct mddev *mddev)
- 	clear_bit(MD_RECOVERY_DONE, &mddev->recovery);
- 	clear_bit(MD_RECOVERY_SYNC, &mddev->recovery);
- 	clear_bit(MD_RECOVERY_RESHAPE, &mddev->recovery);
- 	clear_bit(MD_RECOVERY_REQUESTED, &mddev->recovery);
- 	clear_bit(MD_RECOVERY_CHECK, &mddev->recovery);
--	clear_bit(MD_RECOVERY_LAZY_RECOVER, &mddev->recovery);
- 	/*
- 	 * We call mddev->cluster_ops->update_size here because sync_size could
- 	 * be changed by md_update_sb, and MD_RECOVERY_RESHAPE is cleared,
- 	 * so it is time to update size across cluster.
- 	 */
-diff --git a/drivers/md/md.h b/drivers/md/md.h
-index 6440da292105..487f276e8e0c 100644
---- a/drivers/md/md.h
-+++ b/drivers/md/md.h
-@@ -669,12 +669,10 @@ enum recovery_flags {
- 	MD_RECOVERY_RECOVER,
- 	/* reshape */
- 	MD_RECOVERY_RESHAPE,
- 	/* remote node is running resync thread */
- 	MD_RESYNCING_REMOTE,
--	/* raid456 lazy initial recover */
--	MD_RECOVERY_LAZY_RECOVER,
- };
- 
- enum md_ro_state {
- 	MD_RDWR,
- 	MD_RDONLY,
-diff --git a/drivers/md/raid5.c b/drivers/md/raid5.c
-index 29d4f57e4b54..964b749bf9a9 100644
---- a/drivers/md/raid5.c
-+++ b/drivers/md/raid5.c
-@@ -4251,13 +4251,13 @@ static int handle_stripe_dirtying(struct r5conf *conf,
- 		pr_debug("force RCW rmw_level=%u, resync_offset=%llu sh->sector=%llu\n",
- 			 conf->rmw_level, (unsigned long long)resync_offset,
- 			 (unsigned long long)sh->sector);
- 	} else if (mddev->bitmap_ops && mddev->bitmap_ops->blocks_synced &&
- 		   !mddev->bitmap_ops->blocks_synced(mddev, sh->sector)) {
--		/* The initial recover is not done, must read everything */
-+		/* Initial parity is not built, so read everything. */
- 		rcw = 1; rmw = 2;
--		pr_debug("force RCW by lazy recovery, sh->sector=%llu\n",
-+		pr_debug("force RCW by llbitmap data resync, sh->sector=%llu\n",
- 			 sh->sector);
- 	} else for (i = disks; i--; ) {
- 		/* would I have to read this buffer for read_modify_write */
- 		struct r5dev *dev = &sh->dev[i];
- 		if (((dev->towrite && !delay_towrite(conf, dev, s)) ||
-@@ -4823,24 +4823,13 @@ static void analyse_stripe(struct stripe_head *sh, struct stripe_head_state *s)
- 				set_bit(R5_ReadError, &dev->flags);
- 			}
- 		} else if (test_bit(In_sync, &rdev->flags))
- 			set_bit(R5_Insync, &dev->flags);
- 		else if (sh->sector + RAID5_STRIPE_SECTORS(conf) <=
--			 READ_ONCE(rdev->recovery_offset)) {
--			/*
--			 * in sync if:
--			 *  - normal IO, or
--			 *  - resync IO that is not lazy recovery
--			 *
--			 * For lazy recovery, we have to mark the rdev without
--			 * In_sync as failed, to build initial xor data.
--			 */
--			if (!test_bit(STRIPE_SYNCING, &sh->state) ||
--			    !test_bit(MD_RECOVERY_LAZY_RECOVER,
--				      &conf->mddev->recovery))
--				set_bit(R5_Insync, &dev->flags);
--		} else if (test_bit(R5_UPTODATE, &dev->flags) &&
-+			 READ_ONCE(rdev->recovery_offset))
-+			set_bit(R5_Insync, &dev->flags);
-+		else if (test_bit(R5_UPTODATE, &dev->flags) &&
- 			 test_bit(R5_Expanded, &dev->flags))
- 			/* If we've reshaped into here, we assume it is Insync.
- 			 * We will shortly update recovery_offset to make
- 			 * it official.
- 			 */
+ /*
+  * sync_thread have reached @sector, update metadata every daemon_sleep seconds,
+  * just in case sync_thread have to restart after power failure.
 -- 
 2.51.0
