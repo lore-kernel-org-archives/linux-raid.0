@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796892851;
-	b=hLq9USAobI+TUySAxx715aUChJKEzlMhJQTybMjU27LZCBzJ6KtJybD2zSKgyIjaDJuc
-	 vYRkXaXXSO9sfFXMH5O5znPbTuBIKkH3v9jzJ54ApqxZ/moLYeLFY1FdCXPpaMF9YxADH
-	 7OqhapHqwcNxDYHRFTcwWXYtm3qGrG5SxRzRzmxFC/cWolC91Pj18iDeYQ+VS6QCjp5Vt
-	 z+ZTECh7cKSad1/dafMwhYRoQ3aL/nTnmybkFZ53MgmgGGGtPgC7DgyKrVWjXOPXucIxU
-	 vr1B/ZJZB1t92YCrY3G+EAeU1RPJ5YHHhqic4FlKi/X2P3ZIswKL6rt8bAwDOffp3nQ==
+	t=1796892857;
+	b=2GvGDherMIk8XiS8RhQVhB8DBxJrTXJ3EyPERdjnrUpak+PppgMmnLUI0TwkWfyPYUGL
+	 evDoQWXb5fhhbdnI/Vlxnf4Vrdbt7MGAPrmreId5Y2JEtnXRWWs0lesM3Xwq763ZMXf29
+	 scZQqcZf9EoQVPrwbRfu0zb5AvLeT1R2dbTAe8yXzDNRrBdxV5eyfuOlETUnfae1nfAHF
+	 qwj2Y4JPyLKtlSO+PAzItuLFIj772NpGmAbhPRKjZfpBX/NEaWmj4z9CUwFO3d5nOiSLT
+	 6b6LMxYNLOM3yNamkEtt9ytoxGOznamFF23igIwL1bdxENWmFtDVqinjI5ELZq7IcIA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796892851;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796892857;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=PFrDt1ciOuBq0/02emz1PqMgAkGtT6O8i9SwzadJH+c=;
-	b=YKm6R6e69tK/m8LsYj6ypHkX2rBXNkH2DFu9J7zLPquSsskJ8RhblkTnb2u6VYxQmXba
-	 uVghrQ9IQgCqhlc9tgEWtM/5nahUKODnrUOAYFbJiVF8anLCecsNIT2IBX8I3pfOz98p4
-	 sbu9eAhK5w1EHcjgzsHFKz8e5EKjKXDpzALgWXYLH/pt8HKbHSvW2otsyOu6pUrHJwyBW
-	 pyObFIPSKwzfwVCwoTlPZPlGXO79YIjF4dQT74lW7L4fIUVw1hasKRhAqopTGFvyZI3Qe
-	 I3SsmfgynpiTbtXhNdcZqdZ8RX9BdVO3L7CvjjPzA/gCcenYVHhWmlO6CjglPHr7MkQ==
+	bh=U7Zvx0CE8svkPC0VgcD4QvZF5Trlaf87m3YT8XeKWtA=;
+	b=b0Fy2Q+XyiIJbH7H450rf9DVeRVuJxb/lDeN+QgFSmR3W8QIuSxEVzfe7HY0RlTrUoqi
+	 puNx7RmGIMwySVyQvjk8JsKkVXJJJf73Wj5rkV1bQRVN9pXjzXtq2l02DVRjqHfTIwp/f
+	 KsI/VRTO/o27yWCZgkVO6z1J9UGLNj+fg8b8mWGb6Nh21h/VAgCWwsh3sX9vsSwupQNXQ
+	 +0zxuU8iNOMdHbzeDfLMVAhIsFon2O8MQ5lA4PAEbOF9oG85CikQm4Dy4V/3tNxXUfG0K
+	 ekxadCA+T70QVwT8y8keR4d31LArci8iyey7Mh9qWeRpZidaSaZ1xqcHWMwoGqW0Y4w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gCNTl3WP;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=egm1X3GE;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0471606A68F;
-	Thu, 10 Dec 2026 08:54:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B79B1606A31A;
+	Thu, 10 Dec 2026 08:54:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gCNTl3WP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 280831F00A13;
-	Thu, 10 Dec 2026 08:54:08 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=egm1X3GE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E8CA11F0092B;
+	Thu, 10 Dec 2026 08:54:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796892850;
-	bh=PFrDt1ciOuBq0/02emz1PqMgAkGtT6O8i9SwzadJH+c=;
+	s=k20260515; t=1796892857;
+	bh=U7Zvx0CE8svkPC0VgcD4QvZF5Trlaf87m3YT8XeKWtA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=gCNTl3WP7c+g3YuxpaabJI1lHgELIv0yGEcIbnDC8gu24lSn8esdVuwUjBkpRXr/I
-	 P3mQ7PsqWG9g9RfI0SpsYuFn7LgqkkYnSLFy4JsYlWWpV9FtbwH/C0ywn1SMsXbFSz
-	 m6fX74OdwPvdGtyAGZKJLETqmOAFCoLhMUJeBXexKNj1J4d2zaBFsuorg0+KHxhh50
-	 62hAP8rIUwWezjfGPiiJf5ZxPLMMM0vjD7CUKDuobNmLY9wTf07x/1mqwLnQzYYWWu
-	 r2Ff8/FSGpkiGoM8G1u1S49NBTz9x05RTfUR2PAMEK1IKLiVRFDqF9/G9+MscSIlxE
-	 AVzudvT6w6pGQ==
+	b=egm1X3GEzROHbX6h1k5jcLk4iIKXEjED7+I2xr6vobesMwcUmxFnXU9kBxGhI5oIH
+	 jZBzUy2qk6PeDLcOkNU+Yve6xGhk0DBnJ1XhDiCSZXM4tXzmqOQaIMLS9NyW2oiNta
+	 w8jpzdKYsB+CTqLXr1La9X2x79fEB/15Mk6ZxxAWow5oEiFPpu7qqtfMlPqCBhZCL+
+	 zyfDsvkIRAvuYlMSoAMPJmH7bbJRry8X0A/b7e3AXHLV4Up1VJhlOSX+sQfDrjEgMH
+	 BBpJlfD0/yrCb5/ZoG77K/vf1sKeWbKWlLu/RwGoah+3Zy5ElzZwVtqGfUFXLHGF4c
+	 dBjp3i7QxKMAw==
 From: Yu Kuai <yukuai@kernel.org>
 To: Song Liu <song@kernel.org>,
 	Yu Kuai <yukuai@fygo.io>,
@@ -46,9 +46,9 @@ To: Song Liu <song@kernel.org>,
 	Ni Xiao <nixiao@fygo.io>
 Cc: linux-raid@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH] md/md-llbitmap: skip load state walk for single-disk RAID1
-Date: Thu, 10 Dec 2026 16:53:36 +0800
-Message-ID: <20261210085356.413116-6-yukuai@kernel.org>
+Subject: [PATCH] md/md-llbitmap: allow larger bitmap chunks on resize
+Date: Thu, 10 Dec 2026 16:53:39 +0800
+Message-ID: <20261210085356.413116-9-yukuai@kernel.org>
 X-Mailer: git-send-email 2.51.0
 In-Reply-To: <20261210085356.413116-1-yukuai@kernel.org>
 References: <20261210085356.413116-1-yukuai@kernel.org>
@@ -65,37 +65,122 @@ Content-Transfer-Encoding: 8bit
 
 From: Yu Kuai <yukuai@fygo.io>
 
-llbitmap_load() walks all chunks with BitmapActionReload, or with
-BitmapActionStale when the bitmap was marked stale. For a RAID1 array
-configured with one disk, there is no redundant member to recover from,
-so changing chunk states to schedule recovery during load is unnecessary.
+Growing a RAID1 from 4 GiB to the maximum size of its 10 GiB members can
+require increasing the llbitmap chunk size from 64 KiB to 128 KiB. The
+chunk calculation already finds this geometry, but llbitmap_resize()
+rejects any chunk-size change outside a reshape with -EOPNOTSUPP.
 
-Skip the load-time state-machine walk for single-disk RAID1. Keep
-bitmap initialization and the existing load behavior for multi-disk RAID1
-and all other levels unchanged.
+Allow a size-only resize to increase the chunk size by merging the old
+entries into their new positions before committing the new geometry.
+Larger chunks make a forward, in-place merge safe because no destination
+overwrites an unread source. Initialize entries beyond the old coverage
+as unwritten, and update both the chunk size and the shift used by I/O.
+
+Preserve pending synchronization when merging entries. For RAID456,
+conservatively require synchronization when source states differ or a
+written entry also covers newly exposed space, since a size-only resize
+does not generate parity for unwritten regions as a reshape does.
+
+Keep rejecting smaller bitmap chunks, which would require expanding the
+old entries rather than merging them.
 
 Signed-off-by: Yu Kuai <yukuai@fygo.io>
 ---
- drivers/md/md-llbitmap.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ drivers/md/md-llbitmap.c | 51 ++++++++++++++++++++++++++++++++++++++--
+ 1 file changed, 49 insertions(+), 2 deletions(-)
 
 diff --git a/drivers/md/md-llbitmap.c b/drivers/md/md-llbitmap.c
-index 81e05ab92fd2..210db965af33 100644
+index ff9cec0dd09f..3abf7d467bce 100644
 --- a/drivers/md/md-llbitmap.c
 +++ b/drivers/md/md-llbitmap.c
-@@ -1498,11 +1498,12 @@ static int llbitmap_load(struct mddev *mddev)
- 	ret = llbitmap_expand_pages(llbitmap, llbitmap->chunks);
- 	if (ret) {
- 		mutex_unlock(&mddev->bitmap_info.mutex);
- 		return ret;
+@@ -1439,10 +1439,52 @@ static int llbitmap_create(struct mddev *mddev)
  	}
--	llbitmap_state_machine(llbitmap, 0, llbitmap->chunks - 1, action);
-+	if (mddev->level != ID_RAID1 || mddev->raid_disks != 1)
-+		llbitmap_state_machine(llbitmap, 0, llbitmap->chunks - 1, action);
- 	mutex_unlock(&mddev->bitmap_info.mutex);
- 	return 0;
+ 
+ 	return ret;
  }
  
- static void llbitmap_destroy(struct mddev *mddev)
++static void llbitmap_resize_merge(struct llbitmap *llbitmap,
++				  unsigned long chunksize, unsigned long chunks)
++{
++	unsigned long ratio = chunksize / llbitmap->chunksize;
++	unsigned long chunk;
++	bool level_456 = raid_is_456(llbitmap->mddev);
++
++	/*
++	 * Larger chunks allow forward compaction without overwriting unread
++	 * source entries. Destinations beyond the old coverage stay unwritten.
++	 */
++	for (chunk = 0; chunk < chunks; chunk++) {
++		unsigned long first = chunk * ratio;
++		unsigned long end = min(first + ratio, llbitmap->chunks);
++		unsigned long source;
++		enum llbitmap_state state = BitUnwritten;
++
++		for (source = first; source < end; source++) {
++			enum llbitmap_state next = llbitmap_read(llbitmap, source);
++
++			/* Preserve pending resync across the geometry change. */
++			if (next == BitSyncing || next == BitNeedSyncUnwritten ||
++			    next == BitSyncingUnwritten)
++				next = BitNeedSync;
++			/*
++			 * Unlike a reshape, resizing does not initialize unwritten
++			 * parity, so mixed parity states need resynchronization.
++			 */
++			if (source == first)
++				state = next;
++			else if (state != next)
++				state = level_456 ? BitNeedSync :
++					llbitmap_rmerge_state(llbitmap, state, next);
++		}
++		/* A merged written chunk may cover new, uninitialized parity. */
++		if (level_456 && state != BitUnwritten &&
++		    (sector_t)(chunk + 1) * chunksize > llbitmap->sync_size)
++			state = BitNeedSync;
++		llbitmap_write(llbitmap, state, chunk);
++	}
++}
++
+ static int llbitmap_resize(struct mddev *mddev, sector_t blocks, int chunksize)
+ {
+ 	struct llbitmap *llbitmap = mddev->bitmap;
+ 	sector_t old_blocks = llbitmap->sync_size;
+ 	unsigned long old_chunks = llbitmap->chunks;
+@@ -1460,13 +1502,14 @@ static int llbitmap_resize(struct mddev *mddev, sector_t blocks, int chunksize)
+ 	llbitmap_calculate_chunks(mddev, blocks, &bitmap_chunksize, &chunks);
+ 
+ 	reshape = mddev->delta_disks || mddev->new_level != mddev->level ||
+ 		mddev->new_layout != mddev->layout ||
+ 		mddev->new_chunk_sectors != mddev->chunk_sectors;
+-	if (!reshape && bitmap_chunksize != llbitmap->chunksize)
++	if (!reshape && bitmap_chunksize < llbitmap->chunksize)
+ 		return -EOPNOTSUPP;
+-	if (blocks == old_blocks && chunks == llbitmap->chunks)
++	if (blocks == old_blocks && chunks == llbitmap->chunks &&
++	    bitmap_chunksize == llbitmap->chunksize)
+ 		return 0;
+ 
+ 	if (mddev->pers->quiesce) {
+ 		mddev->pers->quiesce(mddev, 1);
+ 		quiesced = true;
+@@ -1482,14 +1525,18 @@ static int llbitmap_resize(struct mddev *mddev, sector_t blocks, int chunksize)
+ 		llbitmap->reshape_sync_size = blocks;
+ 		llbitmap->reshape_chunksize = bitmap_chunksize;
+ 		llbitmap->reshape_chunks = chunks;
+ 		llbitmap->chunks = max(old_chunks, chunks);
+ 	} else {
++		if (bitmap_chunksize > llbitmap->chunksize)
++			llbitmap_resize_merge(llbitmap, bitmap_chunksize, chunks);
+ 		if (blocks < old_blocks && chunks < old_chunks)
+ 			llbitmap_mark_range(llbitmap, chunks, old_chunks - 1,
+ 					    BitUnwritten);
+ 		mddev->bitmap_info.chunksize = bitmap_chunksize;
++		llbitmap->chunksize = bitmap_chunksize;
++		llbitmap->chunkshift = ffz(~bitmap_chunksize);
+ 		llbitmap->chunks = chunks;
+ 		llbitmap->sync_size = blocks;
+ 		llbitmap_refresh_reshape(llbitmap);
+ 		llbitmap_update_sb(llbitmap);
+ 	}
 -- 
 2.51.0
