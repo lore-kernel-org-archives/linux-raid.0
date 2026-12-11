@@ -1,72 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.200
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796975511;
-	b=iaSQ85RGoi6FviysBdg/9tD+o55z7C95c4L7PwQ9I5iNLuMxdSURojADNN2gqDHlzHax
-	 4/W7qxFPIA1HdYm2R+a3u5pzDn2OhukkfVk9tTbbetXTJCovA8yJZoXjFA2ngIWGgoPva
-	 WA1EsJPF/La4EntYyrrKT0VwRMOLBq9pfmpaKSL5v/1ROycIO6tmR3CffgfZT/qG7Or+B
-	 J6BtkLxbsjjZWMCX2jgxvXVt+fGEF3MHObt6o7pvDY26NH5pt9GCi927tCfm4h8HsZ8oT
-	 vQFMV2nf52GIzjSX2tOQR2ydFHvhK/RIBMAY7cE3vsEtICVVR8KD71XrBsCQRq3NxsQ==
+	t=1796975518;
+	b=rtJ73QqiLqFoR6cEEYgxWHc8koMvhm+88jzlIy/f3MAF+tCWGmIkX+eRKKtJqrFsGSfb
+	 KG3hLqqUkMbTAtbhmMjpbMwYdx/N8sJ1sP+bOAT2Jlu9+aoe+zXFOWcTCyB5MptoJNT/A
+	 nstWA2MiIx8Gs/7rXGw/eNSjH0K/xzr3Ac6uhH3qWzk7TUP32ASfQTVOBrfzXWCylEnGy
+	 xjUyoIpc2DU9Sov9+UY2GvOo7oizWkUDvFIVQfIWyMac9n41r7eqNjoTV0myJQtpF/6Lb
+	 ChXmOjixB+G0oiv6prf3OZoidtBRN89gd0dI5ISkuQsBwWLSgwrQhDRoLSlfDN0YTyA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796975511;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796975518;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
 	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=8bP/Pv6eB/HaJLuaxrF6EVSG09RlqFJc05ZNfETYfxE=;
-	b=diTZK/NKTiW+rl73xa6SEhY1/ZIIaFOLTcihifKH7LsCmCyciA+Dw7rxEh0FBzagw4i9
-	 BssFdgwuwwY3IXA0O7m937oEKL4BKMusGLX2UcHr3aoTufbTYh76iWAblg30KkSFWxl7L
-	 00ERsizp1gFp46Z8IiIVMsqBaUnmKDtV6nJUtrNqAUnsIP7Uzq8al5WQB3wMMCcvRD5iX
-	 OBK2yIpRz6LE5q1F0QC7VSNl2lOPyGhlO3JdiWQbkH3qA1yTyOlWi86EbrU1ZiBVhTYyj
-	 zuV07Swst8fTdXYPjy1yxs6iL7V0xKUjrwVWeiCC5wJvKdl4zmQ85XkF3toclYdzHpA==
+	bh=I9G3pyCjKUBtb7DYaLriu2KX2kpA8XgnJgaAhyFUXSA=;
+	b=qzVcaMp6N49d045fIXJJ4BNdCkzrHQ/8ltUzHJBJ1j5bcD05UqUfDTbgbx00UPr13io7
+	 hWH2Yg8T9Q2wKIAiMOqHxfCMetqywV+eqZw2kpYXXFLcNI7572O6jE6oObQMJs+qliQXI
+	 4RkR/j4EIlARhjVhnY4QenX9NFbxK8k6WKIZPqfqWIjCoYCeYIIZSyQnxU0m5v59hp8V4
+	 J4Z7n3BxspyN/3GqOzkW9Nq0LbwOBKu56bdgNZdqJoCOZEJsCgeUWEDi6iA5ZE95sVqCM
+	 nvATUbzpQ6vDxvprLEHYtYjZOjoNHv13Q9EPM/CkBy2JpFGvUebz/4Ix7NoJUbFO+xw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--zhenwenliang.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="J/aqTpn4";
-	arc=none smtp.remote-ip=209.85.167.200
-Received: from mail-oi1-f200.google.com (mail-oi1-f200.google.com [209.85.167.200])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=k2nw9lUU;
+	arc=none smtp.remote-ip=209.85.167.199
+Received: from mail-oi1-f199.google.com (mail-oi1-f199.google.com [209.85.167.199])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19D3F606A31A
-	for <linux-raid@vger.kernel.org>; Fri, 11 Dec 2026 07:51:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 19D3F606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA148606A31A
+	for <linux-raid@vger.kernel.org>; Fri, 11 Dec 2026 07:51:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AA148606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--zhenwenliang.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=J/aqTpn4
-Received: by mail-oi1-f200.google.com with SMTP id 5614622812f47-57eec0f63e8so797898b6e.2
-        for <linux-raid@vger.kernel.org>; Thu, 10 Dec 2026 23:51:50 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=k2nw9lUU
+Received: by mail-oi1-f199.google.com with SMTP id 5614622812f47-4a7de733fa9so876744b6e.3
+        for <linux-raid@vger.kernel.org>; Thu, 10 Dec 2026 23:51:57 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796975510; x=1797580310; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1796975516; x=1797580316; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:mime-version:date:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=8bP/Pv6eB/HaJLuaxrF6EVSG09RlqFJc05ZNfETYfxE=;
-        b=J/aqTpn4KuYyNUmUQK6NI16ZCex/fq07UAYaNOP3UTuJjNWsOVJh5pUgcUfTVTUYWv
-         5+oz07KJNhf2YL3ut0vtQak+7iS5vpUxBgXFyrJrXxGSygwyNK/xTWfHnmNBYTSwHvHv
-         zF18SAn/kE7ChXz0cRsqM3X22/3SGrjaIL9O+fVvuu/cIKF6ZxDOa20QDN4WXYXvS6O4
-         2VKxcZs/+y5FxI/HTXNARH7GHn7Y07FaKeQdNIwFTNSjx7PyvwuylYYKeRKshj1JuNGr
-         AKkOmOsnQK9Y7XVoa2QgJyYZA98CTafFXBzBYGc330MKcIuVtcKeFDTpXM1fNNaoVGuA
-         RgyA==
+        bh=I9G3pyCjKUBtb7DYaLriu2KX2kpA8XgnJgaAhyFUXSA=;
+        b=k2nw9lUUrfTfsfCRA/Ur6PtyoAKHO5LIzF4UP/8GT6ROOuIVWDwIk1gdMkxQOsADTD
+         WqNJtegjKFfAtGgXTlKS+VS+AnoaHXJHUo4o4RtChYl6qUgv1BUCEpgJQmmAErr5+PLW
+         VeI420si8OfL6hDfxmPyFvO0hTIjWnYN3XcZC2Efq/CpWHB7RPC0eVaRkl6G6147dJd/
+         NUirN8+PIC53ds/oH6N1w3M/jFDIRz34CooQqXe4ijAdDejXxKvkZFOgKVqTk6OTKMdQ
+         WHphvOxho8YUWhpSuucFh9FWLC4+hr8zGW35I3RTMv+orxiGdHMuTrTI09jVoamc6Jre
+         y8Lw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796975510; x=1797580310;
+        d=1e100.net; s=20260707; t=1796975516; x=1797580316;
         h=content-type:cc:to:from:subject:message-id:mime-version:date
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=8bP/Pv6eB/HaJLuaxrF6EVSG09RlqFJc05ZNfETYfxE=;
-        b=0dXmeV7OgH6SuEtIWbLcdq6TxC9niI3cVqPB21fhGdQMYxDODkA/G9QKWaRkgvvM0Y
-         WvZbrRl9e7EOY+UZ59gvORhqm/w+l+tP6s9XbNVaYKP/oBShqwqbOg4gAQ0xy0oWgKX7
-         IyQFvPscbqwtFYf01o1u34qp6tdLT/PmErHQRey2rkxMeazd5hbYecd+KpdiZU/S0o0B
-         QdNAHLshB0nJazapb9by6CFaRQ2mDi/M0E9ZdiRAfF8VjzpsdbtxOUeJh/8C0nlbZ6nS
-         d/DNM2IEYdJqczp37YzhelSWhezjwEXkEJ/cq190v3lAxmMEUL2L6FnFx2G1iuWLWnmf
-         pFqw==
-X-Forwarded-Encrypted: i=1; AL+hErHqNjQZgR9qYcQQLwsKvYrRGI/ibcdS5tEeJBt66K4776N1YbrNcrO20/lWmFa0PYswOnrTZCmlOI+q@vger.kernel.org
-X-Gm-Message-State: APuU4Z8ExQt9hGUgxxFdyv8IQV7ssow80ubIzp5ZTfjrc1pWJbFpB2PJ
-	1WTV0qQ+zyhbh3T6DCkdsWq3jyaFB04HQWkhR6dY9GKgly+Mel88ma2wPJBs1qn2Fjigyb4e/z+
-	XqFJTp8+AgXvVnF12M7f1C5/HU9RdqA==
-X-Received: from iogp20-n2.prod.google.com ([2002:a05:6602:c3d4:20b0:9cb:3bd8:aa36])
+        bh=I9G3pyCjKUBtb7DYaLriu2KX2kpA8XgnJgaAhyFUXSA=;
+        b=cYx4Ig1+dn8UHIaD65ZCZ/U9CwVc4aCsaZzovILfusxJ57wFJaNM+S7mXoc+A3tHlg
+         E9pglAuLVChH7NEApt+6SD3ngcxrDAEx0ywmZ3BH34zSxsuWldzW+0fjcYgNi0/OYs3g
+         yZu6DJ8qLLGuyCF1zzWZaRR8YnNwal5XZ8Pw6PUraEsC7NKzqvvqGo7Nuw9ho9TFCbRt
+         Jd4eB0lqw6co9jwCrpiFIgA6/lWp9wg98OBbY+z57C75rHauJP8TFyGIQ7937V2kV5mq
+         CKnpaulmTHFVBuhsMMogQcaNk3rFX+gyA5JImeTAmpYFC/epo2Bi65RdPWU3h+09DqtG
+         ArqA==
+X-Forwarded-Encrypted: i=1; AL+hErG+nqWbVD1IggL0+xze09XetgshO39nfSHBc9am+uYW3UTo3VyU1UBIRFxivzvyIdq8OHBKzmtPM1Vn@vger.kernel.org
+X-Gm-Message-State: APuU4Z8MCFb+xDHnUSeu2l1o8GfOzjt/5yJUiY14ybyHeBHXfdoriiuZ
+	VF3VewY8PzCT2tUmVhPYpJbUfT6iqKnG2LnOTaa0j2wQn+Fy3LBGKvNJPqhErruC4fIH9MiExJP
+	tVfpL5whQ5syPiwdj7PYJ8fJfvnGlLg==
+X-Received: from iode20.prod.google.com ([2002:a5d:8e14:0:b0:9d3:b408:7991])
  (user=zhenwenliang job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6808:6505:b0:573:b059:4d5 with SMTP id 5614622812f47-57fc628778emr2073007b6e.11.1796975509732;
- Thu, 10 Dec 2026 23:51:49 -0800 (PST)
-Date: Fri, 11 Dec 2026 07:51:47 +0000
+ 2002:a05:6808:2381:b0:4d6:90f3:74a2 with SMTP id 5614622812f47-57fc62fedcamr2149540b6e.45.1796975516396;
+ Thu, 10 Dec 2026 23:51:56 -0800 (PST)
+Date: Fri, 11 Dec 2026 07:51:55 +0000
 X-Mailing-List: linux-raid@vger.kernel.org
 List-Id: <linux-raid.vger.kernel.org>
 List-Post: <mailto:linux-raid@vger.kernel.org>
@@ -77,8 +77,8 @@ List-Owner: <mailto:linux-raid+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
 X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
-Message-ID: <20261211075148.3695434-1-zhenwenliang@google.com>
-Subject: md/raid5: possible lost wake-up between make_discard_request() and handle_stripe()?
+Message-ID: <20261211075155.3695598-1-zhenwenliang@google.com>
+Subject: md/raid1: can freeze_array() return while a normal read is still in flight?
 From: Zhenwen Liang <zhenwenliang@google.com>
 To: Song Liu <song@kernel.org>, Yu Kuai <yukuai@fygo.io>
 Cc: Li Nan <magiclinan@didiglobal.com>, Xiao Ni <xiao@kernel.org>, 
@@ -87,61 +87,56 @@ Content-Type: text/plain; charset="UTF-8"
 
 Hi,
 
-make_discard_request() does
+freeze_array() sets conf->array_frozen = 1 under resync_lock and then
+waits for get_unqueued_pending(conf) == extra. The first check of that
+condition reads nr_pending[] right after the store, with no barrier in
+between. On the other side, wait_read_barrier() does
 
-	set_bit(R5_Overlap, &sh->dev[sh->pd_idx].flags);
-	if (test_bit(STRIPE_SYNCING, &sh->state))
-		wait_on_bit(..., R5_Overlap, TASK_UNINTERRUPTIBLE);
+	atomic_inc(&conf->nr_pending[idx]);
+	if (!READ_ONCE(conf->array_frozen))
+		return;
 
-while handle_stripe() (and handle_failed_sync()) does
-
-	clear_bit(STRIPE_SYNCING, &sh->state);
-	if (test_and_clear_bit(R5_Overlap, &sh->dev[sh->pd_idx].flags))
-		wake_up_bit(...);
-
-The waker side is ordered by test_and_clear_bit(), but nothing orders the
-set_bit() before the test_bit() on the discard side. On weakly ordered
-CPUs (arm64, POWER; not x86, where set_bit() is a locked instruction) the
-discard thread can see STRIPE_SYNCING still set while handle_stripe()
-misses R5_Overlap, so the wake-up is lost and the discard thread sleeps
-in D state until the next event on that stripe. An
-smp_mb__after_atomic() after the set_bit() would close it.
+without the smp_mb__after_atomic() that _wait_barrier() has. On weakly
+ordered CPUs (e.g. arm64) both loads can miss the other side's store:
+freeze_array() sees no pending I/O and returns, while the read does not
+see array_frozen and goes ahead. Callers such as raid1_reshape() then
+assume the array is quiet while that read is still using the old
+conf->mirrors (we found this last part by reading the code only).
+smp_mb() after the array_frozen store, plus smp_mb__after_atomic() in
+wait_read_barrier(), would close it. The write path (_wait_barrier())
+already has its barrier, so it only needs the freeze_array() side.
 
 The LKMM litmus test below shows the pattern (herd7 with
-tools/memory-model: "Sometimes"; with smp_mb__after_atomic() after
-atomic_or(): "Never"). Because of resource limits I have not reproduced
-this on real hardware. If you agree this is a real problem, I am happy to
-send a patch.
+tools/memory-model: "Sometimes"; with both barriers: "Never"). Because of
+resource limits I have not reproduced this on real hardware. If you agree
+this is a real problem, I am happy to send a patch.
 
 The problem was found with the help of a formal analysis tool we are
 developing that uses AI assistance; I have reviewed the analysis.
 
-C raid5-discard-overlap
+C raid1-freeze-array
 
-(* set_bit/clear_bit = atomic_or/atomic_andnot, test_bit = READ_ONCE,
-   test_and_clear_bit = atomic_fetch_andnot *)
+{}
 
-{
-	syncing=1;
-}
-
-P0(int *overlap, int *syncing)
+P0(int *array_frozen, atomic_t *nr_pending, spinlock_t *resync_lock)
 {
 	int r0;
 
-	atomic_or(1, overlap);
-	r0 = READ_ONCE(*syncing);
+	spin_lock(resync_lock);
+	WRITE_ONCE(*array_frozen, 1);
+	r0 = atomic_read(nr_pending);
+	spin_unlock(resync_lock);
 }
 
-P1(int *overlap, int *syncing)
+P1(int *array_frozen, atomic_t *nr_pending)
 {
 	int r1;
 
-	atomic_andnot(1, syncing);
-	r1 = atomic_fetch_andnot(1, overlap);
+	atomic_inc(nr_pending);
+	r1 = READ_ONCE(*array_frozen);
 }
 
-exists (0:r0=1 /\ 1:r1=0)
+exists (0:r0=0 /\ 1:r1=0)
 
 Thanks,
 Zhenwen
