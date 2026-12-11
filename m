@@ -1,64 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.231.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.231.19
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796959891;
-	b=iJ9AoI+YKBGv3hNHf6FcpFMEZCJScAoUrKcLlRLGLE3lqolpv9jyBkVAAetpkahNPwyu
-	 3B0qM6mH38Wb2l48nnr39EK3gJioDZzOxSTUUdOh9Ylyh8G0OCLsAfdzZ0s7h+mMiU4FB
-	 uzq1sXfdDfOxxHkxROTSNJLQ/LnXLn6TEnJxLuouS7XRzGOdkQ8rTsbUhRpVda0zK7Zec
-	 LYgwz5vMKJ/R8kZprsM7jivztG1oUhbHMge8yU1FgTt+yHr+vlpjG79J84Ae1z12s/+m2
-	 wJa1A03uI0f5tABLIh5sPZrc1xdGPEWLDiuUKGjwiL+SBDhN7tqN13oi71XpL65Ufig==
+	t=1796961748;
+	b=i3+ln1XVq2SlO7BM8wf3qbhtfwWSszVaEOQv2x57vMt52a52UwyuLGr/0//+fx6p9pO/
+	 Mg3qhD7+REGwyJvvUa9Fd4buYGg9a29J+mWRe2BVAHsju73/lbE6RCCwrG6FN9L4SAJwb
+	 6uFi9LyNWTTIpX7dcGpNcE0AzB3zaL1eQffNqLRnTfgnG9yAKtjJtUHKXBdeMDkWjMX1T
+	 losIHwQMO8Nc6NgilO/gju3Gd/YPnua4deL9c69C2cP4TxQqm8T6VbWUvWJGWGKSZ8LJ0
+	 vB/UQpOSsNCmrimczSnT+f7UBE2+0sDSQl0YJ5pG01C6TyOslyXRwFIFw3oGRcfwjow==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796959891;
-	h=DMARC-Filter:DKIM-Signature:To:From:Subject:Message-Id:
-	 X-Original-From:Date:Content-Transfer-Encoding:In-Reply-To:User-Agent:
-	 References:Reply-To:Cc:Mime-Version:X-Lms-Return-Path:Received:
-	 Content-Type;
-	bh=g92mPOZbljdyJv9tQUAiYjCm0IY/CZ95QZ0Wl0kqUJ0=;
-	b=Svdkf4y3hEbs1yVsnxHm92Ky8u0JOM+BnsVOkAsKoAvD5Bbm1J8ENED0XUvcInQ/yd7Y
-	 ky6xUQo9d2A2IM6IV5gvhfK+kM7otlxZm2trLpc0t4ot7h0tvf/y5xYclt19VK4AI5xty
-	 WaQwIAXsOigJKPrgkUTBtb1wB+W2BbUmmq0o20v/o3WeLz0bZ3HAd32c3aquiDYPR0yIh
-	 MJUAKUBFs7JLGiVhIZ3lVbnJ3ndYwP2z0MCrCQdtgP6epDWyvYgbTt5MoyMXUNzSyKrMQ
-	 XCemWX35fIW0VSMJwI5JGGLUde1W4M3XCAhbrb1e2iVpmRhUGGHoZzBiWOk5lAksFRg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796961748;
+	h=DMARC-Filter:DKIM-Signature:Content-Transfer-Encoding:In-Reply-To:Cc:
+	 Date:Content-Type:Received:References:Message-Id:X-Original-From:
+	 X-Lms-Return-Path:To:User-Agent:Subject:Mime-Version:Reply-To:From;
+	bh=tXMZYkqX/SJKgOCpBEfjdM28e8+fOb523K92eaiJKOU=;
+	b=5UDmalt6y6WMGJoq7vMi3noGF4vhgJdf1a8z/O7FPZiLE8QthMKMu5YdD+RyBztc2BXN
+	 ofNZN1HE02m4V4oSXI02o3RBF4BuVxe9KHD5ZB2YelcI77KGhxBckn2ZKF5rDjSWXrqIJ
+	 yHbpX0yhkzop9RwHBvcuK94kFUVmbWaYGR2T4rms5/HkynSynoZMZWczqlfNvSUh+BWRb
+	 4+gx8m4lLGtTdoJC++C6TUzhk+9/8/sCPFVY5AWQsw7VcXXd10PXNrEXMGqpOA+f4EmYA
+	 l//HjmyI+yydLV0NtUiREE7vozOXIVOAHbPcx2mDaELI/qo6JhkAXpBASo2TZyxCC7A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=fygo.io;
 	spf=pass smtp.mailfrom=fygo.io;
-	dkim=pass header.d=fygo.io header.i=@fygo.io header.a=rsa-sha256 header.s=lark2612080907 header.b="x/0lAir8";
-	arc=none smtp.remote-ip=209.127.231.41
-Received: from va-2-41.ptr.blmpb.com (va-2-41.ptr.blmpb.com [209.127.231.41])
+	dkim=pass header.d=fygo.io header.i=@fygo.io header.a=rsa-sha256 header.s=lark2612080907 header.b=odA16mLh;
+	arc=none smtp.remote-ip=209.127.231.19
+Received: from va-2-19.ptr.blmpb.com (va-2-19.ptr.blmpb.com [209.127.231.19])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 848A1606A31A
-	for <linux-raid@vger.kernel.org>; Fri, 11 Dec 2026 03:31:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 848A1606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C392606A335
+	for <linux-raid@vger.kernel.org>; Fri, 11 Dec 2026 04:02:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6C392606A335
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=fygo.io
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fygo.io
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=fygo.io header.i=@fygo.io header.a=rsa-sha256 header.s=lark2612080907 header.b=x/0lAir8
+	dkim=pass (2048-bit key) header.d=fygo.io header.i=@fygo.io header.a=rsa-sha256 header.s=lark2612080907 header.b=odA16mLh
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- s=lark2612080907; d=fygo.io; t=1796959879; h=from:subject:
+ s=lark2612080907; d=fygo.io; t=1796961740; h=from:subject:
  mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
  mime-version:in-reply-to:message-id;
- bh=g92mPOZbljdyJv9tQUAiYjCm0IY/CZ95QZ0Wl0kqUJ0=;
- b=x/0lAir817gJZFoLqiS99ggZ54TwqK7eBgsK79kFLifHLHoK0SjyTdJWt0tz+pXih1U5mx
- ilgsl/0HnEmkVRh3TxlpYwZMnZDA2+tKxDcmp+oAbyUg5d8u3CB8Zly28myXPrMT8c8fhA
- bqS7Lc85dmF3mAPkxmWaGAYSLEORSd0VgAxumybeXFoRRkX4LUZv9yHZ1TIUwBo+oQp+Wk
- o89fGMjqKhYURKH23CN5m/HKH8hm/ZQWJvRCgChdyr+3PPtdyUwjqhmt7VF4dwRJ1iP31h
- c9+pJUVG86Zt/B80nHIC3tfOXOU1G1o/hfWmXB/1M980IWALKzoeaqJU1r74Zw==
+ bh=tXMZYkqX/SJKgOCpBEfjdM28e8+fOb523K92eaiJKOU=;
+ b=odA16mLhq+1K629rwLGMgZffwjCdC9KpfijMwzCC6+B3wKtbFig4UcDbYohDnaaGvGCpFu
+ qlTURURFQxMXcPXHiWjhQq/A3c45dFOkbTkMJPpm23ljn3LPtkY2vPKSQP9xINXFBkUgr8
+ LIBVlVWBaghTiBcI14AWnxSTmHSi9YCSoG1xZXLvNELauD/WnOjO8ntVYC49ms6pc+91Cg
+ cbochk8Cq+0WTyoigCblDb8RvjMKVldO1lctBuInO7kCAm4O/Vqc6YD3SkCwnUFQhiBcta
+ FSGuqLPvw1jfuRzFJJmED44AyOKl8GPho51Rg0OzBM1OjlnAnUrwnKrwgqsjeQ==
+Content-Transfer-Encoding: quoted-printable
+In-Reply-To: <20261204003348.1219170-1-mc@raidlab.org>
+Cc: "Li Nan" <magiclinan@didiglobal.com>, "Xiao Ni" <xiao@kernel.org>, 
+	<linux-raid@vger.kernel.org>, <linux-kernel@vger.kernel.org>
+Date: Fri, 11 Dec 2026 12:02:15 +0800
+Content-Type: text/plain; charset=UTF-8
+Received: from [192.168.1.104] ([39.182.0.158]) by smtp.larksuite.com with ESMTPS; Fri, 11 Dec 2026 04:02:18 +0000
+References: <20261204003348.1219170-1-mc@raidlab.org>
+Message-Id: <4bc30323-8458-4997-8d66-d8f9ee7e0956@fygo.io>
+X-Original-From: yu kuai <yukuai@fygo.io>
+X-Lms-Return-Path: <lba+26b1b75cb+a53f4d+vger.kernel.org+yukuai@fygo.io>
 To: "Miroslav Cimerman" <mc@raidlab.org>, "Song Liu" <song@kernel.org>, 
 	"yu kuai" <yukuai@fygo.io>
-From: "yu kuai" <yukuai@fygo.io>
-Subject: Re: [PATCH] md: don't update curr_resync_completed when curr_resync is ACTIVE
-Message-Id: <b19b4973-b644-4c60-833d-250d4980731d@fygo.io>
-X-Original-From: yu kuai <yukuai@fygo.io>
-Date: Fri, 11 Dec 2026 11:31:14 +0800
-Content-Transfer-Encoding: quoted-printable
-In-Reply-To: <20261204000339.1209921-1-mc@raidlab.org>
 User-Agent: Mozilla Thunderbird
-References: <20261204000339.1209921-1-mc@raidlab.org>
-Reply-To: yukuai@fygo.io
-Cc: "Li Nan" <magiclinan@didiglobal.com>, "Xiao Ni" <xiao@kernel.org>, 
-	"Logan Gunthorpe" <logang@deltatee.com>, "Jens Axboe" <axboe@kernel.dk>, 
-	<linux-raid@vger.kernel.org>, <linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH v2] md/raid10: wait for the devices of the write in wait_blocked_dev()
 X-Mailing-List: linux-raid@vger.kernel.org
 List-Id: <linux-raid.vger.kernel.org>
 List-Post: <mailto:linux-raid@vger.kernel.org>
@@ -68,42 +67,37 @@ List-Unsubscribe: <mailto:linux-raid+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-raid+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
-X-Lms-Return-Path: <lba+26b1b6e86+dc9908+vger.kernel.org+yukuai@fygo.io>
-Received: from [192.168.1.104] ([39.182.0.158]) by smtp.larksuite.com with ESMTPS; Fri, 11 Dec 2026 03:31:17 +0000
-Content-Type: text/plain; charset=UTF-8
+Reply-To: yukuai@fygo.io
+From: "yu kuai" <yukuai@fygo.io>
 
-=E5=9C=A8 2026/12/4 8:03, Miroslav Cimerman =E5=86=99=E9=81=93:
+=E5=9C=A8 2026/12/4 8:33, Miroslav Cimerman =E5=86=99=E9=81=93:
 
-> MD_RESYNC_ACTIVE (3) in curr_resync marks a sync that has started but
-> has done nothing yet. If the sync is interrupted before the first
-> ->sync_request() call, md_do_sync() takes this marker as a position
-> and stores it in curr_resync_completed. md_update_sb() then saves 3 as
-> recovery_offset of the new member, and the next recovery skips its
-> sectors 0-2.
+> wait_blocked_dev() checks conf->mirrors[i] for copy i of the write, but
+> copy i is on device r10_bio->devs[i].devnum. With more devices than
+> copies, a write to other devices does not wait for a blocked device or
+> for an unacknowledged bad block on them. With a far or offset layout,
+> the bad block check uses the address of a copy on another device. The
+> write can then complete before md records the failure or the bad block.
 >
-> Update curr_resync_completed only when curr_resync is above
-> MD_RESYNC_ACTIVE.
+> Check the device of each copy. raid10_handle_discard() does not set
+> devs[].devnum, so discards still check the first conf->copies devices,
+> as before.
 >
-> Found with FuzzyRAID, a fault injection tester for RAID.
->
-> Fixes: eac58d08d493 ("md: Use enum for overloaded magic numbers used by m=
-ddev->curr_resync")
-> Cc:stable@vger.kernel.org # 7.0+
+> Fixes: f2e7e269a752 ("md/raid10: pull the code that wait for blocked dev =
+into one function")
+> Cc:stable@vger.kernel.org
 > Signed-off-by: Miroslav Cimerman<mc@raidlab.org>
 > ---
-> 7.0+ because cc0dab317acb made the bug reachable by removing the
-> MD_RECOVERY_INTR check.
+> v2: sent on its own, v1 was 2/8 of
+> https://lore.kernel.org/linux-raid/20261127003231.1180197-1-mc@raidlab.or=
+g/
 >
-> Arrays that already saved 3 as recovery_offset are not repaired by this
-> patch.
+> Found by code reading, not reproduced.
 >
-> Tested on md-7.5 with RAID1 on null_blk members, the recovery
-> interrupted by writing "frozen" to sync_action or by a member failure:
-> stale sectors 0-2 (512 B blocks) or failing reads (4 KiB blocks) on
-> stock, everything copied with the fix.
+> Prepared with help from an LLM.
 >
->   drivers/md/md.c | 2 +-
->   1 file changed, 1 insertion(+), 1 deletion(-)
+>   drivers/md/raid10.c | 6 ++++--
+>   1 file changed, 4 insertions(+), 2 deletions(-)
 Applied
 
 --=20
