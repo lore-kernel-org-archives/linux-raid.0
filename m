@@ -1,57 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.20
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796986985;
-	b=PJajFkYCVL52e7VkD7Xy56AaIiK8es5jov7vOdPN09GiUk3KSgyepzOQBS8yUP0AXYPX
-	 AjJ21zAAb7gS7niuj/GCEQIMEnRCxtg6Kvo57FGZNKFGtlHFHTckJYwCbF7RDq235vlWd
-	 hq8oiGdTbGGD17wK40DX6RsSqsEVcuuQ9ZqhMCsqS8uJEHPS95aAPPh60vrYhAg8vldbV
-	 E3ZbiQ3BvItWsAF9XR6xlAkigzGgk5wEDgYAVMrJ1+EJ5HcKlHdjKsa0TnXhhorGY8Zox
-	 PYIwNGxE/YQ/O9PzH16mbFMYwxrFGfdjkIBDXLK9IIxVFhMaV4ZveMGxRtclQb4nhCw==
+	t=1796988495;
+	b=p8BzirZzToAU/5NcO6xiriURFYXpbv+xTFcbRCztGZwhHE10hopTCCnwh+hvly486c55
+	 mj0V/D7Z89H9PIHa9S2SG9m69Ud3rcwME9N4Xc3HnVadBxVTS+8yYQ2uWn26+Ss89wfzM
+	 H8oyLf/RNgwhlaeyRhCX4JQy7MHCaTZGkFH+crsj+cntD8Mdu3dKKNL6TcPAhaqY7uC0L
+	 NNKBrTWfKwD+uuStKHqorOj5FzoWomR7jW7yUK9FmjXbvpUwerhAWEccWzK0KdJ4F1O/a
+	 ufz4pMHSfOzJ4fH7ttJSTzrX7R5S2p20PtIMDMg6isIQLFsAStc1V6buhDRjHcFsYWA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796986985;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=33nirOuTRXVtNA0EDQSaZbNX325Onb3gY7uilQ+hc18=;
-	b=F0c880rd4zS44+HCHekPKa3vF4XC4FFUvywSoer2cbFz9/+3JcGUQ5ahpbCZoWrRLlp2
-	 xQ3NeuatTWFANqTFHMf0niPoXoYBrssK0LWxYUu1KUfFnOPc+kNJQVTq7rISYlbvZ05+J
-	 kE1ahDCyZ4GBfFJhM4oklf+MyGVXpgP5iAEDeXCiR6m1ZIa65Yz4U1krTF7Byqi7PWfq1
-	 J0XdrvZq4gDQN3WfK6cxBt7TOc5f3JptKgsZS4Y/OUUKYpoMvqCpDJH1bl43wUgPMwkvj
-	 It5SHCehNfIlkZoAvFZlG4yxh9wPAOmTMxu+WwpqLp4WiwytsypHOUo8X8Sam4jOaIg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796988495;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=t+Ms7OH7Yz+RgUw2x4QqUz7jj6Scmp2vVSuf0Zlw9fM=;
+	b=bQdVL2h7T+g1SbAFC6sRQZG+hhfpQ3SDvDbFuWiL2TwGwIjXVdOPDUC9q7TmFur2d/Bx
+	 FAeRryk6iLj6ki16FDW+1aBaCSVUUR6NFw4qjPz205REjY2V5MlY2euFKSX7wTjJxWlPY
+	 Im58vUtpJA0hIf8mT2dco7a0wuxPdvGEYblfR8h8wzbQuEFqxfZr+Y8aV7YzmjE7pC7Co
+	 GT9mzdL47Rm//HzqflpKxErK9r+Zw2IwMNyTBiykyJjt+EpzL+IrtV+fwnwO4GAROos+/
+	 MaMSvRQWqxFWbPb1xkGC4bu+Iaq7MeCLLdC1v+ldzB4FldS7h38TCyjmVY9UTU0UKTw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kUHUGtTi;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="lttn/rPo";
+	arc=none smtp.remote-ip=198.175.65.20
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.20])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A831C606A31A
-	for <linux-raid@vger.kernel.org>; Fri, 11 Dec 2026 11:03:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8046F606A330;
+	Fri, 11 Dec 2026 11:28:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8046F606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kUHUGtTi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1DD351F0092B;
-	Fri, 11 Dec 2026 11:03:05 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796986985;
-	bh=33nirOuTRXVtNA0EDQSaZbNX325Onb3gY7uilQ+hc18=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=kUHUGtTiCc7NVRITPio1cbIr97dQKYNNdGsWt9z+awu3f9+PI7v4YDt0nv3dzxOb3
-	 nTKlQ/GGI0Kq+e6g9dW1hLCAX1kqfatq8qHfqzh7Xu/lIs8rS1wpa4jfRr6ZtvqjHg
-	 85Wqsr2XfvfHt8zTsdub3eQ4AebdkkRXzGPUFngjsJyL3Bhan2w4Ex1X47OUHu+tYu
-	 i7e6FzYsfhdNIwS1WC6SLsPw1QetM9vcHoXRiVi/T1DyvRPhUlDWNTUQTeeWvYD880
-	 QwyAr/ZNbuPvp/qn20q9tKkmdn30yxHY78ZsXiAZfi0f+1deDgvnpL1m/uYuCm6VIB
-	 vuLP3YalCH/ug==
-Message-ID: <sashiko-outbox-263202@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2] md/raid10: don't create an r10bio pool whose
- elements kmalloc can't serve
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Shuai Liu" <847807867@qq.com>, linux-raid@vger.kernel.org
-Cc: yukuai@fygo.io
-In-Reply-To: <tencent_AA82B40ACB9D3C78531DAEBE58F284B87B06@qq.com>
-References: <7bf41cbb-7ed6-407a-abe6-f4ddfb994927@fygo.io>
- <tencent_AA82B40ACB9D3C78531DAEBE58F284B87B06@qq.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=lttn/rPo
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796988494; x=1828524494;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=t+Ms7OH7Yz+RgUw2x4QqUz7jj6Scmp2vVSuf0Zlw9fM=;
+  b=lttn/rPoNO7anCTE5HbRRTIEtrDswEKEWeSGeGrBeygm3u56v4BtJ6ht
+   uoOK8awL0GamIlLgMv2IMybkqWIFcXigejXAcUhExdCavsPi8h4ZkUkuk
+   NpS/iVgtAiTcAk/f/V77At3P2rFFQiRQSjGk08qCf8sNXNkSi61p/+C6O
+   B2dYizEfXv0NBuQzsN5Pa5eibe115hs1H2OVsH9yxCB+msRxo+yavRZFI
+   cVoLvbgA5SSNIlMPESurxkHCD8oAMonB5BCjYlNFlxqWPWwBSQr6Lkymr
+   zXK4GwFuScDoFWo7XEROxcvOWll9iDnKGF98wv9NhC/8bes88uSjU0ubs
+   A==;
+X-CSE-ConnectionGUID: 1OC/o0oTQDqlAN1DvPBaLA==
+X-CSE-MsgGUID: NKf+EaM6Sq6UgNLdS2y6sA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="6055283"
+X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
+   d="scan'208";a="6055283"
+Received: from orviesa008.jf.intel.com ([10.64.159.148])
+  by orvoesa112.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 03:28:13 -0800
+X-CSE-ConnectionGUID: EntQaNh2S269lvohYk89VQ==
+X-CSE-MsgGUID: 2PEJkVHxT5+qUsl6rxOJ0w==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
+   d="scan'208";a="15611573"
+Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
+  by orviesa008.jf.intel.com with ESMTP; 11 Dec 2026 03:28:10 -0800
+Received: from kbuild by 3622045badba with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xbynI-0000000097r-0wfj;
+	Fri, 11 Dec 2026 11:28:08 +0000
+Date: Fri, 11 Dec 2026 19:28:04 +0800
+From: kernel test robot <lkp@intel.com>
+To: Yu Kuai <yukuai@kernel.org>, Song Liu <song@kernel.org>,
+	Yu Kuai <yukuai@fygo.io>, Li Nan <magiclinan@didiglobal.com>,
+	Ni Xiao <nixiao@fygo.io>
+Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
+	linux-raid@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] md/raid1: use core discard handling
+Message-ID: <20261211191333.Ry6c24E6-lkp@intel.com>
+References: <20261210085356.413116-21-yukuai@kernel.org>
 X-Mailing-List: linux-raid@vger.kernel.org
 List-Id: <linux-raid.vger.kernel.org>
 List-Post: <mailto:linux-raid@vger.kernel.org>
@@ -61,64 +84,156 @@ List-Unsubscribe: <mailto:linux-raid+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-raid+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 11:03:04 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261210085356.413116-21-yukuai@kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] md/raid10: kzalloc_objs() mirror allocs still warn on large
-  raid_disks
---
+Hi Yu,
 
-commit 60c932ea97333031fbaf31629c0ba5c92c6a82b5
-Author: Shuai Liu <847807867@qq.com>
+kernel test robot noticed the following build errors:
 
-md/raid10: don't create an r10bio pool whose elements kmalloc can't serve
+[auto build test ERROR on linus/master]
+[also build test ERROR on song-md/md-next v7.4-rc6 next-20261210]
+[If your patch is applied to the wrong git tree, kindly drop us a note.
+And when submitting patch, we suggest to use '--base' as documented in
+https://git-scm.com/docs/git-format-patch#_base_tree_information]
 
-This commit switches calc_r10bio_size() to return size_t and makes
-create_r10bio_pool() return NULL when the element size exceeds
-KMALLOC_MAX_SIZE, avoiding the warning in ___kmalloc_large_node() for
-large raid_disks values.
+url:    https://github.com/intel-lab-lkp/linux/commits/Yu-Kuai/md-raid1-use-core-discard-handling/20261210-165351
+base:   linus/master
+patch link:    https://lore.kernel.org/r/20261210085356.413116-21-yukuai%40kernel.org
+patch subject: [PATCH] md/raid1: use core discard handling
+config: x86_64-kexec (https://download.01.org/0day-ci/archive/20261211/20261211191333.Ry6c24E6-lkp@intel.com/config)
+compiler: clang version 22.1.8 (https://github.com/llvm/llvm-project ca7933e47d3a3451d81e72ac174dcb5aa28b59d1)
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261211/20261211191333.Ry6c24E6-lkp@intel.com/reproduce)
 
-> diff --git a/drivers/md/raid10.c b/drivers/md/raid10.c
-> index 066c431544974..5a17d31b9737f 100644
-> --- a/drivers/md/raid10.c
-> +++ b/drivers/md/raid10.c
-> @@ -103,21 +103,24 @@ static inline struct r10bio *get_resync_r10bio(stru=
-ct bio *bio)
->  	return get_resync_pages(bio)->raid_bio;
->  }
-> =20
-> -static inline int calc_r10bio_size(unsigned int raid_disks)
-> +static inline size_t calc_r10bio_size(unsigned int raid_disks)
->  {
->  	return offsetof(struct r10bio, devs[raid_disks]);
->  }
-> =20
->  static mempool_t *create_r10bio_pool(unsigned int raid_disks)
->  {
-> -	int size =3D calc_r10bio_size(raid_disks);
-> +	size_t size =3D calc_r10bio_size(raid_disks);
-> +
-> +	if (size > KMALLOC_MAX_SIZE)
-> +		return NULL;
-> =20
->  	return mempool_create_kmalloc_pool(NR_RAID_BIOS, size);
->  }
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261211191333.Ry6c24E6-lkp@intel.com/
 
-[Severity: Medium]
-Does checking KMALLOC_MAX_SIZE only in create_r10bio_pool() still leave
-setup_conf() hitting the same warning on larger raid_disks?
+All errors (new ones prefixed by >>):
 
-setup_conf() allocates conf->mirrors via kzalloc_objs() with GFP_KERNEL
-before calling create_r10bio_pool().  On 64-bit where struct raid10_info
-is 24 bytes, raid_disks >=3D 0x2aaab exceeds KMALLOC_MAX_SIZE (4 MiB) and
-hits WARN_ON_ONCE_GFP() in ___kmalloc_large_node() first.
+>> drivers/md/raid1.c:3228:13: error: use of undeclared identifier 'MD_FAST_DISCARD'; did you mean 'STAT_DISCARD'?
+    3228 |         assign_bit(MD_FAST_DISCARD, &mddev->flags,
+         |                    ^~~~~~~~~~~~~~~
+         |                    STAT_DISCARD
+   include/linux/bitops.h:307:22: note: expanded from macro 'assign_bit'
+     307 |         ((value) ? set_bit((nr), (addr)) : clear_bit((nr), (addr)))
+         |                             ^~
+   include/linux/blk_types.h:457:2: note: 'STAT_DISCARD' declared here
+     457 |         STAT_DISCARD,
+         |         ^
+>> drivers/md/raid1.c:3228:13: error: use of undeclared identifier 'MD_FAST_DISCARD'; did you mean 'STAT_DISCARD'?
+    3228 |         assign_bit(MD_FAST_DISCARD, &mddev->flags,
+         |                    ^~~~~~~~~~~~~~~
+         |                    STAT_DISCARD
+   include/linux/bitops.h:307:48: note: expanded from macro 'assign_bit'
+     307 |         ((value) ? set_bit((nr), (addr)) : clear_bit((nr), (addr)))
+         |                                                       ^~
+   include/linux/blk_types.h:457:2: note: 'STAT_DISCARD' declared here
+     457 |         STAT_DISCARD,
+         |         ^
+   drivers/md/raid1.c:3429:3: error: field designator 'map_sector' does not refer to any field in type 'struct md_personality'; did you mean 'bitmap_sector'?
+    3429 |         .map_sector     = raid1_map_sector,
+         |          ^~~~~~~~~~
+         |          bitmap_sector
+   drivers/md/md.h:798:9: note: 'bitmap_sector' declared here
+     798 |         void (*bitmap_sector)(struct mddev *mddev, sector_t *offset,
+         |                ^
+   drivers/md/raid1.c:3429:16: error: incompatible function pointer types initializing 'void (*)(struct mddev *, sector_t *, unsigned long *)' (aka 'void (*)(struct mddev *, unsigned long long *, unsigned long *)') with an expression of type 'sector_t (struct mddev *, struct md_rdev *, sector_t)' (aka 'unsigned long long (struct mddev *, struct md_rdev *, unsigned long long)') [-Wincompatible-function-pointer-types]
+    3429 |         .map_sector     = raid1_map_sector,
+         |                           ^~~~~~~~~~~~~~~~
+   4 errors generated.
 
-The same happens during reshape on non-persistent arrays
-(mddev->max_disks =3D=3D 0), where raid10_check_reshape() allocates
-conf->mirrors_new via kzalloc_objs() before create_r10bio_pool() is
-called.  Checking the limits before both mirror allocations would fix it.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/tencent_AA82B40ACB9=
-D3C78531DAEBE58F284B87B06@qq.com?part=3D1
+vim +3228 drivers/md/raid1.c
+
+  3154	
+  3155	static int raid1_run(struct mddev *mddev)
+  3156	{
+  3157		struct r1conf *conf;
+  3158		int i;
+  3159		int ret;
+  3160	
+  3161		if (mddev->level != 1) {
+  3162			pr_warn("md/raid1:%s: raid level not set to mirroring (%d)\n",
+  3163				mdname(mddev), mddev->level);
+  3164			return -EIO;
+  3165		}
+  3166		if (mddev->reshape_position != MaxSector) {
+  3167			pr_warn("md/raid1:%s: reshape_position set but not supported\n",
+  3168				mdname(mddev));
+  3169			return -EIO;
+  3170		}
+  3171	
+  3172		/*
+  3173		 * copy the already verified devices into our private RAID1
+  3174		 * bookkeeping area. [whatever we allocate in run(),
+  3175		 * should be freed in raid1_free()]
+  3176		 */
+  3177		if (mddev->private == NULL)
+  3178			conf = setup_conf(mddev);
+  3179		else
+  3180			conf = mddev->private;
+  3181	
+  3182		if (IS_ERR(conf))
+  3183			return PTR_ERR(conf);
+  3184	
+  3185		if (!mddev_is_dm(mddev)) {
+  3186			ret = raid1_set_limits(mddev);
+  3187			if (ret) {
+  3188				md_unregister_thread(mddev, &conf->thread);
+  3189				if (!mddev->private)
+  3190					raid1_free(mddev, conf);
+  3191				return ret;
+  3192			}
+  3193		}
+  3194	
+  3195		mddev->degraded = 0;
+  3196		for (i = 0; i < conf->raid_disks; i++)
+  3197			if (conf->mirrors[i].rdev == NULL ||
+  3198			    !test_bit(In_sync, &conf->mirrors[i].rdev->flags) ||
+  3199			    test_bit(Faulty, &conf->mirrors[i].rdev->flags))
+  3200				mddev->degraded++;
+  3201		/*
+  3202		 * RAID1 needs at least one disk in active
+  3203		 */
+  3204		if (conf->raid_disks - mddev->degraded < 1) {
+  3205			md_unregister_thread(mddev, &conf->thread);
+  3206			if (!mddev->private)
+  3207				raid1_free(mddev, conf);
+  3208			return -EINVAL;
+  3209		}
+  3210	
+  3211		if (conf->raid_disks - mddev->degraded == 1)
+  3212			mddev->resync_offset = MaxSector;
+  3213	
+  3214		if (mddev->resync_offset != MaxSector)
+  3215			pr_info("md/raid1:%s: not clean -- starting background reconstruction\n",
+  3216				mdname(mddev));
+  3217		pr_info("md/raid1:%s: active with %d out of %d mirrors\n",
+  3218			mdname(mddev), mddev->raid_disks - mddev->degraded,
+  3219			mddev->raid_disks);
+  3220	
+  3221		/*
+  3222		 * Ok, everything is just fine now
+  3223		 */
+  3224		rcu_assign_pointer(mddev->thread, conf->thread);
+  3225		rcu_assign_pointer(conf->thread, NULL);
+  3226		mddev->private = conf;
+  3227		set_bit(MD_FAILFAST_SUPPORTED, &mddev->flags);
+> 3228		assign_bit(MD_FAST_DISCARD, &mddev->flags,
+  3229			   !mddev_is_clustered(mddev));
+  3230	
+  3231		md_set_array_sectors(mddev, raid1_size(mddev, 0, 0));
+  3232	
+  3233		ret = md_integrity_register(mddev);
+  3234		if (ret)
+  3235			md_unregister_thread(mddev, &mddev->thread);
+  3236		return ret;
+  3237	}
+  3238	
+
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
