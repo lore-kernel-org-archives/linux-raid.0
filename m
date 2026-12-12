@@ -1,80 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797028395;
-	b=qilUSoBGVvzZ+01Oy0YlFEWZWS7Oe+PIQmCUZ6AL5YFt+ym37zTXYKjFb41+fxUE6L8D
-	 /4akihQlV3eRZRMDGXO8kLIFhSoxL0PXejGihB0Zj+AJ7lpmnrY1T7zumxJ7yiMAAeMWf
-	 1b9GFy4pDJVtQkYph4Iy41AQhT+Lx4f5KmvjkW3OTW6CyjWl2szrqM0tDCb0cOkoCFJXN
-	 7+iuPYAk23I18M0U9cUD43qsT1hZbLbBHT/XHDuuV2pnngomIvRfY70/+PiUWiP+d3veZ
-	 uWDbl0uZNzCX72tlziHsIJ/qVpcjgUUvzSQYOoSFCWBD3jGlhwrU/mOIOU/9jKJ04BA==
+	t=1797039149;
+	b=RADNb9VjfddoQJDn39SDZnR+bzG4uZ3YgrFutFVIJbE3EVXBTZe2Z7TzleU5Car526Yd
+	 C+as719x4HSEw7ld1CYRe2NlkhKFF8adaRo0QfK1fvZFkD6emOrQxV2A7v7QquB9nD33Y
+	 LOaQ9NNgyTcIeBHMojsjJiyAG5tHvyNfbygYomJy8tzCqcUBhRJwpSPOt2bHUG3sFSwIu
+	 3jskw0ERa5adZIskuVavssOcytt+3fZfYArNyZcxUD/HJj5iiDWZ+S3f/jH7e9sW832l5
+	 gOYTp6aMHNJ4wwr4op3cHx5VFh2ltyTZ84jAhfZcBFe8t8a0Wklh4xZp+JSrIoarc4g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797028395;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=AdTWN+8XPh2esU3tENod58+YSa9bMrmm8cOZ//Qqn70=;
-	b=41Uycip4DmwBx5cKNAqi0GYsCSa7wiXeGgcpkqT+e16zPm54Kd4Ul/vmy3MwfCK99auX
-	 7UDNzM1G5fPFXl/aN41M/vs0Gz0+42GmGLZTP84oOgGjSBPVdH/mW9SoZkbut62E4aWRh
-	 YYaQTtW3V02mKWGGDwLRr5+m2QlLUqjPjQl6A59Lhh7KAxdbESyMieiHRyFw1Cis9L34N
-	 +PGi85v9+54nQqICmfpryBVos1nVt6jKvgWfPgTzE9hRY6KU2Zybzs6ZbezA464ZQIZoC
-	 kj2MKbDTCSMCyVF0ZhrXkQJr2eJvPXNqQxAka/QA7xClGHFW0oUgfSawEW5aX9Kn0JA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797039149;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key;
+	bh=tIqI6yfzfLfLCrSucEg0S3BY6s7XOO+FVQ4MYEnjKjg=;
+	b=v0ubJHZH6hDfLRY1p4CGF4S+Noxec9AdG4gNIopR9gc/PEDNj7372C5KoSmI4OsE+MCy
+	 UEPdRwhH1MsUKypD98jjO/hW9UT4rfS7DCVNSyttwMteP1w1u6QLE6AIx8nWpZQkaDCR9
+	 rOyW4HYb+TQHYlhz4yTfp3vN0fCit2heNHDnoQP+/GIXpRLYXPbFUjK8jtdQ4wLGqo8Z8
+	 KZ5AjM9j3M4nMKJTZ0mpvr09jJXdNI++wMVJMl3sYYzAYywjeiJZ9g0AXNYqT3JgEk1nz
+	 SQc0SWYuLmg3T0t41Ica0f80cvlh99tQMxsLSM86i+kXQtn2jknU4EMVJ3usMYtoAjA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=EJ+RD8DT;
-	arc=none smtp.remote-ip=192.198.163.5
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.5])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sYcVthif;
+	arc=none smtp.remote-ip=209.85.216.54
+Received: from mail-pj1-f54.google.com (mail-pj1-f54.google.com [209.85.216.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9875B606A338;
-	Fri, 11 Dec 2026 22:33:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9875B606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4B46606A31A
+	for <linux-raid@vger.kernel.org>; Sat, 12 Dec 2026 01:32:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B4B46606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=EJ+RD8DT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797028394; x=1828564394;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=RqCY2SNYSl2YWxGOWxsunLd+elP5fzadh/s8mwunoiM=;
-  b=EJ+RD8DT0EifjBwmQDcF7o5I80+5hzpWyohDAnsCDhj2+egj30JBJYKx
-   mUKvi4C40QOgxrfWFQBLHyi990z6zzqnvvpNtejKVb9nIMa3/HRzLFRIU
-   okW9PqFpi5sC8aQ9bpkh81bneHfooSTNm0Qu7hDvo2kgaZ+KokbcpgI34
-   ueiykGLEmJyo89dwbKpGtxeDlvU6JpxevO9GF2tV5xZ+S+epMVunaNozh
-   AP7vq47UelcqnlKOEDNRivy3AJxhVkihGODnalqky2zW/m5ADlWD5ec4y
-   FzujKG/Tf7wPWXmwmpmj7t9LWJtvS1ST29bNUqQe0YcIk/LCRznVEySs0
-   g==;
-X-CSE-ConnectionGUID: k0bpfYY4S+mR9r1BiAoEYA==
-X-CSE-MsgGUID: dd5YDsr0TQGBtQ+CU4V+/A==
-X-IronPort-AV: E=McAfee;i="6800,10657,11993"; a="463744"
-X-IronPort-AV: E=Sophos;i="6.29,94,1794902400"; 
-   d="scan'208";a="463744"
-Received: from orviesa010.jf.intel.com ([10.64.159.150])
-  by fmvoesa115.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 14:33:13 -0800
-X-CSE-ConnectionGUID: jU8ZfC+YSkmgOWB/hw+X6w==
-X-CSE-MsgGUID: yb0oaJ5JRher4uDFu5kmlw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,94,1794902400"; 
-   d="scan'208";a="7493849"
-Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
-  by orviesa010.jf.intel.com with ESMTP; 11 Dec 2026 14:33:10 -0800
-Received: from kbuild by 3622045badba with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xc9Ap-00000000BMF-2P6O;
-	Fri, 11 Dec 2026 22:33:07 +0000
-Date: Sat, 12 Dec 2026 06:32:20 +0800
-From: kernel test robot <lkp@intel.com>
-To: Yu Kuai <yukuai@kernel.org>, Song Liu <song@kernel.org>,
-	Yu Kuai <yukuai@fygo.io>, Li Nan <magiclinan@didiglobal.com>,
-	Ni Xiao <nixiao@fygo.io>
-Cc: oe-kbuild-all@lists.linux.dev, linux-raid@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] md/raid5: use core discard handling for RAID5 and RAID6
-Message-ID: <20261212062405.bJHIj0Ro-lkp@intel.com>
-References: <20261210085356.413116-23-yukuai@kernel.org>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sYcVthif
+Received: by mail-pj1-f54.google.com with SMTP id 98e67ed59e1d1-3b43d6c3485so186517a91.1
+        for <linux-raid@vger.kernel.org>; Fri, 11 Dec 2026 17:32:28 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797039148; x=1797643948; darn=vger.kernel.org;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=tIqI6yfzfLfLCrSucEg0S3BY6s7XOO+FVQ4MYEnjKjg=;
+        b=sYcVthif+aUypspN37yofJ5wDJlwAIFm7b4j9r/rRxqBuhYKLIaKsB3InFe3vLpark
+         43B9YlpTILLSBIWC/x5n+wJhhWrCCu2Y6wOyu09AcCVRRtkoUGzeJ94DTQ1RW5+fG8ba
+         mymZ9lViO8jZsmrCcLFQnE95OddLqjhryv6EzTjKjfz/CiiCRFRszZrSHuLivkickytr
+         ojcveIJStZPJ+X5R7sevVfZk432yXQwqAoCpRx+uyaBvEQFsygShZcTilg5Nyg0z6Yqq
+         WqVK5Rx2l9x+ssK3fqWrWnuEUnGHE2XFySii5ZtDrIgejma1OTFqdwUuPyeHGpwttvzZ
+         NP2w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797039148; x=1797643948;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=tIqI6yfzfLfLCrSucEg0S3BY6s7XOO+FVQ4MYEnjKjg=;
+        b=b0QoqjlabYboj6xBNnjKsWY1PiwnIQxy838FNrmKslmchnF696Ld1b33epEukGvFUX
+         9O1i6QqBKa3hqnlaUEp76LZ87e9z0xnnvcouIkOcLi7OWYqD1F8Q0nk8yCIDl6nvoh2E
+         +8IF1qBU6pnMSERlS5FDRN116niNKSv0hs7+Sw5DmUGvjfd9IxdJczOF/D9MUX43iU0E
+         aUCcy5ldBXc8qC+pWBXQD6oE0FIOPBzsUS2Y+iqPMm8vFt4GdrPsG1W8KNHJqITio9Ar
+         /n7R5NEeBKfI7rvLktfUMt7nYIWDncz7kCt/Wzs6qm89FfHQDp1inOKVeZ5tmVdyfjb6
+         kB+g==
+X-Forwarded-Encrypted: i=1; AL+hErEV8BAXwi+/xdGLn3BdiszR85YrVI6EILO94yVgzC+u/QX8L2yR0rWWzzXNbrgSD5zsUJUZDRUgLVQu@vger.kernel.org
+X-Gm-Message-State: AB4q+uEv9WdUqslk2WEnKhmstX06CDPtpzek65LzlbXQpAjvjrjouPWY
+	vNk1Qid/qNMJRdqzcbZRar5uWpbC3ntsRWKbQ5FOUKqXxPi8DyPfe33G
+X-Gm-Gg: AZFdTZdvYYYaGar41dDOFYhjAIKRZ4Hz9Wkj/LRXzbthrNq+W+gqKecqRimrRDscRY6
+	CcW2M9jF8nmmghMzOaF7eLjNd9rQg7qBDA8sPC2G14EIelf1o3NFF4b3kEWrwQK/A2g6OF8qrQo
+	9E++SsZ2Ezp6zDbuRAm+tZ8x5p7fxIMaR8AHZxlUwHD4b9eqIhzqz6yj/wUJC2VDsoJTQRaJNAu
+	BRkKLtfFSOP7zovbpRvmZoS6mDDkUoblzEOvEEHWpn6dC8D0xmLZjKMM85UHRpCUnRuW6yHiFTY
+	YUGmCni6URTh1PGfwt7Cur5MMtZuqYKBN/HtuVu3VCU3OYfWzBpHx9VzQHR7q3o55vSEMAq4vuD
+	e5Bu/va0fHqaYWHWA8k9ykwt0G1mBhBtKFDFpDbkWYVFWgOB8EcWfZmehxQIP05cXq32RS4WabP
+	p0XpXjNGI2/sc+Ft1m4bhL5uF7aLMI2QfIxlxtVFHK4J8XsHx5RKcXcKGjpQZ8UhM08YJGh2Im5
+	Pa/6w0QVLWVsexXk6w0Sg2MhdZ2xOOKTE0MTuWd8WeSyEZGN6XQxrEywvcEI4/aRYlMb/p2oVAo
+	/PnD/UWS0DWegb6rAXOcPucQVNX7sQK6W0k4
+X-Received: by 2002:a17:90b:1fcf:b0:3b7:e55c:187a with SMTP id 98e67ed59e1d1-3b8dcdb783bmr949451a91.2.1797039147798;
+        Fri, 11 Dec 2026 17:32:27 -0800 (PST)
+Received: from [192.168.20.112] ([2400:4050:d860:9700:75bf:9e2e:8ac9:3001])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bf0e7c80sm6030833a91.0.2026.12.11.17.32.25
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 11 Dec 2026 17:32:27 -0800 (PST)
+From: Masaharu Noguchi <nogunix@gmail.com>
+Date: Sat, 12 Dec 2026 10:32:18 +0900
+Subject: [PATCH v3] md/raid10: check r10bio and mirrors sizes against
+ KMALLOC_MAX_SIZE
 X-Mailing-List: linux-raid@vger.kernel.org
 List-Id: <linux-raid.vger.kernel.org>
 List-Post: <mailto:linux-raid@vger.kernel.org>
@@ -84,402 +92,180 @@ List-Unsubscribe: <mailto:linux-raid+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-raid+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261210085356.413116-23-yukuai@kernel.org>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261212-md-raid10-r10bio-pool-limit-v3-1-9a18cc0a6446@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/5XNPQ6DMAxA4atEnnEVp+VHTL1H1SEQBywBQQlCr
+ RB3r2Dq2K5v+N4GiaNwglptEHmVJGGCWl0zBW1vp45RHNQKjDYFGTI4OoxWHGmMpBsJOIcw4CC
+ jLFh5zr2n9mYqB5mCObKX16k/npmCXtIS4vucrXTU39yVkJAbl/vCaGbP9260MlzaMMLhruYPy
+ yBh6XXZWtsU2pXf1r7vH2Z3h7wSAQAA
+X-Change-ID: 20261212-md-raid10-r10bio-pool-limit-8fe5ff1c428d
+To: Song Liu <song@kernel.org>, Yu Kuai <yukuai@fygo.io>, 
+ Li Nan <magiclinan@didiglobal.com>, Xiao Ni <xiao@kernel.org>, 
+ Coly Li <colyli@suse.de>
+Cc: Song Liu <songliubraving@fb.com>, linux-raid@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, 
+ syzbot+0b6aa84041fda6dffa9d@syzkaller.appspotmail.com, 
+ Masaharu Noguchi <nogunix@gmail.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797039145; l=5581;
+ i=nogunix@gmail.com; s=20261202; h=from:subject:message-id;
+ bh=5GkYYXen+QrYrYFFeHIgk21bAyhqKF/eJFkp15S8UIU=;
+ b=++wGNHgTbpcgcP9Tn8VNSn809COitCFRptfaPL4oeEd7huN4mEXczs0J7NNoSWRabITYhN/zK
+ b2yehfTI+J+D1T57hlwbAd4FxtZVGXHJLspAt61I1Q8yDsP2RZ2PTF9
+X-Developer-Key: i=nogunix@gmail.com; a=ed25519;
+ pk=NgtNsZ+zeVmdqlocewi1nv2/pD3VYxk5S++pnPHKDf8=
 
-Hi Yu,
+For non-persistent RAID10 arrays, mddev->raid_disks is not bounded by
+mddev->max_disks before raid10_run(). In setup_conf() and
+create_r10bio_pool(), a large raid_disks value (such as 131075) causes
+calc_r10bio_size(raid_disks) to exceed KMALLOC_MAX_SIZE (or overflow
+int), triggering WARN_ON_ONCE_GFP(size > KMALLOC_MAX_SIZE, flags) in
+___kmalloc_large_node() when mempool_create_kmalloc_pool() allocates
+elements. Even larger values can likewise exceed KMALLOC_MAX_SIZE when
+allocating conf->mirrors or conf->mirrors_new.
 
-kernel test robot noticed the following build errors:
+Switch calc_r10bio_size() to return size_t using struct_size_t() so
+overflow saturates to SIZE_MAX, reject sizes exceeding KMALLOC_MAX_SIZE
+in create_r10bio_pool() and alloc_r10bio(), and validate both the r10bio
+and mirrors allocation sizes in setup_conf() and raid10_check_reshape()
+before allocating.
 
-[auto build test ERROR on linus/master]
-[also build test ERROR on v7.4-rc6 next-20261211]
-[cannot apply to song-md/md-next]
-[If your patch is applied to the wrong git tree, kindly drop us a note.
-And when submitting patch, we suggest to use '--base' as documented in
-https://git-scm.com/docs/git-format-patch#_base_tree_information]
+Verified under ARCH=um with CONFIG_MD_RAID10=y and CONFIG_BLK_DEV_RAM=y:
+running SET_ARRAY_INFO(level=10, raid_disks=131075, not_persistent=1)
+followed by RUN_ARRAY triggers the ___kmalloc_large_node() WARNING
+before this patch and cleanly returns -ENOMEM without any warning after
+applying it.
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Yu-Kuai/md-raid5-use-core-discard-handling-for-RAID5-and-RAID6/20261210-165353
-base:   linus/master
-patch link:    https://lore.kernel.org/r/20261210085356.413116-23-yukuai%40kernel.org
-patch subject: [PATCH] md/raid5: use core discard handling for RAID5 and RAID6
-config: nios2-allmodconfig (https://download.01.org/0day-ci/archive/20261212/20261212062405.bJHIj0Ro-lkp@intel.com/config)
-compiler: nios2-linux-gcc (GCC) 11.5.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261212/20261212062405.bJHIj0Ro-lkp@intel.com/reproduce)
+Reported-by: syzbot+0b6aa84041fda6dffa9d@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=0b6aa84041fda6dffa9d
+Fixes: c2968285925a ("md/raid10: extend r10bio devs to raid disks")
+Signed-off-by: Masaharu Noguchi <nogunix@gmail.com>
+---
+Note: An LLM (Gemini) was used to help analyze the report and draft the
+reproducer and commit message; all changes were reviewed, verified, and
+signed off by the submitter.
+---
+Changes in v3:
+- Skip allocating conf->mirrors_new in raid10_check_reshape() when
+  mddev->reshape_position != MaxSector, since conf->mirrors is already
+  sized for the ongoing reshape and mirrors_new is only consumed when
+  starting a new reshape (reported by Sashiko).
+- Link to v2: https://lore.kernel.org/r/20261212-md-raid10-r10bio-pool-limit-v2-1-7f07caab60d7@gmail.com
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261212062405.bJHIj0Ro-lkp@intel.com/
+Changes in v2:
+- Only add mddev->delta_disks in raid10_check_reshape() when
+  mddev->reshape_position == MaxSector to avoid double-counting
+  mid-reshape (reported by Sashiko).
+- Link to v1: https://lore.kernel.org/r/20261212-md-raid10-r10bio-pool-limit-v1-1-ebd5f620eefe@gmail.com
+---
+ drivers/md/raid10.c | 42 ++++++++++++++++++++++++++++++++----------
+ 1 file changed, 32 insertions(+), 10 deletions(-)
 
-All errors (new ones prefixed by >>):
+diff --git a/drivers/md/raid10.c b/drivers/md/raid10.c
+index 066c43154497..fe045ee839d2 100644
+--- a/drivers/md/raid10.c
++++ b/drivers/md/raid10.c
+@@ -10,6 +10,7 @@
+  */
+ 
+ #include <linux/slab.h>
++#include <linux/overflow.h>
+ #include <linux/delay.h>
+ #include <linux/blkdev.h>
+ #include <linux/module.h>
+@@ -103,21 +104,27 @@ static inline struct r10bio *get_resync_r10bio(struct bio *bio)
+ 	return get_resync_pages(bio)->raid_bio;
+ }
+ 
+-static inline int calc_r10bio_size(unsigned int raid_disks)
++static inline size_t calc_r10bio_size(size_t raid_disks)
+ {
+-	return offsetof(struct r10bio, devs[raid_disks]);
++	return struct_size_t(struct r10bio, devs, raid_disks);
+ }
+ 
+ static mempool_t *create_r10bio_pool(unsigned int raid_disks)
+ {
+-	int size = calc_r10bio_size(raid_disks);
++	size_t size = calc_r10bio_size(raid_disks);
++
++	if (size > KMALLOC_MAX_SIZE)
++		return NULL;
+ 
+ 	return mempool_create_kmalloc_pool(NR_RAID_BIOS, size);
+ }
+ 
+ static struct r10bio *alloc_r10bio(unsigned int raid_disks, gfp_t gfp_flags)
+ {
+-	int size = calc_r10bio_size(raid_disks);
++	size_t size = calc_r10bio_size(raid_disks);
++
++	if (size > KMALLOC_MAX_SIZE)
++		return NULL;
+ 
+ 	/* allocate a r10bio sized for current geometry */
+ 	return kzalloc(size, gfp_flags);
+@@ -3796,6 +3803,7 @@ static struct r10conf *setup_conf(struct mddev *mddev)
+ 	int err = -EINVAL;
+ 	struct geom geo;
+ 	int copies;
++	size_t nr_mirrors;
+ 
+ 	copies = setup_geo(&geo, mddev, geo_new);
+ 
+@@ -3812,13 +3820,20 @@ static struct r10conf *setup_conf(struct mddev *mddev)
+ 	}
+ 
+ 	err = -ENOMEM;
++	nr_mirrors = size_add(mddev->raid_disks,
++			      mddev->delta_disks < 0 ?
++			      0 - (size_t)mddev->delta_disks : 0);
++	if (calc_r10bio_size(nr_mirrors) > KMALLOC_MAX_SIZE ||
++	    array_size(sizeof(struct raid10_info), nr_mirrors) >
++	    KMALLOC_MAX_SIZE)
++		goto out;
++
+ 	conf = kzalloc_obj(struct r10conf);
+ 	if (!conf)
+ 		goto out;
+ 
+ 	/* FIXME calc properly */
+-	conf->mirrors = kzalloc_objs(struct raid10_info,
+-				     mddev->raid_disks + max(0, -mddev->delta_disks));
++	conf->mirrors = kzalloc_objs(struct raid10_info, nr_mirrors);
+ 	if (!conf->mirrors)
+ 		goto out;
+ 
+@@ -4241,11 +4256,18 @@ static int raid10_check_reshape(struct mddev *mddev)
+ 
+ 	kfree(conf->mirrors_new);
+ 	conf->mirrors_new = NULL;
+-	if (mddev->delta_disks > 0) {
++	if (mddev->delta_disks > 0 && mddev->reshape_position == MaxSector) {
++		size_t nr_mirrors = size_add(mddev->raid_disks,
++					     mddev->delta_disks);
++
++		if (calc_r10bio_size(nr_mirrors) > KMALLOC_MAX_SIZE ||
++		    array_size(sizeof(struct raid10_info), nr_mirrors) >
++		    KMALLOC_MAX_SIZE)
++			return -ENOMEM;
++
+ 		/* allocate new 'mirrors' list */
+-		conf->mirrors_new =
+-			kzalloc_objs(struct raid10_info,
+-				     mddev->raid_disks + mddev->delta_disks);
++		conf->mirrors_new = kzalloc_objs(struct raid10_info,
++						 nr_mirrors);
+ 		if (!conf->mirrors_new)
+ 			return -ENOMEM;
+ 	}
 
-   In file included from include/linux/log2.h:12,
-                    from include/asm-generic/div64.h:55,
-                    from ./arch/nios2/include/generated/asm/div64.h:1,
-                    from include/linux/math.h:6,
-                    from include/linux/math64.h:6,
-                    from include/linux/time.h:6,
-                    from include/linux/stat.h:19,
-                    from include/linux/fs_dirent.h:5,
-                    from include/linux/fs/super_types.h:5,
-                    from include/linux/fs/super.h:5,
-                    from include/linux/fs.h:5,
-                    from include/linux/highmem.h:5,
-                    from include/linux/bvec.h:10,
-                    from include/linux/blk_types.h:10,
-                    from include/linux/blkdev.h:9,
-                    from drivers/md/raid5.c:38:
-   drivers/md/raid5.c: In function 'raid5_run':
->> drivers/md/raid5.c:8316:20: error: 'MD_FAST_DISCARD' undeclared (first use in this function); did you mean 'STAT_DISCARD'?
-    8316 |         assign_bit(MD_FAST_DISCARD, &mddev->flags,
-         |                    ^~~~~~~~~~~~~~~
-   include/linux/bitops.h:307:29: note: in definition of macro 'assign_bit'
-     307 |         ((value) ? set_bit((nr), (addr)) : clear_bit((nr), (addr)))
-         |                             ^~
-   drivers/md/raid5.c:8316:20: note: each undeclared identifier is reported only once for each function it appears in
-    8316 |         assign_bit(MD_FAST_DISCARD, &mddev->flags,
-         |                    ^~~~~~~~~~~~~~~
-   include/linux/bitops.h:307:29: note: in definition of macro 'assign_bit'
-     307 |         ((value) ? set_bit((nr), (addr)) : clear_bit((nr), (addr)))
-         |                             ^~
-   drivers/md/raid5.c: At top level:
-   drivers/md/raid5.c:9297:10: error: 'struct md_personality' has no member named 'map_sector'; did you mean 'bitmap_sector'?
-    9297 |         .map_sector     = raid5_map_sector,
-         |          ^~~~~~~~~~
-         |          bitmap_sector
-   drivers/md/raid5.c:9297:27: error: initialization of 'int (*)(struct mddev *)' from incompatible pointer type 'sector_t (*)(struct mddev *, struct md_rdev *, sector_t)' {aka 'long long unsigned int (*)(struct mddev *, struct md_rdev *, long long unsigned int)'} [-Werror=incompatible-pointer-types]
-    9297 |         .map_sector     = raid5_map_sector,
-         |                           ^~~~~~~~~~~~~~~~
-   drivers/md/raid5.c:9297:27: note: (near initialization for 'raid6_personality.run')
-   drivers/md/raid5.c:9298:27: warning: initialized field overwritten [-Woverride-init]
-    9298 |         .run            = raid5_run,
-         |                           ^~~~~~~~~
-   drivers/md/raid5.c:9298:27: note: (near initialization for 'raid6_personality.run')
-   drivers/md/raid5.c:9331:10: error: 'struct md_personality' has no member named 'map_sector'; did you mean 'bitmap_sector'?
-    9331 |         .map_sector     = raid5_map_sector,
-         |          ^~~~~~~~~~
-         |          bitmap_sector
-   drivers/md/raid5.c:9331:27: error: initialization of 'int (*)(struct mddev *)' from incompatible pointer type 'sector_t (*)(struct mddev *, struct md_rdev *, sector_t)' {aka 'long long unsigned int (*)(struct mddev *, struct md_rdev *, long long unsigned int)'} [-Werror=incompatible-pointer-types]
-    9331 |         .map_sector     = raid5_map_sector,
-         |                           ^~~~~~~~~~~~~~~~
-   drivers/md/raid5.c:9331:27: note: (near initialization for 'raid5_personality.run')
-   drivers/md/raid5.c:9332:27: warning: initialized field overwritten [-Woverride-init]
-    9332 |         .run            = raid5_run,
-         |                           ^~~~~~~~~
-   drivers/md/raid5.c:9332:27: note: (near initialization for 'raid5_personality.run')
-   cc1: some warnings being treated as errors
+---
+base-commit: b83b037f934ea2bca81cc159e11e6814bb435ac7
+change-id: 20261212-md-raid10-r10bio-pool-limit-8fe5ff1c428d
 
-
-vim +8316 drivers/md/raid5.c
-
-  8023	
-  8024	static int raid5_run(struct mddev *mddev)
-  8025	{
-  8026		struct r5conf *conf;
-  8027		int dirty_parity_disks = 0;
-  8028		struct md_rdev *rdev;
-  8029		struct md_rdev *journal_dev = NULL;
-  8030		sector_t reshape_offset = 0;
-  8031		int i;
-  8032		long long min_offset_diff = 0;
-  8033		int first = 1;
-  8034		int ret = -EIO;
-  8035	
-  8036		if (mddev->resync_offset != MaxSector)
-  8037			pr_notice("md/raid:%s: not clean -- starting background reconstruction\n",
-  8038				  mdname(mddev));
-  8039	
-  8040		rdev_for_each(rdev, mddev) {
-  8041			long long diff;
-  8042	
-  8043			if (test_bit(Journal, &rdev->flags)) {
-  8044				journal_dev = rdev;
-  8045				continue;
-  8046			}
-  8047			if (rdev->raid_disk < 0)
-  8048				continue;
-  8049			diff = (rdev->new_data_offset - rdev->data_offset);
-  8050			if (first) {
-  8051				min_offset_diff = diff;
-  8052				first = 0;
-  8053			} else if (mddev->reshape_backwards &&
-  8054				 diff < min_offset_diff)
-  8055				min_offset_diff = diff;
-  8056			else if (!mddev->reshape_backwards &&
-  8057				 diff > min_offset_diff)
-  8058				min_offset_diff = diff;
-  8059		}
-  8060	
-  8061		if ((test_bit(MD_HAS_JOURNAL, &mddev->flags) || journal_dev) &&
-  8062		    (mddev->bitmap_info.offset || mddev->bitmap_info.file)) {
-  8063			pr_notice("md/raid:%s: array cannot have both journal and bitmap\n",
-  8064				  mdname(mddev));
-  8065			return -EINVAL;
-  8066		}
-  8067	
-  8068		if (mddev->reshape_position != MaxSector) {
-  8069			/* Check that we can continue the reshape.
-  8070			 * Difficulties arise if the stripe we would write to
-  8071			 * next is at or after the stripe we would read from next.
-  8072			 * For a reshape that changes the number of devices, this
-  8073			 * is only possible for a very short time, and mdadm makes
-  8074			 * sure that time appears to have past before assembling
-  8075			 * the array.  So we fail if that time hasn't passed.
-  8076			 * For a reshape that keeps the number of devices the same
-  8077			 * mdadm must be monitoring the reshape can keeping the
-  8078			 * critical areas read-only and backed up.  It will start
-  8079			 * the array in read-only mode, so we check for that.
-  8080			 */
-  8081			sector_t here_new, here_old;
-  8082			int old_disks;
-  8083			int max_degraded = (mddev->level == 6 ? 2 : 1);
-  8084			int min_disks = min_raid_disks(mddev->level);
-  8085			int chunk_sectors;
-  8086			int new_data_disks;
-  8087	
-  8088			if (journal_dev) {
-  8089				pr_warn("md/raid:%s: don't support reshape with journal - aborting.\n",
-  8090					mdname(mddev));
-  8091				return -EINVAL;
-  8092			}
-  8093	
-  8094			if (mddev->new_level != mddev->level) {
-  8095				pr_warn("md/raid:%s: unsupported reshape required - aborting.\n",
-  8096					mdname(mddev));
-  8097				return -EINVAL;
-  8098			}
-  8099			old_disks = mddev->raid_disks - mddev->delta_disks;
-  8100			if (mddev->raid_disks < min_disks || old_disks < min_disks) {
-  8101				pr_warn("md/raid:%s: invalid reshape disks (%d -> %d, min %d)\n",
-  8102					mdname(mddev), old_disks, mddev->raid_disks,
-  8103					min_disks);
-  8104				return -EINVAL;
-  8105			}
-  8106			/* reshape_position must be on a new-stripe boundary, and one
-  8107			 * further up in new geometry must map after here in old
-  8108			 * geometry.
-  8109			 * If the chunk sizes are different, then as we perform reshape
-  8110			 * in units of the largest of the two, reshape_position needs
-  8111			 * be a multiple of the largest chunk size times new data disks.
-  8112			 */
-  8113			here_new = mddev->reshape_position;
-  8114			chunk_sectors = max(mddev->chunk_sectors, mddev->new_chunk_sectors);
-  8115			new_data_disks = mddev->raid_disks - max_degraded;
-  8116			if (sector_div(here_new, chunk_sectors * new_data_disks)) {
-  8117				pr_warn("md/raid:%s: reshape_position not on a stripe boundary\n",
-  8118					mdname(mddev));
-  8119				return -EINVAL;
-  8120			}
-  8121			reshape_offset = here_new * chunk_sectors;
-  8122			/* here_new is the stripe we will write to */
-  8123			here_old = mddev->reshape_position;
-  8124			sector_div(here_old, chunk_sectors * (old_disks-max_degraded));
-  8125			/* here_old is the first stripe that we might need to read
-  8126			 * from */
-  8127			if (mddev->delta_disks == 0) {
-  8128				/* We cannot be sure it is safe to start an in-place
-  8129				 * reshape.  It is only safe if user-space is monitoring
-  8130				 * and taking constant backups.
-  8131				 * mdadm always starts a situation like this in
-  8132				 * readonly mode so it can take control before
-  8133				 * allowing any writes.  So just check for that.
-  8134				 */
-  8135				if (abs(min_offset_diff) >= mddev->chunk_sectors &&
-  8136				    abs(min_offset_diff) >= mddev->new_chunk_sectors)
-  8137					/* not really in-place - so OK */;
-  8138				else if (mddev->ro == 0) {
-  8139					pr_warn("md/raid:%s: in-place reshape must be started in read-only mode - aborting\n",
-  8140						mdname(mddev));
-  8141					return -EINVAL;
-  8142				}
-  8143			} else if (mddev->reshape_backwards
-  8144			    ? (here_new * chunk_sectors + min_offset_diff <=
-  8145			       here_old * chunk_sectors)
-  8146			    : (here_new * chunk_sectors >=
-  8147			       here_old * chunk_sectors + (-min_offset_diff))) {
-  8148				/* Reading from the same stripe as writing to - bad */
-  8149				pr_warn("md/raid:%s: reshape_position too early for auto-recovery - aborting.\n",
-  8150					mdname(mddev));
-  8151				return -EINVAL;
-  8152			}
-  8153			pr_debug("md/raid:%s: reshape will continue\n", mdname(mddev));
-  8154			/* OK, we should be able to continue; */
-  8155		} else if (mddev->level != mddev->new_level ||
-  8156			   mddev->layout != mddev->new_layout ||
-  8157			   mddev->chunk_sectors != mddev->new_chunk_sectors ||
-  8158			   mddev->delta_disks != 0) {
-  8159			/* No reshape is in progress, but the array describes one.
-  8160			 * The superblock validators do not cross-check these against
-  8161			 * reshape_position, so this is reachable from disk.
-  8162			 */
-  8163			pr_warn("md/raid:%s: inconsistent reshape state - aborting.\n",
-  8164				mdname(mddev));
-  8165			return -EINVAL;
-  8166		}
-  8167	
-  8168		if (test_bit(MD_HAS_JOURNAL, &mddev->flags) &&
-  8169		    test_bit(MD_HAS_PPL, &mddev->flags)) {
-  8170			pr_warn("md/raid:%s: using journal device and PPL not allowed - disabling PPL\n",
-  8171				mdname(mddev));
-  8172			clear_bit(MD_HAS_PPL, &mddev->flags);
-  8173			clear_bit(MD_HAS_MULTIPLE_PPLS, &mddev->flags);
-  8174		}
-  8175	
-  8176		if (mddev->private == NULL)
-  8177			conf = setup_conf(mddev);
-  8178		else
-  8179			conf = mddev->private;
-  8180	
-  8181		if (IS_ERR(conf))
-  8182			return PTR_ERR(conf);
-  8183	
-  8184		if (test_bit(MD_HAS_JOURNAL, &mddev->flags)) {
-  8185			if (!journal_dev) {
-  8186				pr_warn("md/raid:%s: journal disk is missing, force array readonly\n",
-  8187					mdname(mddev));
-  8188				mddev->ro = 1;
-  8189				set_disk_ro(mddev->gendisk, 1);
-  8190			} else if (mddev->resync_offset == MaxSector)
-  8191				set_bit(MD_JOURNAL_CLEAN, &mddev->flags);
-  8192		}
-  8193	
-  8194		conf->min_offset_diff = min_offset_diff;
-  8195		rcu_assign_pointer(mddev->thread, conf->thread);
-  8196		rcu_assign_pointer(conf->thread, NULL);
-  8197		mddev->private = conf;
-  8198	
-  8199		for (i = 0; i < conf->raid_disks && conf->previous_raid_disks;
-  8200		     i++) {
-  8201			rdev = conf->disks[i].rdev;
-  8202			if (!rdev)
-  8203				continue;
-  8204			if (conf->disks[i].replacement &&
-  8205			    conf->reshape_progress != MaxSector) {
-  8206				/* replacements and reshape simply do not mix. */
-  8207				pr_warn("md: cannot handle concurrent replacement and reshape.\n");
-  8208				goto abort;
-  8209			}
-  8210			if (test_bit(In_sync, &rdev->flags))
-  8211				continue;
-  8212			/* This disc is not fully in-sync.  However if it
-  8213			 * just stored parity (beyond the recovery_offset),
-  8214			 * when we don't need to be concerned about the
-  8215			 * array being dirty.
-  8216			 * When reshape goes 'backwards', we never have
-  8217			 * partially completed devices, so we only need
-  8218			 * to worry about reshape going forwards.
-  8219			 */
-  8220			/* Hack because v0.91 doesn't store recovery_offset properly. */
-  8221			if (mddev->major_version == 0 &&
-  8222			    mddev->minor_version > 90)
-  8223				WRITE_ONCE(rdev->recovery_offset, reshape_offset);
-  8224	
-  8225			if (READ_ONCE(rdev->recovery_offset) < reshape_offset) {
-  8226				/* We need to check old and new layout */
-  8227				if (!only_parity(rdev->raid_disk,
-  8228						 conf->algorithm,
-  8229						 conf->raid_disks,
-  8230						 conf->max_degraded))
-  8231					continue;
-  8232			}
-  8233			if (!only_parity(rdev->raid_disk,
-  8234					 conf->prev_algo,
-  8235					 conf->previous_raid_disks,
-  8236					 conf->max_degraded))
-  8237				continue;
-  8238			dirty_parity_disks++;
-  8239		}
-  8240	
-  8241		/*
-  8242		 * 0 for a fully functional array, 1 or 2 for a degraded array.
-  8243		 */
-  8244		mddev->degraded = raid5_calc_degraded(conf);
-  8245	
-  8246		if (has_failed(conf)) {
-  8247			pr_crit("md/raid:%s: not enough operational devices (%d/%d failed)\n",
-  8248				mdname(mddev), mddev->degraded, conf->raid_disks);
-  8249			goto abort;
-  8250		}
-  8251	
-  8252		/* device size must be a multiple of chunk size */
-  8253		mddev->dev_sectors &= ~((sector_t)mddev->chunk_sectors - 1);
-  8254		if (!mddev->dev_sectors) {
-  8255			pr_warn("md/raid:%s: device size is smaller than one chunk\n",
-  8256				mdname(mddev));
-  8257			ret = -EINVAL;
-  8258			goto abort;
-  8259		}
-  8260		mddev->resync_max_sectors = mddev->dev_sectors;
-  8261	
-  8262		if (mddev->degraded > dirty_parity_disks &&
-  8263		    mddev->resync_offset != MaxSector) {
-  8264			if (test_bit(MD_HAS_PPL, &mddev->flags))
-  8265				pr_crit("md/raid:%s: starting dirty degraded array with PPL.\n",
-  8266					mdname(mddev));
-  8267			else if (mddev->ok_start_degraded)
-  8268				pr_crit("md/raid:%s: starting dirty degraded array - data corruption possible.\n",
-  8269					mdname(mddev));
-  8270			else {
-  8271				pr_crit("md/raid:%s: cannot start dirty degraded array.\n",
-  8272					mdname(mddev));
-  8273				goto abort;
-  8274			}
-  8275		}
-  8276	
-  8277		pr_info("md/raid:%s: raid level %d active with %d out of %d devices, algorithm %d\n",
-  8278			mdname(mddev), conf->level,
-  8279			mddev->raid_disks-mddev->degraded, mddev->raid_disks,
-  8280			mddev->new_layout);
-  8281	
-  8282		print_raid5_conf(conf);
-  8283	
-  8284		if (conf->reshape_progress != MaxSector) {
-  8285			conf->reshape_safe = conf->reshape_progress;
-  8286			atomic_set(&conf->reshape_stripes, 0);
-  8287			clear_bit(MD_RECOVERY_SYNC, &mddev->recovery);
-  8288			clear_bit(MD_RECOVERY_CHECK, &mddev->recovery);
-  8289			set_bit(MD_RECOVERY_RESHAPE, &mddev->recovery);
-  8290			set_bit(MD_RECOVERY_NEEDED, &mddev->recovery);
-  8291		}
-  8292	
-  8293		/* Ok, everything is just fine now */
-  8294		if (mddev->to_remove == &raid5_attrs_group)
-  8295			mddev->to_remove = NULL;
-  8296		else if (mddev->kobj.sd &&
-  8297		    sysfs_create_group(&mddev->kobj, &raid5_attrs_group))
-  8298			pr_warn("raid5: failed to create sysfs attributes for %s\n",
-  8299				mdname(mddev));
-  8300		md_set_array_sectors(mddev, raid5_size(mddev, 0, 0));
-  8301	
-  8302		if (!mddev_is_dm(mddev)) {
-  8303			ret = raid5_set_limits(mddev);
-  8304			if (ret)
-  8305				goto abort;
-  8306		}
-  8307	
-  8308		ret = raid5_create_ctx_pool(conf);
-  8309		if (ret)
-  8310			goto abort;
-  8311	
-  8312		ret = log_init(conf, journal_dev, raid5_has_ppl(conf));
-  8313		if (ret)
-  8314			goto abort;
-  8315	
-> 8316		assign_bit(MD_FAST_DISCARD, &mddev->flags,
-  8317			   !conf->log && !raid5_has_ppl(conf));
-  8318	
-  8319		return 0;
-  8320	abort:
-  8321		md_unregister_thread(mddev, &mddev->thread);
-  8322		print_raid5_conf(conf);
-  8323		free_conf(conf);
-  8324		mddev->private = NULL;
-  8325		pr_warn("md/raid:%s: failed to run raid set.\n", mdname(mddev));
-  8326		return ret;
-  8327	}
-  8328	
-
+Best regards,
 -- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+Masaharu Noguchi <nogunix@gmail.com>
+
