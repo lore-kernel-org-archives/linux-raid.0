@@ -1,88 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797039149;
-	b=RADNb9VjfddoQJDn39SDZnR+bzG4uZ3YgrFutFVIJbE3EVXBTZe2Z7TzleU5Car526Yd
-	 C+as719x4HSEw7ld1CYRe2NlkhKFF8adaRo0QfK1fvZFkD6emOrQxV2A7v7QquB9nD33Y
-	 LOaQ9NNgyTcIeBHMojsjJiyAG5tHvyNfbygYomJy8tzCqcUBhRJwpSPOt2bHUG3sFSwIu
-	 3jskw0ERa5adZIskuVavssOcytt+3fZfYArNyZcxUD/HJj5iiDWZ+S3f/jH7e9sW832l5
-	 gOYTp6aMHNJ4wwr4op3cHx5VFh2ltyTZ84jAhfZcBFe8t8a0Wklh4xZp+JSrIoarc4g==
+	t=1797045703;
+	b=hNSf75hsfY5IABxdK2tl1F40IKByCvdzcyxE4MvB565frdW91JAxcY016h5LgY+kwg7k
+	 BEITDJ+rPyNmxjxxNuRo6LbWi/PnvAsOKB/X/iGU+0Qm+cbQQUKbdHAon7YjCNIp4PO42
+	 /b5YhbaVbLwI7lvM/fkQmGOP4VufMIXwYXbVwg71rTZZarF3uxF3hbuAhDi2k/jhice2S
+	 oRKouVn8nV3QxOL+Le8QNGmW198kDa6x/tTmLW7j52gKRLtEW0ZXhTemuP5MZvky0h24+
+	 SKrWKCjq4Ihm+O5S+M6EESN3Ek2nsX7e+BALl2Qxl34AZjG6D0emCYc7+WM9xqiHIng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797039149;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key;
-	bh=tIqI6yfzfLfLCrSucEg0S3BY6s7XOO+FVQ4MYEnjKjg=;
-	b=v0ubJHZH6hDfLRY1p4CGF4S+Noxec9AdG4gNIopR9gc/PEDNj7372C5KoSmI4OsE+MCy
-	 UEPdRwhH1MsUKypD98jjO/hW9UT4rfS7DCVNSyttwMteP1w1u6QLE6AIx8nWpZQkaDCR9
-	 rOyW4HYb+TQHYlhz4yTfp3vN0fCit2heNHDnoQP+/GIXpRLYXPbFUjK8jtdQ4wLGqo8Z8
-	 KZ5AjM9j3M4nMKJTZ0mpvr09jJXdNI++wMVJMl3sYYzAYywjeiJZ9g0AXNYqT3JgEk1nz
-	 SQc0SWYuLmg3T0t41Ica0f80cvlh99tQMxsLSM86i+kXQtn2jknU4EMVJ3usMYtoAjA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797045703;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:MIME-Version:X-Received:Date:In-Reply-To:
+	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
+	 Subject:From:To:Content-Type;
+	bh=bF1pxBYWpk/dMoq+vvAPBPrXjQhGpaCH7pwr+TR7VBI=;
+	b=edrkW/SFI4oD+nrXJaeXzQmzJLpMShDO6ekPeDGgFCqqNgXE2QUVomojgq/DtfukPWtu
+	 eLeNMpqqHnvPu3d7X1wm2AFHD4oj6xc2etCr6ibBs8iewiCFRFBrDV5GshPThQ7Eg/+kX
+	 841vkbiH+SxAiMhKlv65Cpgt9NK4PzLRJCjbgBZwTmeIYxdo2UvUcb0LZn5hURyEzQIOi
+	 2IGhf4U2G+kAiNgA+Kjh7wLX9/5sMYh30uQk/OA+d1StcAS7yJLTohUY6tiOSFe/wUfqE
+	 51P9JosRD3QMFE+Fh3Y70U9YupXBETR250FIVNIg8dDQC3E77apzDXiwlTIaHEDP6xA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sYcVthif;
-	arc=none smtp.remote-ip=209.85.216.54
-Received: from mail-pj1-f54.google.com (mail-pj1-f54.google.com [209.85.216.54])
+	dmarc=fail header.from=syzkaller.appspotmail.com;
+	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
+	arc=none smtp.remote-ip=209.85.161.72
+Received: from mail-oo1-f72.google.com (mail-oo1-f72.google.com [209.85.161.72])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4B46606A31A
-	for <linux-raid@vger.kernel.org>; Sat, 12 Dec 2026 01:32:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B4B46606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sYcVthif
-Received: by mail-pj1-f54.google.com with SMTP id 98e67ed59e1d1-3b43d6c3485so186517a91.1
-        for <linux-raid@vger.kernel.org>; Fri, 11 Dec 2026 17:32:28 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797039148; x=1797643948; darn=vger.kernel.org;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=tIqI6yfzfLfLCrSucEg0S3BY6s7XOO+FVQ4MYEnjKjg=;
-        b=sYcVthif+aUypspN37yofJ5wDJlwAIFm7b4j9r/rRxqBuhYKLIaKsB3InFe3vLpark
-         43B9YlpTILLSBIWC/x5n+wJhhWrCCu2Y6wOyu09AcCVRRtkoUGzeJ94DTQ1RW5+fG8ba
-         mymZ9lViO8jZsmrCcLFQnE95OddLqjhryv6EzTjKjfz/CiiCRFRszZrSHuLivkickytr
-         ojcveIJStZPJ+X5R7sevVfZk432yXQwqAoCpRx+uyaBvEQFsygShZcTilg5Nyg0z6Yqq
-         WqVK5Rx2l9x+ssK3fqWrWnuEUnGHE2XFySii5ZtDrIgejma1OTFqdwUuPyeHGpwttvzZ
-         NP2w==
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2017606A327
+	for <linux-raid@vger.kernel.org>; Sat, 12 Dec 2026 03:21:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C2017606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
+Received: by mail-oo1-f72.google.com with SMTP id 006d021491bc7-71c3a6df7e9so1218535eaf.0
+        for <linux-raid@vger.kernel.org>; Fri, 11 Dec 2026 19:21:42 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797039148; x=1797643948;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=tIqI6yfzfLfLCrSucEg0S3BY6s7XOO+FVQ4MYEnjKjg=;
-        b=b0QoqjlabYboj6xBNnjKsWY1PiwnIQxy838FNrmKslmchnF696Ld1b33epEukGvFUX
-         9O1i6QqBKa3hqnlaUEp76LZ87e9z0xnnvcouIkOcLi7OWYqD1F8Q0nk8yCIDl6nvoh2E
-         +8IF1qBU6pnMSERlS5FDRN116niNKSv0hs7+Sw5DmUGvjfd9IxdJczOF/D9MUX43iU0E
-         aUCcy5ldBXc8qC+pWBXQD6oE0FIOPBzsUS2Y+iqPMm8vFt4GdrPsG1W8KNHJqITio9Ar
-         /n7R5NEeBKfI7rvLktfUMt7nYIWDncz7kCt/Wzs6qm89FfHQDp1inOKVeZ5tmVdyfjb6
-         kB+g==
-X-Forwarded-Encrypted: i=1; AL+hErEV8BAXwi+/xdGLn3BdiszR85YrVI6EILO94yVgzC+u/QX8L2yR0rWWzzXNbrgSD5zsUJUZDRUgLVQu@vger.kernel.org
-X-Gm-Message-State: AB4q+uEv9WdUqslk2WEnKhmstX06CDPtpzek65LzlbXQpAjvjrjouPWY
-	vNk1Qid/qNMJRdqzcbZRar5uWpbC3ntsRWKbQ5FOUKqXxPi8DyPfe33G
-X-Gm-Gg: AZFdTZdvYYYaGar41dDOFYhjAIKRZ4Hz9Wkj/LRXzbthrNq+W+gqKecqRimrRDscRY6
-	CcW2M9jF8nmmghMzOaF7eLjNd9rQg7qBDA8sPC2G14EIelf1o3NFF4b3kEWrwQK/A2g6OF8qrQo
-	9E++SsZ2Ezp6zDbuRAm+tZ8x5p7fxIMaR8AHZxlUwHD4b9eqIhzqz6yj/wUJC2VDsoJTQRaJNAu
-	BRkKLtfFSOP7zovbpRvmZoS6mDDkUoblzEOvEEHWpn6dC8D0xmLZjKMM85UHRpCUnRuW6yHiFTY
-	YUGmCni6URTh1PGfwt7Cur5MMtZuqYKBN/HtuVu3VCU3OYfWzBpHx9VzQHR7q3o55vSEMAq4vuD
-	e5Bu/va0fHqaYWHWA8k9ykwt0G1mBhBtKFDFpDbkWYVFWgOB8EcWfZmehxQIP05cXq32RS4WabP
-	p0XpXjNGI2/sc+Ft1m4bhL5uF7aLMI2QfIxlxtVFHK4J8XsHx5RKcXcKGjpQZ8UhM08YJGh2Im5
-	Pa/6w0QVLWVsexXk6w0Sg2MhdZ2xOOKTE0MTuWd8WeSyEZGN6XQxrEywvcEI4/aRYlMb/p2oVAo
-	/PnD/UWS0DWegb6rAXOcPucQVNX7sQK6W0k4
-X-Received: by 2002:a17:90b:1fcf:b0:3b7:e55c:187a with SMTP id 98e67ed59e1d1-3b8dcdb783bmr949451a91.2.1797039147798;
-        Fri, 11 Dec 2026 17:32:27 -0800 (PST)
-Received: from [192.168.20.112] ([2400:4050:d860:9700:75bf:9e2e:8ac9:3001])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bf0e7c80sm6030833a91.0.2026.12.11.17.32.25
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 17:32:27 -0800 (PST)
-From: Masaharu Noguchi <nogunix@gmail.com>
-Date: Sat, 12 Dec 2026 10:32:18 +0900
-Subject: [PATCH v3] md/raid10: check r10bio and mirrors sizes against
- KMALLOC_MAX_SIZE
+        d=1e100.net; s=20260707; t=1797045702; x=1797650502;
+        h=content-type:to:from:subject:message-id:in-reply-to:date
+         :mime-version:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=bF1pxBYWpk/dMoq+vvAPBPrXjQhGpaCH7pwr+TR7VBI=;
+        b=nnk3ULM+6S9Jo8SLaTSjcWWEUM2yho8kjFkoJdtJfI6yranvOXjbNyDhpLF9vDoBnG
+         66O7UMHYFQVL+7v7HcsJduweXG7N2GCv4B559IEMLGVIe+MvlawjJ1GQgBgZZkWvq8ia
+         YGUhFMOj2lRn14/8t9rcm0aJmboPAyWR4eKqdMYiYAyOt61Sf6SQjZoG6otep/i3rJVO
+         FdeKGd4kAj8IQMTcm8mlbPmzxuj72xqODI9CtHYJ79BdIojYi3aATTy9ztr7Az/IuASf
+         AWDq8bjGbfW6xNkq44oMUwD1XPza7XL2b7mqGlK8456w9Is4vm6UVR3Y3MB6sPgdaQ/X
+         Xgcg==
+X-Forwarded-Encrypted: i=1; AL+hErH+vfEiAaWrk5GdRZ9pOF4AC7lmABeStzj2tinpQe1G7KoHZlwIa5khqKQJnvStRe5rj+WxFfoA5tj9@vger.kernel.org
+X-Gm-Message-State: APuU4Z/KKUFzOnP02UE+taQcizCIBTlLiUbDn/1XZXM01mcLri2mLZnq
+	oIeiWiqEKLxDDERV30nHqXTomex1OLGNhOY6rNcOvkLHUkqGtkX2lYn4/tZ1CJHYaEe/EJ+Lr4q
+	Bagg3DxgSUdpGYlSzzNJlF+70WIQWeb5HnXFWDfu4xIoW8DRbWZKfhNaUBBo=
 X-Mailing-List: linux-raid@vger.kernel.org
 List-Id: <linux-raid.vger.kernel.org>
 List-Post: <mailto:linux-raid@vger.kernel.org>
@@ -92,180 +58,114 @@ List-Unsubscribe: <mailto:linux-raid+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-raid+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261212-md-raid10-r10bio-pool-limit-v3-1-9a18cc0a6446@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAA/5XNPQ6DMAxA4atEnnEVp+VHTL1H1SEQBywBQQlCr
- RB3r2Dq2K5v+N4GiaNwglptEHmVJGGCWl0zBW1vp45RHNQKjDYFGTI4OoxWHGmMpBsJOIcw4CC
- jLFh5zr2n9mYqB5mCObKX16k/npmCXtIS4vucrXTU39yVkJAbl/vCaGbP9260MlzaMMLhruYPy
- yBh6XXZWtsU2pXf1r7vH2Z3h7wSAQAA
-X-Change-ID: 20261212-md-raid10-r10bio-pool-limit-8fe5ff1c428d
-To: Song Liu <song@kernel.org>, Yu Kuai <yukuai@fygo.io>, 
- Li Nan <magiclinan@didiglobal.com>, Xiao Ni <xiao@kernel.org>, 
- Coly Li <colyli@suse.de>
-Cc: Song Liu <songliubraving@fb.com>, linux-raid@vger.kernel.org, 
- linux-kernel@vger.kernel.org, 
- syzbot+0b6aa84041fda6dffa9d@syzkaller.appspotmail.com, 
- Masaharu Noguchi <nogunix@gmail.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797039145; l=5581;
- i=nogunix@gmail.com; s=20261202; h=from:subject:message-id;
- bh=5GkYYXen+QrYrYFFeHIgk21bAyhqKF/eJFkp15S8UIU=;
- b=++wGNHgTbpcgcP9Tn8VNSn809COitCFRptfaPL4oeEd7huN4mEXczs0J7NNoSWRabITYhN/zK
- b2yehfTI+J+D1T57hlwbAd4FxtZVGXHJLspAt61I1Q8yDsP2RZ2PTF9
-X-Developer-Key: i=nogunix@gmail.com; a=ed25519;
- pk=NgtNsZ+zeVmdqlocewi1nv2/pD3VYxk5S++pnPHKDf8=
+X-Received: by 2002:a05:6820:821:b0:71b:7f8a:be6a with SMTP id
+ 006d021491bc7-71c5fbc1f13mr387019eaf.19.1797045701851; Fri, 11 Dec 2026
+ 19:21:41 -0800 (PST)
+Date: Fri, 11 Dec 2026 19:21:41 -0800
+In-Reply-To: <6aee13f5.02d3f859.2829d1.0014.GAE@google.com>
+X-Google-Appengine-App-Id: s~syzkaller
+X-Google-Appengine-App-Id-Alias: syzkaller
+Message-ID: <6b1cbdc5.52e61036.2cb50a.000a.GAE@google.com>
+Subject: Re: [syzbot] [block?] WARNING in bd_unlink_disk_holder
+From: syzbot <syzbot+0a8119ab801b078213ea@syzkaller.appspotmail.com>
+To: akpm@osdl.org, axboe@kernel.dk, j-nomura@ce.jp.nec.com, 
+	linux-block@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	linux-raid@vger.kernel.org, magiclinan@didiglobal.com, 
+	ngocthang2710.1999@gmail.com, song@kernel.org, 
+	syzkaller-bugs@googlegroups.com, torvalds@osdl.org, xiao@kernel.org, 
+	yukuai@fygo.io
+Content-Type: text/plain; charset="UTF-8"
 
-For non-persistent RAID10 arrays, mddev->raid_disks is not bounded by
-mddev->max_disks before raid10_run(). In setup_conf() and
-create_r10bio_pool(), a large raid_disks value (such as 131075) causes
-calc_r10bio_size(raid_disks) to exceed KMALLOC_MAX_SIZE (or overflow
-int), triggering WARN_ON_ONCE_GFP(size > KMALLOC_MAX_SIZE, flags) in
-___kmalloc_large_node() when mempool_create_kmalloc_pool() allocates
-elements. Even larger values can likewise exceed KMALLOC_MAX_SIZE when
-allocating conf->mirrors or conf->mirrors_new.
+syzbot has found a reproducer for the following issue on:
 
-Switch calc_r10bio_size() to return size_t using struct_size_t() so
-overflow saturates to SIZE_MAX, reject sizes exceeding KMALLOC_MAX_SIZE
-in create_r10bio_pool() and alloc_r10bio(), and validate both the r10bio
-and mirrors allocation sizes in setup_conf() and raid10_check_reshape()
-before allocating.
+HEAD commit:    9c9253b2eda8 Merge branch 'for-next/core' into for-kernelci
+git tree:       https://git.kernel.org/pub/scm/linux/kernel/git/arm64/linux.git
+console output: https://syzkaller.appspot.com/x/log.txt?x=1530d489580000
+kernel config:  https://syzkaller.appspot.com/x/.config?x=17a56a55036ef4ac
+dashboard link: https://syzkaller.appspot.com/bug?extid=0a8119ab801b078213ea
+compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
+userspace arch: arm64
+C reproducer:   https://syzkaller.appspot.com/x/repro.c?x=13ef0083580000
 
-Verified under ARCH=um with CONFIG_MD_RAID10=y and CONFIG_BLK_DEV_RAM=y:
-running SET_ARRAY_INFO(level=10, raid_disks=131075, not_persistent=1)
-followed by RUN_ARRAY triggers the ___kmalloc_large_node() WARNING
-before this patch and cleanly returns -ENOMEM without any warning after
-applying it.
+The issue was bisected by AI to:
 
-Reported-by: syzbot+0b6aa84041fda6dffa9d@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=0b6aa84041fda6dffa9d
-Fixes: c2968285925a ("md/raid10: extend r10bio devs to raid disks")
-Signed-off-by: Masaharu Noguchi <nogunix@gmail.com>
----
-Note: An LLM (Gemini) was used to help analyze the report and draft the
-reproducer and commit message; all changes were reviewed, verified, and
-signed off by the submitter.
----
-Changes in v3:
-- Skip allocating conf->mirrors_new in raid10_check_reshape() when
-  mddev->reshape_position != MaxSector, since conf->mirrors is already
-  sized for the ongoing reshape and mirrors_new is only consumed when
-  starting a new reshape (reported by Sashiko).
-- Link to v2: https://lore.kernel.org/r/20261212-md-raid10-r10bio-pool-limit-v2-1-7f07caab60d7@gmail.com
+commit 5463c7904c952aa6b6804dd902c72a5332fa5221
+Author: Jun'ichi Nomura <j-nomura@ce.jp.nec.com>
+Date:   Mon Mar 27 09:17:58 2006 +0000
 
-Changes in v2:
-- Only add mddev->delta_disks in raid10_check_reshape() when
-  mddev->reshape_position == MaxSector to avoid double-counting
-  mid-reshape (reported by Sashiko).
-- Link to v1: https://lore.kernel.org/r/20261212-md-raid10-r10bio-pool-limit-v1-1-ebd5f620eefe@gmail.com
----
- drivers/md/raid10.c | 42 ++++++++++++++++++++++++++++++++----------
- 1 file changed, 32 insertions(+), 10 deletions(-)
+    [PATCH] dm/md dependency tree in sysfs: md to use bd_claim_by_disk
 
-diff --git a/drivers/md/raid10.c b/drivers/md/raid10.c
-index 066c43154497..fe045ee839d2 100644
---- a/drivers/md/raid10.c
-+++ b/drivers/md/raid10.c
-@@ -10,6 +10,7 @@
-  */
- 
- #include <linux/slab.h>
-+#include <linux/overflow.h>
- #include <linux/delay.h>
- #include <linux/blkdev.h>
- #include <linux/module.h>
-@@ -103,21 +104,27 @@ static inline struct r10bio *get_resync_r10bio(struct bio *bio)
- 	return get_resync_pages(bio)->raid_bio;
- }
- 
--static inline int calc_r10bio_size(unsigned int raid_disks)
-+static inline size_t calc_r10bio_size(size_t raid_disks)
- {
--	return offsetof(struct r10bio, devs[raid_disks]);
-+	return struct_size_t(struct r10bio, devs, raid_disks);
- }
- 
- static mempool_t *create_r10bio_pool(unsigned int raid_disks)
- {
--	int size = calc_r10bio_size(raid_disks);
-+	size_t size = calc_r10bio_size(raid_disks);
-+
-+	if (size > KMALLOC_MAX_SIZE)
-+		return NULL;
- 
- 	return mempool_create_kmalloc_pool(NR_RAID_BIOS, size);
- }
- 
- static struct r10bio *alloc_r10bio(unsigned int raid_disks, gfp_t gfp_flags)
- {
--	int size = calc_r10bio_size(raid_disks);
-+	size_t size = calc_r10bio_size(raid_disks);
-+
-+	if (size > KMALLOC_MAX_SIZE)
-+		return NULL;
- 
- 	/* allocate a r10bio sized for current geometry */
- 	return kzalloc(size, gfp_flags);
-@@ -3796,6 +3803,7 @@ static struct r10conf *setup_conf(struct mddev *mddev)
- 	int err = -EINVAL;
- 	struct geom geo;
- 	int copies;
-+	size_t nr_mirrors;
- 
- 	copies = setup_geo(&geo, mddev, geo_new);
- 
-@@ -3812,13 +3820,20 @@ static struct r10conf *setup_conf(struct mddev *mddev)
- 	}
- 
- 	err = -ENOMEM;
-+	nr_mirrors = size_add(mddev->raid_disks,
-+			      mddev->delta_disks < 0 ?
-+			      0 - (size_t)mddev->delta_disks : 0);
-+	if (calc_r10bio_size(nr_mirrors) > KMALLOC_MAX_SIZE ||
-+	    array_size(sizeof(struct raid10_info), nr_mirrors) >
-+	    KMALLOC_MAX_SIZE)
-+		goto out;
-+
- 	conf = kzalloc_obj(struct r10conf);
- 	if (!conf)
- 		goto out;
- 
- 	/* FIXME calc properly */
--	conf->mirrors = kzalloc_objs(struct raid10_info,
--				     mddev->raid_disks + max(0, -mddev->delta_disks));
-+	conf->mirrors = kzalloc_objs(struct raid10_info, nr_mirrors);
- 	if (!conf->mirrors)
- 		goto out;
- 
-@@ -4241,11 +4256,18 @@ static int raid10_check_reshape(struct mddev *mddev)
- 
- 	kfree(conf->mirrors_new);
- 	conf->mirrors_new = NULL;
--	if (mddev->delta_disks > 0) {
-+	if (mddev->delta_disks > 0 && mddev->reshape_position == MaxSector) {
-+		size_t nr_mirrors = size_add(mddev->raid_disks,
-+					     mddev->delta_disks);
-+
-+		if (calc_r10bio_size(nr_mirrors) > KMALLOC_MAX_SIZE ||
-+		    array_size(sizeof(struct raid10_info), nr_mirrors) >
-+		    KMALLOC_MAX_SIZE)
-+			return -ENOMEM;
-+
- 		/* allocate new 'mirrors' list */
--		conf->mirrors_new =
--			kzalloc_objs(struct raid10_info,
--				     mddev->raid_disks + mddev->delta_disks);
-+		conf->mirrors_new = kzalloc_objs(struct raid10_info,
-+						 nr_mirrors);
- 		if (!conf->mirrors_new)
- 			return -ENOMEM;
- 	}
+reasoning:      https://syzkaller.appspot.com/ai_job?id=8e7ecb6e-2be4-4a7c-8761-f694199dc59e
 
----
-base-commit: b83b037f934ea2bca81cc159e11e6814bb435ac7
-change-id: 20261212-md-raid10-r10bio-pool-limit-8fe5ff1c428d
+AI-generated root cause summary:
+In drivers/md/md.c:bind_rdev_to_array(), an rdev is added to mddev->disks and
+bd_link_disk_holder() is called to create the holder/slave relationship without
+checking its return value. If bd_link_disk_holder() fails (for example,
+returning -EINVAL when an array's own block device or partition is imported into
+itself, or on memory/sysfs failures), no bd_holder_disk entry is added to
+disk->slave_bdevs, yet the device remains bound to the array. When the array is
+subsequently stopped via do_md_stop() -> export_array() ->
+md_kick_rdev_from_array(), bd_unlink_disk_holder() is called and
+bd_find_holder_disk() returns NULL, triggering WARN_ON_ONCE(holder == NULL) at
+block/holder.c:147.
 
-Best regards,
--- 
-Masaharu Noguchi <nogunix@gmail.com>
+full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=0a8119ab801b078213ea
 
+IMPORTANT: if you fix the issue, please add the following tag to the commit:
+Reported-by: syzbot+0a8119ab801b078213ea@syzkaller.appspotmail.com
+
+The bisection result may be wrong.
+If you agree with it, please also add:
+Fixes: 5463c7904c95 ("[PATCH] dm/md dependency tree in sysfs: md to use bd_claim_by_disk")
+
+md: md0 stopped.
+------------[ cut here ]------------
+WARNING: block/holder.c:147 at bd_find_holder_disk block/holder.c:18 [inline], CPU#1: syz.0.21/5413
+WARNING: block/holder.c:147 at bd_unlink_disk_holder+0xd8/0x2d4 block/holder.c:146, CPU#1: syz.0.21/5413
+Modules linked in:
+CPU: 1 UID: 0 PID: 5413 Comm: syz.0.21 Not tainted syzkaller #0 PREEMPT 
+Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 11/06/2026
+pstate: 83400005 (Nzcv daif +PAN -UAO +TCO +DIT -SSBS BTYPE=--)
+pc : bd_unlink_disk_holder+0xd8/0x2d4 block/holder.c:18
+lr : bd_find_holder_disk block/holder.c:18 [inline]
+lr : bd_unlink_disk_holder+0xd8/0x2d4 block/holder.c:146
+sp : ffff800095e077e0
+x29: ffff800095e077e0 x28: 1fffe0001a96d206 x27: ffff0000d7a413d0
+x26: 1fffe000182a0196 x25: 1fffe0001af48279 x24: ffff0000d7a413c8
+x23: dfff800000000000 x22: ffff0000c1500cb0 x21: ffff0000c1500b80
+x20: ffff0000d7a41000 x19: ffff0000d7a413d0 x18: 1fffe000359cae30
+x17: 0000000000000003 x16: ffff8000898f7000 x15: ffff8000899ab5c0
+x14: 00000000005bcd0d x13: 0000000000000001 x12: 0000000000000003
+x11: 0000000000000000 x10: 0000000000000001 x9 : 0000000000000000
+x8 : 0000000000000000 x7 : ffff800081911608 x6 : 0000000000000000
+x5 : 0000000000000000 x4 : 0000000000000001 x3 : ffff80008046ec0c
+x2 : 0000000000000001 x1 : ffff0000c4e85880 x0 : 0000000000000000
+Call trace:
+ bd_find_holder_disk block/holder.c:18 [inline] (P)
+ bd_unlink_disk_holder+0xd8/0x2d4 block/holder.c:146 (P)
+ md_kick_rdev_from_array+0x8c/0x324 drivers/md/md.c:2683
+ export_array drivers/md/md.c:2714 [inline]
+ do_md_stop+0x708/0xe6c drivers/md/md.c:7252
+ md_ioctl+0x14ec/0x23e4 drivers/md/md.c:8462
+ blkdev_ioctl+0x574/0x904 block/ioctl.c:795
+ vfs_ioctl fs/ioctl.c:52 [inline]
+ __do_sys_ioctl fs/ioctl.c:598 [inline]
+ __se_sys_ioctl fs/ioctl.c:584 [inline]
+ __arm64_sys_ioctl+0x154/0x1cc fs/ioctl.c:584
+ __invoke_syscall arch/arm64/kernel/syscall.c:35 [inline]
+ invoke_syscall+0x98/0x244 arch/arm64/kernel/syscall.c:49
+ el0_svc_common+0xec/0x23c arch/arm64/kernel/syscall.c:121
+ do_el0_svc+0x4c/0x5c arch/arm64/kernel/syscall.c:140
+ el0_svc+0x60/0x1d8 arch/arm64/kernel/entry-common.c:797
+ el0t_64_sync_handler+0x44/0x104 arch/arm64/kernel/entry-common.c:816
+ el0t_64_sync+0x198/0x19c arch/arm64/kernel/entry.S:606
+irq event stamp: 306
+hardirqs last  enabled at (305): [<ffff8000804a6f44>] vprintk_store+0x924/0xb94 kernel/printk/printk.c:2385
+hardirqs last disabled at (306): [<ffff80008698d5e0>] el1_brk64+0x20/0x54 arch/arm64/kernel/entry-common.c:484
+softirqs last  enabled at (24): [<ffff8000801383b8>] local_bh_enable include/linux/bottom_half.h:33 [inline]
+softirqs last  enabled at (24): [<ffff8000801383b8>] put_cpu_fpsimd_context arch/arm64/kernel/fpsimd.c:251 [inline]
+softirqs last  enabled at (24): [<ffff8000801383b8>] do_sve_acc+0x3ac/0x56c arch/arm64/kernel/fpsimd.c:1332
+softirqs last disabled at (22): [<ffff800080138110>] local_bh_disable include/linux/bottom_half.h:20 [inline]
+softirqs last disabled at (22): [<ffff800080138110>] get_cpu_fpsimd_context arch/arm64/kernel/fpsimd.c:234 [inline]
+softirqs last disabled at (22): [<ffff800080138110>] do_sve_acc+0x104/0x56c arch/arm64/kernel/fpsimd.c:1307
+---[ end trace 0000000000000000 ]---
