@@ -1,54 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.72
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797045703;
-	b=hNSf75hsfY5IABxdK2tl1F40IKByCvdzcyxE4MvB565frdW91JAxcY016h5LgY+kwg7k
-	 BEITDJ+rPyNmxjxxNuRo6LbWi/PnvAsOKB/X/iGU+0Qm+cbQQUKbdHAon7YjCNIp4PO42
-	 /b5YhbaVbLwI7lvM/fkQmGOP4VufMIXwYXbVwg71rTZZarF3uxF3hbuAhDi2k/jhice2S
-	 oRKouVn8nV3QxOL+Le8QNGmW198kDa6x/tTmLW7j52gKRLtEW0ZXhTemuP5MZvky0h24+
-	 SKrWKCjq4Ihm+O5S+M6EESN3Ek2nsX7e+BALl2Qxl34AZjG6D0emCYc7+WM9xqiHIng==
+	t=1797077588;
+	b=p6XjeUwpMK+DfEDvjgg3h3tx5vuLZWXFiXnbLBIpQktuzJlwjEfoabUC0rOepANc3PmG
+	 iCe1JMYYmHUYUYmvtRtF9LhvQe+q2orhB+Sbnn5GG8HwPRCB87SxjgJ64nUnlohw3jpyn
+	 2RyszJilRtDCkU11JV9EHU854L4Fs3kHbEHaMysqHMBTMxsRgd+Xx/k2dCxGPLIhIhimY
+	 YWuwAgkoJ+M3ROee0IxIu4SkA+LGsNbYJcYjuaoPFENIG1C8VUSy15HgEssgqc+cqUxvu
+	 muhIukNG2v2Zl99Jz3qom7DM04GZyfNq22iyfX56hiEcB1Syt3+kg/Q5yUsSqGiaJRg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797045703;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:MIME-Version:X-Received:Date:In-Reply-To:
-	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
-	 Subject:From:To:Content-Type;
-	bh=bF1pxBYWpk/dMoq+vvAPBPrXjQhGpaCH7pwr+TR7VBI=;
-	b=edrkW/SFI4oD+nrXJaeXzQmzJLpMShDO6ekPeDGgFCqqNgXE2QUVomojgq/DtfukPWtu
-	 eLeNMpqqHnvPu3d7X1wm2AFHD4oj6xc2etCr6ibBs8iewiCFRFBrDV5GshPThQ7Eg/+kX
-	 841vkbiH+SxAiMhKlv65Cpgt9NK4PzLRJCjbgBZwTmeIYxdo2UvUcb0LZn5hURyEzQIOi
-	 2IGhf4U2G+kAiNgA+Kjh7wLX9/5sMYh30uQk/OA+d1StcAS7yJLTohUY6tiOSFe/wUfqE
-	 51P9JosRD3QMFE+Fh3Y70U9YupXBETR250FIVNIg8dDQC3E77apzDXiwlTIaHEDP6xA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797077588;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Subject:Date:
+	 Message-ID:To:Cc:Content-Type:Content-Transfer-Encoding:MIME-Version;
+	bh=F1OXCpk8YBWreGE+7xJ/abLEHtjrexEslqJ1mbT/rkw=;
+	b=BJmK8l52k18GnfoyKH8rmqAEGISs/VYfQtxEKk6/df9TpooumLFFpMKDL9MpZ5LIVO29
+	 703FSScqMxPgE5fXOF064qrZajMjk/yteOIF1mycZr/D2ezwreObGTOBkCEt8T2tF0k3F
+	 n1SaOkKuTwl2GuqFyLwsHxhxmrn8t7Zp0rpWc9hZlpTx8KWECcUbvAakktK6VDJH3lpXs
+	 xLVoNr0U8BgwVcHOmSkt3DkrAg3va01eMky6shKtOxPFNnluMnry3YqpEk57grwhdiEvY
+	 9dhstkHYmeItA9YzEjoa8T53sgYbzfA/bRzHQkdARX/gDobRkF61anQsyo9DJg41P8Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=syzkaller.appspotmail.com;
-	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
-	arc=none smtp.remote-ip=209.85.161.72
-Received: from mail-oo1-f72.google.com (mail-oo1-f72.google.com [209.85.161.72])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="Pt2/e7HI";
+	arc=none smtp.remote-ip=209.85.219.46
+Received: from mail-qv1-f46.google.com (mail-qv1-f46.google.com [209.85.219.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2017606A327
-	for <linux-raid@vger.kernel.org>; Sat, 12 Dec 2026 03:21:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C2017606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
-Received: by mail-oo1-f72.google.com with SMTP id 006d021491bc7-71c3a6df7e9so1218535eaf.0
-        for <linux-raid@vger.kernel.org>; Fri, 11 Dec 2026 19:21:42 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797045702; x=1797650502;
-        h=content-type:to:from:subject:message-id:in-reply-to:date
-         :mime-version:x-gm-message-state:from:to:cc:subject:date:message-id
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C93C606A31A
+	for <linux-raid@vger.kernel.org>; Sat, 12 Dec 2026 12:13:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4C93C606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Pt2/e7HI
+Received: by mail-qv1-f46.google.com with SMTP id 6a1803df08f44-921d59aa5d2so11122286d6.0
+        for <linux-raid@vger.kernel.org>; Sat, 12 Dec 2026 04:13:08 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797077587; x=1797682387; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:content-type:cc:to
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=bF1pxBYWpk/dMoq+vvAPBPrXjQhGpaCH7pwr+TR7VBI=;
-        b=nnk3ULM+6S9Jo8SLaTSjcWWEUM2yho8kjFkoJdtJfI6yranvOXjbNyDhpLF9vDoBnG
-         66O7UMHYFQVL+7v7HcsJduweXG7N2GCv4B559IEMLGVIe+MvlawjJ1GQgBgZZkWvq8ia
-         YGUhFMOj2lRn14/8t9rcm0aJmboPAyWR4eKqdMYiYAyOt61Sf6SQjZoG6otep/i3rJVO
-         FdeKGd4kAj8IQMTcm8mlbPmzxuj72xqODI9CtHYJ79BdIojYi3aATTy9ztr7Az/IuASf
-         AWDq8bjGbfW6xNkq44oMUwD1XPza7XL2b7mqGlK8456w9Is4vm6UVR3Y3MB6sPgdaQ/X
-         Xgcg==
-X-Forwarded-Encrypted: i=1; AL+hErH+vfEiAaWrk5GdRZ9pOF4AC7lmABeStzj2tinpQe1G7KoHZlwIa5khqKQJnvStRe5rj+WxFfoA5tj9@vger.kernel.org
-X-Gm-Message-State: APuU4Z/KKUFzOnP02UE+taQcizCIBTlLiUbDn/1XZXM01mcLri2mLZnq
-	oIeiWiqEKLxDDERV30nHqXTomex1OLGNhOY6rNcOvkLHUkqGtkX2lYn4/tZ1CJHYaEe/EJ+Lr4q
-	Bagg3DxgSUdpGYlSzzNJlF+70WIQWeb5HnXFWDfu4xIoW8DRbWZKfhNaUBBo=
+        bh=F1OXCpk8YBWreGE+7xJ/abLEHtjrexEslqJ1mbT/rkw=;
+        b=Pt2/e7HIoKPyn9Gh6V2v+yMpj4uopcxuDwDw7c2VrEZjBoP9SRUmhdBPLALvbZ3NKi
+         Vi+JDZ4BxB20cfWo0y4o3ldkL/53GTKLWrhGHmkRYM1ldZXdygGNsR52lCqijNg0nWwL
+         fe3wGSFnPgSh94x1ZuI/sKBgCD8xJ3/eZIGM8hvNEEnRzw8A02IWuTs0S+eJLmN84qQa
+         2bi3wb+9c2XyHU5rh4wH3EKwCtTKsZVjgGMEReitj4ft+DvcLHdVG4kuy8SEN8f9uiut
+         rl6aY/s9GZ5o8LVFMqbnaO2K6c3SB8pO0+I/jOMnl2HnV1S/uWRwx9JK+Vl2A5VfzHpQ
+         LKRw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797077587; x=1797682387;
+        h=mime-version:content-transfer-encoding:content-type:cc:to
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=F1OXCpk8YBWreGE+7xJ/abLEHtjrexEslqJ1mbT/rkw=;
+        b=eL8/j940hF09amXagsawjsdh7mr0zPDTCaFW/OGb4Mjk6XXXZfwJ1WW2fv99ny+NZq
+         tkYVwc2LsErMojHf5PPNtaMnwL/pULUIZbPgtk8cQXK1S0V1T4YOgXdZTeqoXKPiSFmm
+         /OiIefJ/qmXGEbnlYiy7tuT/cOUSFkisPzULHrjeZUABbeFwuQWJSgWqoRf30NzGgcmB
+         OR+VLpvN331+ozae0VYK+nIPfy/OaqR7GgEEppAk6WEqrCXEtQJbIqYX5+ld+/U2tJtr
+         Qw55TtaxPr4inUbuyqR9IcMTUhbkP+CrdLtEpba6R93tFs4Iri9tG0A7EwKKMIfhdGyL
+         T+Bw==
+X-Gm-Message-State: AB4q+uGSQj1JMMCzneKIQgFYBMNIA2vdQQcgoszUZriRpsUMaHc8hKJ7
+	4lSR1K3G5wdt4K2PiSGPVU36rSd0bPGg+CUOfkKGlhZcsiJZ+IghQjFtzODc01SV6/U=
+X-Gm-Gg: AZFdTZfA58skWu0N7Fi3UKuRJGTgsYNNpLOlMWBeYCsQyT1H0iu6zbYHttMI/mYYrQI
+	AcZxJ3ZBT6WZbQfVNIUusg5hpD30sGKbWnHM62NXMGkJpf9P7a/tTR0j0/VTjZXD1MMqgCPFVCY
+	TUV1LFBQUMlP+DbpaTg4vTf2ko4E94C2babuqVXAxQ4rb75zI/lYedhtSdrBkO2XrexAsUEt6FI
+	mhUiQ0ve55ujr3Op53X79ohITeoGIM1loQOVehlv7A/5G1MVqIp65MxhhlDJfLNNmzeUeeYaKQj
+	PTSt67AGXj7hAbIsUCFOE8nEp65cSVg0cUi69aSt9T6/1xBThB3FpwA6HYos+tt/1XWjI2OaRYt
+	VOt1PfRqm6RH3W31LJ8rJVKs6jPaeUn/e/xCT3PtNlijgkM8pCxNVKTMbSbwunfoEmHsS4KdveI
+	bOWm3VWW4raj+iOEDZMvCC61BXZAIPl8flgL/BR3pTkQY5B8wKqfhFYqkY5dawFR87l9HXVeWPx
+	ga7UtMDezi5isWn8F1TmExrrU83txjGJhCVpo7FPfp8dC6PMattZIybeYqIc0Exc/Qy/oUQfH6n
+	1CJYIfrSy0M1RcyFGhEKPLQRwX0CAp8cSRy79piJWra1dmg1yeIIsTV6qFnbJ2pNIuKW/7ATnVS
+	Q+GBr9LrfwImt57kRqxJoezMUrS5P+pb6M6LRrcE2k5djZlnPc3iiMvgp4qrGN9zNm5N5NN3pBY
+	j/i9nn8Vz0316bXQA6zoNZv8mzkzf+0CX/dnK3Kfkow+ZlhFKS1/EORB1j43WqVRdMW5jyDsjh3
+	fHq39zqymqlg8RtyC2xTYu0HsY=
+X-Received: by 2002:a05:6214:3981:b0:923:e17b:2a27 with SMTP id 6a1803df08f44-923fc1654f9mr9200016d6.56.1797077587178;
+        Sat, 12 Dec 2026 04:13:07 -0800 (PST)
+Received: from runnervm5g69j.4n01fk5nrslunc3sgarztqq3gh.cx.internal.cloudapp.net ([172.206.31.12])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-923e3ed03d2sm43841926d6.29.2026.12.12.04.13.06
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 12 Dec 2026 04:13:06 -0800 (PST)
+From: Yang Luohan <ylh440104@gmail.com>
+Subject:
+ [PATCH 6.12.y] md/raid0: validate device count before allocating devlist
+Date: Sat, 12 Dec 2026 12:13:06 +0000
+Message-ID: <179707758622.2374.10667347180266152145@gmail.com>
+To: ylh440104@gmail.com
+Cc: linux-raid@vger.kernel.org
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-raid@vger.kernel.org
 List-Id: <linux-raid.vger.kernel.org>
 List-Post: <mailto:linux-raid@vger.kernel.org>
@@ -58,114 +97,59 @@ List-Unsubscribe: <mailto:linux-raid+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-raid+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Received: by 2002:a05:6820:821:b0:71b:7f8a:be6a with SMTP id
- 006d021491bc7-71c5fbc1f13mr387019eaf.19.1797045701851; Fri, 11 Dec 2026
- 19:21:41 -0800 (PST)
-Date: Fri, 11 Dec 2026 19:21:41 -0800
-In-Reply-To: <6aee13f5.02d3f859.2829d1.0014.GAE@google.com>
-X-Google-Appengine-App-Id: s~syzkaller
-X-Google-Appengine-App-Id-Alias: syzkaller
-Message-ID: <6b1cbdc5.52e61036.2cb50a.000a.GAE@google.com>
-Subject: Re: [syzbot] [block?] WARNING in bd_unlink_disk_holder
-From: syzbot <syzbot+0a8119ab801b078213ea@syzkaller.appspotmail.com>
-To: akpm@osdl.org, axboe@kernel.dk, j-nomura@ce.jp.nec.com, 
-	linux-block@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-raid@vger.kernel.org, magiclinan@didiglobal.com, 
-	ngocthang2710.1999@gmail.com, song@kernel.org, 
-	syzkaller-bugs@googlegroups.com, torvalds@osdl.org, xiao@kernel.org, 
-	yukuai@fygo.io
-Content-Type: text/plain; charset="UTF-8"
 
-syzbot has found a reproducer for the following issue on:
+commit cf5963d6781ddee4c59a61debc459fcc7580f7b6 upstream.
 
-HEAD commit:    9c9253b2eda8 Merge branch 'for-next/core' into for-kernelci
-git tree:       https://git.kernel.org/pub/scm/linux/kernel/git/arm64/linux.git
-console output: https://syzkaller.appspot.com/x/log.txt?x=1530d489580000
-kernel config:  https://syzkaller.appspot.com/x/.config?x=17a56a55036ef4ac
-dashboard link: https://syzkaller.appspot.com/bug?extid=0a8119ab801b078213ea
-compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
-userspace arch: arm64
-C reproducer:   https://syzkaller.appspot.com/x/repro.c?x=13ef0083580000
+create_strip_zones() allocates conf->devlist based on mddev->raid_disks
+before verifying that the number of devices matches raid_disks.
 
-The issue was bisected by AI to:
+A user with CAP_SYS_ADMIN can set raid_disks to a large value through
+SET_ARRAY_INFO and then start the array.  The size passed to kzalloc()
+becomes nr_strip_zones * raid_disks * sizeof(struct md_rdev *), which can
+require an allocation order above MAX_PAGE_ORDER.  __alloc_pages_noprof()
+then warns and returns NULL, and kernels built with panic_on_warn=3D1 panic.
 
-commit 5463c7904c952aa6b6804dd902c72a5332fa5221
-Author: Jun'ichi Nomura <j-nomura@ce.jp.nec.com>
-Date:   Mon Mar 27 09:17:58 2006 +0000
+Move the existing device count validation before the allocations so that
+such configurations are rejected with -EINVAL.
 
-    [PATCH] dm/md dependency tree in sysfs: md to use bd_claim_by_disk
+Fixes: 078d1d8e688d ("md/raid0: use kvzalloc/kvfree for strip_zone and devlis=
+t allocations")
+Reported-by: syzbot+a32ff75e417c0f49a8e9@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=3Da32ff75e417c0f49a8e9
+Signed-off-by: Yang Luohan <ylh440104@gmail.com>
+---
+ drivers/md/raid0.c | 12 ++++++++++--
+ 1 file changed, 10 insertions(+), 2 deletions(-)
 
-reasoning:      https://syzkaller.appspot.com/ai_job?id=8e7ecb6e-2be4-4a7c-8761-f694199dc59e
-
-AI-generated root cause summary:
-In drivers/md/md.c:bind_rdev_to_array(), an rdev is added to mddev->disks and
-bd_link_disk_holder() is called to create the holder/slave relationship without
-checking its return value. If bd_link_disk_holder() fails (for example,
-returning -EINVAL when an array's own block device or partition is imported into
-itself, or on memory/sysfs failures), no bd_holder_disk entry is added to
-disk->slave_bdevs, yet the device remains bound to the array. When the array is
-subsequently stopped via do_md_stop() -> export_array() ->
-md_kick_rdev_from_array(), bd_unlink_disk_holder() is called and
-bd_find_holder_disk() returns NULL, triggering WARN_ON_ONCE(holder == NULL) at
-block/holder.c:147.
-
-full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=0a8119ab801b078213ea
-
-IMPORTANT: if you fix the issue, please add the following tag to the commit:
-Reported-by: syzbot+0a8119ab801b078213ea@syzkaller.appspotmail.com
-
-The bisection result may be wrong.
-If you agree with it, please also add:
-Fixes: 5463c7904c95 ("[PATCH] dm/md dependency tree in sysfs: md to use bd_claim_by_disk")
-
-md: md0 stopped.
-------------[ cut here ]------------
-WARNING: block/holder.c:147 at bd_find_holder_disk block/holder.c:18 [inline], CPU#1: syz.0.21/5413
-WARNING: block/holder.c:147 at bd_unlink_disk_holder+0xd8/0x2d4 block/holder.c:146, CPU#1: syz.0.21/5413
-Modules linked in:
-CPU: 1 UID: 0 PID: 5413 Comm: syz.0.21 Not tainted syzkaller #0 PREEMPT 
-Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 11/06/2026
-pstate: 83400005 (Nzcv daif +PAN -UAO +TCO +DIT -SSBS BTYPE=--)
-pc : bd_unlink_disk_holder+0xd8/0x2d4 block/holder.c:18
-lr : bd_find_holder_disk block/holder.c:18 [inline]
-lr : bd_unlink_disk_holder+0xd8/0x2d4 block/holder.c:146
-sp : ffff800095e077e0
-x29: ffff800095e077e0 x28: 1fffe0001a96d206 x27: ffff0000d7a413d0
-x26: 1fffe000182a0196 x25: 1fffe0001af48279 x24: ffff0000d7a413c8
-x23: dfff800000000000 x22: ffff0000c1500cb0 x21: ffff0000c1500b80
-x20: ffff0000d7a41000 x19: ffff0000d7a413d0 x18: 1fffe000359cae30
-x17: 0000000000000003 x16: ffff8000898f7000 x15: ffff8000899ab5c0
-x14: 00000000005bcd0d x13: 0000000000000001 x12: 0000000000000003
-x11: 0000000000000000 x10: 0000000000000001 x9 : 0000000000000000
-x8 : 0000000000000000 x7 : ffff800081911608 x6 : 0000000000000000
-x5 : 0000000000000000 x4 : 0000000000000001 x3 : ffff80008046ec0c
-x2 : 0000000000000001 x1 : ffff0000c4e85880 x0 : 0000000000000000
-Call trace:
- bd_find_holder_disk block/holder.c:18 [inline] (P)
- bd_unlink_disk_holder+0xd8/0x2d4 block/holder.c:146 (P)
- md_kick_rdev_from_array+0x8c/0x324 drivers/md/md.c:2683
- export_array drivers/md/md.c:2714 [inline]
- do_md_stop+0x708/0xe6c drivers/md/md.c:7252
- md_ioctl+0x14ec/0x23e4 drivers/md/md.c:8462
- blkdev_ioctl+0x574/0x904 block/ioctl.c:795
- vfs_ioctl fs/ioctl.c:52 [inline]
- __do_sys_ioctl fs/ioctl.c:598 [inline]
- __se_sys_ioctl fs/ioctl.c:584 [inline]
- __arm64_sys_ioctl+0x154/0x1cc fs/ioctl.c:584
- __invoke_syscall arch/arm64/kernel/syscall.c:35 [inline]
- invoke_syscall+0x98/0x244 arch/arm64/kernel/syscall.c:49
- el0_svc_common+0xec/0x23c arch/arm64/kernel/syscall.c:121
- do_el0_svc+0x4c/0x5c arch/arm64/kernel/syscall.c:140
- el0_svc+0x60/0x1d8 arch/arm64/kernel/entry-common.c:797
- el0t_64_sync_handler+0x44/0x104 arch/arm64/kernel/entry-common.c:816
- el0t_64_sync+0x198/0x19c arch/arm64/kernel/entry.S:606
-irq event stamp: 306
-hardirqs last  enabled at (305): [<ffff8000804a6f44>] vprintk_store+0x924/0xb94 kernel/printk/printk.c:2385
-hardirqs last disabled at (306): [<ffff80008698d5e0>] el1_brk64+0x20/0x54 arch/arm64/kernel/entry-common.c:484
-softirqs last  enabled at (24): [<ffff8000801383b8>] local_bh_enable include/linux/bottom_half.h:33 [inline]
-softirqs last  enabled at (24): [<ffff8000801383b8>] put_cpu_fpsimd_context arch/arm64/kernel/fpsimd.c:251 [inline]
-softirqs last  enabled at (24): [<ffff8000801383b8>] do_sve_acc+0x3ac/0x56c arch/arm64/kernel/fpsimd.c:1332
-softirqs last disabled at (22): [<ffff800080138110>] local_bh_disable include/linux/bottom_half.h:20 [inline]
-softirqs last disabled at (22): [<ffff800080138110>] get_cpu_fpsimd_context arch/arm64/kernel/fpsimd.c:234 [inline]
-softirqs last disabled at (22): [<ffff800080138110>] do_sve_acc+0x104/0x56c arch/arm64/kernel/fpsimd.c:1307
----[ end trace 0000000000000000 ]---
+diff --git a/drivers/md/raid0.c b/drivers/md/raid0.c
+index efff5c4..8f09596 100644
+--- a/drivers/md/raid0.c
++++ b/drivers/md/raid0.c
+@@ -75,7 +75,10 @@ static int create_strip_zones(struct mddev *mddev, struct =
+r0conf **private_conf)
+ 	*private_conf =3D ERR_PTR(-ENOMEM);
+ 	if (!conf)
+ 		return -ENOMEM;
++
++	cnt =3D 0;
+ 	rdev_for_each(rdev1, mddev) {
++		cnt++;
+ 		pr_debug("md/raid0:%s: looking at %pg\n",
+ 			 mdname(mddev),
+ 			 rdev1->bdev);
+@@ -139,6 +142,14 @@ static int create_strip_zones(struct mddev *mddev, struc=
+t r0conf **private_conf)
+ 	}
+=20
+ 	err =3D -ENOMEM;
++
++	if (cnt !=3D mddev->raid_disks) {
++		pr_warn("md/raid0:%s: too few disks (%d of %d) - aborting!\n",
++			mdname(mddev), cnt, mddev->raid_disks);
++		err =3D -EINVAL;
++		goto abort;
++	}
++
+ 	conf->strip_zone =3D kcalloc(conf->nr_strip_zones,
+ 				   sizeof(struct strip_zone),
+ 				   GFP_KERNEL);
