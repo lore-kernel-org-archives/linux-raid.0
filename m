@@ -1,94 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797190320;
-	b=VgPVgm58BWHk2lorIPaU14HdYknYBDohfeKCogXwS4sbzQ4MRw/6Ys6jARXLxzwypezq
-	 0hnzFx/fXf4LPcwTchJZ0r48kYjKgeUNiAuO8MaZ5bX9Bc90TiccE0mBK6SZiOUXWSsV9
-	 CelPf7G3lyn3Tp3F6BdYaLDcbTxSHWrrsA2I+8QWlzJojnvk1FlCbeSb5Ut4Pd3tGsX4o
-	 MfrD4muZVVNUlGRTg5BHycJtOC/JMfn7aupe/ie7cnd9h+moCytfOty7RQubQq1NiQzKk
-	 50DP7flDF6aJ5LthvWtgUFPgmPznESqosUBa6RgfrDeZM6x7FFbb9LvbGbEvxPzJf/g==
+	t=1797191394;
+	b=I9l3DgM/MqvF+qrbHsYGI5a8z5Db9dCgJ8UpHA20q0JSL8FqgamtA5JCgOvXrDXsXRCL
+	 9b9r8XhB805fdEnS71J0lBKi/sZju1nMMwzjm7R4Cdyzrj0OuVWU8T6RxzxWamIJXJb94
+	 l6/FEckR3HC2n1oXSeeUHbwfJgD78Nu6UGnwc20lE6qrdYpxteFFHlJEU4EEaOOKdVuI3
+	 S598UqIvoDWwZJNok5FTzBORLjtoSmN5MS/LVupUhSGMe3fOEjVxLWJb3LokGVjzppStW
+	 ob2DtCWZ6GDEJ4BuEnSQyC52Nkqmt6lIHdcG7ew403OyWMoB2AZV6DtRuCv/obRvImg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797190320;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=QhzTnJRuizDHEbJhMHDvRqkjRvsiJWW5Uq0vJ1bodSg=;
-	b=iNrcqXLsxd8lQxNQKkhaBM9JqIzL6cGGTHofFElMPm4KmiUdi6WJFmEHxcSVRvj+peiR
-	 SQAtQqwXmLNH8zYHPYAPIHyEbvADD8vQzgljJOnHdPf/DGBVa6e6UDHxFsGuIuqpDpenu
-	 g1N0zSc3krjc1FEEnoJDPU2ZaB6znTTXgipgorLvYV4AjXlb4Td1N7hxQtQmkkm6WnpeK
-	 MMIDsxT47fe94Mbnj8Q4Rn1SB9q01rp82Pwn3RtcuipmqBm9tDqe+Jt1DD4IxDFKr4IvJ
-	 0n5QuQYDRQ68N7O1vN8lMJiqdtr+RAZbXIi1RuobPX/50Knj1bufl1UUmrEyfqNm6gw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797191394;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=uaSpNML+9yFSRqFRvhWf7OxEKta9etCtbRMmah0pXw8=;
+	b=0uPVrLOkGiEcZO4BKWj3hZHYIbLUa6lYH43Gm4UmxHGXGsiyprjvLIoKLb0BBeN8JBtO
+	 j+l4k3YN6AfVrZKzT6UpxGvFh3gidQAydOjPpC/eKXB5VFe/QuPQLcwvY3OLaCbwOS+44
+	 5HskEYK8E3r2Unykx3aImMrq2i+VXUwn0C1uNWS8PN+pwT+keme2OL3dIa2Y5JJt8ABbN
+	 u6H60S8Eg+bjZ5Pt/pWLLvbHMcR7fpgeGGLQSlxruyU+ALqH3Py9nw1PcXalUlgrZXafE
+	 Hqlzv9IOQdEW/3zYpuA8R3n8zDEdkI2CWk4Zk0gGtNdFWCUxqVKrZkIMrVMh79vGi4g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=meshstor.io;
-	spf=pass smtp.mailfrom=meshstor.io;
-	dkim=pass header.d=meshstor.io header.i=@meshstor.io header.a=rsa-sha256 header.s=google header.b="Qz/h88SK";
-	arc=none smtp.remote-ip=209.85.221.49
-Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IWumRhKg;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EDBB9606A31D
-	for <linux-raid@vger.kernel.org>; Sun, 13 Dec 2026 19:31:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EDBB9606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=meshstor.io
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meshstor.io
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3486C606A31D
+	for <linux-raid@vger.kernel.org>; Sun, 13 Dec 2026 19:49:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=meshstor.io header.i=@meshstor.io header.a=rsa-sha256 header.s=google header.b=Qz/h88SK
-Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-492fcbfaa88so1484059f8f.3
-        for <linux-raid@vger.kernel.org>; Sun, 13 Dec 2026 11:31:59 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=meshstor.io; s=google; t=1797190318; x=1797795118; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=QhzTnJRuizDHEbJhMHDvRqkjRvsiJWW5Uq0vJ1bodSg=;
-        b=Qz/h88SKDVo9hy6wI4E5Vx7ENDtQXjhPLNDqBgG4iJAjOTYRoitHmJa9AqdiEDNUt/
-         yLXZKnRqW0qSsMMzB1FRvRvlM8dRWra4wE12j4gstyy0jUxi8zhn+bb9fvuxrvEwA/yL
-         /bhfw316UAWxIdgPCu7VojarzEB1lzkt615TPlT734glb7MGhdjCyKJPqpnCPDJZjXXg
-         S9zxNJDMZWNRExXdQ3KkRHskRFXg6PJrps8JgHtCaxcuq2uyFDnjeVcSnmCC6f8XY6ar
-         YaXDc/lSJ8Yi9vDwxfqlUl7l956z7yhC9mVFXNEYlmwqhM9ZVBMbhqHJVoVsvQoLYuYW
-         +Vnw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797190318; x=1797795118;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=QhzTnJRuizDHEbJhMHDvRqkjRvsiJWW5Uq0vJ1bodSg=;
-        b=RIZejr5NpF6HMujCe1n8Cd0uC7RfjFzCWPW1f+tV6EjfbFXoyNuulbY0hjkeBbsBs9
-         5H1Jv57xa1C8c3gkopY+P3MODT5SHy0ryoGGUlKxB9lMP6E5w0v7u2aY/qfcPunIua3D
-         +9vvGqRpWpSmFJnhUK5zQX+iqVYMyURxEN4Bs8aZ02SDy/Jxc+bI7wpjMdqx6BBxVRLt
-         GciACfS7ROxJb/uoJICrnSfpLeR4O8YuCZboJFPpmsVmfrZ9f6X1Hr02QHOqJyK8pWoE
-         tfswM9yif+qLwIs/CZMcLo+Ix1yIGVV2WZGM5fh5l7HR5XeaF23tjsbtWlXeUI0uHDHR
-         4Y9Q==
-X-Forwarded-Encrypted: i=1; AL+hErGhtQt7cfR2Zi4ibEoSsxNAzghjrA+32Ce7gIhwsxRLCrkV2dcqvq9CeKeQ62UzwtiDd+yCQ4l/n/b3@vger.kernel.org
-X-Gm-Message-State: AB4q+uFjBCKNw7Tb4XGf/5W5//m2EIX9/ZnNQXQroJPHPpnRWm1WlhKN
-	b/vJJ5o7iIGxMLW5FRtncosRvV6SNgJ3kVS4LFe7tAzQ1rqqJOGu+7/Io9yqEkZDxv7QP1YvxdX
-	WEYPDQg==
-X-Gm-Gg: AZFdTZcXh5nkZv/t0D03D/J1N+Ep2wAK9vmQZzDugnMyAHWdPXzVVcAGxWswtVA0R1k
-	cJjC+T0Uv5QEsieHegSRYaz/w/4m7WsKAdUr0LesEUH1KKvtxdFSQUUWOcmck4wXiAk4xMtlltm
-	RVfMQtMocyjytIjSo3PQdNb+cbuz2hNpnYyu+/yf+cgIPOV8JZF9yKFOqqhvAHuAPB0RhOvOuky
-	j9ZZYZEQNi6H2ablbz2kTyXMRtYlx+UKK4a9jpZp7vcOPIthIqvPSHDuGPEkZJHlE7KGWpKE3/s
-	TKcy3I5hwhb6JSdGcsuEfNxqw63qa4ycH0QIJPfaeDZcV3uw8auT68me80KJPH9Rn2yZD+2SuzP
-	rOyoEXMd0HeEJNHp7Kcz1YPU/ekUAqoBu+GFheugKY2dHaVHR/FoFKmlm94VuaRgwkNpLauqoI4
-	1a4E0qQj5DLQdE9wVBMiRsbNduuE0kStbPE61kSSOcxLWXnAMskxzpfVNNaZEfPEYI6JORzhTrt
-	dHWoBfkg7bu00t9MUeeThbuiVsoC6B3p1c0ay+3oKXmjcugnsFQELu2EhFciZ/KnWZcoy4LgMQ8
-	deyReaJjHAURvQ3mHqU=
-X-Received: by 2002:a05:6000:40cf:b0:4cd:f74a:cc73 with SMTP id ffacd0b85a97d-4e558bd5184mr7196309f8f.45.1797190317857;
-        Sun, 13 Dec 2026 11:31:57 -0800 (PST)
-Received: from ai-pc ([194.158.71.76])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e64d2612easm5500201f8f.49.2026.12.13.11.31.57
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 11:31:57 -0800 (PST)
-From: Mykola Marzhan <mykola@meshstor.io>
-To: Song Liu <song@kernel.org>,
-	Yu Kuai <yukuai@fygo.io>
-Cc: Li Nan <magiclinan@didiglobal.com>,
-	Ni Xiao <nixiao@fygo.io>,
-	linux-raid@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] md/md-bitmap: merge the bitmap copies of all members on load
-Date: Sun, 13 Dec 2026 20:31:39 +0100
-Message-ID: <20261213193139.515148-1-mykola@meshstor.io>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IWumRhKg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 913C11F01562;
+	Sun, 13 Dec 2026 19:49:53 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797191393;
+	bh=uaSpNML+9yFSRqFRvhWf7OxEKta9etCtbRMmah0pXw8=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=IWumRhKgMoaTQ8hhcuem5vj/n8PEbU2LgVeZar9RWtEv/JCcgJIKRMu0sy6clpkiF
+	 w0dpbh0I5VhXtXgfvwWEHfsSxgXk9CewkILo5ulTYSjP0qi5J9DJ5mE4hajgWjKLAh
+	 Iw56qpCDSNljfJr7XZ0sdK5r/vp6sKzXlWMUjGNE6mREsv2oNUQvxajDSZ5ywckGPJ
+	 MLUV0AvfDL7YIhVnLN/rvlp4NDChYpi5UWcBoZDdQOFR4eK+rVI1i6fXHmL55sVEcD
+	 A2GZsyhkh0lh2ST/PPVER3sPlmhApUL1zlkXz1B9ti6bhtC35NwreFhRGO9yIPVlkV
+	 5yDFQALwKrs9g==
+Message-ID: <sashiko-outbox-267204@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] md/md-bitmap: merge the bitmap copies of all members on
+ load
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Mykola Marzhan" <mykola@meshstor.io>
+Cc: linux-raid@vger.kernel.org, yukuai@fygo.io
+In-Reply-To: <20261213193139.515148-1-mykola@meshstor.io>
+References: <20261213193139.515148-1-mykola@meshstor.io>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-raid@vger.kernel.org
 List-Id: <linux-raid.vger.kernel.org>
 List-Post: <mailto:linux-raid@vger.kernel.org>
@@ -98,140 +60,176 @@ List-Unsubscribe: <mailto:linux-raid+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-raid+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Sun, 13 Dec 2026 19:49:53 +0000
 
-If a member fails and the system crashes or loses power before the
-superblocks record the failure, a raid1 or raid10 array with an
-internal bitmap can be assembled again with all members In_sync
-although their data differs.
+Thank you for your contribution! Sashiko AI review found 6 potential
+issues to consider:
+- [High] md/md-bitmap: GFP_KERNEL allocation in read_sb_page() risks
+  reclaim deadlock
+- [Medium] md/md-bitmap: merged bitmap pages beyond page 0 not persisted
+  to disk
+- [Medium] md/md-bitmap: read_sb_page() silently ignores sync_page_io()
+  read failures
+- [Medium] md/md-bitmap: unconditional serial read amplification in
+  read_sb_page()
+- [Low] md/md-bitmap: missing Fixes trailer for read_sb_page() bug fix
+- [Low] md/md-bitmap: per-page scratch page alloc/free churn in
+  read_sb_page()
+--
 
-Each member has a copy of the bitmap, and read_sb_page() loads it from
-the first In_sync member. After a member fails, new writes wait until
-the superblocks record the failure, but a write that is already past
-that wait goes on. If its bitmap page is written after the member
-failed, its bit and its data reach only the other members. After the
-restart, if the bitmap is loaded from the failed member, the chunk is
-not resynced, and reads return old or new data depending on the member.
+commit 00304fbf9526cd24f45757fd50c61d3b0e592e09
+Author: Mykola Marzhan <mykola@meshstor.io>
 
-OR the bits of all In_sync members that can be read, so a chunk is
-clean only if all of these copies say so. This can only add chunks to
-the resync. The resync then makes the members identical, with either
-the old or the new data, as after any unclean shutdown.
+> md/md-bitmap: merge the bitmap copies of all members on load
+>
+> If a member fails and the system crashes or loses power before the
+> superblocks record the failure, a raid1 or raid10 array with an
+> internal bitmap can be assembled again with all members In_sync
+> although their data differs.
+>
+> Each member has a copy of the bitmap, and read_sb_page() loads it from
+> the first In_sync member. After a member fails, new writes wait until
+> the superblocks record the failure, but a write that is already past
+> that wait goes on. If its bitmap page is written after the member
+> failed, its bit and its data reach only the other members. After the
+> restart, if the bitmap is loaded from the failed member, the chunk is
+> not resynced, and reads return old or new data depending on the member.
+>
+> OR the bits of all In_sync members that can be read, so a chunk is
+> clean only if all of these copies say so. This can only add chunks to
+> the resync. The resync then makes the members identical, with either
+> the old or the new data, as after any unclean shutdown.
+>
+> Signed-off-by: Mykola Marzhan <mykola@meshstor.io>
 
-Signed-off-by: Mykola Marzhan <mykola@meshstor.io>
----
-When the superblocks of the other members were updated before the
-crash, assembly already handles the failed member:
-commit dc1cc22ed58f ("md: Whenassemble the array, consult the superblock of the freshest device")
-Here they were not updated, and only the bitmap copies of the other
-members show that the chunk was written.
+[Severity: Low]
+This looks like a bug fix for single-member bitmap loading in
+read_sb_page().  Should this include:
 
-Reproduced on md-7.5 in VMs with two-member raid1 and raid10 on dm
-devices: one member is switched to the error target, a block is
-written, and both members are cut off. dm-delay holds back the
-superblock write of the other member to widen the window. Without the
-patch, when the failed member is the one the bitmap is loaded from
-(slot 0), the array comes back as [UU] and a check reports mismatch_cnt
-128. With the patch, the chunk is resynced and mismatch_cnt is 0.
+  Fixes: a654b9d8f851 ("[PATCH] md: allow md intent bitmap to be stored nea=
+r the superblock.")
 
-raid4/5/6 share the load path but are not exposed to this sequence:
-they handle no stripe while a superblock update is pending.
+> diff --git a/drivers/md/md-bitmap.c b/drivers/md/md-bitmap.c
+> index 4ba934de186cc..76301a4a8a508 100644
+> --- a/drivers/md/md-bitmap.c
+> +++ b/drivers/md/md-bitmap.c
+> @@ -344,14 +344,34 @@ static void md_bitmap_checkfree(struct bitmap_count=
+s *bitmap, unsigned long page
 
-The patch and the tests were prepared with the help of an LLM. The
-reproducer script is available on request.
+[ ... ]
 
- drivers/md/md-bitmap.c | 47 +++++++++++++++++++++++++++++++++++-------
- 1 file changed, 40 insertions(+), 7 deletions(-)
+> +	if (merge) {
+> +		tmp =3D alloc_page(GFP_KERNEL);
+> +		if (!tmp)
+> +			return -ENOMEM;
+> +	}
 
-diff --git a/drivers/md/md-bitmap.c b/drivers/md/md-bitmap.c
-index 4ba934de186c..76301a4a8a50 100644
---- a/drivers/md/md-bitmap.c
-+++ b/drivers/md/md-bitmap.c
-@@ -344,14 +344,34 @@ static void md_bitmap_checkfree(struct bitmap_counts *bitmap, unsigned long page
- 
- /* IO operations when bitmap is stored near all superblocks */
- 
--/* choose a good rdev and read the page from there */
-+/*
-+ * Choose a good rdev and read the page from there.
-+ *
-+ * A bit is set on all rdevs before the data is written to any of them, and it
-+ * is cleared only after the data has reached all of them, so any copy will do
-+ * as long as all rdevs got every update.  An rdev that failed did not, and if
-+ * the array stopped before the superblocks recorded that, nothing tells this
-+ * rdev from the others.  So with @merge a chunk is clean only if all good
-+ * rdevs say so: the bytes from @skip on are ORed from all of them.
-+ */
- static int read_sb_page(struct mddev *mddev, loff_t offset,
--		struct page *page, unsigned long index, int size)
-+		struct page *page, unsigned long index, int size,
-+		bool merge, unsigned int skip)
- {
--
- 	sector_t sector = mddev->bitmap_info.offset + offset +
- 		index * (PAGE_SIZE / SECTOR_SIZE);
-+	unsigned int nbits = (round_up(size, sizeof(long)) - skip) *
-+		BITS_PER_BYTE;
-+	unsigned long *bits = page_address(page) + skip;
-+	struct page *tmp = NULL, *dst = page;
- 	struct md_rdev *rdev;
-+	int ret = -EIO;
-+
-+	if (merge) {
-+		tmp = alloc_page(GFP_KERNEL);
-+		if (!tmp)
-+			return -ENOMEM;
-+	}
- 
- 	rdev_for_each(rdev, mddev) {
- 		u32 iosize = roundup(size, bdev_logical_block_size(rdev->bdev));
-@@ -361,10 +381,20 @@ static int read_sb_page(struct mddev *mddev, loff_t offset,
- 		    test_bit(Bitmap_sync, &rdev->flags))
- 			continue;
- 
--		if (sync_page_io(rdev, sector, iosize, page, REQ_OP_READ, true))
-+		if (!sync_page_io(rdev, sector, iosize, dst, REQ_OP_READ, true))
-+			continue;
-+		if (!merge)
- 			return 0;
-+
-+		if (dst == tmp)
-+			bitmap_or(bits, bits, page_address(tmp) + skip, nbits);
-+		dst = tmp;
-+		ret = 0;
- 	}
--	return -EIO;
-+
-+	if (tmp)
-+		__free_page(tmp);
-+	return ret;
- }
- 
- static struct md_rdev *next_active_rdev(struct md_rdev *rdev, struct mddev *mddev)
-@@ -864,7 +894,7 @@ static int md_bitmap_read_sb(struct bitmap *bitmap)
- 				bitmap, bytes, sb_page);
- 	} else {
- 		err = read_sb_page(bitmap->mddev, offset, sb_page, 0,
--				   sizeof(bitmap_super_t));
-+				   sizeof(bitmap_super_t), false, 0);
- 	}
- 	if (err)
- 		return err;
-@@ -1370,8 +1400,11 @@ static int md_bitmap_init_from_disk(struct bitmap *bitmap, sector_t start)
- 		if (file)
- 			ret = read_file_page(file, i, bitmap, count, page);
- 		else
-+			/* the bitmap superblock is not part of the bits */
- 			ret = read_sb_page(mddev, 0, page, i + node_offset,
--					   count);
-+					   count, true,
-+					   i == 0 && !mddev->bitmap_info.external ?
-+					   sizeof(bitmap_super_t) : 0);
- 		if (ret)
- 			goto err;
- 	}
+[Severity: High]
+Can alloc_page(GFP_KERNEL) deadlock in memory reclaim when the device is
+suspended?
 
-base-commit: c526b7cd32f75fea6021ffdab287b81cf38ddeb7
--- 
-2.53.0
+During dm-raid resume, do_resume() -> dm_resume() -> __dm_resume() ->
+dm_table_resume_targets() -> raid_preresume() ->
+__load_dirty_region_bitmap() -> md_bitmap_init_from_disk() calls
+read_sb_page() while DMF_BLOCK_IO_FOR_SUSPEND is still set and without
+memalloc_noio_save().  Under memory pressure, GFP_KERNEL direct reclaim can
+submit writeback or swap I/O back to the suspended dm-raid device and block
+resume indefinitely.
 
+Using GFP_NOIO here, as md_bitmap_checkpage() and llbitmap_read_page() do,
+avoids reentering the suspended device.
+
+[Severity: Low]
+Does allocating and freeing tmp on every read_sb_page() call add avoidable
+allocator churn across multi-page bitmaps?
+
+md_bitmap_init_from_disk() calls read_sb_page() once per page in
+store->file_pages, so this allocates and frees a scratch page on every
+iteration even on a degraded single-member array where tmp is never used.
+Allocating a single scratch page outside the loop in
+md_bitmap_init_from_disk() (or lazily on the second readable rdev) would
+avoid the repeated allocations and extra -ENOMEM failure points.
+
+>  	rdev_for_each(rdev, mddev) {
+>  		u32 iosize =3D roundup(size, bdev_logical_block_size(rdev->bdev));
+> @@ -361,10 +381,20 @@ static int read_sb_page(struct mddev *mddev, loff_t=
+ offset,
+>  		    test_bit(Bitmap_sync, &rdev->flags))
+>  			continue;
+> =20
+> -		if (sync_page_io(rdev, sector, iosize, page, REQ_OP_READ, true))
+> +		if (!sync_page_io(rdev, sector, iosize, dst, REQ_OP_READ, true))
+> +			continue;
+> +		if (!merge)
+>  			return 0;
+> +
+> +		if (dst =3D=3D tmp)
+> +			bitmap_or(bits, bits, page_address(tmp) + skip, nbits);
+> +		dst =3D tmp;
+> +		ret =3D 0;
+>  	}
+
+[Severity: Medium]
+Should a failed sync_page_io() on an In_sync rdev really be skipped silently
+when merge is true?
+
+If rdev 0 holds the stale clean copy and rdev 1 (which received the write)
+suffers a read error on its bitmap sector during load, read_sb_page()
+returns 0 with only rdev 0's clean bits while leaving rdev 1 In_sync, so
+the mirror divergence still persists.  Unlike llbitmap_read_page(), this
+neither faults the unreadable member via md_error() nor marks the page's
+bitmap bytes dirty (0xff) to force resync of the affected chunks.
+
+[ ... ]
+
+> @@ -1370,8 +1400,11 @@ static int md_bitmap_init_from_disk(struct bitmap =
+*bitmap, sector_t start)
+>  		if (file)
+>  			ret =3D read_file_page(file, i, bitmap, count, page);
+>  		else
+> +			/* the bitmap superblock is not part of the bits */
+>  			ret =3D read_sb_page(mddev, 0, page, i + node_offset,
+> -					   count);
+> +					   count, true,
+> +					   i =3D=3D 0 && !mddev->bitmap_info.external ?
+> +					   sizeof(bitmap_super_t) : 0);
+>  		if (ret)
+>  			goto err;
+>  	}
+
+[Severity: Medium]
+Are merged bitmap pages beyond page 0 persisted back to disk when outofdate
+is false?
+
+read_sb_page() merges the bits into store->filemap[i] in memory, and
+md_bitmap_set_memory_bits() sets the in-memory counter to 2 | NEEDED_MASK
+without setting BITMAP_PAGE_DIRTY or BITMAP_PAGE_NEEDWRITE.  Afterward,
+bitmap_load() only calls bitmap_update_sb(), which writes store->sb_page
+(page 0) and leaves pages i >=3D 1 unwritten on the stale member.
+
+If the surviving member with the dirty bit fails before resync reaches a
+chunk on page i >=3D 1, the stale member's on-disk page still has that bit
+clear.  After a restart and bitmap-based re-add, raid1_sync_request() skips
+the chunk and returns both members to In_sync with divergent data.
+Persisting modified merged pages via filemap_write_page() would keep all
+members' on-disk bitmaps consistent.
+
+[Severity: Medium]
+Is passing merge=3Dtrue unconditionally and reading each rdev serially
+acceptable for large arrays and suspended I/O paths?
+
+read_sb_page() now issues blocking sync_page_io() calls one page and one
+rdev at a time across every In_sync member, even on raid4/5/6 arrays (which
+the commit message notes are unaffected) and when outofdate (BITMAP_STALE)
+is set and the code right below overwrites all merged bytes with 0xff.
+
+In location_store(), this runs under mddev_suspend_and_lock(mddev),
+directly extending live array I/O stalls, and clustered MD multiplies the
+serial reads across all cluster slots in gather_all_resync_info() and
+gather_bitmaps().  Skipping the merge when outofdate is true or on
+unaffected RAID levels, and issuing multi-rdev reads concurrently rather
+than serially, would avoid this regression.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213193139.5151=
+48-1-mykola@meshstor.io?part=3D1
