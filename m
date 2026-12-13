@@ -1,50 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.106
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797205129;
-	b=BtIg9PlrGQNOQ5SYxnsuwa7KBBQCQri5SsK8uovOXN74xl3P0XsmihkAhE2DVIIE/Mtx
-	 FVMy4OKL8pMbdvuaTxS8jJlSEmzecQFwl61SzY2rOT09y/O6gPj9JAH4Gg46tcj+uE0HH
-	 X7YZjG47yLOnKTrOqk65e+oVWHPsrRfbggmIdBYckjGM0iUtq08W05gCHYjVPotBa1Dp1
-	 t4fEUsxB+NOsq0IqvG51wGSUV3ytiAslRI0m1tvTcXI1B3iY+4ZLTf619PLWPGNclgtwE
-	 U0SRK3WZb4zYelvvkw1KsvYeBMPJJSMK2SdXRyXtZQhg5GRt9GRbMDbNSzHqmQ/mGUQ==
+	t=1797205130;
+	b=O+vOkVFDRTGoMbnCV4QZfofnlzKk/ZdVyu5EFrl6GVNBWuejDF2H0ua4uLEdtH+zisUe
+	 O4VFx9EacWj6gWOnMFfQfimqScuiwTWIHb+NgDQZhIPNHPXyiA+hsfPLpSTPYF8gBZCh/
+	 zjpLe0/zOyTCNSh5KnQAI86Ye/Ihi6o6qlOUaGLNsGdW9v9gPm3FQXjaYlXQCG1VcOVrO
+	 iUhKQ1d5dBUwgbbRM0X4Izpl3VlWOtP9vTr4av2ZQHv6Z2k/rJX/tq9En5LBlDuiI2B1X
+	 EAdSEbUZR2HG+yHPNDxiMonpWvHEvCG2ICUh35nmiqMTxly8eCfI0P0s/6AoeOvYRrg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797205129;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797205130;
 	h=DMARC-Filter:DKIM-Signature:X-Pm-Submission-Id:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=sdsr9LBZFgUan3XNwQplQLM/5AdjiKuFJRWDJxWxYkU=;
-	b=l5Rmyp95gGK52lqaDzeRwEhgmj3f9f+G3lh8QsN6UotWqFlK0pi5nmN9tKJDXZZJud0q
-	 2wwBkXwHEm85ue6385IsPiv1yK9rdG0DzKVp+qs2pndkrqfEv/N7o3oYKHLrOjEj6+UsO
-	 sdNeoRgaepxF6lgy4WkEHDGfHrgByTRqUpi0G0jwwmhDcLBqqP+D2xQAf4sEMNvSgegDg
-	 KnyDTBiDIZfuuobVIE4f00SqBpYtBcOlKSuYJQFTgTy/tEhuF4Cu36AnP+sfDA1Ny9vkY
-	 e3xqMRf4HFCc4FwCIaH0fhQ5Qc56HhHnpb2oWW8/GzhdwC1dzXa/9kjA8W76kNBI2NA==
+	bh=XTDC/XvRI3ezUoC5QGI2D/l3PfzyRkvIVgnyxAuAJ9c=;
+	b=eedFH4LwastBAaahy5oTkNsZ7o6o70ryvM2N/gg+j4iOwY1xInyW0Isecks7ZDtMbNvS
+	 5aPlCpFe6MbICX1HOUlUDj/s9kXPBXKjjF4KuoFeyHCKivnJYR0DlnaZDezl+MpAEsVg9
+	 LT7mAiDSLFrV7uLKLkx7yoeJcWTCty/Azj9dCKvv5RmTnKAm6kL9zFKNykrmP5K1Nt11+
+	 GOrn6ZqqkiPEpIhxb8a934YXf5uXccJwhPwZUPTqD5+XTZmYIcf+6fxDuBMnCzkIWC+MM
+	 c59PDo0lKE9eCv17HExNPIp5tgl0ecalIAFpAfGfGSkNa+b5f/XASnirKQDMIwxDw4g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=raidlab.org;
 	spf=pass smtp.mailfrom=raidlab.org;
-	dkim=pass header.d=raidlab.org header.i=@raidlab.org header.a=rsa-sha256 header.s=protonmail header.b=UQkI2sZq;
-	arc=none smtp.remote-ip=109.224.244.106
-Received: from mail-244106.protonmail.ch (mail-244106.protonmail.ch [109.224.244.106])
+	dkim=pass header.d=raidlab.org header.i=@raidlab.org header.a=rsa-sha256 header.s=protonmail header.b=nlxVtqhU;
+	arc=none smtp.remote-ip=185.70.43.172
+Received: from mail-43172.protonmail.ch (mail-43172.protonmail.ch [185.70.43.172])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B40ED606A330;
-	Sun, 13 Dec 2026 23:38:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B40ED606A330
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D59D6606A339
+	for <linux-raid@vger.kernel.org>; Sun, 13 Dec 2026 23:38:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D59D6606A339
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=raidlab.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=raidlab.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=raidlab.org header.i=@raidlab.org header.a=rsa-sha256 header.s=protonmail header.b=UQkI2sZq
+	dkim=pass (2048-bit key, unprotected) header.d=raidlab.org header.i=@raidlab.org header.a=rsa-sha256 header.s=protonmail header.b=nlxVtqhU
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=raidlab.org;
-	s=protonmail; t=1797205126; x=1797464326;
-	bh=sdsr9LBZFgUan3XNwQplQLM/5AdjiKuFJRWDJxWxYkU=;
+	s=protonmail; t=1797205127; x=1797464327;
+	bh=XTDC/XvRI3ezUoC5QGI2D/l3PfzyRkvIVgnyxAuAJ9c=;
 	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:From:To:
 	 Cc:Date:Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=UQkI2sZq1GjF1fWl+oZO3/DDMVJeYalGwfqhImu9VFLLtrZysK5SgmxPQEVs6o8HT
-	 GlvHszp/4Jq4py6A8zV4NxsNKzwvtnMpXZvg4oKsgYJuNTw8RiKrrMK0GEbfFSBD2Q
-	 Vw9Gbne9NrnaMY4MAzpYkU6fax88y7aBs+iLXhmZSt86VFudrWyWgZslJAY5EnO8n1
-	 h/f9rldYPi9k6qe5lC4vuIoytpVq/QEdzswD/3lap3ewaBbBy7BPYz34Y5QBE58KuP
-	 a2xOxu/MoX2qA7Eh1Qeh+SqeOC9fqvBicSXqfPVZGKrzAvq5g94Z7HD5FGWr+4xVwR
-	 4YgHRjX0eKp4Q==
-X-Pm-Submission-Id: 4jnfry2QvTz2ScNx
+	b=nlxVtqhUfpT22ICiI6jonVeAJ8G3oxWfg2CTUZJ8CkEqSgmLIm1ysIGhzdfaY1GSR
+	 lh9kcBbLE5JkXYLF0/p1zxvCDSdXZ3Iik8GFqdyB7/Ij3CW67q7pHyVYccFT80HS+4
+	 fb6dLOyD7lnmJnEDL541vTlRm6/lkn0RzSX7YqsKcyBlcYphrm+Qz64/r01rEszCiA
+	 xvyX0bg+8H/BCbiZK1yy1XU9vX++auWUz5PY5KLoiQePMs35yz6X9vbi0M+lZouib3
+	 5ThNNK8YxYgtlI5KdK0fMZrFUBfeystZJJ2cfqPTIMRYzBPlNy3xWgfHGABqZQ4/C4
+	 j21/xJysqiNDw==
+X-Pm-Submission-Id: 4jnfs152Csz2ScP3
 From: Miroslav Cimerman <mc@raidlab.org>
 To: Song Liu <song@kernel.org>,
 	Yu Kuai <yukuai@fygo.io>
@@ -54,9 +54,9 @@ Cc: Li Nan <magiclinan@didiglobal.com>,
 	Shaohua Li <shli@kernel.org>,
 	linux-raid@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v2 1/3] md: don't take a resync position as a recovery offset
-Date: Sun, 13 Dec 2026 23:38:33 +0000
-Message-ID: <20261213233835.1407453-2-mc@raidlab.org>
+Subject: [PATCH v2 2/3] md/raid10: don't take a recovering member as the resync source
+Date: Sun, 13 Dec 2026 23:38:34 +0000
+Message-ID: <20261213233835.1407453-3-mc@raidlab.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261213233835.1407453-1-mc@raidlab.org>
 References: <20261213233835.1407453-1-mc@raidlab.org>
@@ -71,65 +71,129 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-md_update_sb() raises the recovery_offset of each member that is not
-In_sync to curr_resync_completed when a sync runs with
-MD_RECOVERY_RECOVER set. The test of that bit is meant to limit this to
-a recovery. But md_error() and add_bound_rdev() set the bit on a
-degraded array, also during a resync.
+A power failure during a recovery can leave the array dirty. At the
+next assembly the recovering member keeps its slot, without In_sync
+and with the recovery offset from its superblock. This holds for a new
+spare and for a member re-added with a write-intent bitmap. md resyncs
+a dirty array before it recovers, so raid10 resyncs with the member in
+its slot.
 
-A raid10 resync counts array sectors. With near=2 over 4 members, a
-recovering member then gets about twice the device offset the resync
-has reached. Until the resync reaches the raised offset, read_balance()
-can read the rows in between from the member. These reads return the
-member's old content without an error. The next patch makes the resync
-trust recovery_offset when it picks a source.
+The resync reads every copy of a row whose member is present, not Faulty
+and has no bad block there. sync_request_write() takes the first copy
+that read without error as the source, and overwrites every copy that
+differs from it. When the recovering member holds the first copy of a
+row past its recovery offset, its old content overwrites the other copy.
+For a spare:
 
-Don't raise recovery_offset while MD_RECOVERY_SYNC is set.
+  assembly after the power failure
+    array dirty, so md starts with a resync
+    spare in its slot, not In_sync, recovery_offset from the superblock
+  resync, every row past the recovery offset
+    raid10_sync_request(): reads the spare and the surviving copy
+    sync_request_write(): fbio = read from the spare,
+      overwrites the surviving copy with its data
+  recovery
+    skipped, the resync cleared conf->fullsync
+    the spare becomes In_sync
 
-Found while analyzing a FuzzyRAID finding.
+Every such row then reads back the spare's old content from both
+copies, and md reports the array in sync. For a re-added member, the
+resync covers only the regions its bitmap marks dirty. The surviving
+copy gets the member's old content there.
 
-Fixes: db0505d32066 ("md: be cautious about using ->curr_resync_completed for ->recovery_offset")
+read_balance() never reads a member that is not In_sync above its
+recovery_offset, and raid1_sync_request() only writes to such a member.
+Apply the same rule in sync_request_write(): such a copy is never the
+source, and it is overwritten with the source. The resync then
+rewrites the recovering member as well.
+
+A member that fails during the resync loses In_sync too. For a Faulty
+member, compare its copy with the source, like before.
+
+Found with FuzzyRAID, a fault injection tester for RAID.
+
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
 Cc: stable@vger.kernel.org # 6.12+
 Signed-off-by: Miroslav Cimerman <mc@raidlab.org>
 ---
-v2: new patch.
+v2: don't overwrite a Faulty member by the new rule (Sashiko). Test:
+2-member array, one member failed at 12% of a repair. With equal
+copies, v1 wrote 8192 sectors to the failed member, md-7.5 and v2
+wrote none.
+v1: https://lore.kernel.org/linux-raid/20261205190740.1519480-1-mc@raidlab.org/
 
-6.12+ like 2/3: before 4b10a3bc67c1 ("md: ensure resync is prioritized
-over recovery"), no resync ran with a recovering member.
+6.12+ because 4b10a3bc67c1 ("md: ensure resync is prioritized over
+recovery") made the bug reachable. In the tests below, its parent
+loses nothing, and 4b10a3bc67c1 loses the same as md-7.5.
 
-Tested with the setup in the cover, the resync frozen at device sector
-65280. md-7.5 raised recovery_offset from 8448 to 97792, and 698
-blocks of 64 KiB read old content: 444 rows the resync had already
-overwritten from the recovering member (the bug 2/3 fixes) and 254
-rows between 65280 and 97792. With this patch the offset stayed 8448,
-and only the 444 read old content. raid1 and raid6 read all data with
-and without this patch. With it, the raid6 recovery starts at 8192
-instead of 48432.
+Reproduced on md-7.5 with null_blk members that have a volatile cache:
+RAID10 near=2 over 4 members with 126 MiB of data, and a power-off of
+the members after a 4 KiB write at 31% of a recovery. With a spare
+added after a failed member, 86 of the 126 MiB read back wrong after
+the assembly. The same happened with a write-intent bitmap and with a
+member re-added with a bitmap. The far=2 layout lost 46 MiB. With this
+patch, all data read back intact in every case.
 
- drivers/md/md.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+One case changes. A member fails during the resync after its read of a
+row succeeded, and the other copy failed to read. md-7.5 rewrites the
+other copy from the failed member. With this patch the row can have no
+source, and the read error stays.
 
-diff --git a/drivers/md/md.c b/drivers/md/md.c
-index c71c3b043496..8234869ca68e 100644
---- a/drivers/md/md.c
-+++ b/drivers/md/md.c
-@@ -2853,13 +2853,15 @@ void md_update_sb(struct mddev *mddev, int force_change)
- 	 * First make sure individual recovery_offsets are correct
- 	 * curr_resync_completed can only be used during recovery.
- 	 * During reshape/resync it might use array-addresses rather
--	 * that device addresses.
-+	 * than device addresses. MD_RECOVERY_RECOVER can be set
-+	 * during a resync too, see md_error().
- 	 */
- 	rdev_for_each(rdev, mddev) {
- 		if (rdev->raid_disk >= 0 &&
- 		    mddev->delta_disks >= 0 &&
- 		    test_bit(MD_RECOVERY_RUNNING, &mddev->recovery) &&
- 		    test_bit(MD_RECOVERY_RECOVER, &mddev->recovery) &&
-+		    !test_bit(MD_RECOVERY_SYNC, &mddev->recovery) &&
- 		    !test_bit(MD_RECOVERY_RESHAPE, &mddev->recovery) &&
- 		    !test_bit(Journal, &rdev->flags) &&
- 		    !test_bit(In_sync, &rdev->flags) &&
+ drivers/md/raid10.c | 27 +++++++++++++++++++++++++--
+ 1 file changed, 25 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/md/raid10.c b/drivers/md/raid10.c
+index 68f42cad32a5..fc5378a8e850 100644
+--- a/drivers/md/raid10.c
++++ b/drivers/md/raid10.c
+@@ -2292,6 +2292,19 @@ static void end_sync_write(struct bio *bio)
+ 	end_sync_request(r10_bio);
+ }
+ 
++/*
++ * A member that is not In_sync holds valid data only below its
++ * recovery_offset, see read_balance().
++ */
++static bool sync_copy_valid(struct r10conf *conf, struct r10bio *r10_bio,
++			    int i)
++{
++	struct md_rdev *rdev = conf->mirrors[r10_bio->devs[i].devnum].rdev;
++	sector_t end = r10_bio->devs[i].addr + r10_bio->sectors;
++
++	return test_bit(In_sync, &rdev->flags) || end <= rdev->recovery_offset;
++}
++
+ /*
+  * Note: sync and recover and handled very differently for raid10
+  * This code is for resync.
+@@ -2320,7 +2333,8 @@ static void sync_request_write(struct mddev *mddev, struct r10bio *r10_bio)
+ 
+ 	/* find the first device with a block */
+ 	for (i=0; i<conf->copies; i++)
+-		if (!r10_bio->devs[i].bio->bi_status)
++		if (!r10_bio->devs[i].bio->bi_status &&
++		    sync_copy_valid(conf, r10_bio, i))
+ 			break;
+ 
+ 	if (i == conf->copies)
+@@ -2349,7 +2363,16 @@ static void sync_request_write(struct mddev *mddev, struct r10bio *r10_bio)
+ 		tpages = get_resync_pages(tbio)->pages;
+ 		d = r10_bio->devs[i].devnum;
+ 		rdev = conf->mirrors[d].rdev;
+-		if (!r10_bio->devs[i].bio->bi_status) {
++		if (!r10_bio->devs[i].bio->bi_status &&
++		    !test_bit(Faulty, &rdev->flags) &&
++		    !sync_copy_valid(conf, r10_bio, i)) {
++			/*
++			 * Not recovered yet: don't compare, write the source
++			 * to it, unless this is a check.
++			 */
++			if (test_bit(MD_RECOVERY_CHECK, &mddev->recovery))
++				continue;
++		} else if (!r10_bio->devs[i].bio->bi_status) {
+ 			/* We know that the bi_io_vec layout is the same for
+ 			 * both 'first' and 'i', so we just compare them.
+ 			 * All vec entries are PAGE_SIZE;
 -- 
 2.53.0
 
