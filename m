@@ -1,49 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.106
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797205126;
-	b=d8OKyb9McxpxGHc7WiIap3NvAJJ9/3BjfSSVDvFHedX2dJQt3LDlF+OHwtvpBfEuJkeR
-	 32hH3XkGZKTqe01pVemH+FxMV79c4daYl5PZicDywKs39t+W585pwGBHBBYx+7wqUzRZx
-	 4dWcCZNgsTrg5sKiTl/ZAAVtci2+WX4rvNBp7+Rcihtah69IA7pMZl9tbnMagBWVSNMQC
-	 Qy+oox9nyK7blg5cC4664PmTIWcb08pkxh7h0tLRbHohXi8JHXK4JkEE6C1bKhiB5o53D
-	 1ZdgjG4MAdEpCUtiutGbBi3ppttuk+5pTSiTrSJ4agXGYBbKobhQ8I5d5t1BPXxfyAg==
+	t=1797205129;
+	b=BtIg9PlrGQNOQ5SYxnsuwa7KBBQCQri5SsK8uovOXN74xl3P0XsmihkAhE2DVIIE/Mtx
+	 FVMy4OKL8pMbdvuaTxS8jJlSEmzecQFwl61SzY2rOT09y/O6gPj9JAH4Gg46tcj+uE0HH
+	 X7YZjG47yLOnKTrOqk65e+oVWHPsrRfbggmIdBYckjGM0iUtq08W05gCHYjVPotBa1Dp1
+	 t4fEUsxB+NOsq0IqvG51wGSUV3ytiAslRI0m1tvTcXI1B3iY+4ZLTf619PLWPGNclgtwE
+	 U0SRK3WZb4zYelvvkw1KsvYeBMPJJSMK2SdXRyXtZQhg5GRt9GRbMDbNSzHqmQ/mGUQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797205126;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797205129;
 	h=DMARC-Filter:DKIM-Signature:X-Pm-Submission-Id:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=0U0JG4GxL6c3RVVsjkhvE52RbjdvVECHuQXox7U4/MA=;
-	b=H7wf9zFE4rSE6sVDcTzkd46fwWzgAn8sbi34Z1+KBQ2hrrLUiGSnTdkc5kFVMZ86wlNH
-	 6e6n1Bcq55WZ2/p5PldnYXekzWXq9bo4J3pHpgy/inh7DIkbwEpS7jbxGQ8yrLPVLK0UF
-	 juGaq7Su91gFFcIuVhdIMl3qDCa6WN6vaDvCA5oeVYtezOaNe9VE4Qp5AA/IocEcmBlUh
-	 jVJ/4CTvf0eeI+gfdnzCMstJ9Rkk9k8aoBBnCyVHHcbvXxP3s6Pao7NjryvjVNjnCqIJr
-	 3l9CA0UDOtEMMIgEOl6hrxBbsqLPCFI+g8znbNEjRMt8Jq/eLyYBCX7POq/YczOToiA==
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=sdsr9LBZFgUan3XNwQplQLM/5AdjiKuFJRWDJxWxYkU=;
+	b=l5Rmyp95gGK52lqaDzeRwEhgmj3f9f+G3lh8QsN6UotWqFlK0pi5nmN9tKJDXZZJud0q
+	 2wwBkXwHEm85ue6385IsPiv1yK9rdG0DzKVp+qs2pndkrqfEv/N7o3oYKHLrOjEj6+UsO
+	 sdNeoRgaepxF6lgy4WkEHDGfHrgByTRqUpi0G0jwwmhDcLBqqP+D2xQAf4sEMNvSgegDg
+	 KnyDTBiDIZfuuobVIE4f00SqBpYtBcOlKSuYJQFTgTy/tEhuF4Cu36AnP+sfDA1Ny9vkY
+	 e3xqMRf4HFCc4FwCIaH0fhQ5Qc56HhHnpb2oWW8/GzhdwC1dzXa/9kjA8W76kNBI2NA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=raidlab.org;
 	spf=pass smtp.mailfrom=raidlab.org;
-	dkim=pass header.d=raidlab.org header.i=@raidlab.org header.a=rsa-sha256 header.s=protonmail header.b=Gd2WeJrq;
-	arc=none smtp.remote-ip=185.70.43.171
-Received: from mail-43171.protonmail.ch (mail-43171.protonmail.ch [185.70.43.171])
+	dkim=pass header.d=raidlab.org header.i=@raidlab.org header.a=rsa-sha256 header.s=protonmail header.b=UQkI2sZq;
+	arc=none smtp.remote-ip=109.224.244.106
+Received: from mail-244106.protonmail.ch (mail-244106.protonmail.ch [109.224.244.106])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C5D3606A31D;
-	Sun, 13 Dec 2026 23:38:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5C5D3606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B40ED606A330;
+	Sun, 13 Dec 2026 23:38:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B40ED606A330
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=raidlab.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=raidlab.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=raidlab.org header.i=@raidlab.org header.a=rsa-sha256 header.s=protonmail header.b=Gd2WeJrq
+	dkim=pass (2048-bit key, unprotected) header.d=raidlab.org header.i=@raidlab.org header.a=rsa-sha256 header.s=protonmail header.b=UQkI2sZq
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=raidlab.org;
-	s=protonmail; t=1797205123; x=1797464323;
-	bh=0U0JG4GxL6c3RVVsjkhvE52RbjdvVECHuQXox7U4/MA=;
-	h=From:To:Cc:Subject:Date:Message-ID:From:To:Cc:Date:Subject:
-	 Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=Gd2WeJrq3TsJHnijjbty+NsJIvlEW5hs1Tlr5/MI3r+vkWiSm/sdL1h6SlOYexV17
-	 AF9vOadmqbmz91ap/rhp686hyPZV/QvC+x0w/SK7g3Dkmdl/AVvlsJTaRMwicAs+0D
-	 wUgkGwKglGDyUkHbMbvnn6brnsHa/aXrHrLCwj8a0Xgak003QVvWiGRqFSQS/RsO4M
-	 BUoVg4RDrCaVa1g0SWrFIMLMlVGiPzwG5+uqLPkt775DvebRPmAoWIH7803KcPyeWi
-	 KhV/GEWk2LH/1H1LYk0cWe1tal9Dn0SeOtSHBthqKrv52nEhOusXdizB445M0LrBh7
-	 SEzvCs6cPQWng==
-X-Pm-Submission-Id: 4jnfrv6LQ7z2ScNl
+	s=protonmail; t=1797205126; x=1797464326;
+	bh=sdsr9LBZFgUan3XNwQplQLM/5AdjiKuFJRWDJxWxYkU=;
+	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:From:To:
+	 Cc:Date:Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
+	b=UQkI2sZq1GjF1fWl+oZO3/DDMVJeYalGwfqhImu9VFLLtrZysK5SgmxPQEVs6o8HT
+	 GlvHszp/4Jq4py6A8zV4NxsNKzwvtnMpXZvg4oKsgYJuNTw8RiKrrMK0GEbfFSBD2Q
+	 Vw9Gbne9NrnaMY4MAzpYkU6fax88y7aBs+iLXhmZSt86VFudrWyWgZslJAY5EnO8n1
+	 h/f9rldYPi9k6qe5lC4vuIoytpVq/QEdzswD/3lap3ewaBbBy7BPYz34Y5QBE58KuP
+	 a2xOxu/MoX2qA7Eh1Qeh+SqeOC9fqvBicSXqfPVZGKrzAvq5g94Z7HD5FGWr+4xVwR
+	 4YgHRjX0eKp4Q==
+X-Pm-Submission-Id: 4jnfry2QvTz2ScNx
 From: Miroslav Cimerman <mc@raidlab.org>
 To: Song Liu <song@kernel.org>,
 	Yu Kuai <yukuai@fygo.io>
@@ -53,10 +54,12 @@ Cc: Li Nan <magiclinan@didiglobal.com>,
 	Shaohua Li <shli@kernel.org>,
 	linux-raid@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v2 0/3] md: keep a recovering member's old data out of a resync
-Date: Sun, 13 Dec 2026 23:38:32 +0000
-Message-ID: <20261213233835.1407453-1-mc@raidlab.org>
+Subject: [PATCH v2 1/3] md: don't take a resync position as a recovery offset
+Date: Sun, 13 Dec 2026 23:38:33 +0000
+Message-ID: <20261213233835.1407453-2-mc@raidlab.org>
 X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261213233835.1407453-1-mc@raidlab.org>
+References: <20261213233835.1407453-1-mc@raidlab.org>
 X-Mailing-List: linux-raid@vger.kernel.org
 List-Id: <linux-raid.vger.kernel.org>
 List-Post: <mailto:linux-raid@vger.kernel.org>
@@ -68,49 +71,65 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-2/3 is v2 of my raid10 patch from 5 December [1]. A resync no longer
-takes a recovering member as the source of a row past its
-recovery_offset.
+md_update_sb() raises the recovery_offset of each member that is not
+In_sync to curr_resync_completed when a sync runs with
+MD_RECOVERY_RECOVER set. The test of that bit is meant to limit this to
+a recovery. But md_error() and add_bound_rdev() set the bit on a
+degraded array, also during a resync.
 
-That rule relies on recovery_offset. 1/3 stops md_update_sb() from
-raising it during a resync. Test: RAID10 near=2 with 4 members,
-assembled for a resync while one member was still recovering. That
-member holds the first copy of its pair. A member of the other pair
-failed at 38% of the resync. Blocks of 64 KiB that read back the
-recovering member's old content after the resync, one run each:
+A raid10 resync counts array sectors. With near=2 over 4 members, a
+recovering member then gets about twice the device offset the resync
+has reached. Until the resync reaches the raised offset, read_balance()
+can read the rows in between from the member. These reads return the
+member's old content without an error. The next patch makes the resync
+trust recovery_offset when it picks a source.
 
-  md-7.5      942
-  1/3 only    942
-  2/3 only    382
-  1/3 + 2/3     0
+Don't raise recovery_offset while MD_RECOVERY_SYNC is set.
 
-A check reported mismatch_cnt 0 in all four, so a check does not find
-these blocks. Neither patch alone gives 0, so stable kernels need both.
+Found while analyzing a FuzzyRAID finding.
 
-3/3 handles a row whose only valid copy fails to read during the resync.
-It marks the row bad on the recovering member, so a read of the row no
-longer returns the member's old content.
+Fixes: db0505d32066 ("md: be cautious about using ->curr_resync_completed for ->recovery_offset")
+Cc: stable@vger.kernel.org # 6.12+
+Signed-off-by: Miroslav Cimerman <mc@raidlab.org>
+---
+v2: new patch.
 
-Changes in v2:
-- 1/3: new.
-- 2/3: don't overwrite a Faulty member by the new rule (Sashiko).
-- 3/3 is new (Kuai's question on v1).
+6.12+ like 2/3: before 4b10a3bc67c1 ("md: ensure resync is prioritized
+over recovery"), no resync ran with a recovering member.
 
-Prepared with help from an LLM.
+Tested with the setup in the cover, the resync frozen at device sector
+65280. md-7.5 raised recovery_offset from 8448 to 97792, and 698
+blocks of 64 KiB read old content: 444 rows the resync had already
+overwritten from the recovering member (the bug 2/3 fixes) and 254
+rows between 65280 and 97792. With this patch the offset stayed 8448,
+and only the 444 read old content. raid1 and raid6 read all data with
+and without this patch. With it, the raid6 recovery starts at 8192
+instead of 48432.
 
-[1] https://lore.kernel.org/linux-raid/20261205190740.1519480-1-mc@raidlab.org/
+ drivers/md/md.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-Miroslav Cimerman (3):
-  md: don't take a resync position as a recovery offset
-  md/raid10: don't take a recovering member as the resync source
-  md/raid10: mark a row bad on a recovering member when no copy is valid
-
- drivers/md/md.c     |  4 +++-
- drivers/md/raid10.c | 47 ++++++++++++++++++++++++++++++++++++++++++---
- 2 files changed, 47 insertions(+), 4 deletions(-)
-
-
-base-commit: c526b7cd32f75fea6021ffdab287b81cf38ddeb7
+diff --git a/drivers/md/md.c b/drivers/md/md.c
+index c71c3b043496..8234869ca68e 100644
+--- a/drivers/md/md.c
++++ b/drivers/md/md.c
+@@ -2853,13 +2853,15 @@ void md_update_sb(struct mddev *mddev, int force_change)
+ 	 * First make sure individual recovery_offsets are correct
+ 	 * curr_resync_completed can only be used during recovery.
+ 	 * During reshape/resync it might use array-addresses rather
+-	 * that device addresses.
++	 * than device addresses. MD_RECOVERY_RECOVER can be set
++	 * during a resync too, see md_error().
+ 	 */
+ 	rdev_for_each(rdev, mddev) {
+ 		if (rdev->raid_disk >= 0 &&
+ 		    mddev->delta_disks >= 0 &&
+ 		    test_bit(MD_RECOVERY_RUNNING, &mddev->recovery) &&
+ 		    test_bit(MD_RECOVERY_RECOVER, &mddev->recovery) &&
++		    !test_bit(MD_RECOVERY_SYNC, &mddev->recovery) &&
+ 		    !test_bit(MD_RECOVERY_RESHAPE, &mddev->recovery) &&
+ 		    !test_bit(Journal, &rdev->flags) &&
+ 		    !test_bit(In_sync, &rdev->flags) &&
 -- 
 2.53.0
 
