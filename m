@@ -1,95 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797178461;
-	b=YlO9cDzHRtGC0JVS27bQQb8+ek8bF40+qWZmsVlfhf5XQLnJSGrHBOvpHjBiNrQ1U3bY
-	 lN5INSIg7X8egYddwJ/QKyI1AIqG34NJv8d4gRVgYWQk3o5SVVW+LVWjoHSR5uqtWdcfo
-	 5lEj8Tm6btBt9rk++/ZRpLbExF64yMXC7dk7yWT5dGUFj/y4QrN/VHOFUA8gQ/YS0HUyC
-	 bQ+CfghbSjKmbWpkIS+IhENbQ8aW/QOim1OOSIuEFV6ufHgrGxD4A0dMbBjqhqwbMuRth
-	 2ocFm+WiedbojUZ4blxifayQl6zQXD6xtv8vlYEjw9QHO28qtqGSc7HvNPZfsCu1LNQ==
+	t=1797179717;
+	b=gztxu0/Rm70UfnteHYYYFalIp5Wg/yZpjqEJm9VZgkjt4Di0UfqDx41vfpFqNJKisAXo
+	 p6c0yhp2raV91Ggc5KH+MYvGcENFNJdCc6PspqG/yAye2gQtr0cNQ/GhBIIaOTu0V2eAT
+	 b12HVtNe+EKMwKs2YYSnfBH1Ypx5P5AwzhoyCujmL7AVobIC3KIxvPr3+Phoa1aQQrqha
+	 TJ98DTZIH141uVeAIdEK91WvnQeWHvrY3jRh4LwezXd5CIzFuz1ZtoPkFi8OFVpAQNw+0
+	 DFns/rits/WElozaoUCc93KZTDA+LTViek+jR9T4yR5QbsIqAnnMb4iEJpVlbgVWD7w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797178461;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=juq8qC84nVbIlRPb3ZRJXx3h+ngoBd7DDgyFao2JmbI=;
-	b=PBrZ5BaD+wCHLP+khwR4vU+pYBdZv63aF7YdzDVTQlKG8kCMwJ8XFj9ltHrWUdm+7y4F
-	 gTfioo4tNlBnKeHvBcn/4UZy0UVkqv3tl/7P609KNDpZ3fRKFPDeeFo3iwmVQAdAgm2Ta
-	 6d5f181IletYZjiOBctwM9KJEZte74A3c6NT6B0CJ/aIDFgI+/WGPYZ5NG7onGy5kiw2e
-	 l6hEA55FErnbXkS0tJcW+YHd7Jtrqdek9ncFZOBlJGdLDhXpoel6THr5UsbYSIYTyt9dl
-	 zjxp0Y9+eKyyVdnA23YswnWEgn74xJZIpPeK10D5YcuhS8TCEGl1BQnLKk9xL9jmZNQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797179717;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=ssy6VSKCxuqLnFJe3coCB3Ww9vet6Z3L+q9aNVpQo+s=;
+	b=VfQwE6T95GtLj2U+GUEf4XOaPds/DY8RRLRt6L0FioJg6aHDF6yxxzs9w9OfUQ935aY5
+	 uuTDOBOdwe3r0QPvfszWGqFqpiyWbXAGa65cDNPqoLiefePyV7w/xHBCueLK85baDNcBB
+	 ZrOO4yNYss/0EJl2dnSgWRemNcnYs0QhsffZeebeRTSOjdQB8g0Xj9Nu4gm5uU4jJnZIw
+	 TRvzsuJ27POx+mdY/GWPHB4eReq4aYZ3gvmCINBq37eTnvcbjbwPxNXzEYTufBX7d2Q0u
+	 i4HDy2NCE1BF1xw4Psw/ZPsIYBQamJw55s5QrzIRJocvRZ6ErUsYqCRr4YaUy6tBINg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=meshstor.io;
-	spf=pass smtp.mailfrom=meshstor.io;
-	dkim=pass header.d=meshstor.io header.i=@meshstor.io header.a=rsa-sha256 header.s=google header.b=kwaLMCes;
-	arc=none smtp.remote-ip=209.85.221.43
-Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com [209.85.221.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ATRlBaOL;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1816606A31D
-	for <linux-raid@vger.kernel.org>; Sun, 13 Dec 2026 16:14:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F1816606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=meshstor.io
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meshstor.io
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B133606A31D
+	for <linux-raid@vger.kernel.org>; Sun, 13 Dec 2026 16:35:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=meshstor.io header.i=@meshstor.io header.a=rsa-sha256 header.s=google header.b=kwaLMCes
-Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-490d59c3edaso1454081f8f.1
-        for <linux-raid@vger.kernel.org>; Sun, 13 Dec 2026 08:14:20 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=meshstor.io; s=google; t=1797178459; x=1797783259; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=juq8qC84nVbIlRPb3ZRJXx3h+ngoBd7DDgyFao2JmbI=;
-        b=kwaLMCesC42EQ6bpSMVUs0vdz61Z8e+wjquSYaM3vrpxvU08v3srfg7pQx9FELBzSv
-         M6ol2j8EdNRSYMBDh2xEtFgZJoJWTHXEA+5Stcj5kthQXkulxnuNlVCPFvs4rKpUKUIP
-         XTFFp5uG+lVUkM++SCZt7mOWENYLlvqtSB/1abX3H7gbqD5IpsNkTWdrYxOUMaSHPbBw
-         wa1Z+466YOpXbrrBdAqYc5u4OM9flpKchn6j/b0E+29wlEjWkez61/J09kmTcmxtQvx8
-         STDqzMyUKJiD76ekdXUNo/pvJooVsxvjYw4Rim9vRqbsjAIai/sU322k4pEgRF/Ef6vn
-         JBxg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797178459; x=1797783259;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=juq8qC84nVbIlRPb3ZRJXx3h+ngoBd7DDgyFao2JmbI=;
-        b=uCGd18phRim/wn2W7C4q3Uj1PbQzs7zLDoiWa+JtJ8YGSSbNKOVTxVoytACOwJHIkb
-         tnUmSScN5WO7tPlFKgRhYU5joOQCU/kmfvDCikQSXBlWsUKfGBT1bFYPB9e4zzu1rFei
-         3KUK+cq/iQSahL7Xi8RwCeG64WUTl+4gaHRf3o4FJ1ROzBosPE032UKO5mTHQxQZIUZw
-         kSyTqB38LP9K7di1RY7ds2ZzWu9F8s1MO5nKy0LseQKdh+ZrgpvlcncrBgqCfwdmGB39
-         WCIpXbfOMX0koU7LPKlkLfgNj7iScHZ3PZ5SLxu5upX3LZZtIzhuA5Y4BGKlytvZCLjc
-         dQcw==
-X-Forwarded-Encrypted: i=1; AL+hErFyPAGkTHlOLpdaSeX37DoQRuWXLnyyaUfWt7k7kkQC4T4v4N4IkzrdCjCp/0Vwa5g3i/4bW4KHbSb4@vger.kernel.org
-X-Gm-Message-State: AB4q+uHeC7voR8zmnIJAIUOXjko95FVdDH7DXdS9tj8IBHDyCREcKpO9
-	1FoJGX3UvOXU0tZkii3424Tttdu31bqjKU/uktvUmVigBVa0P+P7qPHgTzoc/+DpmvVzKQLZB1C
-	hZ99XPtUE
-X-Gm-Gg: AZFdTZdCyO0PfARxJOFtnrhpRY5L2FEYHxbKYYUoQPPsLyTX0iCcmq5Qv8PQ6UR9/MZ
-	hrOfNEGsh1RS0q2EJU6Qs4Vl0yjJRb7bRbvvp5yUXVetIkfmKud0tJpD3TYD5c9raxzYxenNA+L
-	LyLFTNXa/VG9Pw5ffnSq/0ZbcDC6rwITXuRyX1QdwEf4Btu76ssDtNXeuZjNXwS+tQjls8Onzi6
-	7dSSlEoMAyqwgCjMOqLYZAfSaxdad58Bjrajcv7zYUypb0tagsK8++BZ33Uzm0v/vEG9fp6+3QQ
-	+qB612tgZDynvYC9rTb+CC9kI+NO40iIdmQ6og4vdyrHp3gPs7mJd6EPmU8FYpmfyFoJk+lqkGi
-	SHYVUeZTABz13AqLoEdpdiijMNv8BPwruokG9nQnCRYmZtijC2iisZGdBfwnyORWgqsz3J8nzSl
-	cDE/oaTb1En1qez8pEGCatn7mbpLx2C50Wwb1BFIURzkOx3AKHnvkZhBuvCsxHMU90I22l/D1f5
-	1xYKXYWK6JZE57RAa7VHpv+5bZApi3+J0ZpECCagfc+2wyzlddLgrzsGt5QzQtbxTcH5QZFDdyT
-	yYAN/qYSI52iX6qj842eQUp6lpinTdXA2aPwhjA=
-X-Received: by 2002:adf:f9d0:0:b0:4e4:878f:b094 with SMTP id ffacd0b85a97d-4e4b805bd0amr7358798f8f.14.1797178459332;
-        Sun, 13 Dec 2026 08:14:19 -0800 (PST)
-Received: from ai-pc ([194.158.71.76])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e64c6d9166sm4601408f8f.24.2026.12.13.08.14.18
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 08:14:18 -0800 (PST)
-From: Mykola Marzhan <mykola@meshstor.io>
-To: Song Liu <song@kernel.org>,
-	Yu Kuai <yukuai@fygo.io>
-Cc: Li Nan <magiclinan@didiglobal.com>,
-	Ni Xiao <nixiao@fygo.io>,
-	Corey Hickey <bugfood-c@fatooh.org>,
-	linux-raid@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] md/md-bitmap: keep dirty bits when starting a degraded array
-Date: Sun, 13 Dec 2026 17:14:04 +0100
-Message-ID: <20261213161404.488349-1-mykola@meshstor.io>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ATRlBaOL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 06DCF1F00936;
+	Sun, 13 Dec 2026 16:35:16 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797179717;
+	bh=ssy6VSKCxuqLnFJe3coCB3Ww9vet6Z3L+q9aNVpQo+s=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=ATRlBaOLrjhLLIveT5QyrHfiMCz44fLvRX8gLSGXETiOIPU+Wr8dwedWjygZJUlLx
+	 ac0tPzt6i+1O7lnnugh3NttyZ/2MIvq6ys5S69CuFsXk1arW/6gNlrV4xHTzOdvSmO
+	 H+ODFTQMEh7mMbuUSdk1zI5V2lSV72hr3QlMtDNdCBnP/kUM0gdqjqAXk8xvCogWuy
+	 XtQ8z32cnKfl+8Qwg7BO7W5BBEYXFvpYwTQJJcnOGD4get1VGHuamKJX5TaZhHQ75P
+	 NPvmlQ6HTD0uozE1lUXC3XGzeV/kZ5P0NdN886g2XCsDEShTW45dymUpg546HTEp89
+	 9e6KkKWhw1E0Q==
+Message-ID: <sashiko-outbox-266967@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] md/md-bitmap: keep dirty bits when starting a degraded
+ array
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Mykola Marzhan" <mykola@meshstor.io>
+Cc: linux-raid@vger.kernel.org, yukuai@fygo.io
+In-Reply-To: <20261213161404.488349-1-mykola@meshstor.io>
+References: <20261213161404.488349-1-mykola@meshstor.io>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-raid@vger.kernel.org
 List-Id: <linux-raid.vger.kernel.org>
 List-Post: <mailto:linux-raid@vger.kernel.org>
@@ -99,69 +60,109 @@ List-Unsubscribe: <mailto:linux-raid+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-raid+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Sun, 13 Dec 2026 16:35:16 +0000
 
-If a raid1 or raid10 array with a bitmap loses power during writes
-and is then started with one device of each mirror, the devices
-re-added later can be marked in sync although they differ.
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] md/md-bitmap: NEEDED_MASK stays stuck after RAID10 recovery
+  or RAID1 shrink
+- [Medium] md/md-bitmap: Bitmap_sync re-add demoted to full rebuild on
+  degraded arrays
+- [Low] md/md-bitmap: missing Fixes tag for 6a07997fc34a in
+  bitmap_load() fix
+--
 
-While the array is complete, events_cleared catches up with events
-within seconds of writing. After the power loss the array starts with
-one copy of the data, so there is nothing to resync and resync_offset
-is MaxSector. bitmap_load() then drops all dirty bits: on a degraded
-array it keeps them only if events_cleared differs from events, and
-otherwise drops those below resync_offset. The re-add skips the
-regions that were being written.
+commit cf125cc7bc2947faef8a71dc5cbf03dff10c6db4
+Author: Mykola Marzhan <mykola@meshstor.io>
 
-raid1 has always set MaxSector in this case; raid10 only since
-commit 7cc75c4252e8 ("md/raid10: avoid resync when there is no room
-for redundancy").
+> md/md-bitmap: keep dirty bits when starting a degraded array
+>
+> If a raid1 or raid10 array with a bitmap loses power during writes
+> and is then started with one device of each mirror, the devices
+> re-added later can be marked in sync although they differ.
+>
+> While the array is complete, events_cleared catches up with events
+> within seconds of writing. After the power loss the array starts with
+> one copy of the data, so there is nothing to resync and resync_offset
+> is MaxSector. bitmap_load() then drops all dirty bits: on a degraded
+> array it keeps them only if events_cleared differs from events, and
+> otherwise drops those below resync_offset. The re-add skips the
+> regions that were being written.
+>
+> raid1 has always set MaxSector in this case; raid10 only since
+> commit 7cc75c4252e8 ("md/raid10: avoid resync when there is no room
+> for redundancy").
+>
+> Remove the events_cleared check. It was added for a new or out-of-date
+> bitmap, whose bits are all set; these bits now stay set until the
+> array is complete. The missing devices need a full recovery anyway.
+> The cost: if the array crashes before then, the mirrors that still
+> have two copies are resynced in full.
+>
+> Fixes: 7cc75c4252e8 ("md/raid10: avoid resync when there is no room for r=
+edundancy")
+> Signed-off-by: Mykola Marzhan <mykola@meshstor.io>
 
-Remove the events_cleared check. It was added for a new or out-of-date
-bitmap, whose bits are all set; these bits now stay set until the
-array is complete. The missing devices need a full recovery anyway.
-The cost: if the array crashes before then, the mirrors that still
-have two copies are resynced in full.
+[Severity: Low]
+The events_cleared =3D=3D mddev->events check in bitmap_load() was introduc=
+ed
+by 6a07997fc34a ("[PATCH] md: improve handling of bitmap initialisation.").
+Citing only 7cc75c4252e8 ("md/raid10: avoid resync when there is no room
+for redundancy") prevents stable backporting to trees without that change.
 
-Fixes: 7cc75c4252e8 ("md/raid10: avoid resync when there is no room for redundancy")
-Signed-off-by: Mykola Marzhan <mykola@meshstor.io>
----
-7cc75c4252e8 is only in md-7.5 so far. raid1 has had the same problem
-since 2.6.14. md-llbitmap does not have it.
+Should this also include:
 
-Tested in VMs on loop devices; a power cut switches all devices to
-the dm error target at once:
- - power cut during writes, start with one device per mirror, re-add
-   the others; raid1 and raid10 (near, far, offset): the devices
-   differ in 55 of 175 runs before the patch, in 0 of 238 after
- - the same, with dm-delay holding back the last write to the
-   devices re-added later: 20 of 20 runs before, 0 of 20 after
- - raid10 created with 2 of 4 devices: still no resync, as that
-   commit intends
- - mdadm test suite: same results before and after
+  Fixes: 6a07997fc34a ("[PATCH] md: improve handling of bitmap initialisati=
+on.")
 
-The reproducer script is available on request. The patch and the
-tests were prepared with the help of an LLM.
+> diff --git a/drivers/md/md-bitmap.c b/drivers/md/md-bitmap.c
+> index 4ba934de186cc..79c903cc2a943 100644
+> --- a/drivers/md/md-bitmap.c
+> +++ b/drivers/md/md-bitmap.c
+> @@ -2237,8 +2237,7 @@ static int bitmap_load(struct mddev *mddev)
+>  	}
+>  	bitmap_close_sync(mddev);
+> =20
+> -	if (mddev->degraded =3D=3D 0
+> -	    || bitmap->events_cleared =3D=3D mddev->events)
+> +	if (mddev->degraded =3D=3D 0)
+>  		/* no need to keep dirty bits to optimise a
+>  		 * re-add of a missing device */
+>  		start =3D mddev->resync_offset;
 
- drivers/md/md-bitmap.c | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+[Severity: Medium]
+Can NEEDED_MASK stay stuck permanently after a degraded array becomes
+complete?
 
-diff --git a/drivers/md/md-bitmap.c b/drivers/md/md-bitmap.c
-index 4ba934de186c..79c903cc2a94 100644
---- a/drivers/md/md-bitmap.c
-+++ b/drivers/md/md-bitmap.c
-@@ -2237,8 +2237,7 @@ static int bitmap_load(struct mddev *mddev)
- 	}
- 	bitmap_close_sync(mddev);
- 
--	if (mddev->degraded == 0
--	    || bitmap->events_cleared == mddev->events)
-+	if (mddev->degraded == 0)
- 		/* no need to keep dirty bits to optimise a
- 		 * re-add of a missing device */
- 		start = mddev->resync_offset;
+When a clean degraded array loads a new or BITMAP_STALE bitmap, passing
+start =3D 0 to md_bitmap_init_from_disk() sets NEEDED_MASK on every chunk.
+Only __bitmap_start_sync() with degraded =3D=3D false clears NEEDED_MASK, a=
+nd
+bitmap_daemon_work() cannot clear counters while NEEDED_MASK is set.
 
-base-commit: c526b7cd32f75fea6021ffdab287b81cf38ddeb7
--- 
-2.53.0
+On a degraded raid10 (e.g., 4-disk n2 missing one disk), recovery in
+raid10_sync_request() only calls md_bitmap_start_sync() for virtual chunks
+on the recovering disk via raid10_find_virt().  Once mddev->degraded hits
+0, resync_offset is already MaxSector, so healthy-mirror chunks stay stuck.
 
+Shrinking a degraded raid1 via raid1_reshape() similarly drops
+mddev->degraded to 0 with no sync, leaving NEEDED_MASK set on all chunks.
+Those stuck bits pin bitmap counter pages in memory and force unnecessary
+full resyncs or rebuilds later.
+
+[Severity: Medium]
+Does removing the events_cleared check also demote incremental Bitmap_sync
+re-adds on degraded multi-redundant arrays to full rebuilds?
+
+When a clean degraded raid6 or 3-disk raid1 loads a new or stale bitmap,
+every chunk now keeps NEEDED_MASK instead of clearing in
+bitmap_daemon_work().  If a second surviving disk briefly drops and is
+re-added with Bitmap_sync, md_bitmap_start_sync() defeats the skip path.
+
+Because the first disk is still missing, still_degraded stays true during
+that recovery, so __bitmap_start_sync() cannot clear NEEDED_MASK.  Repeated
+transient disconnects then continue to trigger 100% full-array rebuilds.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213161404.4883=
+49-1-mykola@meshstor.io?part=3D1
