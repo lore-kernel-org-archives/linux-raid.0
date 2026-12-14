@@ -1,102 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.137
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797234648;
-	b=oOmAJv8oNw4bqKd7FwdGUG2YjwkBSfDYaP/TwhU3GMqYeTfnY/8/Ysd6R3cvQXuOOaP7
-	 rP5kCQgvypuo4d+8Lsqds9yfz04XZy958BF48FLrXLiDkFl2Dsl1y9rD5wY80FEFOM3u1
-	 pFh9m52QFfvHH8PxeQsWr/ZvcxqIEBNQHBHapCeH2pqfUOrrQPCKG2brkrJ1vR4nVLSVm
-	 rr50e3fm3N//3hIZqdLnOMpyOFWHMAxKq4NxTRgwcKoi7P2JkCOwUGw4XBqZ9byPZcY+e
-	 U8ibESxNrGzPSBJS2UBKcp3i0JLrwAdUCTSCVpd5DBg65XZA1zu/jBmOeiQrkD4Q6RA==
+	t=1797240797;
+	b=C/zURIUObZ2rRAjTiVBYUrpuAxZUrZIvh75IPhIBRTLPL/g2ru7Gn1RxVe4vUt6ty6Eu
+	 C/mxx67HbNt+B27wJ6A2bimmJvACwiNuWdwAkHs36RV1B+oP1xZzyfeC0AUK8+tAb2stF
+	 +X7c8326uK30/FYZb7Z2ZXP8czG2+gokGvAwVCrff+5pxLZbwpWXUXXXJDBLY4JMm3+6W
+	 erN9qbUSquKR+4IQbH3ruKtHjKQ1CSqWk2g3TMN8PFVYI9TD30UovLZ5LBmZcgh6ax0qB
+	 XJpvsNIwLYn1jXFC7iAEYDVLDogxJS8RLJuGq6jxx5lDsuLgdD99qB+di5/faO9IhMg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797234648;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Spamd-Result:X-Spam-Score:
-	 X-Spam-Flag:X-Spam-Level;
-	bh=kVJkqnER7uXzj21WO19IugLKn76qsDe8R24Xqap7sQ8=;
-	b=buCGQAinh5nOodH8dqgACKE4KBoDgg5T40GpeK1Z/vDmuoy6gljtN74FHegDdK5Gzd3J
-	 FEH3pLlQ88c2BrZB89CMeayYXIY7VTHy0+KJWReuf6Hx8KcFX90/8J+i8dYeXiEkbemzD
-	 jFKLkCRGr0x7y3WzQ51jKoacNu19RSuhXIiyOVFM8p3qNmpvGvZ6S/G2TuqFfEuHZ15Nq
-	 8RaKcu6GjgvCabuPF0YSyKGFQ7LBB8Ukt4Cfnhm3By5MqgBK+185KcCQ3l1X1zGY214Cp
-	 rxJIEoyDURgvIp5R4dQXnto6Kc0Qh+k86xJQseyYn9C8j+fYSi4YvkOkuQJ+e2cgelg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797240797;
+	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
+	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
+	 To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=MOlYi+JGqIwg7lN4+3uUCBxnT2E0CAVQoYCRKPnACbU=;
+	b=uD719XARMnSUIVW7UdwOT4bza9jHZtKoXGQb3Yfdi07w3b3AoTs6Kg4xijqYecJNNdyw
+	 n2j6OKROkzILRrS9OJHrD1WYTNJ2LqcPi9pqK39kCv9KCC/Lmk3Ifu6lAaa4jBdSxfoOq
+	 jYnjp+cDlILvF5p+v8AR9+Vc4NgD/OLD+VqBLDiYvCIo5IcK0PAe9+kr1ZHBP+r35ihyu
+	 t88B1FqPZ2Ug3vXGbTr+3wwlEsQ6YDSopTNf48yq2sG2kGVJ8Wji7dCTuoeCN7u3EM/QT
+	 hC6V1XUtUmEcImLLKxwkyX4MofqTw6knTMM5fF0Tt6aXKy4hNqjW3oytTtXrx7hcW7w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.de;
-	spf=pass smtp.mailfrom=suse.de;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=qWKcm6Dj;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=6IsKFkj9;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=qWKcm6Dj;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=6IsKFkj9;
-	arc=none smtp.remote-ip=195.135.223.131
-Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C31D0606A31D
-	for <linux-raid@vger.kernel.org>; Mon, 14 Dec 2026 07:50:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C31D0606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
+	dmarc=pass header.from=cmss.chinamobile.com;
+	spf=pass smtp.mailfrom=cmss.chinamobile.com;
+	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=cfwEuFPO;
+	arc=none smtp.remote-ip=111.22.67.137
+Received: from cmccmta4.chinamobile.com (cmccmta4.chinamobile.com [111.22.67.137])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 168AF606A31D;
+	Mon, 14 Dec 2026 09:33:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 168AF606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=qWKcm6Dj;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=6IsKFkj9;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=qWKcm6Dj;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=6IsKFkj9
-Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out2.suse.de (Postfix) with ESMTPS id BA6D21FB5D;
-	Mon, 14 Dec 2026 07:50:45 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1797234645; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=kVJkqnER7uXzj21WO19IugLKn76qsDe8R24Xqap7sQ8=;
-	b=qWKcm6DjZCyzIrOHYnpKuaLJH8F+5MXM11u5+PVBiFI8uezkZdWRMDgy1Jfq6OxmpS25ee
-	Kb/HTutPlV0odOy81PQgd30ukc26Gm0ezjRVwWHwkmjjAUZOoArEYmWc8ndJ4C7Luyv8gF
-	wRXBv/iB57FpnK8ucxTxpRdcRqC75vI=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1797234645;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=kVJkqnER7uXzj21WO19IugLKn76qsDe8R24Xqap7sQ8=;
-	b=6IsKFkj9pb8/w+T+MIzB2T7PzqBs2mzoNN42lLoh16+DLGi0jb87fU4JcL1sOj4ILGLUo/
-	0t9uCumG6rf0U0Dw==
-Authentication-Results: smtp-out2.suse.de;
-	none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1797234645; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=kVJkqnER7uXzj21WO19IugLKn76qsDe8R24Xqap7sQ8=;
-	b=qWKcm6DjZCyzIrOHYnpKuaLJH8F+5MXM11u5+PVBiFI8uezkZdWRMDgy1Jfq6OxmpS25ee
-	Kb/HTutPlV0odOy81PQgd30ukc26Gm0ezjRVwWHwkmjjAUZOoArEYmWc8ndJ4C7Luyv8gF
-	wRXBv/iB57FpnK8ucxTxpRdcRqC75vI=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1797234645;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=kVJkqnER7uXzj21WO19IugLKn76qsDe8R24Xqap7sQ8=;
-	b=6IsKFkj9pb8/w+T+MIzB2T7PzqBs2mzoNN42lLoh16+DLGi0jb87fU4JcL1sOj4ILGLUo/
-	0t9uCumG6rf0U0Dw==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 7868F1344F;
-	Mon, 14 Dec 2026 07:50:45 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id KFyeENWfH2uNdAAAD6G6ig
-	(envelope-from <hare@suse.de>); Mon, 14 Dec 2026 07:50:45 +0000
-Message-ID: <e2737310-7622-4c74-b1e7-cca1b981a0ea@suse.de>
-Date: Mon, 14 Dec 2026 08:50:44 +0100
+	dkim=pass (1024-bit key, unprotected) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=cfwEuFPO
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=cmss.chinamobile.com; s=default; l=0;
+	h=from:subject:message-id:to:cc:mime-version;
+	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
+	b=cfwEuFPOQMLgziQZIqiM+PbBeBcrJNFCvJ0VZR0g+/pyTDEMLQCvDd75v19WWl1K/WZCFVOqGl878
+	 00x+ipKswC7e2iN5VoQzgMRkmCvwh5l3b8G75jrXnf04+2QfmDdWmrK0eS1U7kwmCvUkEDj9vPjX7c
+	 VwUmwymrVfqhnLu4=
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
+	by rmmx-syy-dmz-app04-12004 (RichMail) with SMTP id 2ee46b1fb7d7a5a-9ce8d;
+	Mon, 14 Dec 2026 17:33:12 +0800 (CST)
+X-RM-TRANSID:2ee46b1fb7d7a5a-9ce8d
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from desktop-c950f82eaac8410e-20260515094303939 (unknown[10.55.1.71])
+	by rmsmtp-syy-appsvr06-12006 (RichMail) with SMTP id 2ee66b1fb7d6cdc-2909d;
+	Mon, 14 Dec 2026 17:33:12 +0800 (CST)
+X-RM-TRANSID:2ee66b1fb7d6cdc-2909d
+From: Mingbing Zhai <zhaimingbing@cmss.chinamobile.com>
+To: Song Liu <song@kernel.org>,
+	Yu Kuai <yukuai@fygo.io>
+Cc: Mingbing Zhai <zhaimingbing@cmss.chinamobile.com>,
+	Li Nan <magiclinan@didiglobal.com>,
+	Xiao Ni <xiao@kernel.org>,
+	NeilBrown <neilb@suse.de>,
+	Kyuwon Cho <kyuwoncho18@gmail.com>,
+	linux-raid@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] md: serialize SET_DISK_FAULTY with STOP_ARRAY
+Date: Mon, 14 Dec 2026 17:33:08 +0800
+Message-ID: <20261214093309.1219-1-zhaimingbing@cmss.chinamobile.com>
+X-Mailer: git-send-email 2.53.0.windows.1
+In-Reply-To: <179607220165.564818.9943258872613147725@gmail.com>
+References: <179607220165.564818.9943258872613147725@gmail.com>
 X-Mailing-List: linux-raid@vger.kernel.org
 List-Id: <linux-raid.vger.kernel.org>
 List-Post: <mailto:linux-raid@vger.kernel.org>
@@ -106,74 +76,61 @@ List-Unsubscribe: <mailto:linux-raid+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-raid+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: Proposal / Discussion: Integrating mdraid-kmec features
- (declustered RAID, N-parity, checksums, performance, write hole, snapshots)
- into mainline md
-To: Anton Gavriliuk <antosha20xx@gmail.com>, linux-raid@vger.kernel.org,
- Hiroshi Nishida <nishidafmly@gmail.com>, artem.blagodarenko@gmail.com,
- Miroslav Cimerman <mc@raidlab.org>
-References: <CAAiJnjqJ3eLksMwfqJ2Dc9KsATVfbaO7WWKuvBWJ23sqBG7QFg@mail.gmail.com>
-Content-Language: en-US
-From: Hannes Reinecke <hare@suse.de>
-In-Reply-To: <CAAiJnjqJ3eLksMwfqJ2Dc9KsATVfbaO7WWKuvBWJ23sqBG7QFg@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-X-Spamd-Result: default: False [-11.79 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	SUSPICIOUS_RECIPS(1.50)[];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	XM_UA_NO_VERSION(0.01)[];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	ARC_NA(0.00)[];
-	MIME_TRACE(0.00)[0:+];
-	TAGGED_RCPT(0.00)[];
-	TO_DN_SOME(0.00)[];
-	FREEMAIL_TO(0.00)[gmail.com,vger.kernel.org,raidlab.org];
-	FREEMAIL_ENVRCPT(0.00)[gmail.com];
-	RCPT_COUNT_FIVE(0.00)[5];
-	FROM_EQ_ENVFROM(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	MID_RHS_MATCH_FROM(0.00)[];
-	RCVD_TLS_ALL(0.00)[];
-	RCVD_COUNT_TWO(0.00)[2];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo,suse.de:email]
-X-Spam-Score: -11.79
-X-Spam-Flag: NO
-X-Spam-Level: 
 
-On 12/11/26 9:09 AM, Anton Gavriliuk wrote:
-> Hello
-> 
-> I have been debating whether to send this message for a few days, and
-> finally decided to reach out.
-> 
+md_ioctl() handles SET_DISK_FAULTY on the mutex-free fast path, so it
+can race a concurrent STOP_ARRAY: __md_stop() clears mddev->pers and
+frees the personality's private data while set_disk_faulty() ->
+md_error() still uses it.  The NULL check in md_error() does not help,
+as mddev->pers is re-read for each use -- the following
+mddev->pers->head.id read dereferences NULL, and the error handler can
+run against private data that was just freed.
 
-[ .. ]
+commit 1ca69c4bc4b1 ("md: avoid taking the mutex on some ioctls.")
+moved this ioctl out of the mutex to avoid delays while the mutex is
+held for superblock updates -- a concern for the GET_* ioctls, but not
+for this rare administrative operation.  Handle it under the reconfig
+mutex like the other mutating ioctls.
 
-> I am not a kernel developer, so I cannot write the patches myself.
-> All I can do, ask all of you and assist in any tests on the real
-> modern hardware (AMD Zen 5, PCIe 5.0 NVMe SSDs).
-> 
-Hmm. The normal way of doing things is that one of the developers of
-those patches start putting his/her name on the line and post the 
-patches upstream. MD nowadays has a quite active maintainership,
-who would be more than happy to look into updates to the MD code.
-But I don't think that anyone not involved with the md-super effort
-would step in here.
-So please reach out to the authors and ask them to send their
-patches upstream.
+Fixes: 1ca69c4bc4b1 ("md: avoid taking the mutex on some ioctls.")
+Reported-by: Kyuwon Cho <kyuwoncho18@gmail.com>
+Closes: https://lore.kernel.org/linux-raid/179607220165.564818.9943258872613147725@gmail.com/
+Cc: stable@vger.kernel.org
+Signed-off-by: Mingbing Zhai <zhaimingbing@cmss.chinamobile.com>
+---
+Kyuwon, a run of your reproducer with this applied would be a
+welcome Tested-by.
 
-Cheers,
+ drivers/md/md.c | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-Hannes
+diff --git a/drivers/md/md.c b/drivers/md/md.c
+index 03e35386a802..c28413c214c3 100644
+--- a/drivers/md/md.c
++++ b/drivers/md/md.c
+@@ -8403,9 +8403,6 @@ static int md_ioctl(struct block_device *bdev, blk_mode_t mode,
+ 			return -ENODEV;
+ 		return get_disk_info(mddev, argp);
+ 
+-	case SET_DISK_FAULTY:
+-		return set_disk_faulty(mddev, new_decode_dev(arg));
+-
+ 	case GET_BITMAP_FILE:
+ 		return get_bitmap_file(mddev, argp);
+ 	}
+@@ -8471,6 +8468,10 @@ static int md_ioctl(struct block_device *bdev, blk_mode_t mode,
+ 		err = hot_remove_disk(mddev, new_decode_dev(arg));
+ 		goto unlock;
+ 
++	case SET_DISK_FAULTY:
++		err = set_disk_faulty(mddev, new_decode_dev(arg));
++		goto unlock;
++
+ 	case ADD_NEW_DISK:
+ 		/* We can support ADD_NEW_DISK on read-only arrays
+ 		 * only if we are re-adding a preexisting device.
 -- 
-Dr. Hannes Reinecke                  Kernel Storage Architect
-hare@suse.de                                +49 911 74053 688
-SUSE Software Solutions GmbH, Frankenstr. 146, 90461 Nürnberg
-HRB 36809 (AG Nürnberg), GF: I. Totev, A. McDonald, W. Knoblich
+2.53.0.windows.1
+
+
+
