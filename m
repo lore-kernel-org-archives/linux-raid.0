@@ -1,72 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.137
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.62
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797240797;
-	b=C/zURIUObZ2rRAjTiVBYUrpuAxZUrZIvh75IPhIBRTLPL/g2ru7Gn1RxVe4vUt6ty6Eu
-	 C/mxx67HbNt+B27wJ6A2bimmJvACwiNuWdwAkHs36RV1B+oP1xZzyfeC0AUK8+tAb2stF
-	 +X7c8326uK30/FYZb7Z2ZXP8czG2+gokGvAwVCrff+5pxLZbwpWXUXXXJDBLY4JMm3+6W
-	 erN9qbUSquKR+4IQbH3ruKtHjKQ1CSqWk2g3TMN8PFVYI9TD30UovLZ5LBmZcgh6ax0qB
-	 XJpvsNIwLYn1jXFC7iAEYDVLDogxJS8RLJuGq6jxx5lDsuLgdD99qB+di5/faO9IhMg==
+	t=1797249669;
+	b=1tVvq/rqPE4tZBBqWaSQFU6gvPE+BQ1WDKBAbx3DNdxEKwvQKzr984KgnzqoKm/frcV/
+	 5MNb3yoz7ybfVMhWrbNlZcsBMFQ7fTRlm+VrKR6dTJCKKVk7w8zkoOf8HAfCY+q9j0uHJ
+	 ulPsHMgE/+lQ6ujQK8V+QiGze2Ox7VyrCqqa7D12sjr3JbfpP5cQMIlOnLUB1FWyoS7z1
+	 WVDmifGrV6NU52nBDfR3gs44lFbAHp2brFzROMjDINtQTgFUwCg9wMIhU7+DVvdUOG9lL
+	 oNfbkadQGIeDRnwi54/mt1Q3mOQm4+qVhcNbN5YzZ/Bqv0kNezX649RO1qUFlQofsQQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797240797;
-	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
-	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
-	 To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=MOlYi+JGqIwg7lN4+3uUCBxnT2E0CAVQoYCRKPnACbU=;
-	b=uD719XARMnSUIVW7UdwOT4bza9jHZtKoXGQb3Yfdi07w3b3AoTs6Kg4xijqYecJNNdyw
-	 n2j6OKROkzILRrS9OJHrD1WYTNJ2LqcPi9pqK39kCv9KCC/Lmk3Ifu6lAaa4jBdSxfoOq
-	 jYnjp+cDlILvF5p+v8AR9+Vc4NgD/OLD+VqBLDiYvCIo5IcK0PAe9+kr1ZHBP+r35ihyu
-	 t88B1FqPZ2Ug3vXGbTr+3wwlEsQ6YDSopTNf48yq2sG2kGVJ8Wji7dCTuoeCN7u3EM/QT
-	 hC6V1XUtUmEcImLLKxwkyX4MofqTw6knTMM5fF0Tt6aXKy4hNqjW3oytTtXrx7hcW7w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797249669;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:To:Cc:
+	 X-Mailer;
+	bh=QioPZ7W2q7RGQShny+GBWA+2Rs4D7VfLYqc1Vs8X0II=;
+	b=LnXzIk97Nsm1s/jnUi43Iy+kmTu1A9FsUNGHxBmwWy+CaCJQSeoMO/JbgeqPJhuSy22A
+	 zO41zZUsUsjGPRb5nFVlVhDSgAfp8+EVDttCvasAq9JTixtRuTjcGqgrLTFcauYwtF8js
+	 UIXoTsHuALaCMpooTVfs8oo4QBi8qVYWbXioLpOOjqTliLMFKi9yWAkLQxA2EJSkjRxwS
+	 o+fM+ALoZztFkhr9b4vGA9N1dv7gEo5zHymwsNvuB5Q4sbeXY68HPjSgw+PFtd8ZMyyVH
+	 xsWdH2Enc7wUz0dRnVot+18dARhzz3FOufoIc4hgcFIZaHbu5ltPUvLpnGQ7CIdcw+Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cmss.chinamobile.com;
-	spf=pass smtp.mailfrom=cmss.chinamobile.com;
-	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=cfwEuFPO;
-	arc=none smtp.remote-ip=111.22.67.137
-Received: from cmccmta4.chinamobile.com (cmccmta4.chinamobile.com [111.22.67.137])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 168AF606A31D;
-	Mon, 14 Dec 2026 09:33:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 168AF606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=kMokALll;
+	arc=none smtp.remote-ip=91.218.175.62
+Received: from mta0.migadu.com (out-62.mta0.migadu.com [91.218.175.62])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6756606A31D
+	for <linux-raid@vger.kernel.org>; Mon, 14 Dec 2026 12:01:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D6756606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=cfwEuFPO
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=cmss.chinamobile.com; s=default; l=0;
-	h=from:subject:message-id:to:cc:mime-version;
-	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
-	b=cfwEuFPOQMLgziQZIqiM+PbBeBcrJNFCvJ0VZR0g+/pyTDEMLQCvDd75v19WWl1K/WZCFVOqGl878
-	 00x+ipKswC7e2iN5VoQzgMRkmCvwh5l3b8G75jrXnf04+2QfmDdWmrK0eS1U7kwmCvUkEDj9vPjX7c
-	 VwUmwymrVfqhnLu4=
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG:00000000
-Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
-	by rmmx-syy-dmz-app04-12004 (RichMail) with SMTP id 2ee46b1fb7d7a5a-9ce8d;
-	Mon, 14 Dec 2026 17:33:12 +0800 (CST)
-X-RM-TRANSID:2ee46b1fb7d7a5a-9ce8d
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG:00000000
-Received:from desktop-c950f82eaac8410e-20260515094303939 (unknown[10.55.1.71])
-	by rmsmtp-syy-appsvr06-12006 (RichMail) with SMTP id 2ee66b1fb7d6cdc-2909d;
-	Mon, 14 Dec 2026 17:33:12 +0800 (CST)
-X-RM-TRANSID:2ee66b1fb7d6cdc-2909d
-From: Mingbing Zhai <zhaimingbing@cmss.chinamobile.com>
-To: Song Liu <song@kernel.org>,
-	Yu Kuai <yukuai@fygo.io>
-Cc: Mingbing Zhai <zhaimingbing@cmss.chinamobile.com>,
-	Li Nan <magiclinan@didiglobal.com>,
-	Xiao Ni <xiao@kernel.org>,
-	NeilBrown <neilb@suse.de>,
-	Kyuwon Cho <kyuwoncho18@gmail.com>,
-	linux-raid@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] md: serialize SET_DISK_FAULTY with STOP_ARRAY
-Date: Mon, 14 Dec 2026 17:33:08 +0800
-Message-ID: <20261214093309.1219-1-zhaimingbing@cmss.chinamobile.com>
-X-Mailer: git-send-email 2.53.0.windows.1
-In-Reply-To: <179607220165.564818.9943258872613147725@gmail.com>
-References: <179607220165.564818.9943258872613147725@gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=kMokALll
+X-Envelope-To: linux-raid@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=/J2s5CRIG9rYuvP9X+kjas8LvUWwpaemj11pfobw6Dg=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797249667; v=1; x=1797854467;
+ b=kMokALll9Y/mjx89ZU5O6a46t7bi4Q7zASrU9WyIl3MWA5+kJh6bYRc1L9VlZm4L2jSjK2/h
+ kL7bWa5t1nDicQjGzAvCRRruhI7T41DCEJQ4BoYIcR+fV2hImHPTpMkjz01sPNZTcHRWZgx6D25
+ UwgVWeHvbu53hcWNgz6ATLUo=
+X-Envelope-To: linux-raid@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 8c618b7a6dae4722;
+	Mon, 14 Dec 2026 12:01:06 +0000
+X-Mizu-Trace-ID: 8c618b7a6dae4722
+X-Migadu-Flow: FLOW_OUT
+From: Qiliang Yuan <qiliang.yuan@linux.dev>
+Date: Mon, 14 Dec 2026 07:01:01 -0500
+Subject: [PATCH] md: keep active_io in atomic mode until the array runs
 X-Mailing-List: linux-raid@vger.kernel.org
 List-Id: <linux-raid.vger.kernel.org>
 List-Post: <mailto:linux-raid@vger.kernel.org>
@@ -76,61 +59,82 @@ List-Unsubscribe: <mailto:linux-raid+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-raid+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261214-feat-md-active-io-atomic-v1-1-9f9340deb406@linux.dev>
+X-B4-Tracking: v=1; b=H4sIAHzaH2sC/x2MSQqAMAwAvyI5G7BR3L4iHkIbNQettEUE8e8Wj
+ 8Mw80CUoBJhLB4IcmlUf2QwZQF242MVVJcZqKLWkGlwEU64O2Sb9MrWIye/q8Vm6Ix1xAP1NeT
+ 8DLLo/a+n+X0/9obH/WoAAAA=
+To: Song Liu <song@kernel.org>, Yu Kuai <yukuai@fygo.io>, 
+ Li Nan <magiclinan@didiglobal.com>, Xiao Ni <xiao@kernel.org>
+Cc: linux-raid@vger.kernel.org, Qiliang Yuan <qiliang.yuan@linux.dev>
+X-Mailer: b4 0.13.0
 
-md_ioctl() handles SET_DISK_FAULTY on the mutex-free fast path, so it
-can race a concurrent STOP_ARRAY: __md_stop() clears mddev->pers and
-frees the personality's private data while set_disk_faulty() ->
-md_error() still uses it.  The NULL check in md_error() does not help,
-as mddev->pers is re-read for each use -- the following
-mddev->pers->head.id read dereferences NULL, and the error handler can
-run against private data that was just freed.
+md suspends the array around SET_ARRAY_INFO, ADD_NEW_DISK and the other
+configuration ioctls, and around writes to sysfs attributes such as
+new_dev, also before the array runs. mdadm goes through one of them for
+each member disk when it creates or assembles an array.
 
-commit 1ca69c4bc4b1 ("md: avoid taking the mutex on some ioctls.")
-moved this ioctl out of the mutex to avoid delays while the mutex is
-held for superblock updates -- a concern for the GET_* ioctls, but not
-for this rare administrative operation.  Handle it under the reconfig
-mutex like the other mutating ioctls.
+mddev_suspend() kills mddev->active_io, and taking a percpu_ref out of
+percpu mode waits for an RCU grace period. Without a personality there
+is no I/O to drain, yet every one of these ioctls waits for a grace
+period, so bringing up an array costs one grace period per member disk.
 
-Fixes: 1ca69c4bc4b1 ("md: avoid taking the mutex on some ioctls.")
-Reported-by: Kyuwon Cho <kyuwoncho18@gmail.com>
-Closes: https://lore.kernel.org/linux-raid/179607220165.564818.9943258872613147725@gmail.com/
-Cc: stable@vger.kernel.org
-Signed-off-by: Mingbing Zhai <zhaimingbing@cmss.chinamobile.com>
+Initialize active_io in atomic mode, switch it to percpu mode once
+md_run() has set the personality, and switch it back in __md_stop().
+Killing an atomic percpu_ref needs no grace period, and
+md_handle_request() keeps taking and dropping the same references.
+
+On a 32-vCPU VM, running mdadm --create and --assemble on a raid5 of
+eight null_blk disks and booting each kernel three times alternately,
+median of the per-boot medians of 15 runs, range of the per-boot medians
+in parentheses:
+
+  operation         before (ms)             after (ms)            change
+  mdadm --create    124.70 (124.63-126.54)  86.88 (86.84-87.50)     -30%
+  mdadm --assemble  122.24 (121.55-123.51)  85.47 (85.47-85.65)     -30%
+
+Signed-off-by: Qiliang Yuan <qiliang.yuan@linux.dev>
 ---
-Kyuwon, a run of your reproducer with this applied would be a
-welcome Tested-by.
-
- drivers/md/md.c | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ drivers/md/md.c | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
 diff --git a/drivers/md/md.c b/drivers/md/md.c
-index 03e35386a802..c28413c214c3 100644
+index 03e35386a8028..6a5fa40208ffb 100644
 --- a/drivers/md/md.c
 +++ b/drivers/md/md.c
-@@ -8403,9 +8403,6 @@ static int md_ioctl(struct block_device *bdev, blk_mode_t mode,
- 			return -ENODEV;
- 		return get_disk_info(mddev, argp);
+@@ -761,7 +761,8 @@ int mddev_init(struct mddev *mddev)
+ 		mddev->bitmap_id = ID_BITMAP;
  
--	case SET_DISK_FAULTY:
--		return set_disk_faulty(mddev, new_decode_dev(arg));
--
- 	case GET_BITMAP_FILE:
- 		return get_bitmap_file(mddev, argp);
- 	}
-@@ -8471,6 +8468,10 @@ static int md_ioctl(struct block_device *bdev, blk_mode_t mode,
- 		err = hot_remove_disk(mddev, new_decode_dev(arg));
- 		goto unlock;
+ 	if (percpu_ref_init(&mddev->active_io, active_io_release,
+-			    PERCPU_REF_ALLOW_REINIT, GFP_KERNEL))
++			    PERCPU_REF_ALLOW_REINIT | PERCPU_REF_INIT_ATOMIC,
++			    GFP_KERNEL))
+ 		return -ENOMEM;
  
-+	case SET_DISK_FAULTY:
-+		err = set_disk_faulty(mddev, new_decode_dev(arg));
-+		goto unlock;
-+
- 	case ADD_NEW_DISK:
- 		/* We can support ADD_NEW_DISK on read-only arrays
- 		 * only if we are re-adding a preexisting device.
+ 	if (percpu_ref_init(&mddev->writes_pending, no_op,
+@@ -6869,6 +6870,7 @@ int md_run(struct mddev *mddev)
+ 	spin_lock(&mddev->lock);
+ 	mddev->pers = pers;
+ 	spin_unlock(&mddev->lock);
++	percpu_ref_switch_to_percpu(&mddev->active_io);
+ 	rdev_for_each(rdev, mddev)
+ 		if (rdev->raid_disk >= 0)
+ 			sysfs_link_rdev(mddev, rdev); /* failure here is OK */
+@@ -7119,6 +7121,7 @@ static void __md_stop(struct mddev *mddev)
+ 	spin_lock(&mddev->lock);
+ 	mddev->pers = NULL;
+ 	spin_unlock(&mddev->lock);
++	percpu_ref_switch_to_atomic(&mddev->active_io, NULL);
+ 	if (mddev->private)
+ 		pers->free(mddev, mddev->private);
+ 	mddev->private = NULL;
+
+---
+base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
+change-id: 20261214-feat-md-active-io-atomic-4971cd2a9283
+
+Best regards,
 -- 
-2.53.0.windows.1
-
-
+Qiliang Yuan <qiliang.yuan@linux.dev>
 
