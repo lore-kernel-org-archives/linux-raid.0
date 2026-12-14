@@ -1,56 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797205945;
-	b=K8W+QebgMO22mb3c6vpe2+Q6SKYhp9ONdR6ouuPEd/h1/FbROulO9XxNHmRiFHOT8MDR
-	 lV6ko7JFsQuW2SBKZDB/lvFn8AcNaap51GA6XTZbtVLuT6zlZMNCTesUhpq8P2/DFPoWu
-	 97e7K5foFuNG3Wcv5BGPwC35k4Ml4TXBFgmi9Jw/BBIKMo18C3sDjzCrYydmb48DkaCxB
-	 q5R43NU5LQrSoDtW2wb+VGzeWXBiz/pMyI8eOkxD/YxUh08es3+9t0bMHTtkBs2j4cs+O
-	 1Q2h9ixo+GISXz9/ZaPXaVuWiQKwsoa+tF/W0xRwgH73kIjU1PplaUPajs3RKy7xfYg==
+	t=1797207144;
+	b=xKOmtt5SSdtueCnkQHUl/VqKEI2FrAmL9s+om9mgYGflM7bYL2dYXzfTuyIvdZW96sym
+	 DZChWMYDenUjd6RIpFHFdxQIwOCFfnxfZkfKya5hl15nfMG8o7v0Nrctc+ZmY9jc3I63A
+	 oMCMXkWp0dUgP4r3LuAuV6Lc0GfpvzHht5NnyANCVGo1goxBDEqp/uKFzBA0nEXZliHRk
+	 ZLpPFsIPindOEZN6fYnaVRkmuZvCX10NgzElhuKge71H9/VsThRP+Ju10nPiIs+OfSpmL
+	 uc4O4JDmb10aLkALN53po5pSDxc390EBbaadiVGq8WIyNVU6HxBQlo7KKMZMq/lqO8Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797205945;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=kJZ04Bb3Ux6WWSVXV4lC2ctfU2twN3+b3fVf9ibyRP0=;
-	b=Ge/ZNhbNsnZkkAWDqDwbH8eay0UH9/xV2/ICtz2YDyrFKW6EW6MCBnfSYWU5SpxAtr8U
-	 AaxJaNCQjRNf/1gWq4xykwrhRrnVPCaJf7Pp1UPOXHtrQsWuH+jJ5T1mvps/Y3uqMemsW
-	 H1GZdxfbESo8Yr9u1uZBpOw9dxvpLI6ZriuEp2cqYAUNq59RnOmHGQMXiDGUTyVBaSTNq
-	 qjjaPRKRFbIIx3vCHxvV3YU2ur5J0+FlP+H/L2zrQ9wP2A/F20MYOvqTufj0OU7aIXrrk
-	 lNIigXyYm2cGQGbKlKXPw+EoQpx7NI/RXaZvaLIM+sjhhTUDJqV43oKyOI0Mf3shgTg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797207144;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Subject:Date:
+	 Message-ID:To:Cc:Content-Type:Content-Transfer-Encoding:MIME-Version;
+	bh=TB2jVunvvMzixAmslZTbS2q6ShUs4oetwSNjYiJ/oMc=;
+	b=h73BJ/IqAuvrjIo/5gs1TAZwAKorzayM4KwxH46UHaPo3sn5lea23tyLQzjNH0K3wKus
+	 e7EYVMhqxwSu1Y+U2xnIuu1qC2BtMNTVmINGtl9BbxNed7oZVphwNRcPTJnII7OiHo5yR
+	 o0BLJPYEe4c7S94VgtXPBULvvsOrnZLumF9ar+TiZo70cYBtS3KEGWB9V+dkWsh/8yr/G
+	 GI70usLKxT4cDfupDnSqp61M1mzMmM3TrmzONNuDsTXjW2QoQiogA99/+4cdLVWsELnwg
+	 Eb8kca0uH8C7BjxHf5R1jPb8Md3r+ax14T0ihbMJhJyzTFEdxLK2VTFmriaSC3X8FAw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="gbmGL/w8";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=k1d4duju;
+	arc=none smtp.remote-ip=74.125.82.48
+Received: from mail-dl1-f48.google.com (mail-dl1-f48.google.com [74.125.82.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0FEF1606A31D
-	for <linux-raid@vger.kernel.org>; Sun, 13 Dec 2026 23:52:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94D6A606A327
+	for <linux-raid@vger.kernel.org>; Mon, 14 Dec 2026 00:12:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 94D6A606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gbmGL/w8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 551791F00936;
-	Sun, 13 Dec 2026 23:52:23 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797205944;
-	bh=kJZ04Bb3Ux6WWSVXV4lC2ctfU2twN3+b3fVf9ibyRP0=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=gbmGL/w8vkpj7cD790ohI8QpjE3NyT9AKJ48giFJeozINEbVnDpN2d7KAhfQPMu31
-	 sQeRQBtp4BMJL28zHlQUrzv7OS/vzHWCf+Ppfctf+VIkNGHonw+iR091WY+lqDtxV7
-	 1VXEmFR+EWRNsd5ridXrfxHFSB4Sabmj1aVSTTYbKWv3jgI9dByDCYvHt9VtcNSJpy
-	 KtlIAR0v4cmKYF6eOJi+ANTt1Lz+D2LD0bTTo7zGsGJ17BzFBGRZ7UtuRc88sEGY0y
-	 2Hp8CYu01QjKmVvybJA7nRDdTcH6/Ln24rmTvD8G0VjteSxPXyr2U4iiU3PUvTxC9E
-	 aPirxQQZFAalQ==
-Message-ID: <sashiko-outbox-267458@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 3/3] md/raid10: mark a row bad on a recovering member
- when no copy is valid
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Miroslav Cimerman" <mc@raidlab.org>
-Cc: linux-raid@vger.kernel.org, yukuai@fygo.io
-In-Reply-To: <20261213233835.1407453-4-mc@raidlab.org>
-References: <20261213233835.1407453-1-mc@raidlab.org>
- <20261213233835.1407453-4-mc@raidlab.org>
-Content-Type: text/plain; charset=utf-8
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=k1d4duju
+Received: by mail-dl1-f48.google.com with SMTP id a92af1059eb24-1b5d60183f9so4156446c88.1
+        for <linux-raid@vger.kernel.org>; Sun, 13 Dec 2026 16:12:23 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797207143; x=1797811943; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:content-type:cc:to
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=TB2jVunvvMzixAmslZTbS2q6ShUs4oetwSNjYiJ/oMc=;
+        b=k1d4dujuUwc/jsD5yoMo5oW78cbBLwWJY2aZy6dpNntYxizs0Rr26SxZq2RwBJJFga
+         OXej6Zi383hokqQHQ9pZQQqSKsmmq38rsfyD9RjJMDylKlcJoSrOwIAYFZuUAz4SZsWe
+         0SDfNole7zNgGVV3iwAL2Sq+kKQVAZMoCNyT99I6JrNjbgUsO3aQyYuDbWSKC+cPcovs
+         /Sd51pzMkirfqWhCjhaqok89xDk2VpPBXcg+showZGTh23frgZPc1oO2FYTauFu5Ri4s
+         nHZ/IlJ2gxuDYRmp/H9k7s9G0y7uT5K4mSYU2jsS0halarbuLe8i844aSdJwFMIuHiZp
+         IWoA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797207143; x=1797811943;
+        h=mime-version:content-transfer-encoding:content-type:cc:to
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=TB2jVunvvMzixAmslZTbS2q6ShUs4oetwSNjYiJ/oMc=;
+        b=oYlkeRH2lTYGoWlGcZOjfMq8yq2qnZq6Mn1oRDGs5Vdw+2rzleP1LU99cFKoOxNG5y
+         /DFqDdkDUtOrkLBUbaT0JxpcxobakYE/2iE+OhtowO5ONVqqK4vJRFXED34snFzTCbPm
+         8GyU0Uu7Cn2HAPOaf7t9FEl7mXHnux8ADs77/bTbhLa7VwUzfWrkXERyOhfa69gFjIw9
+         unIXODaOfxG7Zsb+X0RXeJAicZhk0VjGNbMgtIVymxAwHnYe+CdjpooBQtT+4phPxsJ5
+         fozbv2/J9Y90tHVqvRSDA7kv6lF+W3L0+IqLzl0AeYQbsnmruMm02Q+W9IMjIfJrhcLX
+         FDhw==
+X-Gm-Message-State: APuU4Z8fKc5vFO9L8bWvh0e+poKhzHwo7tD6SSjbdXd1szjSDLxbQHmq
+	qSjfM7UqrbMooqfXyE547l7DzBjWll3y4IpZiiKzsd/ZdDXGJPJNBfBr
+X-Gm-Gg: AZFdTZeH1vTwXPuZhpxkHB5mCvjgZc1VyTwgDNZuW6aeW42I9/f0gl+ytx1RrcCFWgw
+	ACcubKjBUWkoffSy1QKyr737MhPgdI1Ofp/7/8HMvGjB1qZBwzo/CoGC0dolWDDtyOxfcgJMErv
+	gch0kygCvJgjyfbla0EIMZ3K83GSz8wqib8wR0bJufQ6bPioomFHwmMF7TTUpTYInEXn9upApz+
+	JTLBr3DcfdRPZ2R7n9SYaDGA88V5ys4VcrbZVRU+jakZe5+bt0lIwDAPoQNAQnUoPyRsgXi9Bo3
+	BpDNIkjEKoOVwBNWaS0BknaxEncueDB2QAxxgPJeEkyt17CXm1BIbl5MfhR+7qziwEYIp/wrSf/
+	eZX3sVPIyrAV/zX5MJ7QadAQNY04AtHA7rPDqrdQd6ugCuBzmsqcsheigxoB9fckoRyOkXiDpmn
+	UvvImRnP/uMSRqKjvdyOYdXNphZw8hpgl0EeVbvq8/LkeRRbtXlnZdL1dmaUP7DGrAbEAc5yXn7
+	7WsUTENKYv+Aa875g3JuHFekqVIbBHWYgcq0vRwvR0OxB40iD5CVIswGNrPxkS9/b8//pwiYjDM
+	hG9qwDBTLH7ZUj84gt7lbLr0rROWAXFwYmaiPRSJHHbV7MmBTGXfva1zGTaoU0C5jXq7mu06Ka6
+	h/9RDbsWKRhFTQZL/5KPRVzvG+6FXwvXjppFlTZm5/AwNzltZDC36uEuq/0Bzzh7KnU73DvmC9V
+	ABL6OttV5YMZHtI0vn/1yg20FGjjyXx1ewC8fflSlWLbIL4I9SN8TpRYCs2MQOpMZjq3TeNckf8
+	oOAFpc=
+X-Received: by 2002:a05:7022:b058:20b0:18d:5ef2:1644 with SMTP id a92af1059eb24-1b621b7430dmr4030842c88.30.1797207142588;
+        Sun, 13 Dec 2026 16:12:22 -0800 (PST)
+Received: from runnervm5g69j.5lz0mn4j0sgetjgpn5va4d4zoe.dx.internal.cloudapp.net ([20.184.135.199])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b770a2858bsm6082808c88.6.2026.12.13.16.12.21
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 13 Dec 2026 16:12:22 -0800 (PST)
+From: Yang Luohan <ylh440104@gmail.com>
+Subject: [PATCH 0/4] md/raid0: backport device count and allocation fixes to
+ 6.18.y and 6.12.y
+Date: Mon, 14 Dec 2026 00:12:21 +0000
+Message-ID: <20261213-raid0-cover-0@ylh440104.gmail.com>
+To: stable@vger.kernel.org
+Cc: linux-raid@vger.kernel.org, Song Liu <song@kernel.org>,
+ Yu Kuai <yukuai3@huawei.com>, Sasha Levin <sashal@kernel.org>
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-raid@vger.kernel.org
 List-Id: <linux-raid.vger.kernel.org>
@@ -61,116 +98,25 @@ List-Unsubscribe: <mailto:linux-raid+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-raid+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 13 Dec 2026 23:52:22 +0000
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] md/raid10: sync_request_write() marks recovered sectors bad
-  on overlap
-- [Medium] md/raid10: sync_request_write() marks full 64 KiB resync bio
-  bad without retry
-- [Medium] md/raid10: unlocked Faulty/In_sync check in
-  sync_request_write() races raid10_error()
---
+Both 6.18.y and 6.12.y carry the same two problems in
+create_strip_zones():
 
-commit 2c9019183f52fb2a1778e230298a4fb80281bf30
-Author: Miroslav Cimerman <mc@raidlab.org>
+  - the strip_zone and devlist allocations use the kzalloc family, so a
+    large raid_disks can request an allocation order above MAX_PAGE_ORDER
+    and trip WARN_ON_ONCE_GFP() in __alloc_pages_noprof();
+  - the device count validation runs after those allocations, so an
+    invalid raid_disks reaches the allocator before it is rejected.
 
-md/raid10: mark a row bad on a recovering member when no copy is valid
+Neither tree has these commits:
 
-When sync_request_write() cannot find any valid readable copy of a row
-during resync, this commit marks the row as bad blocks on each non-faulty
-recovering member that was read.
+  078d1d8e688d md/raid0: use kvzalloc/kvfree for strip_zone and devlist alloc=
+ations
+  cf5963d6781d md/raid0: validate device count before allocating devlist
 
-> diff --git a/drivers/md/raid10.c b/drivers/md/raid10.c
-> index fc5378a8e8505..c07cfa55dcc08 100644
-> --- a/drivers/md/raid10.c
-> +++ b/drivers/md/raid10.c
-> @@ -2337,8 +2337,26 @@ static void sync_request_write(struct mddev *mddev=
-, struct r10bio *r10_bio)
->  		    sync_copy_valid(conf, r10_bio, i))
->  			break;
-> =20
-> -	if (i =3D=3D conf->copies)
-> +	if (i =3D=3D conf->copies) {
-> +		/*
-> +		 * No valid copy could be read. Mark the row bad on a member
-> +		 * that is not Faulty and not recovered here, like
-> +		 * fix_recovery_read_error().
-> +		 */
-> +		for (i =3D 0; i < conf->copies; i++) {
-> +			struct md_rdev *rdev;
-> +
-> +			if (r10_bio->devs[i].bio->bi_end_io !=3D end_sync_read)
-> +				continue;
-> +			rdev =3D conf->mirrors[r10_bio->devs[i].devnum].rdev;
-> +			if (test_bit(Faulty, &rdev->flags) ||
-> +			    sync_copy_valid(conf, r10_bio, i))
-> +				continue;
-> +			rdev_set_badblocks(rdev, r10_bio->devs[i].addr,
-> +					   r10_bio->sectors, 0);
+This series backports both, first to 6.18.y and then to 6.12.y.  The
+6.18.y patches apply on v6.18.1, the 6.12.y patches on v6.12.118.
 
-[Severity: Medium]
-Can rdev_set_badblocks() mark already-recovered sectors as bad when a resync
-bio straddles rdev->recovery_offset?
-
-rdev->recovery_offset can be unaligned to the 64 KiB resync I/O size because
-raid10_sync_request() clamps max_sync to badblock boundaries during prior
-recovery, and resync bios are not split at rdev->recovery_offset.
-
-When addr < rdev->recovery_offset < addr + sectors, sync_copy_valid()
-returns false and the whole range is marked bad even though
-[addr, rdev->recovery_offset) already holds valid data.  If the surviving
-In_sync copy is unreadable there, this hides the only readable copy.
-
-Clamping the badblock start to max(addr, rdev->recovery_offset) and
-adjusting the sector count would preserve the recovered prefix.
-
-[Severity: Medium]
-Should this retry reads at PAGE_SIZE granularity before marking the entire
-resync bio bad?
-
-raid10_sync_request() issues resync bios up to RESYNC_PAGES (64 KiB), so a
-single bad sector on the only valid copy fails the whole bio.  Unlike
-fix_recovery_read_error(), which retries per-page with sync_page_io() and
-copies readable pages, this marks all r10_bio->sectors bad at once.
-
-Once resync finishes and clears conf->fullsync, a later bitmap-less recovery
-skips the row and marks the recovering member In_sync with up to 60 KiB of
-healthy data permanently marked bad, losing redundancy if the surviving copy
-later fails.
-
-[Severity: Medium]
-Does checking Faulty and sync_copy_valid() without conf->device_lock race
-with raid10_error()?
-
-raid10_error() holds conf->device_lock while clearing In_sync before setting
-Faulty.  Because sync_request_write() runs unlocked, an In_sync member
-(whose recovery_offset is 0) failing concurrently via raid10_error() can be
-observed in the transient (!Faulty, !In_sync) state:
-
-CPU0                              CPU1
-raid10_error()                    sync_request_write()
-  spin_lock_irqsave(&device_lock)
-  test_and_clear_bit(In_sync)
-                                    test_bit(Faulty) =3D=3D 0
-                                    sync_copy_valid() -> false
-                                    rdev_set_badblocks()
-                                      test_bit(Faulty) =3D=3D 0
-                                      badblocks_set()  <-- marks failing rd=
-ev
-  set_bit(Faulty)
-  spin_unlock_irqrestore(...)
-
-This misclassifies the failing In_sync disk as recovering and records
-unacknowledged bad blocks on it, triggering superblock updates and
-sysfs_unack_badblocks notifications that can deadlock external metadata
-daemons removing the faulty device.
-
-Holding conf->device_lock across the Faulty and sync_copy_valid() checks
-and dropping it before calling rdev_set_badblocks() (which may call
-md_error()) would close this race.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213233835.1407=
-453-1-mc@raidlab.org?part=3D3
+The two patches are independent: 1/4 and 3/4 are the prerequisite
+allocation conversion, 2/4 and 4/4 move the validation ahead of the
+allocations and drop the now duplicated check.
