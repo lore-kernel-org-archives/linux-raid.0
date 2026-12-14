@@ -1,65 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=64.215.233.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797282166;
-	b=EiUuZAz7ukEwvphk8/I4ju5HkG8AzzNk20xoK41c9RBk3UH440M4E8qyUg7hPeXrRUbP
-	 dWizTmNXnzHO8s0kiVVwwHFhVadPjWCx4qd6is5/FNAdcie2Y+j/QlgrW0SASr+sEwCb6
-	 NuNjECEDfYNmTG6ArQBCLlvDtpsZ9rHf4NoKRaqc0Gi8dn+UDuyYEeF8ciqIryAVhdgbE
-	 v4U2YxcZhr/jhMOkLZT6AYVICsPol4aD1x3JIFlQluRHOGv9JZfMhfcsxm2n8y83y4+hh
-	 5F/2QZIyTJEfeFmyiFVi5JUEvNHWFWJYBqfhKHluZo1C93S5OQWQ952aVlqhd6Gq1kA==
+	t=1797291048;
+	b=OYP95FZGlEvXIzzlPGvfevUArOkcDzE6a3cF4rPrEOaH07jPhqat2Kf01iXAyOF4bVJK
+	 j3Dpt4eGV24cPSfXDga1iNP08P+dfw4Vi8+UxB2w6f0B8wUvA+SHRBAt/ydJzjSSQx+SW
+	 Kxs4DSxRQMBQzf+AAFORD6TR9y09lZZM1nM5lkf9NQnPEpJNm4izaUxiWUxu4A8fMape0
+	 EGObuwWsQJG8RMLxcx4OJdzNdkjZppIBMNjkhflydi4BNIMSVYYth9QfJCtZXrKGYd1RA
+	 f7iRXXtnY9bCp/kGyWKBldbU7qrZUpDrX1pnS346R8VMOGKiMUSoTCmUfd25NQXMf9Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797282166;
-	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=Dwie7zzbzkRxFo09H7TPEvgYgZj+GrWKVcmPYA7JtyE=;
-	b=WscnVOqKd5s6/soskQoGplHNaO4/MlV+O8XDQAXXVlUC6Bf6qepe4GnuJowi/aNNazOd
-	 IdNet9B+zkP2vUknBrXbkyAYkFpwZEn+DSpv0F0lG5EY19+ilSUjmHJb5tkiDWu2j8/+k
-	 numCqDIpBIgsxxeJgJMnwAF9c/jO3NrdwV5/XvUVRvUiBmvfk9oUgXJ4CSJcHqR0K5zSf
-	 ggRD4+fwvFN3gsYZ5ZvFoUoT3shcsONzsDcFpolOFCPhT5rZqJTMR31AeZdlHn5aWQ2CC
-	 DufpsnmIWuDjbfydoIw8eRSievqps4QW+3tkA4F66jilmhL5JT6ZT+b9pwWwB5i9g0Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797291048;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Subject:Date:
+	 Message-ID:To:Cc:Content-Type:Content-Transfer-Encoding:MIME-Version;
+	bh=PMABJkznZckiRVEEn712K3SnnU3canUp8OiZh6W/wR4=;
+	b=49GMBSpci0hC6BkpXPiEuv103BqOEJxtzXw0HfEgGhzQ5IJItl2Bkh2Wz4yltCmeHWmN
+	 HeHuYTzGVwGwDI6qiU72o0DwTgXWY6gc1sZ0yUxEA8vCGifNLwacHL711vR8HCHUOu1ZT
+	 9JuhMof6QBNU7x1TdB5wEEOrC4Jf5NSBH60aPjrGiZ5TPztAQLnaupcEpBi2dOdmPpYaW
+	 oM43IVbn7ncaH01LVmM2/ZrZvhZDSHbIaerCAvDH3bQFuBQwJzPWi1W5E0Sc4KUeNL3qg
+	 fLrIzCxUpxogwpAYNJ4ITemZlvU0AYhsU8nHDnJsMTrbcphan8Aeu8GUQfsq4JrYgkQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=janestreet.com;
-	spf=pass smtp.mailfrom=janestreet.com;
-	dkim=pass header.d=janestreet.com header.i=@janestreet.com header.a=rsa-sha256 header.s=waixah header.b=YADFMppa;
-	arc=none smtp.remote-ip=64.215.233.18
-Received: from mxout5.mail.janestreet.com (mxout5.mail.janestreet.com [64.215.233.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="IEuN/D8H";
+	arc=none smtp.remote-ip=209.85.161.45
+Received: from mail-oo1-f45.google.com (mail-oo1-f45.google.com [209.85.161.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8AD53606A31F
-	for <linux-raid@vger.kernel.org>; Mon, 14 Dec 2026 21:02:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8AD53606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=janestreet.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=janestreet.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61BFB606A31F
+	for <linux-raid@vger.kernel.org>; Mon, 14 Dec 2026 23:30:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 61BFB606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=janestreet.com header.i=@janestreet.com header.a=rsa-sha256 header.s=waixah header.b=YADFMppa
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=janestreet.com;
-  s=waixah; t=1797282164;
-  bh=Dwie7zzbzkRxFo09H7TPEvgYgZj+GrWKVcmPYA7JtyE=;
-  h=From:To:Cc:Subject:Date:In-Reply-To:References;
-  b=YADFMppaPo498k2xGaiJ257uJ+naF4B7sg8R7DlG/TvJFuraLPGlEdBSA4vewhYN4
-  yhmrbDO00L2MuI1WcQX6p/XhgSzjOsFICyz+IC9e0Smh1WyuUM/55ltYNc7YZtj8Vz
-  XkOgHXXdUEQ5YQrcHxCDVNVahnwv6cprsA1iHuhlxd8vE+pgwikDsahFj4CV0KInVY
-  Nt2rP0AR/TqHTLMw3Ec6esRcPxwvYfV3WZM/X9vX/QxgNMTfC1IXHtCQmeBSFcrFkx
-  PRZaA9/xeMjwKdowo9l3vTz7GdsY7+L6rmY+XypcJm9atsP0CGNCeM3HNPfBTzbjEI
-  jeCSF6k10mPrg==
-From: Eric Hagberg <ehagberg@janestreet.com>
-To: ericyunlinchiang@gmail.com
-Cc: ehagberg@janestreet.com,
- 	jaschu@janestreet.com,
- 	linux-kernel@vger.kernel.org,
- 	linux-raid@vger.kernel.org,
- 	magiclinan@didiglobal.com,
- 	regressions@lists.linux.dev,
- 	song@kernel.org,
- 	xiao@kernel.org,
- 	yukuai@fygo.io
-Subject: Re: [PATCH RESEND 0/3] md/raid10: fix old data left by skipped and interrupted sync
-Date: Mon, 14 Dec 2026 16:02:44 -0500
-Message-ID: <20261214210244.3643790-1-ehagberg@janestreet.com>
-X-Mailer: git-send-email 2.43.7
-In-Reply-To: <20261209041400.1839664-1-ericyunlinchiang@gmail.com>
-References: <20261209041400.1839664-1-ericyunlinchiang@gmail.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IEuN/D8H
+Received: by mail-oo1-f45.google.com with SMTP id 006d021491bc7-6b8e2d8df4fso118414eaf.1
+        for <linux-raid@vger.kernel.org>; Mon, 14 Dec 2026 15:30:48 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797291047; x=1797895847; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:content-type:cc:to
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=PMABJkznZckiRVEEn712K3SnnU3canUp8OiZh6W/wR4=;
+        b=IEuN/D8HQE/mEuZlBFiI3HbUvI1dRCTOxed7XzQSGtWsOFI4Qw0PpzFtTzS9WWA3Jg
+         16oTt1/S9iyhk2BypQQkFK04rYeuzV91oai7lYjQbnSwFO6saUnOeEa7cR/AzDi4m2v4
+         GvBThl0eSJOYl4/nhSBYtx5iWhKtU3JYo0v4oBfZbS4MTQ1DyunI9Jc5g2RZHZY3/m0S
+         YOs+fMzk9M3XFcbb9iGO2+ZK8wv7KNCMsfF3ieW4mS2ARB2U9C7qsJOd1WaV8KAyBRqf
+         eyqYXIl80Hm2RYO6bGP21ytwMr6An3EccVgwqGV4eeryq+kZ9kBritF3wKZcyYbeMUgI
+         aYDw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797291047; x=1797895847;
+        h=mime-version:content-transfer-encoding:content-type:cc:to
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=PMABJkznZckiRVEEn712K3SnnU3canUp8OiZh6W/wR4=;
+        b=xtSVUTxrv8vofbyF8XQ9JO6tgIeks774AgBYoUMYzUYYwA0UJYvhvd35tSSFsQptzp
+         TmxVsVxiJV1VO4XCdvrzJoNjGVbtMXQGY6EIN8SajY4C/RtirYsD6d8JP2SdUMcT6ptS
+         /2HzgaLgO5H8FfqRP+xC9vJromRXlJg/pZntVqO59Pitlmg4C7mDUYEs1uXNGz7N9vKv
+         nafqPWYKuqzDfNK+pFJ95bsapkL6UIklFygZ0XHkiTjJwFJPraIuNx7x9aArkZ5Tordg
+         hOlDLWizphGCDaslEd8b1sFRCe6yhUhqCikgiarxf3543/OkxeHOBdZDhDJWGBibjCWG
+         6Thg==
+X-Gm-Message-State: APuU4Z+Nlp0iroUsbS76707YxgIRWU8NqA8ta5ElbbATXI6nwRQkU25t
+	r5PqiHHmfh8a/gaGZ/A+sgWsP6Wxxi7nYflaXZC8eeOI6Q7krJyzgYk9UdeasNq5In0=
+X-Gm-Gg: AZFdTZfNqvDd5y9rcSQITkOkpyAz2WwtTaTonF74RMvQd7nrLnhKX+Vtc2GLJc6WxKp
+	O7prVk5OEAauoiG9se4h3tEOWzcAg8w3emh9oNVY5yWT6J4I2wstU9H2Vu/x0eofzyn1u56npCJ
+	ujuqyjSQw4om9fHKVPbfU7II1CEIw3eaKLuUg7a8ghbw6Ct8cyDjWkwGuwnfL6RNJmYKjMB9pB7
+	D3z3X/j8nu0XkSITLTCa5uoeSK05GkMX02D31AJfOqfibgKXauqZ1uhjgzOHTC/agBcWE3wAo35
+	V2XnZtdUkTcXZw6kyujcci/i7g0oLkuq6/UkPmRrnTdQsSHIYEZ8g5zR1z+1eZm1lQrAXIhlCg2
+	QaMDvQCz14f+FVXEcVuEOU3e4J6z9PAVCk/WMgoM+BFkiN/jpXfnCmO94j6XqIAdgc9cMNEHNaI
+	h24tiTziS7IBsnylxn02ajym93eiwgWjtWVm9FYRszDFUC/Q2RsXMJp5HCVsjh9ily91kbIxShB
+	pETZ/CD4HGuC6WS1Y14x6kQI/Ti8F42Vmhi8LaxQ4Y6lEFX4vMPnQ7TbtyHNOxiamjDhSHiG/MW
+	gUPL2ZDozpxFXGkvgZPtvrRiphIIh61K45nWApBryGm+jHIFVPTRRdOOr3eM8yhOdK7ZiNbpUg4
+	+3DOhPsGOGUg4pTL4ySBhbxfpeyl4TvbBdgQUhyZCgg9NFCXipbGZtjZRNwO1SWfSUhaGHKhtAx
+	fL27/St92IVTx2r4rsF32DBKCObSJtXehZLEZYAXB6dz19vXDc9JNTor2qxkmVdnX2L6M5wkY/X
+	WmD8zc=
+X-Received: by 2002:a4a:e906:0:b0:71a:d76b:fb2f with SMTP id 006d021491bc7-71df9eb966bmr262927eaf.9.1797291047175;
+        Mon, 14 Dec 2026 15:30:47 -0800 (PST)
+Received: from runnervm5g69j.npzxs5s3xlbexc54gj4s3jfice.jx.internal.cloudapp.net ([52.248.46.161])
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-865961473cfsm250311a34.8.2026.12.14.15.30.46
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 14 Dec 2026 15:30:46 -0800 (PST)
+From: Yang Luohan <ylh440104@gmail.com>
+Subject: [PATCH v2 0/4] md/raid0: backport device count and allocation fixes
+ to 6.18.y and 6.12.y
+Date: Mon, 14 Dec 2026 23:30:46 +0000
+Message-ID: <20261214-raid0-cover-v2@ylh440104.gmail.com>
+To: stable@vger.kernel.org
+Cc: linux-raid@vger.kernel.org, Song Liu <song@kernel.org>,
+ Yu Kuai <yukuai3@huawei.com>, Sasha Levin <sashal@kernel.org>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-raid@vger.kernel.org
 List-Id: <linux-raid.vger.kernel.org>
 List-Post: <mailto:linux-raid@vger.kernel.org>
@@ -69,28 +98,24 @@ List-Unsubscribe: <mailto:linux-raid+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-raid+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 09, 2026, Eric Yun Lin Chiang wrote:
-> You asked for a check, so here is an independent run, including ARM32.
-[...]
-> Tested-by: Eric Yun Lin Chiang <ericyunlinchiang@gmail.com> # x86_64 and ARM32 QEMU; resync-abort not run on ARM32
+Both 6.18.y and 6.12.y carry the same two problems in create_strip_zones():
 
-Thanks for running these. We will carry the Tested-by in v2 if there is
-one.
+  - the strip_zone and devlist allocations use the kzalloc family, so a
+    large raid_disks can request an allocation order above MAX_PAGE_ORDER
+    and trip WARN_ON_ONCE_GFP() in __alloc_pages_noprof();
+  - the device count validation runs after those allocations, so an
+    invalid raid_disks reaches the allocator before it is rejected.
 
-> On your first question, one data point for raid1: I added a raid1
-> version of recovery-abort-far [...] It passes on base and with the
-> series on both architectures, one run each.
+Neither tree has these commits:
 
-That is useful. It suggests raid1 does not need the same abort
-handling, at least in that case, so a generic version in md-bitmap.c
-would mostly serve raid10.
+  078d1d8e688d md/raid0: use kvzalloc/kvfree for strip_zone and devlist alloc=
+ations
+  cf5963d6781d md/raid0: validate device count before allocating devlist
 
-Song, Yu: does keeping the abort handling in raid10.c work for you, or
-would you prefer it in md-bitmap.c? If you are happy with the current
-form, we can send v2 with the commit message fixes from the sashiko
-review.
+This series backports both, first to 6.18.y and then to 6.12.y.  The
+6.18.y patches apply on v6.18.1, the 6.12.y patches on v6.12.118.
 
-Thanks,
--Eric
+Changes since v1: 1/4 and 3/4 now carry the full upstream commit message
+of 078d1d8e688d, including its Link: trailer, instead of a shortened
+version.
