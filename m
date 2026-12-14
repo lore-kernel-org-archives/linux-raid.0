@@ -1,91 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797207315;
-	b=So+5mXgZm4W2mLR228p4c2419afhvPWEhQUJpVdAwSDbuWozx+DeSIsoyT87kuknNx7S
-	 FCdIfH5exl5+4lLuav4zWlvYrIcyw7r8S1T7mfXZDptr7ryvdtMXO5vbkFlyuny6bMhGI
-	 NvyPBrpL5cK5lOa/BItdbT7ZicF3ApAn3qw6HifkntRdnY25RxM48SoTFK1BVPRXSWbHx
-	 oxKuNnxLjNycVTdjk4RUTeibzhMia7K3HAzKqNrzMTEyqA7WmioQ2KxjGQJNW0Qor1YYN
-	 i8DDsPA43BmSCk5jv2IFVNQJurAbeUodejkvefg6Q6Y5EHNsnFXwqurquK3kNh/dzdw==
+	t=1797207372;
+	b=2pEaqxHWg3Ce8uYO7s09U9H85aVlZQO7J+T9FkfjGykE41HYgjcKRIH4bEoHV5rXPXnh
+	 COgZBbcDdrJmhwEG0kXyQ/OquTnyR1KKbKHwjW5pRUaCmHS0HhMf7Rs4Y5mS6f+VrptXP
+	 Ii1nPFARTeSru2HlZCJXPkeAfcJZ24Aj1asYdkKPv3nI850BTusarxzOep3Hn3Dhczlbg
+	 37p2GtV8msA+jV6Zfj0S1TpSDu/DumVJfAqQNla7STeTq05s5zM7cdWDiyB/hL2hCPcKL
+	 hEUio6DhrKXZZizZNrWgRfK/dmLFZW34pPdzPrWT8NjEOa96SoA1uue2Ec0xiaF7HEw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797207315;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797207372;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Subject:Date:
 	 Message-ID:In-Reply-To:References:To:Cc:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=MyoG2owKd8J2MEKq4c4k8fdKiMx0Imhw9E2R3Dlk0k0=;
-	b=Rt9IizAcITaUDO0fN0vA48X/pkN6LGd8IfZM3MM/0F2h5rSCf1KsAUGLSepcrfmnF3SS
-	 BJ1K4LLl1ciibMhbI8m6Yq4jZ2W03piN90hwbtdts6anWgW5USMDDq3g5ANOoq7MIP+Th
-	 0b6eNtTR6jtoKNtITDdWM4azw9BV4QLFuclAoqTFt1vqOloxCZCVYePxOVlGSiqz9VekJ
-	 x61s6EkVdb1U8qQgFFbAg0U6FVHloYxWlXbXspAzlMh4E4KpGFOsKcjiIzsrXdWYkW8mZ
-	 J9Y5Fqq4+EZCpFdpu3gxfuVlO/AWPd6w+sVSa0saqoSyclKHL/Dzdzob0FdgBqbVWOA==
+	bh=yBm5S3ayjVnlY1UeX8u8cwG6ksG5lfJl1ZCrZuyi3pM=;
+	b=TBkXYlNwkGkBmU2H6q+yAgevfkFXDl7v/S/UwOUXQ4A8agPPvJBzMwP88+3TND7FbfRk
+	 vhtuBMNBFuaAWVE2jxR6Fo/5on/4p2x2nTKkZEEPcXS/+8gJLZNy9vkW7/4/mCYhN3Zml
+	 84uX0t8Wq03k6iK8240/VmdRWkHdisa3ytkjz5PMbZo7+kJMZB2sMr0YwWLk+WR1ba/Gt
+	 eItqNWw6hAoj/5xWtpk4WLknZ9Vb54lbfgFAwZe9RhXkBqBO+jlM2FuheeSZw3IEUP1pg
+	 D3dxxy9Yv23eSpyS6frHWlCNh66QHvar0QD9jO3nQnduYI3kjE856skF1MgT0zsqXlQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AV3+tqQL;
-	arc=none smtp.remote-ip=209.85.167.173
-Received: from mail-oi1-f173.google.com (mail-oi1-f173.google.com [209.85.167.173])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RQWXyOgm;
+	arc=none smtp.remote-ip=74.125.82.178
+Received: from mail-dy1-f178.google.com (mail-dy1-f178.google.com [74.125.82.178])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2418606A31D
-	for <linux-raid@vger.kernel.org>; Mon, 14 Dec 2026 00:15:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B2418606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BCBFE606A327
+	for <linux-raid@vger.kernel.org>; Mon, 14 Dec 2026 00:16:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BCBFE606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AV3+tqQL
-Received: by mail-oi1-f173.google.com with SMTP id 5614622812f47-57e468d51b1so897929b6e.3
-        for <linux-raid@vger.kernel.org>; Sun, 13 Dec 2026 16:15:14 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RQWXyOgm
+Received: by mail-dy1-f178.google.com with SMTP id 5a478bee46e88-33fb4680717so7063050eec.1
+        for <linux-raid@vger.kernel.org>; Sun, 13 Dec 2026 16:16:11 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797207314; x=1797812114; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797207371; x=1797812171; darn=vger.kernel.org;
         h=mime-version:content-transfer-encoding:content-type:cc:to
          :references:in-reply-to:message-id:date:subject:from:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=MyoG2owKd8J2MEKq4c4k8fdKiMx0Imhw9E2R3Dlk0k0=;
-        b=AV3+tqQLRi9oD0eOSli9wzZmfYorOi6A2Z8p/jaX7dkkqdWuOVN3xBn7Px0eC/dslp
-         83/51SENZRXQeVnprqbFBPwAZKqMMdCMNuNdGDhILeOXhWvGEd31HQwoKY1om6y6O0Gr
-         O/qZ+w84g0Tc90kgn+W2BpdfsTMt7Ce9bkI+BmrPiLTgMwhtjY/aC5kIBw/eCxKoKjiU
-         yoKsCIjCguF0PhzR7qJUVGcqvK4hIGl/TNp2qf8FfsebZGeGVXT+GnqYQResfL6k6Fax
-         fgYAn8AaAlrU30tmHwDyJNbSWnbdvSbBgnpgPf6ItJyujLeve5xxl+mtTF9296XV4Mw/
-         iIpA==
+        bh=yBm5S3ayjVnlY1UeX8u8cwG6ksG5lfJl1ZCrZuyi3pM=;
+        b=RQWXyOgmGPrbHutZ4GMROdULaPHwUkGeX6G+IkoGLFCj706exL+CfrWinzo7PrQqR7
+         EMK7Pde9yxcFjOMCgjvVgu97FSAZn+zFgRqgWaUsZonQHw4Oh0yOFb/Ji2ui/IGWGM60
+         Gzb0N6oYmzojl9e/PRUHJ9PfpufebSU+q27p4W+uDq0eAYonjOLyDmoMHimMrrI0kJd2
+         MFhfp/tQ2szVF338sIyQMJlT6ULm3y/3DuOZ2GJ6WyM+326fYmCGqyIb2LKzKBy86DBP
+         DJ27DdtN83urknrJmJJ9KAXB2jnxJXKUFEF/wjCzpl3GtGZfM3FIFiB+pmxjw4q4gpF1
+         ydRA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797207314; x=1797812114;
+        d=1e100.net; s=20260707; t=1797207371; x=1797812171;
         h=mime-version:content-transfer-encoding:content-type:cc:to
          :references:in-reply-to:message-id:date:subject:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=MyoG2owKd8J2MEKq4c4k8fdKiMx0Imhw9E2R3Dlk0k0=;
-        b=d8qhPLvIlwAnjQvCOJHQj6hy3LMUWhyPXUlC2lJLBv5Bby4Q8QYaQKRrPDBzXdBnTm
-         tl2xfyWkcxMBSnduiuG2UNTd4wejazYMJo7O6Nqfyghdyf0//jajNzbS5jeBbu1iEtz6
-         txf7D/9XkremKtredUtvxFLBa9kw6lbEl7OwhXNipCnWlFXqP6XsHQNM1DzNExhMzxMD
-         l1fzRLXBo9/KFYCjQc3RijAgOie2Hz3GwUVzxAIfB5AC/J9nSBf4QjknEKbOTgrXqN40
-         /mu1ADRt9MMmn6tOXiiFuhXtGpn4Fo7q9oRo4quPpDe3wWCzcAlPJQRakt+TtUbrxA9R
-         mg8w==
-X-Gm-Message-State: APuU4Z8oTq6zxrzuwT2GYzm6sCYrLOVLe7n0rSgiEWI7bybBiLNH75TL
-	j8dnAzzPpH7ss06LM8pjpRlkUZLTFlL6oGM3iO0PJz9ZFuDkbyI72bo8
-X-Gm-Gg: AZFdTZcOt1V4MI67jZW9lYFAUQKOfuVqtr00zm5bh649eJ92cEV54HoJQVr81AkujL+
-	riddpWNoL9+6Ti+bafE6p9fuYQ3VbHYXAxx55vPhEEnYW2Z7TwvWmQ5UdH1dqFnw2ptzj3AAQOn
-	HSZNVl97qpMLcTF8I3e3VKx0dklCXTLSacE7iUTzBE45d7XaGE6QRTqLlFG3SF9GiHfinZlRbIB
-	mGImGbEryOKM/AvpY2YlOHbZYLYeoCCF5h2D058TTaSfM1l16kQaggS6c/x8Y1736nSZ6Xf+KEm
-	Y8yqo68EPtYcb3YPBiwdwQqqeGgBPvh4jn2ofyH+Jpb28qoNsms6NnOXJQDsIgkJGGkV4YZy7r7
-	6QI+oLveVxyPV/a7Vh5vvSv9rOEUaS2IevnoFjrCE+fZMGUquq92ZXwnLTFkubS6oA0L/NstFcP
-	lEycq0j2mewiyT0fpYiaymziacZ1JKTj5Ses5MPlBbJwn/jip4GhTWZFmvfZKGow1RDXPnPR6Jg
-	NlRNlRYSYt+O5s/E/nkch/n9kfJJ5pBMmXMJuW7wruKEw3VzG21blq2HIrregb2ZGzd33DAqx/q
-	z+1OCImciEM3y3FuHHxHiRlOgsMMfHoFnlt87ubO5DWRpKtq93/Wyk/3bDS4b3e3PmHou+CV1AR
-	eeboAYdO5RhYor4NZin/FqiW+SaHD1c5S1JokwhE0yp5R1KBuKS78u0JXw7lcuPt8qM1ESlh+uu
-	nsuxf4JBdQJtLLzhwWTWIqUWVy6ZRkXTPm4wE+mn2hKYss8Pf9SVHSkvuwCX2mBsm57XxrTg/Yy
-	KegSQ9B
-X-Received: by 2002:a05:6808:1c05:b0:574:9463:5511 with SMTP id 5614622812f47-57fedc7ee73mr6141477b6e.48.1797207313660;
-        Sun, 13 Dec 2026 16:15:13 -0800 (PST)
-Received: from runnervm5g69j.efu4aw0lgpzubixmkaspn5g23f.jx.internal.cloudapp.net ([172.206.180.167])
-        by smtp.gmail.com with ESMTPSA id 5614622812f47-57fe6e2ff26sm4910786b6e.1.2026.12.13.16.15.11
+        bh=yBm5S3ayjVnlY1UeX8u8cwG6ksG5lfJl1ZCrZuyi3pM=;
+        b=sg65EoIBXsbdu8+ftYW4a+mJJ3pWBzzVdYwJ+MHoaih0fSyd7Pcc6hap8Vylk5uLsY
+         7tfhuykjsCc6gJoIeXq33RWEsCXASi6FxIWB/HpYw6jifK8onvyX+FtD3mHkFVzSXF+H
+         jW6NXlzryrtLvXlqw0n5j/6CduiP8hRcp/V9no869sJJFo5qt1SPxcXSL6Fpr907lZEy
+         ouvZek7runKcHqNhVZ7XAOQF44bM00KLit7lhRrsXO9aJ92I4D7aDTfqc/X3ew4AhgXy
+         Az8lAaW8T41HaqKmVMSUooGnP4rXq/r32uUgSzobRwxPKQPiQn+mBhpg7UcAbaX5RZ6u
+         +ZyQ==
+X-Gm-Message-State: AB4q+uGZbhhLDoDduZb6cw8Bi2Ypi+ssyoK6N7JYqa+6etkHeEcRmlWF
+	4dl4ynX8K5iHRiLxj0CuNti88hgLOXsf1TBy+rP0zA7lcAks+Od1EbGN
+X-Gm-Gg: AZFdTZckIoCg0f5GNm73oKriU5ykMDEqyIcjXiIJGpLiKUZxl7usKlcOA94putie4k3
+	JO3pfLdSE6p1op7xGJggo+M+ijV0OOKi8+f+d2c0k0Je8a/2+TKvhzWS/sqaNIWG+S5ocUSW++p
+	Q3zoJcFeTWMozrOXqca/I5Dc/Vwwgf2/3MIM14U1Icvljrnm13rE0savWyprJi/R7oDe5RBs+b0
+	qv+RC8TzI6aIb17DhX4eTZYkimF8WvUSEVLPgUGi6/id5RoK69Nl2/kh62DFQZdkGxD1OX/2pkK
+	bGwo6rIa/0BjK1I0/jdQolOF9mOA6gmzs+B9MQjhpLk+F1k8zw20asCrWAa17tkJ4EYFB/P/2ik
+	fgg1LFSb2m5WWRCq4e3H309anH6B9oVzcJKEN8vc4TCqxtLL6F2wwRU2e9vlfAmIBb4PjioyX6W
+	w9ppjQvPQ50U4eA9/ZtkxVAq3G73wVLkFm61NDHvn1UDzUM+3ma7IShZKfJM0+vC7aOGwkmYQdv
+	SYBKEpLhEKlWD6g2bWO/mAuQUNg1pNO1MJ/rRdV9Tt4NvYq95I1Yhxid5tScPTMR6iWr+i0NOJa
+	RUB57xfQraELz1axTjunlk2l/E/EtiPtWoocsBAC6yzlGtfiCDmWLUT7angNfbtn2j2voU4F0oS
+	zG4Mma5L/ercR9VwfsT6SRYeTKP03TjX5aqYqjE29c80iTlYCH+y1zV9BkDwQ4KwzTEN3M1ancI
+	Ab2l4D8RKry9Z2xBszHDnLLJvm+fR6fWpG3FBpiRLCMfTqEQJRSu07bIGhL88uKd1ZdrOcg02c2
+	+j7
+X-Received: by 2002:a05:693c:2d94:b0:387:6822:49c with SMTP id 5a478bee46e88-389fc97ad67mr6209159eec.31.1797207370642;
+        Sun, 13 Dec 2026 16:16:10 -0800 (PST)
+Received: from runnervm5g69j.vqiedlgbzl1ejob2pk40yn234f.dx.internal.cloudapp.net ([40.75.165.31])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b622138eabsm17298811c88.7.2026.12.13.16.16.09
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 16:15:12 -0800 (PST)
+        Sun, 13 Dec 2026 16:16:10 -0800 (PST)
 From: Yang Luohan <ylh440104@gmail.com>
-Subject: [PATCH 3/4] md/raid0: use kvzalloc/kvfree for strip_zone and devlist
- allocations
-Date: Mon, 14 Dec 2026 00:15:11 +0000
-Message-ID: <20261213-raid0-3@ylh440104.gmail.com>
+Subject: [PATCH 4/4] md/raid0: validate device count before allocating devlist
+Date: Mon, 14 Dec 2026 00:16:08 +0000
+Message-ID: <20261213-raid0-4@ylh440104.gmail.com>
 In-Reply-To: <20261213-raid0-cover-0@ylh440104.gmail.com>
 References: <20261213-raid0-cover-0@ylh440104.gmail.com>
 To: stable@vger.kernel.org
@@ -103,71 +102,72 @@ List-Owner: <mailto:linux-raid+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-From: Gregory Price <gourry@gourry.net>
+From: Chandradhar Kumar <chandradhar.2003@gmail.com>
 
-commit 078d1d8e688d75419abfedcae47eab8e42b991bb upstream.
+commit cf5963d6781ddee4c59a61debc459fcc7580f7b6 upstream.
 
-syzbot reported a warning at __alloc_frozen_pages_noprof() triggered by
-create_strip_zones() in the RAID0 driver.  When raid_disks is large, the
-allocation size exceeds MAX_PAGE_ORDER.  Convert the strip_zone and
-devlist allocations to kvzalloc-family helpers and convert the
-corresponding frees to kvfree.  These metadata arrays do not require
-physically contiguous memory.
+create_strip_zones() allocates conf->devlist based on mddev->raid_disks
+before verifying that the number of devices matches raid_disks.  Move the
+existing device count validation before allocation to reject invalid
+configurations before attempting a potentially excessive allocation.
 
-Reported-by: syzbot+924649752adf0d3ac9dd@syzkaller.appspotmail.com
-Closes: https://lore.kernel.org/all/69adaba8.a00a0220.b130.0005.GAE@google.co=
-m/
-Signed-off-by: Gregory Price <gourry@gourry.net>
-Reviewed-by: Yu Kuai <yukuai@fnnas.com>
-Reviewed-by: Li Nan <linan122@huawei.com>
-Signed-off-by: Yu Kuai <yukuai@fnnas.com>
+Fixes: 078d1d8e688d ("md/raid0: use kvzalloc/kvfree for strip_zone and devlis=
+t allocations")
+Reported-by: syzbot+a32ff75e417c0f49a8e9@syzkaller.appspotmail.com
+Closes: https://syzbot.org/bug?extid=3Da32ff75e417c0f49a8e9
+Signed-off-by: Chandradhar Kumar <chandradhar.2003@gmail.com>
+Link: https://patch.msgid.link/20260907132936.6677-1-chandradhar.2003@gmail.c=
+om
+Signed-off-by: Yu Kuai <yukuai@fygo.io>
 Signed-off-by: Yang Luohan <ylh440104@gmail.com>
 ---
- drivers/md/raid0.c | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ drivers/md/raid0.c | 16 +++++++++++-----
+ 1 file changed, 11 insertions(+), 5 deletions(-)
 
 diff --git a/drivers/md/raid0.c b/drivers/md/raid0.c
-index efff5c4..cdfc7e8 100644
+index cdfc7e8..31e9882 100644
 --- a/drivers/md/raid0.c
 +++ b/drivers/md/raid0.c
-@@ -139,12 +139,12 @@ static int create_strip_zones(struct mddev *mddev, stru=
-ct r0conf **private_conf)
+@@ -75,7 +75,10 @@ static int create_strip_zones(struct mddev *mddev, struct =
+r0conf **private_conf)
+ 	*private_conf =3D ERR_PTR(-ENOMEM);
+ 	if (!conf)
+ 		return -ENOMEM;
++
++	cnt =3D 0;
+ 	rdev_for_each(rdev1, mddev) {
++		cnt++;
+ 		pr_debug("md/raid0:%s: looking at %pg\n",
+ 			 mdname(mddev),
+ 			 rdev1->bdev);
+@@ -139,6 +142,14 @@ static int create_strip_zones(struct mddev *mddev, struc=
+t r0conf **private_conf)
  	}
 =20
  	err =3D -ENOMEM;
--	conf->strip_zone =3D kcalloc(conf->nr_strip_zones,
-+	conf->strip_zone =3D kvcalloc(conf->nr_strip_zones,
++
++	if (cnt !=3D mddev->raid_disks) {
++		pr_warn("md/raid0:%s: too few disks (%d of %d) - aborting!\n",
++			mdname(mddev), cnt, mddev->raid_disks);
++		err =3D -EINVAL;
++		goto abort;
++	}
++
+ 	conf->strip_zone =3D kvcalloc(conf->nr_strip_zones,
  				   sizeof(struct strip_zone),
  				   GFP_KERNEL);
- 	if (!conf->strip_zone)
- 		goto abort;
--	conf->devlist =3D kzalloc(array3_size(sizeof(struct md_rdev *),
-+	conf->devlist =3D kvzalloc(array3_size(sizeof(struct md_rdev *),
- 					    conf->nr_strip_zones,
- 					    mddev->raid_disks),
- 				GFP_KERNEL);
-@@ -289,8 +289,8 @@ static int create_strip_zones(struct mddev *mddev, struct=
- r0conf **private_conf)
-=20
- 	return 0;
- abort:
--	kfree(conf->strip_zone);
--	kfree(conf->devlist);
-+	kvfree(conf->strip_zone);
-+	kvfree(conf->devlist);
- 	kfree(conf);
- 	*private_conf =3D ERR_PTR(err);
- 	return err;
-@@ -371,8 +371,8 @@ static void raid0_free(struct mddev *mddev, void *priv)
- {
- 	struct r0conf *conf =3D priv;
-=20
--	kfree(conf->strip_zone);
--	kfree(conf->devlist);
-+	kvfree(conf->strip_zone);
-+	kvfree(conf->devlist);
- 	kfree(conf);
- }
+@@ -197,11 +208,6 @@ static int create_strip_zones(struct mddev *mddev, struc=
+t r0conf **private_conf)
+ 			smallest =3D rdev1;
+ 		cnt++;
+ 	}
+-	if (cnt !=3D mddev->raid_disks) {
+-		pr_warn("md/raid0:%s: too few disks (%d of %d) - aborting!\n",
+-			mdname(mddev), cnt, mddev->raid_disks);
+-		goto abort;
+-	}
+ 	zone->nb_dev =3D cnt;
+ 	zone->zone_end =3D smallest->sectors * cnt;
 =20
 --=20
 2.43.0
