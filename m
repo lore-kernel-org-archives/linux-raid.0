@@ -1,55 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.62
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797249669;
-	b=1tVvq/rqPE4tZBBqWaSQFU6gvPE+BQ1WDKBAbx3DNdxEKwvQKzr984KgnzqoKm/frcV/
-	 5MNb3yoz7ybfVMhWrbNlZcsBMFQ7fTRlm+VrKR6dTJCKKVk7w8zkoOf8HAfCY+q9j0uHJ
-	 ulPsHMgE/+lQ6ujQK8V+QiGze2Ox7VyrCqqa7D12sjr3JbfpP5cQMIlOnLUB1FWyoS7z1
-	 WVDmifGrV6NU52nBDfR3gs44lFbAHp2brFzROMjDINtQTgFUwCg9wMIhU7+DVvdUOG9lL
-	 oNfbkadQGIeDRnwi54/mt1Q3mOQm4+qVhcNbN5YzZ/Bqv0kNezX649RO1qUFlQofsQQ==
+	t=1797250259;
+	b=v6IGz8tNMKw1HUHrezw2cR47mnN8lyakv7dKt0smhk8QoXD/NBwYlOSR8gba6a0zhJwR
+	 iuw1T9LKfaukuOL8ADP+a8+QFYIoPifOBVBl10lh44nX5VBeho3TEwbIa7X2QOyx69dVj
+	 QipKALKfiyAoMCv1SDEsxLCu4xUKehQ6rENiJpXlBRk9xkIBcgLp+KcxHGNd2m4adRzlY
+	 dPwfC0ABRTvUz6Z52b/UO2BdI0Gn53IXA/CHAm+hBMBxRvtnYT2YnHorroaO9b7nOHTSf
+	 2sqBNuhMIK/E/JZeJwjJOmZrBWwJEOomHFbCKOFkT/lMSNz0AlwaxFl7mMjstnUqulg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797249669;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:To:Cc:
-	 X-Mailer;
-	bh=QioPZ7W2q7RGQShny+GBWA+2Rs4D7VfLYqc1Vs8X0II=;
-	b=LnXzIk97Nsm1s/jnUi43Iy+kmTu1A9FsUNGHxBmwWy+CaCJQSeoMO/JbgeqPJhuSy22A
-	 zO41zZUsUsjGPRb5nFVlVhDSgAfp8+EVDttCvasAq9JTixtRuTjcGqgrLTFcauYwtF8js
-	 UIXoTsHuALaCMpooTVfs8oo4QBi8qVYWbXioLpOOjqTliLMFKi9yWAkLQxA2EJSkjRxwS
-	 o+fM+ALoZztFkhr9b4vGA9N1dv7gEo5zHymwsNvuB5Q4sbeXY68HPjSgw+PFtd8ZMyyVH
-	 xsWdH2Enc7wUz0dRnVot+18dARhzz3FOufoIc4hgcFIZaHbu5ltPUvLpnGQ7CIdcw+Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797250259;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=G/meHqyX82/nuaDsenaaVekoTdyDvhgLMXXSOQSh39I=;
+	b=XC+YIuHOZnVdSikz5kuNZQCaubrsoims0x/S1UoHQKQQJ5rZGEdug9MeD4kDloezAQ21
+	 80852cQn+3kTJ3ln1paTWclzlQx3sjXrRXojlqeaz0/9PShwfeVZlo7YgkaH21W6QdFW7
+	 /3iI0Sbpo7YU6qhbbVlwPNldE254VKByrD2LOX/wVMUBP6l/P2RklCwx2MLCPq2d5RRnE
+	 1xOn7GVZQR9v5FoAeZT7E7sRiVGBEP1rPpHbR1FgTZvisDzFy8ZPni4g95pvxBVCqG0wJ
+	 5lY4eWPvv6az3k/gEIEZhib8xCSc8iLHVQzeYphB6efPlgv8qlnuL9ZHJCckh2hLb6w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=kMokALll;
-	arc=none smtp.remote-ip=91.218.175.62
-Received: from mta0.migadu.com (out-62.mta0.migadu.com [91.218.175.62])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kmnuBDYi;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6756606A31D
-	for <linux-raid@vger.kernel.org>; Mon, 14 Dec 2026 12:01:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D6756606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C80B606A687
+	for <linux-raid@vger.kernel.org>; Mon, 14 Dec 2026 12:10:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=kMokALll
-X-Envelope-To: linux-raid@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=/J2s5CRIG9rYuvP9X+kjas8LvUWwpaemj11pfobw6Dg=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797249667; v=1; x=1797854467;
- b=kMokALll9Y/mjx89ZU5O6a46t7bi4Q7zASrU9WyIl3MWA5+kJh6bYRc1L9VlZm4L2jSjK2/h
- kL7bWa5t1nDicQjGzAvCRRruhI7T41DCEJQ4BoYIcR+fV2hImHPTpMkjz01sPNZTcHRWZgx6D25
- UwgVWeHvbu53hcWNgz6ATLUo=
-X-Envelope-To: linux-raid@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 8c618b7a6dae4722;
-	Mon, 14 Dec 2026 12:01:06 +0000
-X-Mizu-Trace-ID: 8c618b7a6dae4722
-X-Migadu-Flow: FLOW_OUT
-From: Qiliang Yuan <qiliang.yuan@linux.dev>
-Date: Mon, 14 Dec 2026 07:01:01 -0500
-Subject: [PATCH] md: keep active_io in atomic mode until the array runs
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kmnuBDYi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2E2F61F01563;
+	Mon, 14 Dec 2026 12:10:59 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797250259;
+	bh=G/meHqyX82/nuaDsenaaVekoTdyDvhgLMXXSOQSh39I=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=kmnuBDYirDz28/EGRyWe+i2+By0cK3Zipsn7OWXT8TUnU9q1+BX7kltY75w2kCDu7
+	 bpT0ydYzxK3H0TEGtmKuCuXQ7CwyEQnuqQ8eq4tVBMpVXYwJZGSktoYD8q3+Qlxz4f
+	 sC8lGrpwAk8N6aRikwPP/lNSHPVgZWi86wxBENgKamQ3aWPUSOy3x+ZUZULAoPGb4Q
+	 v2SoAzqZzYM6giUtMnxhT8QoJ0Eit7GUl/4WAxuJ9mV0+ZaIwyv/Han5nIp22zZdtq
+	 4HrNPBHY06b+LCUDxgpM5uYd4IkKfzcJySNu4ChtDdlAh5izGPRRJgftdh1osIUCIe
+	 HWPIwSmqSrNzw==
+Message-ID: <sashiko-outbox-268513@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] md: keep active_io in atomic mode until the array runs
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Qiliang Yuan" <qiliang.yuan@linux.dev>
+Cc: linux-raid@vger.kernel.org, yukuai@fygo.io
+In-Reply-To: <20261214-feat-md-active-io-atomic-v1-1-9f9340deb406@linux.dev>
+References: <20261214-feat-md-active-io-atomic-v1-1-9f9340deb406@linux.dev>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-raid@vger.kernel.org
 List-Id: <linux-raid.vger.kernel.org>
 List-Post: <mailto:linux-raid@vger.kernel.org>
@@ -59,82 +59,81 @@ List-Unsubscribe: <mailto:linux-raid+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-raid+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261214-feat-md-active-io-atomic-v1-1-9f9340deb406@linux.dev>
-X-B4-Tracking: v=1; b=H4sIAHzaH2sC/x2MSQqAMAwAvyI5G7BR3L4iHkIbNQettEUE8e8Wj
- 8Mw80CUoBJhLB4IcmlUf2QwZQF242MVVJcZqKLWkGlwEU64O2Sb9MrWIye/q8Vm6Ix1xAP1NeT
- 8DLLo/a+n+X0/9obH/WoAAAA=
-To: Song Liu <song@kernel.org>, Yu Kuai <yukuai@fygo.io>, 
- Li Nan <magiclinan@didiglobal.com>, Xiao Ni <xiao@kernel.org>
-Cc: linux-raid@vger.kernel.org, Qiliang Yuan <qiliang.yuan@linux.dev>
-X-Mailer: b4 0.13.0
+Date: Mon, 14 Dec 2026 12:10:58 +0000
 
-md suspends the array around SET_ARRAY_INFO, ADD_NEW_DISK and the other
-configuration ioctls, and around writes to sysfs attributes such as
-new_dev, also before the array runs. mdadm goes through one of them for
-each member disk when it creates or assembles an array.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] md: __md_stop() async active_io switch races with
+  percpu_ref_exit() UAF
+--
 
-mddev_suspend() kills mddev->active_io, and taking a percpu_ref out of
-percpu mode waits for an RCU grace period. Without a personality there
-is no I/O to drain, yet every one of these ioctls waits for a grace
-period, so bringing up an array costs one grace period per member disk.
+commit 26730972b9eddcdff6ce4ec4ebc229fecd08e59e
+Author: Qiliang Yuan <qiliang.yuan@linux.dev>
 
-Initialize active_io in atomic mode, switch it to percpu mode once
-md_run() has set the personality, and switch it back in __md_stop().
-Killing an atomic percpu_ref needs no grace period, and
-md_handle_request() keeps taking and dropping the same references.
+md: keep active_io in atomic mode until the array runs
 
-On a 32-vCPU VM, running mdadm --create and --assemble on a raid5 of
-eight null_blk disks and booting each kernel three times alternately,
-median of the per-boot medians of 15 runs, range of the per-boot medians
-in parentheses:
+This commit initializes mddev->active_io in atomic mode, switches it to per=
+cpu
+mode in md_run() after setting the personality, and switches it back to ato=
+mic
+mode in __md_stop() to avoid waiting for RCU grace periods when suspending =
+an
+array before it runs.
 
-  operation         before (ms)             after (ms)            change
-  mdadm --create    124.70 (124.63-126.54)  86.88 (86.84-87.50)     -30%
-  mdadm --assemble  122.24 (121.55-123.51)  85.47 (85.47-85.65)     -30%
+> diff --git a/drivers/md/md.c b/drivers/md/md.c
+> index 03e35386a8028..6a5fa40208ffb 100644
+> --- a/drivers/md/md.c
+> +++ b/drivers/md/md.c
 
-Signed-off-by: Qiliang Yuan <qiliang.yuan@linux.dev>
----
- drivers/md/md.c | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+[ ... ]
 
-diff --git a/drivers/md/md.c b/drivers/md/md.c
-index 03e35386a8028..6a5fa40208ffb 100644
---- a/drivers/md/md.c
-+++ b/drivers/md/md.c
-@@ -761,7 +761,8 @@ int mddev_init(struct mddev *mddev)
- 		mddev->bitmap_id = ID_BITMAP;
- 
- 	if (percpu_ref_init(&mddev->active_io, active_io_release,
--			    PERCPU_REF_ALLOW_REINIT, GFP_KERNEL))
-+			    PERCPU_REF_ALLOW_REINIT | PERCPU_REF_INIT_ATOMIC,
-+			    GFP_KERNEL))
- 		return -ENOMEM;
- 
- 	if (percpu_ref_init(&mddev->writes_pending, no_op,
-@@ -6869,6 +6870,7 @@ int md_run(struct mddev *mddev)
- 	spin_lock(&mddev->lock);
- 	mddev->pers = pers;
- 	spin_unlock(&mddev->lock);
-+	percpu_ref_switch_to_percpu(&mddev->active_io);
- 	rdev_for_each(rdev, mddev)
- 		if (rdev->raid_disk >= 0)
- 			sysfs_link_rdev(mddev, rdev); /* failure here is OK */
-@@ -7119,6 +7121,7 @@ static void __md_stop(struct mddev *mddev)
- 	spin_lock(&mddev->lock);
- 	mddev->pers = NULL;
- 	spin_unlock(&mddev->lock);
-+	percpu_ref_switch_to_atomic(&mddev->active_io, NULL);
- 	if (mddev->private)
- 		pers->free(mddev, mddev->private);
- 	mddev->private = NULL;
+> @@ -7119,6 +7121,7 @@ static void __md_stop(struct mddev *mddev)
+>  	spin_lock(&mddev->lock);
+>  	mddev->pers =3D NULL;
+>  	spin_unlock(&mddev->lock);
+> +	percpu_ref_switch_to_atomic(&mddev->active_io, NULL);
+>  	if (mddev->private)
+>  		pers->free(mddev, mddev->private);
+>  	mddev->private =3D NULL;
 
----
-base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
-change-id: 20261214-feat-md-active-io-atomic-4971cd2a9283
+[Severity: Medium]
+Can this asynchronous switch to atomic mode race with percpu_ref_exit() and
+cause a use-after-free of mddev->active_io and mddev?
 
-Best regards,
--- 
-Qiliang Yuan <qiliang.yuan@linux.dev>
+Writing "clear" to the array_state sysfs attribute enters array_state_store=
+()
+and calls do_md_stop(mddev, 0) -> __md_stop() without calling mddev_suspend=
+(),
+so mddev->active_io is still in percpu mode.  percpu_ref_switch_to_atomic()
+queues percpu_ref_switch_to_atomic_rcu() and returns without waiting.
 
+CPU0                                CPU1
+array_state_store("clear")
+  do_md_stop(mddev, 0)
+    __md_stop(mddev)
+      percpu_ref_switch_to_atomic()
+        call_rcu_hurry(...)
+  mddev_put(mddev)
+    queue_work(&mddev->del_work)
+                                    mddev_delayed_delete()
+                                      ... -> mddev_free()
+                                        percpu_ref_exit(&mddev->active_io)
+                                        kfree(mddev)
+percpu_ref_switch_to_atomic_rcu()
+  percpu_ref_call_confirm_rcu()
+    data->confirm_switch(ref)  <-- use-after-free
+
+__percpu_ref_exit() hits WARN_ON_ONCE(ref->data && ref->data->confirm_switc=
+h)
+and frees the percpu counter and ref->data while &data->rcu is still queued.
+When percpu_ref_switch_to_atomic_rcu() later runs, it writes to freed slab
+memory and invokes freed function pointers.
+
+Even percpu_ref_switch_to_atomic_sync() alone leaves a narrow window because
+percpu_ref_call_confirm_rcu() wakes percpu_ref_switch_waitq before calling
+percpu_ref_put().  Suspending mddev before __md_stop() or ensuring the RCU
+callback has finished before percpu_ref_exit() would avoid this.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214-feat-md-ac=
+tive-io-atomic-v1-1-9f9340deb406@linux.dev?part=3D1
