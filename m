@@ -1,56 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797256991;
-	b=VNsfENDOPtrmCyxlUPKBzw9eEAJb+/9fbXPJNUOAW/LIXvBexH1CsOlcuGTSh7P8Z3Sb
-	 XkEQmjwGXLw359huOwi7Fo8G/9wvKSEgX+Vgxkx13gF7MjVttFufxYX+wa7G48ATZHfts
-	 rsQq/qBMcyeyOy495jj0Z4+cb8RKFpcNN8pnpmIuNykJvmwht4+qzu9PHyfMo3D04waQ5
-	 w9ZoA3acSIQ1GQgiQZ1uHzPy0eZTmEEBqP33xw+s/idnUgSXhcHF10kiq0zDbAnq9Topj
-	 MRNZ7SoEurNASGluWcgno93IXA2XsEiUFrACQ4/pyyyTnChrYzkrq6vaHda96LXMqtw==
+	t=1797264848;
+	b=UTyDc5Oj/6iIM3RA/Dp3VpUi/LrtBdoXO6ck08VdYBZAhoanErLVrTHlMGhFBBaehRL4
+	 vBkPW7TwBO1b/ksTc2drdqnsTTV5r4gkOA2mJI4hYotRWdqs6TbzmY2iFvZsy5/y4BKN5
+	 kSvtPmQF3/EBKoEHrP6ihN8EPM9YExuE++bIo/YPawtNZvDyWV9fyZgrDPjEd6gmTIWL6
+	 V6sg7ZY+LmP38NBO+RrnOAcDFjOGgIaSvB0Cbl1NyP729Q9nc7Z1CclGHxkf+3IOFKQPm
+	 7twhiNd3BDg1rI3WTphCtVILKmO/KiBaQIydJ0WXAT1tnM4bnjrCTuoJhfUPbSR4UfA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797256991;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=DIgTPoe9nsdwLPRojIEKYKaypKpuviDt8JBkSY3fb4M=;
-	b=w5Ch4i9R7BrKAV7fQh4Fg1UrILq4jhXM/whYlGGiD8CaGW6n36wuaNsFrDuRRxRrE0xB
-	 dgKMwrVRcetg2M61GbSKPIjmQUKysR8pXhk03xMVpADbXIUM4+pBwFBo1rjYTLwFaPYp2
-	 GW+LzMh9wBvtP3Q8NfS8NyN6ISjfxTgHcDz/zXu2A8vkn2MioQnY6M5xRAmyBOCpQETrb
-	 jXtk7Z9Xcqrcd1RqpOfdAMBuplyYIDq5oLwxf1sLd1YyQ1c8brkZlEug4fpPcS2E2DfAh
-	 f60uKvnxlepULmDI6aOV5kQi7l0aMw3Fohx/wiX9fot2/RIPeVN6/b6QvlZBxUGB3mw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797264848;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:In-Reply-To:References:Message-ID:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version;
+	bh=FO23MQxCV3KMVQ1uzbRD1uE0h34yV+dwQsx1G3iQcZA=;
+	b=ZtYayEdTM/ZEkj9XC1YaCkAnQt4TfPk9Imf0c4P0umxxtjY7DjysdCy8YcVtyPOui8rL
+	 z20Pwzg6dNc1TA6XkxYx/9IVs0CREoVpDxUQ3nN7uTeVUSKGT4gkQqO8EWhDEpxVnFWVc
+	 s114b7Qm7Wr7mCSL0IRWo+z/k6R+cDnJ1gQ8z+cyxcTRAXl9hoeKw4zYYF86pYkZCtzKI
+	 CXaN6QbbGdjP+PXq+RQCXd7TE2myIZETiqwn04vryKJyUYgeWmjaS1rwswGZCQa1bn5yT
+	 maAmYeMgpuTbQQR+Q77SoO0BD25ug3JVHvN302pmwXyTDmUXP5lt1FD1ixejoQZ8z7A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RISfTeti;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JMD6PbrY;
+	arc=none smtp.remote-ip=74.125.82.170
+Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com [74.125.82.170])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9BC93606A327
-	for <linux-raid@vger.kernel.org>; Mon, 14 Dec 2026 14:03:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4571F606A329
+	for <linux-raid@vger.kernel.org>; Mon, 14 Dec 2026 16:14:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4571F606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RISfTeti
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 250641F01569;
-	Mon, 14 Dec 2026 14:03:11 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797256991;
-	bh=DIgTPoe9nsdwLPRojIEKYKaypKpuviDt8JBkSY3fb4M=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=RISfTetinedxIL+8NmePsPtT/4QBZnqjjluT0P65Tmj+ru4qEYC/g3d8TvMXgetnc
-	 PtAiceisyEgTs9dFkqTfkQYKRx6V55Np6kE4BrsE5Ju3IcffGW83Ks18ycvkzXUOQu
-	 w7vS02a8A0bXdsz84EOIaRRLbQXpX83sHvxvNR1A2bf+GNI+ld7c1m2INyZxOOYhg7
-	 4604yz5AwJYC0GXrsLIjK9GZmo/BdXD5uP2ZlQ5tcQKGD3TK0IUbZFlqr3lbOYz5Ae
-	 x6PaJ8tq5ZxxV0DmemfhS4jDf8PARyON/ZAvVb1PLng8Gb1adQwtP2/wexJhyjIdM/
-	 8rqM8o5s1Xeug==
-Message-ID: <sashiko-outbox-268662@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] md/raid5: share the stripe_head slab caches between
- arrays
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Qiliang Yuan" <qiliang.yuan@linux.dev>
-Cc: linux-raid@vger.kernel.org, yukuai@fygo.io
-In-Reply-To: <20261214-feat-raid5-stripe-slab-v1-1-90726e6aa2f1@linux.dev>
-References: <20261214-feat-raid5-stripe-slab-v1-1-90726e6aa2f1@linux.dev>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JMD6PbrY
+Received: by mail-dy1-f170.google.com with SMTP id 5a478bee46e88-386bd881d39so7596003eec.1
+        for <linux-raid@vger.kernel.org>; Mon, 14 Dec 2026 08:14:08 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797264847; x=1797869647; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:content-type:message-id
+         :references:in-reply-to:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=FO23MQxCV3KMVQ1uzbRD1uE0h34yV+dwQsx1G3iQcZA=;
+        b=JMD6PbrYmTicMiYV74GBLoOX2GRDmLfxb7aWjzsLjauQvvPwrmDNau/xMF1wAyHci5
+         HhOuCvTmqUMJ3kGbq1bWD9IFpzA7BDyFN0T4G0+IpXJdqm+q7jfmP5nLTMgjAkjxWa43
+         Tp7CKW1YzgqjWSfI3q7y2Y8gLji18HIkt/REtizpraTE/+nOVjJ1RlLxDWNvbOKEmVqt
+         aMCa6D9ZV189coD0ryzamcXB+ZNIfgAO73OmCggWb87UVA/G7/pJblk1CRuUFBKuwh+j
+         ikYV+OgXhlUAKqX24aBaLFklEKk7mEzIyiY1mp1JmxHBm4O2knuSzUxsoDSJuRGAferE
+         DLSg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797264847; x=1797869647;
+        h=mime-version:content-transfer-encoding:content-type:message-id
+         :references:in-reply-to:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=FO23MQxCV3KMVQ1uzbRD1uE0h34yV+dwQsx1G3iQcZA=;
+        b=ijo56oscNu9ph1lCbbe4srjqkJn2jnlFzKUIvxKJ26SBD1IdgcMzSNxiOmnn6ekCxU
+         pH3nxoy5B6/uLVzOQ74ETDEtNvcyJiR0YAqIT7cIa/YGyZx3pNpLcnIzrYSx78uNrmaT
+         VZo/1T8EYrwePrmS3uAFu8clAlghlKSg6A0XjnMbOP1UnPUTsBBmNVwBcQQmr0/aoD4i
+         G5hdDBf8JmIm9G1S7Q5mnZUOPqcXcWUe9VotrZONX3DJ9eCSFi1/EguBETj2EqDZr3U0
+         fb5ltjMku7XhM3FNq1ScH1MXoqMzMsxxxsHf4qrMTpg7FV8dhDQ0Q7mM3nKJ978K9bgq
+         Cmkw==
+X-Forwarded-Encrypted: i=1; AL+hErEKQuD45bZ8dHo1Enj5rwZ8oJbsxsQT50sLTWfPP/YChV5KiE2vDIAJcNMsh9ePqKZyS6fWlvd/7xIs@vger.kernel.org
+X-Gm-Message-State: APuU4Z/kdOuYEc0DszptJWgUeM/MRtvK0c6ozZ0YcIPOiRSfGqmllcpc
+	Ro8mVU902me8OUE+O3sepy6z4q0+XkT1HaEX5SmWpMNbrG1A1tPOseAs
+X-Gm-Gg: AZFdTZeWdS8R7zqRFZnlQndsCbM4+NcJktlZW8PImqFby89G8Zu9qRR8HF/ZS/IiqAT
+	8bi1W+WAzDwygKuCGWN6JEePLDYswpT+tINjATnqK967zprF39kaQaKGKu7Qf1XHsGlI2jgut+w
+	VKzBd8VIbo6IkhLNJNnqSfpdtMs65Vx49E0lQog7zEpoUrNSfD5zCQoRWmKDs2Dvc3M4qv+PVOj
+	W8TE8RGyDY3PGMfSXLOCs/YG2VGMYThLrysIaN8MDNqqo/uNAI5HsiLKbFjg3Jh8WMmLqoEEFuS
+	jGPQbuaa/erWKN2+rVxr1mP1QpvnzSBUanhoTFfqXQ0pf0ihQv+5Nss39jWxZ4GohOtv+XiCBQh
+	Fy6Q7kjQ5sSJ7dcaTNuHOPrhHlQm25xKSJaVxrfg4KjOgEt38kEfD+IGaN9jhV34nEoH9acyV6P
+	HaqyfuuPdiCyQWXIx57op/xYmNGJaAeNA3x/+ENXXBdMz13O2rd1wqWtXdEMctoGqR5JU7SvSW9
+	O/502H5EFtmBGLIJFlZAfXBBIpLFt9q6/YybXNA0p0lL7ZokXgG7s/QZPVcdf/i7d1KEfI=
+X-Received: by 2002:a05:7300:80d6:b0:385:c28b:a4d5 with SMTP id 5a478bee46e88-389fc9372a7mr9479870eec.17.1797264847306;
+        Mon, 14 Dec 2026 08:14:07 -0800 (PST)
+Received: from [172.21.0.2] (vldb.skku.ac.kr. [115.145.173.180])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f758e914sm31885996eec.4.2026.12.14.08.14.05
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 14 Dec 2026 08:14:06 -0800 (PST)
+Date: Mon, 14 Dec 2026 08:14:06 -0800 (PST)
+From: Kyuwon Cho <kyuwoncho18@gmail.com>
+To: Mingbing Zhai <zhaimingbing@cmss.chinamobile.com>
+Cc: Song Liu <song@kernel.org>, Yu Kuai <yukuai@fygo.io>,
+ Li Nan <magiclinan@didiglobal.com>, Xiao Ni <xiao@kernel.org>,
+ NeilBrown <neilb@suse.de>, linux-raid@vger.kernel.org,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH] md: serialize SET_DISK_FAULTY with STOP_ARRAY
+In-Reply-To: <20261214093309.1219-1-zhaimingbing@cmss.chinamobile.com>
+References: <179607220165.564818.9943258872613147725@gmail.com>
+ <20261214093309.1219-1-zhaimingbing@cmss.chinamobile.com>
+Message-ID: <179726107515.3891226.16496708590243233858@gmail.com>
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: linux-raid@vger.kernel.org
 List-Id: <linux-raid.vger.kernel.org>
 List-Post: <mailto:linux-raid@vger.kernel.org>
@@ -60,102 +101,18 @@ List-Unsubscribe: <mailto:linux-raid+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-raid+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 14:03:10 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] md/raid5: reclaim deadlock in raid5_get_stripe_cache()
-- [Low] md/raid5: stale two-cache-names comment left in struct r5conf
---
+Hi Mingbing,
 
-commit f8bef0e732be0c654fc9d165c9881758ca0cb8cf
-Author: Qiliang Yuan <qiliang.yuan@linux.dev>
+On Mon, 14 Dec 2026 17:33:08 +0800, Mingbing Zhai wrote:
+> Kyuwon, a run of your reproducer with this applied would be a
+> welcome Tested-by.
 
-md/raid5: share the stripe_head slab caches between arrays
+Thanks for the fix. With this patch applied on v7.4-rc7 (commit
+0c2bc7e77f8a), our reproducer no longer triggers the NULL pointer
+dereference in md_error(), while the unpatched v7.4-rc7 still oopses there.
 
-This commit replaces the per-array stripe_head slab caches with shared
-global caches keyed by device count, kept until module unload so that
-stopping or reshaping an array avoids calling kmem_cache_destroy().
+Tested-by: Kyuwon Cho <kyuwoncho18@gmail.com>
 
-> diff --git a/drivers/md/raid5.c b/drivers/md/raid5.c
-> index d52adf81065a7..3d40bc912ce16 100644
-> --- a/drivers/md/raid5.c
-> +++ b/drivers/md/raid5.c
-> @@ -2417,24 +2417,69 @@ static int grow_one_stripe(struct r5conf *conf, g=
-fp_t gfp)
-[ ... ]
-> +static struct kmem_cache *raid5_get_stripe_cache(int devs)
-> +{
-> +	struct raid5_stripe_cache *sc;
-> +	struct kmem_cache *cache =3D NULL;
-> +	char name[32];
-> +
-> +	mutex_lock(&raid5_stripe_caches_lock);
-> +	list_for_each_entry(sc, &raid5_stripe_caches, list) {
-> +		if (sc->devs =3D=3D devs) {
-> +			cache =3D sc->cache;
-> +			goto out;
-> +		}
-> +	}
-> +
-> +	sc =3D kmalloc_obj(*sc);
-> +	if (!sc)
-> +		goto out;
-> +	snprintf(name, sizeof(name), "raid5_stripe-%d", devs);
-> +	sc->cache =3D kmem_cache_create(name,
-> +				      struct_size_t(struct stripe_head, dev, devs),
-> +				      0, 0, NULL);
-
-[Severity: Medium]
-Can holding raid5_stripe_caches_lock across GFP_KERNEL allocations cause a
-reclaim deadlock?
-
-Callers such as raid5_store_stripe_size() suspend an array with
-mddev_suspend_and_lock() and enter memalloc_noio_save() before calling
-grow_stripes() -> raid5_get_stripe_cache(), which acquires
-raid5_stripe_caches_lock even on a cache hit.  Meanwhile, a caller on
-another array without memalloc_noio_save() (such as raid5_run() ->
-setup_conf() -> grow_stripes()) can hold raid5_stripe_caches_lock on a
-cache miss while kmalloc_obj() or kmem_cache_create() enters direct
-reclaim:
-
-CPU0 (Array A)                    CPU1 (Array B)
-----                              ----
-raid5_store_stripe_size()         raid5_run()
-  mddev_suspend_and_lock(A)         ... -> raid5_get_stripe_cache()
-  memalloc_noio_save()                mutex_lock(&raid5_stripe_caches_lock)
-  ... -> raid5_get_stripe_cache()     kmem_cache_create() [GFP_KERNEL]
-                                        <direct reclaim I/O to A>
-                                          md_handle_request(A)
-                                            wait_event(!is_suspended(A))
-    mutex_lock(&raid5_stripe_caches_lock)
-      <-- ABBA deadlock
-
-Both administrative threads then hang permanently, and the suspended array
-remains blocked for all incoming non-REQ_NOWAIT I/O.
-
-Wrapping the allocations under raid5_stripe_caches_lock with
-memalloc_noio_save() / memalloc_noio_restore() would prevent direct
-reclaim I/O while the mutex is held.
-
-[ ... ]
-
-> diff --git a/drivers/md/raid5.h b/drivers/md/raid5.h
-> index 94b3e2c947ba9..76f255e0bcf08 100644
-> --- a/drivers/md/raid5.h
-> +++ b/drivers/md/raid5.h
-> @@ -628,8 +628,6 @@ struct r5conf {
->  	/* unfortunately we need two cache names as we temporarily have
->  	 * two caches.
->  	 */
-> -	int			active_name;
-> -	char			cache_name[2][48];
->  	struct kmem_cache	*slab_cache; /* for allocating stripes */
-
-[Severity: Low]
-This comment about two cache names is now stale after removing
-active_name and cache_name[] and can be removed as well.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214-feat-raid5=
--stripe-slab-v1-1-90726e6aa2f1@linux.dev?part=3D1
+Thanks,
+Kyuwon
