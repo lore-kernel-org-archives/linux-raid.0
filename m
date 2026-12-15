@@ -1,53 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.231.115
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797326002;
-	b=MrXFh1eP7KDERwggh4tovERL1v/Vz4Tbk9X8gku4UOdRm5ZcoHp9bSIEd5qCVpf1ABeP
-	 Ay9tUAUjAly/moUPx4hMhPoRyzo8hniMepMtpIVh/kfAy+Kx4nwdLE2PkHRA8f0jHiXDL
-	 DF8DcSjDmyZOtysfQSIAapKhev6eW1G/GWjvH9FkbR/SrGlQDW7AlxytgmjQQRLlpF1v7
-	 4i0EztGX1f/s3f4Ti3QErQmbUwEHXEjupCe103hkQUPnLpY6WUKLfywuj45mykJLCiwuu
-	 HdQhTNvgejHxqU0uJBcuftjACkbI5a1+X/iHfnxmbFJY2iDVp6FWH5IWDUoE4IZTryQ==
+	t=1797328062;
+	b=2ebB99agiJNAfpNcrjGWO7x8MPNvuSIdT8BnpjZBVEtFTcdJo23BBDMB69PUESp8vvL4
+	 K2dO2raLj2PPRGL+qPNu110J+GJ6vM/x/7NsYVhP+8Aj5LOcBMUlN+WgY5ANdZ2kM83UB
+	 lwU1A1aPRu0SmFSePCnPb3C0BjShvMNTbwjkJBt1QiCioSNxTqfvH5KDgFDHn2rRfIPMq
+	 7N4paLtShAnCELt18/oiGZg7nqpHl8YRXXDLtE0iSgYTXkpn8knyDrud9B8piQibY1RzT
+	 pyXfZcEyCUHifOJv1TZGEqg0ZcUsp0z8ys0NeS5pHW19LInr9N6RRgvm/GzfMIqPeag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797326002;
-	h=DMARC-Filter:DKIM-Signature:From:Message-Id:X-Original-From:X-Mailer:
-	 Subject:Mime-Version:Cc:Date:X-Lms-Return-Path:To:
-	 Content-Transfer-Encoding:Content-Type;
-	bh=7tAhFrdOkI+6pQBRM5R+e/ZrKK726/7qGr6OhHoFZ5Q=;
-	b=ZH9BuZXTspg9odbwlS910eCVPJMsXea/strpRpZYjfXTKDoDMLplXgaixNqKtUJ7ZuUK
-	 4y+o2lnayMX+SYa1ONK7WoqJvbU435O4l89sWsS2+plEXQAqrbNTquXJJoizEkba9B368
-	 p0SucTxxrtC1CDhmdVsarWVsQ8H819QEITObNo2dI1vCMMlw4b6vg4aE2XD0dRfnFDRSB
-	 rlONjuJUUUl5qcthn3xWPu9DkDKK+BxHvMRTF9hC015eEsMRTW2ke0D43MTZDWlGcrNes
-	 wfPnh15XtONek9YCJlPuXgmOPBk8fFzYLwyVvhaTZTjVcBYcRPydNRiHOYKxn5N3Mzw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797328062;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
+	 Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=2juiCvGyPk2CzV3EQ0zIl42AueeldyseNgy1Xlrhi6s=;
+	b=ZDafENlDnH2bjTdwExTf+RugrMqEuSZ3wIQTaGrqr6rmVV8dXzu01r1104Lez772SixE
+	 QyVHJY++vnqYN5S5/gggopS28t43ZKhdACDm+fIvPdifLN23kdccoANDGdA9IQXMGnhsX
+	 FaoIA/yzDbZkJj+I9kFwrLgtvYpSloO5v9Pdn5vwSB5VsJHMW7gcqjvHd3HsvsaJtZljH
+	 9ibQu5l8q0TWoCfcqx1ruDFjvATmBIWVWMla4O5/yhrlOA+04gDrf9RT2XMe43aUBBsUi
+	 rDr/Qq1jbaYqFYC+BZNpWQhkSKqGfwITNEEicRO1UARawfBBLlvXIz9VuYhSPh6PcdQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bytedance.com;
-	spf=pass smtp.mailfrom=bytedance.com;
-	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=jTbA8juG;
-	arc=none smtp.remote-ip=209.127.231.115
-Received: from va-2-115.ptr.blmpb.com (va-2-115.ptr.blmpb.com [209.127.231.115])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=linux.alibaba.com;
+	spf=pass smtp.mailfrom=linux.alibaba.com;
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=KbhmKsW7;
+	arc=none smtp.remote-ip=115.124.30.130
+Received: from out30-130.freemail.mail.aliyun.com (out30-130.freemail.mail.aliyun.com [115.124.30.130])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2777606A334
-	for <linux-raid@vger.kernel.org>; Tue, 15 Dec 2026 09:13:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C2777606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBB30606A31D;
+	Tue, 15 Dec 2026 09:47:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DBB30606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=jTbA8juG
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- s=2212171451; d=bytedance.com; t=1797325997; h=from:subject:
- mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
- mime-version:in-reply-to:message-id;
- bh=7tAhFrdOkI+6pQBRM5R+e/ZrKK726/7qGr6OhHoFZ5Q=;
- b=jTbA8juGvFudPSxLmQizmSAWJZIjPmu9fqbXi+OSbPskwkDEt/XLqWI0zlkRpmTLZTmeBV
- cb1GRaWrc2ay8yo2fgkTlxxOYv+EoPP/wOxELIkd5n0nejFyU5D502LDcraKIryoHedAdd
- +B4J0z40aVYrJ4Yv349nktwtqUjrdxCE3kALUkvl5ybehIWKAWo/jg/ycWtgU+vKF32DKU
- 89K2xfAzlbQk3yYMlntqJgOE87sLxJol6Kx1aYy2yJDhtgDP4lH3VrUpIwIbsSnJjxlRyc
- JBY5C0slvFXEepqDIyksGryU0UHTd+we26JLPZw0lRJLOXY/K8/2Jfsfgv9cSQ==
-From: "Jiacheng Xu" <jiacheng.98@bytedance.com>
-Message-Id: <20261215091259.17445-1-jiacheng.98@bytedance.com>
-X-Original-From: Jiacheng Xu <jiacheng.98@bytedance.com>
-X-Mailer: git-send-email 2.39.5 (Apple Git-154)
-Subject: [PATCH] md/raid5: reject zero chunk size when resuming reshape
+	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=KbhmKsW7
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1797328058; h=From:To:Subject:Date:Message-Id:MIME-Version;
+	bh=2juiCvGyPk2CzV3EQ0zIl42AueeldyseNgy1Xlrhi6s=;
+	b=KbhmKsW71mvrItU426nLpD4t5AEEJpWmKX/swoymwKJmaMqtcFo4pifranN3F8I29t0PtcHvZgZwPeutd5xbSfuN/9b0kJdNckxHH0S1RRoJ6W3TQGQ80BNVJn6CjbyADVxySnASbzP+4qw+R8fGZstKvoMWM1NHr8ehvJtdBFU=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R171e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033065142238;MF=yunye.zhao@linux.alibaba.com;NM=1;PH=DS;RN=14;SR=0;TI=SMTPD_---0XHPZNLM_1797328057;
+Received: from j66c13357.sqa.eu95.tbsite.net(mailfrom:yunye.zhao@linux.alibaba.com fp:SMTPD_---0XHPZNLM_1797328057 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Tue, 15 Dec 2026 17:47:37 +0800
+From: Yunye Zhao <yunye.zhao@linux.alibaba.com>
+To: stable@vger.kernel.org
+Cc: Song Liu <song@kernel.org>,
+	Yu Kuai <yukuai@fygo.io>,
+	Yu Kuai <yukuai@fnnas.com>,
+	Xiao Ni <xiao@kernel.org>,
+	Li Nan <magiclinan@didiglobal.com>,
+	Mikulas Patocka <mpatocka@redhat.com>,
+	Mike Snitzer <snitzer@kernel.org>,
+	Alasdair Kergon <agk@redhat.com>,
+	Benjamin Marzinski <bmarzins@redhat.com>,
+	joseph.qi@linux.alibaba.com,
+	linux-raid@vger.kernel.org,
+	dm-devel@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH 6.6.y 00/17] md/dm-raid: fix reshape/suspend regressions
+Date: Tue, 15 Dec 2026 17:47:20 +0800
+Message-Id: <20261215094737.97638-1-yunye.zhao@linux.alibaba.com>
+X-Mailer: git-send-email 2.19.1.6.gb485710b
 X-Mailing-List: linux-raid@vger.kernel.org
 List-Id: <linux-raid.vger.kernel.org>
 List-Post: <mailto:linux-raid@vger.kernel.org>
@@ -56,54 +69,62 @@ List-Subscribe: <mailto:linux-raid+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-raid+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-raid+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Cc: "Jiacheng Xu" <jiacheng.98@bytedance.com>, "Song Liu" <song@kernel.org>, 
-	"Yu Kuai" <yukuai@fygo.io>, "Li Nan" <magiclinan@didiglobal.com>, 
-	"Xiao Ni" <xiao@kernel.org>, <stable@vger.kernel.org>
-Date: Tue, 15 Dec 2026 17:12:59 +0800
-X-Lms-Return-Path: <lba+26b2104ab+015714+vger.kernel.org+jiacheng.98@bytedance.com>
-To: <linux-raid@vger.kernel.org>
-Content-Transfer-Encoding: 7bit
-Content-Type: text/plain; charset=UTF-8
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-raid5_run() resumes an interrupted reshape before setup_conf() is
-called, so the chunk size has not been validated yet. The resume path
-calculates here_new and divides it by
-max(chunk_sectors, new_chunk_sectors) * new_data_disks. Both chunk
-fields can be zero when SET_ARRAY_INFO supplies a chunk size below 512
-bytes, or when chunk_size and reshape_position are written through
-sysfs while the personality is not attached. max() then returns zero
-and sector_div() is passed a zero divisor.
+6.6.y picked up the md sync-thread and suspend/resume reworks on
+2026-10-21 as stable dependencies (a17d1bca5aba, 2284eab166f2,
+2ad6c244d65a, 863b9b7be824). These bring the dm-raid456 reshape IO hang
+and the related suspend/stop deadlocks that upstream fixed in a series
+tagged "Cc: stable # v6.7+". 6.6.y was skipped then for lack of the
+prerequisites; now that they are present, backport the fixes.
 
-Reject a zero chunk size in the resume path before the division. The
-check in setup_conf() runs too late, and commit a41bb2ee1aca4
-("md/raid5: reject zero-sector reshape chunks") only covers
-check_reshape() and raid5_start_reshape(), not this array-start resume
-path.
+17 patches in upstream order: the fix series plus the 2026 follow-ups
+(suspend wakeup, UAF, dm requeue, stale bi_status). 6.6 adaptations are
+noted per patch; patch 17 takes only the bi_status clearing from the
+llbitmap feature commit 661102bb87e4, as 6.6 has no bio split
+infrastructure.
 
-Fixes: f67055780caa ("[PATCH] md: Checkpoint and allow restart of raid5 reshape")
-Cc: stable@vger.kernel.org
-Signed-off-by: Jiacheng Xu <jiacheng.98@bytedance.com>
----
- drivers/md/raid5.c | 5 +++++
- 1 file changed, 5 insertions(+)
+Tested on 6.6.165 + this series vs vanilla 6.6.165 (QEMU, KASAN,
+LVM2 2.03.31): shell/lvconvert-raid-reshape.sh hangs on baseline and
+passes with the series; a freeze-reshape + cross-position IO probe fails
+with -ENOMEM without patch 17 and completes with it; the
+STRIPE_WAIT_RESHAPE path is exercised with no KASAN reports.
 
-diff --git a/drivers/md/raid5.c b/drivers/md/raid5.c
-index b91545ce090de..64ed926540d86 100644
---- a/drivers/md/raid5.c
-+++ b/drivers/md/raid5.c
-@@ -8070,6 +8070,11 @@ static int raid5_run(struct mddev *mddev)
- 		 */
- 		here_new = mddev->reshape_position;
- 		chunk_sectors = max(mddev->chunk_sectors, mddev->new_chunk_sectors);
-+		if (!chunk_sectors) {
-+			pr_warn("md/raid:%s: invalid chunk size 0, cannot resume reshape\n",
-+				mdname(mddev));
-+			return -EINVAL;
-+		}
- 		new_data_disks = mddev->raid_disks - max_degraded;
- 		if (sector_div(here_new, chunk_sectors * new_data_disks)) {
- 			pr_warn("md/raid:%s: reshape_position not on a stripe boundary\n",
+Thanks,
+Yunye
+
+Benjamin Marzinski (3):
+  dm-raid: Fix WARN_ON_ONCE check for sync_thread in raid_resume
+  md/raid5: Fix UAF on IO across the reshape position
+  dm-raid: only requeue bios when dm is suspending
+
+Yu Kuai (13):
+  md: cleanup pers->prepare_suspend()
+  md: Don't ignore suspended array in md_check_recovery()
+  md: Don't ignore read-only array in md_check_recovery()
+  md: Make sure md_do_sync() will set MD_RECOVERY_DONE
+  md: Don't register sync_thread for reshape directly
+  md: don't clear MD_RECOVERY_FROZEN for new dm-raid until resume
+  md: export helpers to stop sync_thread
+  md: add a new helper reshape_interrupted()
+  dm-raid: really frozen sync_thread during suspend
+  md/dm-raid: don't call md_reap_sync_thread() directly
+  dm-raid: add a new helper prepare_suspend() in md_personality
+  dm-raid456, md/raid456: fix a deadlock for dm-raid456 while io
+    concurrent with reshape
+  md: wake raid456 reshape waiters before suspend
+
+Yunye Zhao (1):
+  md/raid5: clear bio status after waiting for reshape
+
+ drivers/md/dm-raid.c |  98 +++++++++++++++++++++++++-------
+ drivers/md/md.c      | 130 +++++++++++++++++++++++++++++++++----------
+ drivers/md/md.h      |  34 ++++++++++-
+ drivers/md/raid10.c  |  16 +-----
+ drivers/md/raid5.c   |  92 +++++++++++-------------------
+ 5 files changed, 244 insertions(+), 126 deletions(-)
 
 -- 
-2.39.5
+2.19.1.6.gb485710b
+
