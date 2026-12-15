@@ -1,47 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.110
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797328078;
-	b=WyxMsUrWlyWWcz2S6Do53n5RaD76S7nqVxQeYEkmDS0R8eyEampHWsNypFP0lvq4+PMP
-	 ErGc879Oj1aIgFZYpxQVoz2iqIleHwZF8lvZXjO+qQ4mgysXqr59NTDMKS6KjcFPm0SbJ
-	 9P5TK1XkO+Gbmtr4x+3s6AGE4b1/YzVQFNTPKe8Zv+xbrbGn04VBj0B7pbofNK8FTCPju
-	 CSHFOz5ad/EOAHVKpbpAtHNPu37y9KGyRkcY+I8FPYNVN2k5uaDWBt4+wzpViLvVJf96u
-	 +iydom27mdugLgWvUgm/R7Pvh1ltwaKuCETkf8P3NUVAhF298KHfw3b68i5hHUtYvJw==
+	t=1797328068;
+	b=OWtRYA+LrlQdMBzjGiFHc/HRiU/Fr6VAZ8pnPSDvwOAAlTxptFixO9Gcu1DfoioGROqb
+	 YuDJyK/lVKlNufK0G4L/OrRFpsniCYw5uWK/4G+zZIeh348fq+Y2486Vd5JMoEVTPTOYx
+	 j6U7TAAWx7QZrv0l9lm8yvmQi2/UQoK+eVfzdrixisIiQzxYQW9OAis6Y+QkSwcoBbIAA
+	 bpu7VypA4oxWj62sIAeTi7DKyUwhf2QDyH35bGLo9mwpjKq9LkVriULWsHf6Tvhr/KiDE
+	 qKnFL2BZuox9UCS1dNqfGyjmeta7rAtQwm+knOYhhhERg3SCc6umCXLYZaMgeDsLWXQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797328078;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797328068;
 	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
 	 Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=C5oL1n5EBgtS1vUycNbigH8WV6Ghu9a7m0twwbFV7gQ=;
-	b=tv4w/+XL3Gb7xt8Gera4RmLBaFbMA2FF65ik1Jll1A0o8B17RxPL/3+Y9K7uxQyAoGhM
-	 GcPOw4cKLPNaKsggKOKGSYdkkfTguIQIJo4AijShsXuA0ZZza/JZ0QP1EuYXrW7XIcAvZ
-	 6CU92TAKRThNVlEJY/t73u79bFd59oysBw953XG0dwuNxfIvuGhdhay1IW0AF0vHlLjJL
-	 GnRrlxCCo2LUkbpKf74s5sCKAKmnNwcHnM+bfkIp6skHFAkd2bS7CRxFwxcDGJz+9HXlY
-	 pGVASvUHznWmiLzL6nMIodrFbYMQxjwL5jIAr6UAc91Uoa+YftYBFDWn3Gum75WLQXA==
+	bh=6xCG8ebpIpjhvi/t9dzo5I6PDGOFxSg2IW9oOMXN92I=;
+	b=Crsg0tF6Jq733FYQqURPNjBIoUX2Vfkq4fJZgMWSiHINppydyfYbv8VwgehGWeP9JbR5
+	 f4QMw38TkHcqJ1yfnrvvZZ3AvUjSRKC5RTqDZb/s0mox0uzHZEz7GAN1/RascMPnXpxk+
+	 yVRYvBEVVSQIFc+/gnaIwNjwAVRjLOyr3JD2toMaA70ZAgOwW9QY8LD6IcTCWrW7AR0mH
+	 QvPEDI3fOI99p7L4EThR/+jX9nE25w4RNv7lQzvpazpAx7Y+sx81T5coNs8C0M3Uy/T0E
+	 RqOK9gtcpYDcVf+zI4T1oNPnh26honH3CgVeZtjO5rRulD1llmFscpO2rvRnRLiKO7w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.alibaba.com;
 	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=uQOZezOZ;
-	arc=none smtp.remote-ip=115.124.30.131
-Received: from out30-131.freemail.mail.aliyun.com (out30-131.freemail.mail.aliyun.com [115.124.30.131])
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=sNtMqlty;
+	arc=none smtp.remote-ip=115.124.30.110
+Received: from out30-110.freemail.mail.aliyun.com (out30-110.freemail.mail.aliyun.com [115.124.30.110])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4D0960A5BC7;
-	Tue, 15 Dec 2026 09:47:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B4D0960A5BC7
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0049606A332;
+	Tue, 15 Dec 2026 09:47:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F0049606A332
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=uQOZezOZ
+	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=sNtMqlty
 DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=linux.alibaba.com; s=default;
-	t=1797328068; h=From:To:Subject:Date:Message-Id:MIME-Version;
-	bh=C5oL1n5EBgtS1vUycNbigH8WV6Ghu9a7m0twwbFV7gQ=;
-	b=uQOZezOZKAW3W7TACKfQ+tFx5CaHiNicCgB9n6wSXks9LHOfdwo8fv04lVJNQRGz7+/X7TA6AQVDersrXQvCJ4E5w6j9yzo+T7rl01PAwcTiPOrBU/RIfixD3EWYp0ny7WP+ptWSWuJTMWGadVdI0qCI/vDRnulIYsJAia9mF8U=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R201e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033040069076;MF=yunye.zhao@linux.alibaba.com;NM=1;PH=DS;RN=14;SR=0;TI=SMTPD_---0XHPZNOo_1797328066;
-Received: from j66c13357.sqa.eu95.tbsite.net(mailfrom:yunye.zhao@linux.alibaba.com fp:SMTPD_---0XHPZNOo_1797328066 cluster:ay36)
+	t=1797328059; h=From:To:Subject:Date:Message-Id:MIME-Version;
+	bh=6xCG8ebpIpjhvi/t9dzo5I6PDGOFxSg2IW9oOMXN92I=;
+	b=sNtMqltyhQMSdxWxWl9U8ee3a4FAwR/kvIe7VTAejo8KdR8tKSd/hAZGEMUdEjYy78uA/AqbT3G1QX2u/OBRMF3FnWJYuqcGqHvyG2nYXv652JYXcdcUxtXuQudJRMOn5mPYT7wCsbA0Uc888Zvry+ZWusbIKKTEAus3BHbfbfI=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R201e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037026112;MF=yunye.zhao@linux.alibaba.com;NM=1;PH=DS;RN=14;SR=0;TI=SMTPD_---0XHPZNLh_1797328058;
+Received: from j66c13357.sqa.eu95.tbsite.net(mailfrom:yunye.zhao@linux.alibaba.com fp:SMTPD_---0XHPZNLh_1797328058 cluster:ay36)
           by smtp.aliyun-inc.com;
-          Tue, 15 Dec 2026 17:47:47 +0800
+          Tue, 15 Dec 2026 17:47:38 +0800
 From: Yunye Zhao <yunye.zhao@linux.alibaba.com>
 To: stable@vger.kernel.org
 Cc: Song Liu <song@kernel.org>,
@@ -57,26 +57,12 @@ Cc: Song Liu <song@kernel.org>,
 	linux-raid@vger.kernel.org,
 	dm-devel@lists.linux.dev,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH 6.6.y 15/17] md/raid5: Fix UAF on IO across the reshape position
-Date: Tue, 15 Dec 2026 17:47:35 +0800
-Message-Id: <20261215094737.97638-16-yunye.zhao@linux.alibaba.com>
+Subject: [PATCH 6.6.y 01/17] md: cleanup pers->prepare_suspend()
+Date: Tue, 15 Dec 2026 17:47:21 +0800
+Message-Id: <20261215094737.97638-2-yunye.zhao@linux.alibaba.com>
 X-Mailer: git-send-email 2.19.1.6.gb485710b
-In-Reply-To: <20261215094737.97638-15-yunye.zhao@linux.alibaba.com>
+In-Reply-To: <20261215094737.97638-1-yunye.zhao@linux.alibaba.com>
 References: <20261215094737.97638-1-yunye.zhao@linux.alibaba.com>
- <20261215094737.97638-2-yunye.zhao@linux.alibaba.com>
- <20261215094737.97638-3-yunye.zhao@linux.alibaba.com>
- <20261215094737.97638-4-yunye.zhao@linux.alibaba.com>
- <20261215094737.97638-5-yunye.zhao@linux.alibaba.com>
- <20261215094737.97638-6-yunye.zhao@linux.alibaba.com>
- <20261215094737.97638-7-yunye.zhao@linux.alibaba.com>
- <20261215094737.97638-8-yunye.zhao@linux.alibaba.com>
- <20261215094737.97638-9-yunye.zhao@linux.alibaba.com>
- <20261215094737.97638-10-yunye.zhao@linux.alibaba.com>
- <20261215094737.97638-11-yunye.zhao@linux.alibaba.com>
- <20261215094737.97638-12-yunye.zhao@linux.alibaba.com>
- <20261215094737.97638-13-yunye.zhao@linux.alibaba.com>
- <20261215094737.97638-14-yunye.zhao@linux.alibaba.com>
- <20261215094737.97638-15-yunye.zhao@linux.alibaba.com>
 X-Mailing-List: linux-raid@vger.kernel.org
 List-Id: <linux-raid.vger.kernel.org>
 List-Post: <mailto:linux-raid@vger.kernel.org>
@@ -88,144 +74,174 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Benjamin Marzinski <bmarzins@redhat.com>
+From: Yu Kuai <yukuai3@huawei.com>
 
-[ Upstream commit 418b3e64e4459feb3f75979de9ec89e085745343 ]
+[ Upstream commit 78b7b13f07a3ca16c03aa8bf63f51d6780e8e9e1 ]
 
-If make_stripe_request() returns STRIPE_WAIT_RESHAPE,
-raid5_make_request() will free the cloned bio. But raid5_make_request()
-can call make_stripe_request() multiple times, writing to the various
-stripes. If that bio got added to the toread or towrite lists of a
-stripe disk in an earlier call to make_stripe_request(), then it's not
-safe to just free the bio if a later part of it is found to cross the
-reshape position. Doing so can lead to a UAF error, when bio_endio()
-is called on the bio for the earlier stripes.
+pers->prepare_suspend() is not used anymore and can be removed.
 
-Instead, raid5_make_request() needs to wait until all parts of the bio
-have called bio_endio(). To do this, bios that cross the reshape
-position while the reshape can't make progress are flagged as needing to
-wait for all parts to complete. When raid5_make_request() has a bio that
-failed make_stripe_request() with STRIPE_WAIT_RESHAPE, it sets
-bi->bi_private to a completion struct and waits for completion after
-ending the bio.  When the bio_endio() is called for the last time on a
-clone bio with bi->bi_private set, it wakes up the waiter. This
-guarantees that raid5_make_request() doesn't return until the cloned bio
-needing a retry for io across the reshape boundary is safely cleaned up.
+Reverts following three commit:
 
-There is a simple reproducer available at [1]. Compile the kernel with
-KASAN for more useful reporting when the error is triggered (this is not
-necessary to see the bug).
+ - commit 431e61257d63 ("md: export md_is_rdwr() and is_md_suspended()")
+ - commit 3e00777d5157 ("md: add a new api prepare_suspend() in
+md_personality")
+ - commit 868bba54a3bc ("md/raid5: fix a deadlock in the case that reshape
+is interrupted")
 
-[1] https://gist.github.com/bmarzins/e48598824305cf2171289e47d7241fa5
+Signed-off-by: Yu Kuai <yukuai3@huawei.com>
+Signed-off-by: Song Liu <song@kernel.org>
+Link: https://lore.kernel.org/r/20231016100240.540474-1-yukuai1@huaweicloud.com
 
-Signed-off-by: Benjamin Marzinski <bmarzins@redhat.com>
-Reviewed-by: Xiao Ni <xni@redhat.com>
-Link: https://lore.kernel.org/r/20260408043548.1695157-1-bmarzins@redhat.com
-Signed-off-by: Yu Kuai <yukuai@fnnas.com>
-
-[yunye: kept the 6.6 'mddev->bitmap' check instead of md_bitmap_enabled().]
+[yunye: 6.6 keeps md_is_rdwr()/is_md_suspended()/enum md_ro_state inline
+ in md.h and the get_reshape_loc() structure in make_stripe_request();
+ adapted accordingly and removed the pers->prepare_suspend() call from
+ mddev_suspend(). This temporarily drops the 868bba54a3bc suspend/reshape
+ protection (6.6 still has it); restored later in this series.]
 Signed-off-by: Yunye Zhao <yunye.zhao@linux.alibaba.com>
 ---
- drivers/md/md.c    | 31 ++++++++-----------------------
+ drivers/md/md.c    |  8 --------
  drivers/md/md.h    |  1 -
- drivers/md/raid5.c |  7 ++++++-
- 3 files changed, 14 insertions(+), 25 deletions(-)
+ drivers/md/raid5.c | 47 ++--------------------------------------------
+ 3 files changed, 2 insertions(+), 54 deletions(-)
 
 diff --git a/drivers/md/md.c b/drivers/md/md.c
-index 3b1b1205ff67..dd6ec4c32d17 100644
+index d7fb94e14d67..860131166997 100644
 --- a/drivers/md/md.c
 +++ b/drivers/md/md.c
-@@ -8913,9 +8913,11 @@ static void md_bitmap_end(struct mddev *mddev, struct md_io_clone *md_io_clone)
+@@ -463,13 +463,6 @@ void mddev_suspend(struct mddev *mddev)
+ 	set_bit(MD_ALLOW_SB_UPDATE, &mddev->flags);
+ 	percpu_ref_kill(&mddev->active_io);
  
- static void md_end_clone_io(struct bio *bio)
- {
--	struct md_io_clone *md_io_clone = bio->bi_private;
-+	struct md_io_clone *md_io_clone = container_of(bio, struct md_io_clone,
-+						       bio_clone);
- 	struct bio *orig_bio = md_io_clone->orig_bio;
- 	struct mddev *mddev = md_io_clone->mddev;
-+	struct completion *reshape_completion = bio->bi_private;
+-	/*
+-	 * TODO: cleanup 'pers->prepare_suspend after all callers are replaced
+-	 * by __mddev_suspend().
+-	 */
+-	if (mddev->pers && mddev->pers->prepare_suspend)
+-		mddev->pers->prepare_suspend(mddev);
+-
+ 	wait_event(mddev->sb_wait, percpu_ref_is_zero(&mddev->active_io));
+ 	clear_bit_unlock(MD_ALLOW_SB_UPDATE, &mddev->flags);
+ 	wait_event(mddev->sb_wait, !test_bit(MD_UPDATING_SB, &mddev->flags));
+@@ -9367,7 +9360,6 @@ void md_do_sync(struct md_thread *thread)
+ 	spin_unlock(&mddev->lock);
  
- 	if (bio_data_dir(orig_bio) == WRITE && mddev->bitmap)
- 		md_bitmap_end(mddev, md_io_clone);
-@@ -8927,7 +8929,10 @@ static void md_end_clone_io(struct bio *bio)
- 		bio_end_io_acct(orig_bio, md_io_clone->start_time);
- 
- 	bio_put(bio);
--	bio_endio(orig_bio);
-+	if (unlikely(reshape_completion))
-+		complete(reshape_completion);
-+	else
-+		bio_endio(orig_bio);
- 	percpu_ref_put(&mddev->active_io);
+ 	wake_up(&resync_wait);
+-	wake_up(&mddev->sb_wait);
+ 	md_wakeup_thread(mddev->thread);
+ 	return;
  }
- 
-@@ -8953,7 +8958,7 @@ static void md_clone_bio(struct mddev *mddev, struct bio **bio)
- 	}
- 
- 	clone->bi_end_io = md_end_clone_io;
--	clone->bi_private = md_io_clone;
-+	clone->bi_private = NULL;
- 	*bio = clone;
- }
- 
-@@ -8964,26 +8969,6 @@ void md_account_bio(struct mddev *mddev, struct bio **bio)
- }
- EXPORT_SYMBOL_GPL(md_account_bio);
- 
--void md_free_cloned_bio(struct bio *bio)
--{
--	struct md_io_clone *md_io_clone = bio->bi_private;
--	struct bio *orig_bio = md_io_clone->orig_bio;
--	struct mddev *mddev = md_io_clone->mddev;
--
--	if (bio_data_dir(orig_bio) == WRITE && mddev->bitmap)
--		md_bitmap_end(mddev, md_io_clone);
--
--	if (bio->bi_status && !orig_bio->bi_status)
--		orig_bio->bi_status = bio->bi_status;
--
--	if (md_io_clone->start_time)
--		bio_end_io_acct(orig_bio, md_io_clone->start_time);
--
--	bio_put(bio);
--	percpu_ref_put(&mddev->active_io);
--}
--EXPORT_SYMBOL_GPL(md_free_cloned_bio);
--
- /* md_allow_write(mddev)
-  * Calling this ensures that the array is marked 'active' so that writes
-  * may proceed without blocking.  It is important to call this before
 diff --git a/drivers/md/md.h b/drivers/md/md.h
-index 231502e039f3..93770b40b21f 100644
+index 6dd9c65b1be3..ed04d35b0d8e 100644
 --- a/drivers/md/md.h
 +++ b/drivers/md/md.h
-@@ -812,7 +812,6 @@ extern void md_finish_reshape(struct mddev *mddev);
- void md_submit_discard_bio(struct mddev *mddev, struct md_rdev *rdev,
- 			struct bio *bio, sector_t start, sector_t size);
- void md_account_bio(struct mddev *mddev, struct bio **bio);
--void md_free_cloned_bio(struct bio *bio);
- 
- extern bool __must_check md_flush_request(struct mddev *mddev, struct bio *bio);
- extern void md_super_write(struct mddev *mddev, struct md_rdev *rdev,
+@@ -647,7 +647,6 @@ struct md_personality
+ 	int (*start_reshape) (struct mddev *mddev);
+ 	void (*finish_reshape) (struct mddev *mddev);
+ 	void (*update_reshape_pos) (struct mddev *mddev);
+-	void (*prepare_suspend) (struct mddev *mddev);
+ 	/* quiesce suspends or resumes internal processing.
+ 	 * 1 - stop new actions and wait for action io to complete
+ 	 * 0 - return to normal behaviour
 diff --git a/drivers/md/raid5.c b/drivers/md/raid5.c
-index ff01c868be41..a0cf3b1fbfb5 100644
+index f8fb315fcd03..bab35cb216cd 100644
 --- a/drivers/md/raid5.c
 +++ b/drivers/md/raid5.c
-@@ -6305,7 +6305,12 @@ static bool raid5_make_request(struct mddev *mddev, struct bio * bi)
- 	if (rw == WRITE)
- 		md_write_end(mddev);
- 	if (res == STRIPE_WAIT_RESHAPE) {
--		md_free_cloned_bio(bi);
-+		DECLARE_COMPLETION_ONSTACK(done);
-+		WRITE_ONCE(bi->bi_private, &done);
-+
-+		bio_endio(bi);
-+
-+		wait_for_completion(&done);
- 		return false;
- 	}
+@@ -5956,19 +5956,6 @@ static int add_all_stripe_bios(struct r5conf *conf,
+ 	return ret;
+ }
  
+-static bool reshape_inprogress(struct mddev *mddev)
+-{
+-	return test_bit(MD_RECOVERY_RESHAPE, &mddev->recovery) &&
+-	       test_bit(MD_RECOVERY_RUNNING, &mddev->recovery) &&
+-	       !test_bit(MD_RECOVERY_DONE, &mddev->recovery) &&
+-	       !test_bit(MD_RECOVERY_INTR, &mddev->recovery);
+-}
+-
+-static bool reshape_disabled(struct mddev *mddev)
+-{
+-	return is_md_suspended(mddev) || !md_is_rdwr(mddev);
+-}
+-
+ enum reshape_loc {
+ 	LOC_NO_RESHAPE,
+ 	LOC_AHEAD_OF_RESHAPE,
+@@ -6071,10 +6058,8 @@ static enum stripe_result make_stripe_request(struct mddev *mddev,
+ 	if (unlikely(conf->reshape_progress != MaxSector)) {
+ 		enum reshape_loc loc = get_reshape_loc(mddev, conf,
+ 						       logical_sector);
+-		if (loc == LOC_INSIDE_RESHAPE) {
+-			ret = STRIPE_SCHEDULE_AND_RETRY;
+-			goto out;
+-		}
++		if (loc == LOC_INSIDE_RESHAPE)
++			return STRIPE_SCHEDULE_AND_RETRY;
+ 		if (loc == LOC_AHEAD_OF_RESHAPE)
+ 			previous = 1;
+ 	}
+@@ -6152,15 +6137,6 @@ static enum stripe_result make_stripe_request(struct mddev *mddev,
+ 
+ out_release:
+ 	raid5_release_stripe(sh);
+-out:
+-	if (ret == STRIPE_SCHEDULE_AND_RETRY && !reshape_inprogress(mddev) &&
+-	    reshape_disabled(mddev)) {
+-		bi->bi_status = BLK_STS_IOERR;
+-		ret = STRIPE_FAIL;
+-		pr_err("md/raid456:%s: io failed across reshape position while reshape can't make progress.\n",
+-		       mdname(mddev));
+-	}
+-
+ 	return ret;
+ }
+ 
+@@ -9146,22 +9122,6 @@ static int raid5_start(struct mddev *mddev)
+ 	return r5l_start(conf->log);
+ }
+ 
+-static void raid5_prepare_suspend(struct mddev *mddev)
+-{
+-	struct r5conf *conf = mddev->private;
+-
+-	wait_event(mddev->sb_wait, !reshape_inprogress(mddev) ||
+-				    percpu_ref_is_zero(&mddev->active_io));
+-	if (percpu_ref_is_zero(&mddev->active_io))
+-		return;
+-
+-	/*
+-	 * Reshape is not in progress, and array is suspended, io that is
+-	 * waiting for reshpape can never be done.
+-	 */
+-	wake_up(&conf->wait_for_overlap);
+-}
+-
+ static struct md_personality raid6_personality =
+ {
+ 	.name		= "raid6",
+@@ -9182,7 +9142,6 @@ static struct md_personality raid6_personality =
+ 	.check_reshape	= raid6_check_reshape,
+ 	.start_reshape  = raid5_start_reshape,
+ 	.finish_reshape = raid5_finish_reshape,
+-	.prepare_suspend = raid5_prepare_suspend,
+ 	.quiesce	= raid5_quiesce,
+ 	.takeover	= raid6_takeover,
+ 	.change_consistency_policy = raid5_change_consistency_policy,
+@@ -9208,7 +9167,6 @@ static struct md_personality raid5_personality =
+ 	.check_reshape	= raid5_check_reshape,
+ 	.start_reshape  = raid5_start_reshape,
+ 	.finish_reshape = raid5_finish_reshape,
+-	.prepare_suspend = raid5_prepare_suspend,
+ 	.quiesce	= raid5_quiesce,
+ 	.takeover	= raid5_takeover,
+ 	.change_consistency_policy = raid5_change_consistency_policy,
+@@ -9235,7 +9193,6 @@ static struct md_personality raid4_personality =
+ 	.check_reshape	= raid5_check_reshape,
+ 	.start_reshape  = raid5_start_reshape,
+ 	.finish_reshape = raid5_finish_reshape,
+-	.prepare_suspend = raid5_prepare_suspend,
+ 	.quiesce	= raid5_quiesce,
+ 	.takeover	= raid4_takeover,
+ 	.change_consistency_policy = raid5_change_consistency_policy,
 -- 
 2.19.1.6.gb485710b
 
