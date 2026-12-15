@@ -1,56 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.231.112
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.231.115
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797324523;
-	b=IIdcoVhurm5hhPqWkVriXkX+ZSWJTOSRIEe6PTT9MEfx6+qdnnxzDYt1zgzxS4kFDDhY
-	 oHBeAKyacFvaXtl7nERmTJlV6dwmQrcCXMms+mDVb0FeCtFEULEtgRGpboJl8+35uwBgL
-	 Jnm2hMVmBSGHqnrI+XOFf4pL7mDUo30U98bYN2hDYdSH4ApwnGOMosaUfqSs2llNPs5LQ
-	 c4+ItbSEclyA2Y4cNeaPSRDw1pkj+TBWdfZctl+2ysq/HfsQLmQrESqz1TdROYvUtBABn
-	 iFu9M5tTYIBN3jmTv2yKgngnqpcJ/RXDXKJkjpGzti/VT5MEVzAS8E0nH2WGZtBib+A==
+	t=1797326002;
+	b=MrXFh1eP7KDERwggh4tovERL1v/Vz4Tbk9X8gku4UOdRm5ZcoHp9bSIEd5qCVpf1ABeP
+	 Ay9tUAUjAly/moUPx4hMhPoRyzo8hniMepMtpIVh/kfAy+Kx4nwdLE2PkHRA8f0jHiXDL
+	 DF8DcSjDmyZOtysfQSIAapKhev6eW1G/GWjvH9FkbR/SrGlQDW7AlxytgmjQQRLlpF1v7
+	 4i0EztGX1f/s3f4Ti3QErQmbUwEHXEjupCe103hkQUPnLpY6WUKLfywuj45mykJLCiwuu
+	 HdQhTNvgejHxqU0uJBcuftjACkbI5a1+X/iHfnxmbFJY2iDVp6FWH5IWDUoE4IZTryQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797324523;
-	h=DMARC-Filter:DKIM-Signature:From:Date:To:X-Lms-Return-Path:
-	 X-Original-From:X-Mailer:Content-Type:Message-Id:Mime-Version:Subject:
-	 Content-Transfer-Encoding:Cc;
-	bh=Ow6f912uUIw4HxY+aR+gjbT9cjJu9+6jB8rF+T6jlAU=;
-	b=C13kQdO7CcJLuNu2XnZnbguR2zwiblGXCD8GzzO28hC7eUiNDCzTLEDMCzilt5hpCuYE
-	 rGYWHeEmS4Snnyqc+BLFH0NYQM2GcH573o+46vIr2TZh7WoJcQqKD2aw/VVjIfn5d9wkn
-	 QPYVkw8R/AMGsdb6w5NGSfTqL4yowdZ85D22VE2zYIc6xSH5mG4jWTCOiEL6GrxOsfbxB
-	 a0GC2Hf009lkrU/wnXLsNvhES3PjvwUVb3tJGNdoFCC+v7wrgSUbT6GPiCujEJmvem6fC
-	 ql9eTH0xOP8x/WLO3qJAJkADAcnD3+qFtzRD+fq10nSzrtackauJ7GuGe4ZbauyfAOg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797326002;
+	h=DMARC-Filter:DKIM-Signature:From:Message-Id:X-Original-From:X-Mailer:
+	 Subject:Mime-Version:Cc:Date:X-Lms-Return-Path:To:
+	 Content-Transfer-Encoding:Content-Type;
+	bh=7tAhFrdOkI+6pQBRM5R+e/ZrKK726/7qGr6OhHoFZ5Q=;
+	b=ZH9BuZXTspg9odbwlS910eCVPJMsXea/strpRpZYjfXTKDoDMLplXgaixNqKtUJ7ZuUK
+	 4y+o2lnayMX+SYa1ONK7WoqJvbU435O4l89sWsS2+plEXQAqrbNTquXJJoizEkba9B368
+	 p0SucTxxrtC1CDhmdVsarWVsQ8H819QEITObNo2dI1vCMMlw4b6vg4aE2XD0dRfnFDRSB
+	 rlONjuJUUUl5qcthn3xWPu9DkDKK+BxHvMRTF9hC015eEsMRTW2ke0D43MTZDWlGcrNes
+	 wfPnh15XtONek9YCJlPuXgmOPBk8fFzYLwyVvhaTZTjVcBYcRPydNRiHOYKxn5N3Mzw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bytedance.com;
 	spf=pass smtp.mailfrom=bytedance.com;
-	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=koWl57ld;
-	arc=none smtp.remote-ip=209.127.231.112
-Received: from va-2-112.ptr.blmpb.com (va-2-112.ptr.blmpb.com [209.127.231.112])
+	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=jTbA8juG;
+	arc=none smtp.remote-ip=209.127.231.115
+Received: from va-2-115.ptr.blmpb.com (va-2-115.ptr.blmpb.com [209.127.231.115])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27005606A332
-	for <linux-raid@vger.kernel.org>; Tue, 15 Dec 2026 08:48:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 27005606A332
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2777606A334
+	for <linux-raid@vger.kernel.org>; Tue, 15 Dec 2026 09:13:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C2777606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=koWl57ld
+	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=jTbA8juG
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- s=2212171451; d=bytedance.com; t=1797324517; h=from:subject:
+ s=2212171451; d=bytedance.com; t=1797325997; h=from:subject:
  mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
  mime-version:in-reply-to:message-id;
- bh=Ow6f912uUIw4HxY+aR+gjbT9cjJu9+6jB8rF+T6jlAU=;
- b=koWl57ldijggPU4KLCNfPCX+PX+Z2nOFM55MwA6IRb1vtZMpldivb+XRPZJ8ZJfCHKBEm8
- vOUbFw0Lsmylw23fEhgrFeYk2vEKNDFzW7OCtY+pZuAob1Aj2JLLTy5xWF3TwAI/uLV4fG
- NselJORO9gEESdL7aPvigTHyyHSItUM5EdXSYRsGM0IHfJvxOswDIA/pPetrs2H5IpC6Ok
- 7f++jeTZ/fYFDYPF78V3q6iwaymNKIeaz/v9AeosOYrQ0Zfo1/27/PJ6tpXa/nHtrsObZ6
- At5A21nAVwPBD/WKcYY6YT+YWENpRqFnrP5UkU81FFBoW3rvkYFcn6+4QvOskQ==
+ bh=7tAhFrdOkI+6pQBRM5R+e/ZrKK726/7qGr6OhHoFZ5Q=;
+ b=jTbA8juGvFudPSxLmQizmSAWJZIjPmu9fqbXi+OSbPskwkDEt/XLqWI0zlkRpmTLZTmeBV
+ cb1GRaWrc2ay8yo2fgkTlxxOYv+EoPP/wOxELIkd5n0nejFyU5D502LDcraKIryoHedAdd
+ +B4J0z40aVYrJ4Yv349nktwtqUjrdxCE3kALUkvl5ybehIWKAWo/jg/ycWtgU+vKF32DKU
+ 89K2xfAzlbQk3yYMlntqJgOE87sLxJol6Kx1aYy2yJDhtgDP4lH3VrUpIwIbsSnJjxlRyc
+ JBY5C0slvFXEepqDIyksGryU0UHTd+we26JLPZw0lRJLOXY/K8/2Jfsfgv9cSQ==
 From: "Jiacheng Xu" <jiacheng.98@bytedance.com>
-Date: Tue, 15 Dec 2026 16:48:20 +0800
-To: <linux-raid@vger.kernel.org>
-X-Lms-Return-Path: <lba+26b20fee3+c8e7da+vger.kernel.org+jiacheng.98@bytedance.com>
+Message-Id: <20261215091259.17445-1-jiacheng.98@bytedance.com>
 X-Original-From: Jiacheng Xu <jiacheng.98@bytedance.com>
 X-Mailer: git-send-email 2.39.5 (Apple Git-154)
-Content-Type: text/plain; charset=UTF-8
-Message-Id: <20261215084820.93010-1-jiacheng.98@bytedance.com>
+Subject: [PATCH] md/raid5: reject zero chunk size when resuming reshape
 X-Mailing-List: linux-raid@vger.kernel.org
 List-Id: <linux-raid.vger.kernel.org>
 List-Post: <mailto:linux-raid@vger.kernel.org>
@@ -60,73 +57,53 @@ List-Unsubscribe: <mailto:linux-raid+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-raid+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
-Subject: [PATCH v3] md: fix NULL pointer dereference in action_store()
-Content-Transfer-Encoding: 7bit
 Cc: "Jiacheng Xu" <jiacheng.98@bytedance.com>, "Song Liu" <song@kernel.org>, 
-	"Yu Kuai" <yukuai@fygo.io>, <linux-kernel@vger.kernel.org>, 
-	<stable@vger.kernel.org>
+	"Yu Kuai" <yukuai@fygo.io>, "Li Nan" <magiclinan@didiglobal.com>, 
+	"Xiao Ni" <xiao@kernel.org>, <stable@vger.kernel.org>
+Date: Tue, 15 Dec 2026 17:12:59 +0800
+X-Lms-Return-Path: <lba+26b2104ab+015714+vger.kernel.org+jiacheng.98@bytedance.com>
+To: <linux-raid@vger.kernel.org>
+Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=UTF-8
 
-Writing "reshape" to /sys/block/mdX/md/sync_action while the array is
-being stopped can dereference a NULL mddev->pers.
+raid5_run() resumes an interrupted reshape before setup_conf() is
+called, so the chunk size has not been validated yet. The resume path
+calculates here_new and divides it by
+max(chunk_sectors, new_chunk_sectors) * new_data_disks. Both chunk
+fields can be zero when SET_ARRAY_INFO supplies a chunk size below 512
+bytes, or when chunk_size and reshape_position are written through
+sysfs while the personality is not attached. max() then returns zero
+and sector_div() is passed a zero divisor.
 
-action_store() originally checked mddev->pers before taking reconfig_mutex
-and, for reshape, suspended the array before taking the lock. If
-do_md_stop() gets the lock first, __md_stop() clears mddev->pers before the
-writer acquires the lock. With the default legacy_async_del_gendisk mode,
-MD_DELETED is not set, so mddev_lock() succeeds and mddev_start_reshape()
-dereferences the NULL pointer.
+Reject a zero chunk size in the resume path before the division. The
+check in setup_conf() runs too late, and commit a41bb2ee1aca4
+("md/raid5: reject zero-sector reshape chunks") only covers
+check_reshape() and raid5_start_reshape(), not this array-start resume
+path.
 
-A concurrent level_store() can also replace the personality with raid0
-while action_store() waits for reconfig_mutex. In that case, mddev->pers
-remains non-NULL but sync_request is NULL, so action_store() must not
-modify recovery state on the non-redundant array.
-
-Re-check mddev->pers and ->sync_request after taking reconfig_mutex and
-return -ENODEV for a stopped array or -EINVAL for an array without sync
-support. Use the existing out path so a reshape operation resumes the
-array before returning.
-
-Fixes: 6791875e2e53 ("md: make reconfig_mutex optional for writes to md sysfs files.")
+Fixes: f67055780caa ("[PATCH] md: Checkpoint and allow restart of raid5 reshape")
 Cc: stable@vger.kernel.org
 Signed-off-by: Jiacheng Xu <jiacheng.98@bytedance.com>
 ---
-Changes in v3:
-- Move the mddev->pers and sync_request checks under reconfig_mutex.
-- Return -ENODEV for a stopped array and -EINVAL without sync support.
+ drivers/md/raid5.c | 5 +++++
+ 1 file changed, 5 insertions(+)
 
- drivers/md/md.c | 13 ++++++++++---
- 1 file changed, 10 insertions(+), 3 deletions(-)
+diff --git a/drivers/md/raid5.c b/drivers/md/raid5.c
+index b91545ce090de..64ed926540d86 100644
+--- a/drivers/md/raid5.c
++++ b/drivers/md/raid5.c
+@@ -8070,6 +8070,11 @@ static int raid5_run(struct mddev *mddev)
+ 		 */
+ 		here_new = mddev->reshape_position;
+ 		chunk_sectors = max(mddev->chunk_sectors, mddev->new_chunk_sectors);
++		if (!chunk_sectors) {
++			pr_warn("md/raid:%s: invalid chunk size 0, cannot resume reshape\n",
++				mdname(mddev));
++			return -EINVAL;
++		}
+ 		new_data_disks = mddev->raid_disks - max_degraded;
+ 		if (sector_div(here_new, chunk_sectors * new_data_disks)) {
+ 			pr_warn("md/raid:%s: reshape_position not on a stripe boundary\n",
 
-diff --git a/drivers/md/md.c b/drivers/md/md.c
-index 680b34a63cb3d..ab734e3a48ce3 100644
---- a/drivers/md/md.c
-+++ b/drivers/md/md.c
-@@ -5272,9 +5272,6 @@ action_store(struct mddev *mddev, const char *page, size_t len)
- 	int ret;
- 	enum sync_action action;
- 
--	if (!mddev->pers || !mddev->pers->sync_request)
--		return -EINVAL;
--
- 	action = md_sync_action_by_name(page);
- 	if (action == ACTION_RESHAPE) {
- 		ret = mddev_suspend(mddev, true);
-@@ -5292,6 +5289,16 @@ retry:
- 		return ret;
- 	}
- 
-+	/*
-+	 * The array can be stopped or taken over while we are waiting for
-+	 * reconfig_mutex. Re-check mddev->pers and ->sync_request after
-+	 * taking the lock so the state is stable for the operation below.
-+	 */
-+	if (!mddev->pers || !mddev->pers->sync_request) {
-+		ret = mddev->pers ? -EINVAL : -ENODEV;
-+		goto out;
-+	}
-+
- 	if (work_busy(&mddev->sync_work)) {
- 		mddev_unlock(mddev);
- 		goto retry;
-
-base-commit: c03c1a14507dfaf8b856c2608f9ac216021fc222
+-- 
+2.39.5
