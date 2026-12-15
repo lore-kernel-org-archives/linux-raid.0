@@ -1,55 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.231.112
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797323906;
-	b=0wEh25OIsNT3rD0VZxEHXO9AGHeKk7rxK5uY0Sj/9yHGVBNKq6QZVeEb2snlCKARJ2/6
-	 MJ9LNglQmmDiB3UfX8RWu6WCJ8f/aOED2jnm7xNISLx7KSb3TXcpF02l/XhAHgrBZRmat
-	 d2IBcfgDPtzvYfb5MNzxSaP/gn/8kvzxCjpD23lLMqWvb0ksVl3Kv1L1N+JON5WsbRyd4
-	 HO0k2Av0Aq5X4bx27+MFC9NFta8c28pdSCdMaC2EYkJPw1Zh8WGe/pz/Ixf97tRi8pxT4
-	 rs/mxQ+kSXeOaIcjGhxhYLJ31Rl+yCCZuLpwkZxyZnMKj8omBzNOlfQtjoTINxoppbQ==
+	t=1797324523;
+	b=IIdcoVhurm5hhPqWkVriXkX+ZSWJTOSRIEe6PTT9MEfx6+qdnnxzDYt1zgzxS4kFDDhY
+	 oHBeAKyacFvaXtl7nERmTJlV6dwmQrcCXMms+mDVb0FeCtFEULEtgRGpboJl8+35uwBgL
+	 Jnm2hMVmBSGHqnrI+XOFf4pL7mDUo30U98bYN2hDYdSH4ApwnGOMosaUfqSs2llNPs5LQ
+	 c4+ItbSEclyA2Y4cNeaPSRDw1pkj+TBWdfZctl+2ysq/HfsQLmQrESqz1TdROYvUtBABn
+	 iFu9M5tTYIBN3jmTv2yKgngnqpcJ/RXDXKJkjpGzti/VT5MEVzAS8E0nH2WGZtBib+A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797323906;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=E50dEc7gZThnPLlAGu9OBIiBMaHdq1jXXP2/m7ykhq0=;
-	b=ULPjUNQoSppQjn880UhOKKKoW7Mu/5FZQh3DKu7/fMRvPertTsd2MuC7rbtx70BOc6Ta
-	 lTm/NwTfQA3zk3PuDzsU2J+7iIRuTdr16iQamg2ToYI+AFTTdEetQnY1ECdLqFUx33ZJM
-	 vyfSnvh3QWKO/a45itaKQqtNFd4avktAoSO/idaltokE2R/NmjrcuWG5Fu37/B7TxyiPF
-	 hlYVB67bPN6IHut2XPsPcOmPZqrCHEttu+Z0xZqqtpwxDyRwE4yZGbz0eOTX7OcY+Z9/D
-	 WGGixo8xtup7Mg/FtOKL0afhqRgvAZXxUF5gRDHUQl0h4bW/gKFK6TgYQuFUjQjkuLg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797324523;
+	h=DMARC-Filter:DKIM-Signature:From:Date:To:X-Lms-Return-Path:
+	 X-Original-From:X-Mailer:Content-Type:Message-Id:Mime-Version:Subject:
+	 Content-Transfer-Encoding:Cc;
+	bh=Ow6f912uUIw4HxY+aR+gjbT9cjJu9+6jB8rF+T6jlAU=;
+	b=C13kQdO7CcJLuNu2XnZnbguR2zwiblGXCD8GzzO28hC7eUiNDCzTLEDMCzilt5hpCuYE
+	 rGYWHeEmS4Snnyqc+BLFH0NYQM2GcH573o+46vIr2TZh7WoJcQqKD2aw/VVjIfn5d9wkn
+	 QPYVkw8R/AMGsdb6w5NGSfTqL4yowdZ85D22VE2zYIc6xSH5mG4jWTCOiEL6GrxOsfbxB
+	 a0GC2Hf009lkrU/wnXLsNvhES3PjvwUVb3tJGNdoFCC+v7wrgSUbT6GPiCujEJmvem6fC
+	 ql9eTH0xOP8x/WLO3qJAJkADAcnD3+qFtzRD+fq10nSzrtackauJ7GuGe4ZbauyfAOg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iy736Upl;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=bytedance.com;
+	spf=pass smtp.mailfrom=bytedance.com;
+	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=koWl57ld;
+	arc=none smtp.remote-ip=209.127.231.112
+Received: from va-2-112.ptr.blmpb.com (va-2-112.ptr.blmpb.com [209.127.231.112])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4892606A31D
-	for <linux-raid@vger.kernel.org>; Tue, 15 Dec 2026 08:38:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27005606A332
+	for <linux-raid@vger.kernel.org>; Tue, 15 Dec 2026 08:48:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 27005606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iy736Upl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 81BE51F01564;
-	Tue, 15 Dec 2026 08:38:26 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797323906;
-	bh=E50dEc7gZThnPLlAGu9OBIiBMaHdq1jXXP2/m7ykhq0=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=iy736Uplg/aIzwQCUnGPH/92Q5wm3gl1vxDrSnIpO44Y+pZfvYb2OjxreRJAgwYVS
-	 M8Y9Tz9rEcRrvFeDjozWWQ8xC+CoPOVbxd8L7wb7TahlvWELVFjSfyLwWnhRhaVsWg
-	 Ycdrbrh6KecoRuE/WfPM4zSJU5WVn9Urd94Kr1ERAAqHJ4GaDngA5RaCWzcUxMzhhn
-	 9BadrlfsrfPbf+9Y/sfWULCYl+yTGKiha84jtU6B4a6ewIjuE++wXqGp78MHEBDO2N
-	 zjPm9DMHJCbjrZthBK2bc9OpngcF7zSUMHVhZ4aaKtN5cVw1pThOLjaYgQ23ofWqye
-	 KqRceWmN5M+/A==
-Message-ID: <sashiko-outbox-270226@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2] md: fix NULL pointer dereference in action_store()
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jiacheng Xu" <jiacheng.98@bytedance.com>, linux-raid@vger.kernel.org
-Cc: yukuai@fygo.io
-In-Reply-To: <20261215082616.54811-1-jiacheng.98@bytedance.com>
-References: <20261215082616.54811-1-jiacheng.98@bytedance.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=koWl57ld
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+ s=2212171451; d=bytedance.com; t=1797324517; h=from:subject:
+ mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
+ mime-version:in-reply-to:message-id;
+ bh=Ow6f912uUIw4HxY+aR+gjbT9cjJu9+6jB8rF+T6jlAU=;
+ b=koWl57ldijggPU4KLCNfPCX+PX+Z2nOFM55MwA6IRb1vtZMpldivb+XRPZJ8ZJfCHKBEm8
+ vOUbFw0Lsmylw23fEhgrFeYk2vEKNDFzW7OCtY+pZuAob1Aj2JLLTy5xWF3TwAI/uLV4fG
+ NselJORO9gEESdL7aPvigTHyyHSItUM5EdXSYRsGM0IHfJvxOswDIA/pPetrs2H5IpC6Ok
+ 7f++jeTZ/fYFDYPF78V3q6iwaymNKIeaz/v9AeosOYrQ0Zfo1/27/PJ6tpXa/nHtrsObZ6
+ At5A21nAVwPBD/WKcYY6YT+YWENpRqFnrP5UkU81FFBoW3rvkYFcn6+4QvOskQ==
+From: "Jiacheng Xu" <jiacheng.98@bytedance.com>
+Date: Tue, 15 Dec 2026 16:48:20 +0800
+To: <linux-raid@vger.kernel.org>
+X-Lms-Return-Path: <lba+26b20fee3+c8e7da+vger.kernel.org+jiacheng.98@bytedance.com>
+X-Original-From: Jiacheng Xu <jiacheng.98@bytedance.com>
+X-Mailer: git-send-email 2.39.5 (Apple Git-154)
+Content-Type: text/plain; charset=UTF-8
+Message-Id: <20261215084820.93010-1-jiacheng.98@bytedance.com>
 X-Mailing-List: linux-raid@vger.kernel.org
 List-Id: <linux-raid.vger.kernel.org>
 List-Post: <mailto:linux-raid@vger.kernel.org>
@@ -58,76 +59,74 @@ List-Subscribe: <mailto:linux-raid+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-raid+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-raid+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 08:38:26 +0000
+Mime-Version: 1.0
+Subject: [PATCH v3] md: fix NULL pointer dereference in action_store()
+Content-Transfer-Encoding: 7bit
+Cc: "Jiacheng Xu" <jiacheng.98@bytedance.com>, "Song Liu" <song@kernel.org>, 
+	"Yu Kuai" <yukuai@fygo.io>, <linux-kernel@vger.kernel.org>, 
+	<stable@vger.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] md: action_store() under-lock check omits pers->sync_request
---
+Writing "reshape" to /sys/block/mdX/md/sync_action while the array is
+being stopped can dereference a NULL mddev->pers.
 
-commit 88fe6bfcd4693ff06b8147138ec2056e8f189df2
-Author: Jiacheng Xu <jiacheng.98@bytedance.com>
+action_store() originally checked mddev->pers before taking reconfig_mutex
+and, for reshape, suspended the array before taking the lock. If
+do_md_stop() gets the lock first, __md_stop() clears mddev->pers before the
+writer acquires the lock. With the default legacy_async_del_gendisk mode,
+MD_DELETED is not set, so mddev_lock() succeeds and mddev_start_reshape()
+dereferences the NULL pointer.
 
-md: fix NULL pointer dereference in action_store()
+A concurrent level_store() can also replace the personality with raid0
+while action_store() waits for reconfig_mutex. In that case, mddev->pers
+remains non-NULL but sync_request is NULL, so action_store() must not
+modify recovery state on the non-redundant array.
 
-This commit re-checks mddev->pers under reconfig_mutex in action_store()
-and returns -ENODEV via the out path if the array was stopped while
-waiting for the lock.
+Re-check mddev->pers and ->sync_request after taking reconfig_mutex and
+return -ENODEV for a stopped array or -EINVAL for an array without sync
+support. Use the existing out path so a reshape operation resumes the
+array before returning.
 
-> diff --git a/drivers/md/md.c b/drivers/md/md.c
-> index 680b34a63cb3d..62e9cd3427fad 100644
-> --- a/drivers/md/md.c
-> +++ b/drivers/md/md.c
-> @@ -5292,6 +5292,17 @@ action_store(struct mddev *mddev, const char *page=
-, size_t len)
->  		return ret;
->  	}
-> =20
-> +	/*
-> +	 * The array can be stopped while we are waiting for reconfig_mutex,
-> +	 * in which case __md_stop() has already cleared mddev->pers.  The
-> +	 * check before mddev_suspend() is unlocked, so re-check under the
-> +	 * lock.
-> +	 */
-> +	if (!mddev->pers) {
-> +		ret =3D -ENODEV;
-> +		goto out;
-> +	}
+Fixes: 6791875e2e53 ("md: make reconfig_mutex optional for writes to md sysfs files.")
+Cc: stable@vger.kernel.org
+Signed-off-by: Jiacheng Xu <jiacheng.98@bytedance.com>
+---
+Changes in v3:
+- Move the mddev->pers and sync_request checks under reconfig_mutex.
+- Return -ENODEV for a stopped array and -EINVAL without sync support.
 
-[Severity: Medium]
-Should this under-lock check also test !mddev->pers->sync_request?
+ drivers/md/md.c | 13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
 
-The unlocked check at the start of action_store() tests both mddev->pers
-and mddev->pers->sync_request.  While waiting for reconfig_mutex, a
-concurrent level_store() can take over the array with raid0 (where
-sync_request is NULL), and mddev_unlock() drops reconfig_mutex first:
+diff --git a/drivers/md/md.c b/drivers/md/md.c
+index 680b34a63cb3d..ab734e3a48ce3 100644
+--- a/drivers/md/md.c
++++ b/drivers/md/md.c
+@@ -5272,9 +5272,6 @@ action_store(struct mddev *mddev, const char *page, size_t len)
+ 	int ret;
+ 	enum sync_action action;
+ 
+-	if (!mddev->pers || !mddev->pers->sync_request)
+-		return -EINVAL;
+-
+ 	action = md_sync_action_by_name(page);
+ 	if (action == ACTION_RESHAPE) {
+ 		ret = mddev_suspend(mddev, true);
+@@ -5292,6 +5289,16 @@ retry:
+ 		return ret;
+ 	}
+ 
++	/*
++	 * The array can be stopped or taken over while we are waiting for
++	 * reconfig_mutex. Re-check mddev->pers and ->sync_request after
++	 * taking the lock so the state is stable for the operation below.
++	 */
++	if (!mddev->pers || !mddev->pers->sync_request) {
++		ret = mddev->pers ? -EINVAL : -ENODEV;
++		goto out;
++	}
++
+ 	if (work_busy(&mddev->sync_work)) {
+ 		mddev_unlock(mddev);
+ 		goto retry;
 
-CPU0                                CPU1
-action_store()
-  check !pers || !pers->sync_request
-                                    level_store()
-                                      mddev_lock()
-                                      mddev->pers =3D &raid0_personality
-                                      mddev->to_remove =3D &md_redundancy_g=
-roup
-                                      mddev_unlock()
-                                        mutex_unlock(&reconfig_mutex)
-                                        sysfs_remove_group()  /* waits */
-  mddev_lock()
-  !mddev->pers is false             <-- pers->sync_request is NULL
-  sets mddev->recovery, returns len
-
-Because mddev->pers is non-NULL, action_store() mutates mddev->recovery
-(and switches mddev->ro to MD_RDWR) and returns success instead of
--EINVAL.  With no mddev->thread on raid0, those stale recovery flags
-persist if the array is later converted back to a redundant level.
-
-Keeping the unlocked check (-EINVAL) alongside this check (-ENODEV) also
-makes the error for a stopped array depend on race timing.  Moving the
-full !mddev->pers || !mddev->pers->sync_request check under reconfig_mutex
-(like serialize_policy_store()) fixes both the takeover race and errno.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215082616.5481=
-1-1-jiacheng.98@bytedance.com?part=3D1
+base-commit: c03c1a14507dfaf8b856c2608f9ac216021fc222
