@@ -1,58 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.100
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797331744;
-	b=pSYbSUTy5M3kYxG2MOo8Rvfa8f+U9rb57LAxRFBBL74Lce0zazLeohiM5RTADPENlFPM
-	 xey4+JKVmgkpVCH5+n/cIgLLlWZnN5LLbQx0bvszRRF6SorJHGXX6vy5Wwv8wm3APznN5
-	 8ULI4A9uMaJL3KYaQJEEBj8AjwUJjiUsAzF4nD23pLsSOUF6OQKp/3CuJQkUwO156XDum
-	 Nb0T+In/gL93abkWWy68CEMSKH+wc747Au4/7U1lEVCp3WBHrhtzQUDpkXdjxCSM5OgNA
-	 FdnPuH+8Gzi/qfOkFgmfHTbqSmIVRexSNAC9IZAtl+7q5SqA/9Gzd5M5XD5+2A4iLPg==
+	t=1797331746;
+	b=ttcbZw8m9B9EdAyd1PULobxtooI8CPa19lW3nkkDx8l8N2R/fownBAGYUO8Bp17k5Txx
+	 iMfB6sHpKGxeW/GU+vItUuvo+Tv86HUXSj7bNlLWe+f9pne2aiZEWboYSjg5FkbedH3EP
+	 b6icUpWkGSKR2fvyu3AdbW39X12+eWDpU89mxIVTNA9bb9S+2lN889sz1ExoNY2kLBG9+
+	 vfVuOrO2Nj172cEU+alCCJ1qR5ynNTv36Kp5d6D0tO0VoeiMOwY3q/83TKuEolrNE2uD/
+	 Fuwi3+Oxnt6I1bICbiQvqxPy4LJB7H2n5FxJAmBoSWLsXHLrdLF6TA+tXcftdjRqDKQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797331744;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797331746;
 	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
 	 Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=4GSq4I88h/PRpdVR2wZ0wCugvpPMtW0f4m3Aq0ONz2I=;
-	b=hNuroY9NHh7xG+ZyRhJcWBBMV3Ua5xmdclMad/wwaoCAqHao5O0DUG29WZoIT9U0R63o
-	 RvFJ4WZGhmFw7J1s0WrvUuhR6dj/SR9UlRDHARw6RPWNp35N6OVTCtzh22VTgaL2UgQ/Z
-	 tA0UP0ddTlwuHEFgHIlIZtCfLpwkV3QP8aDZnDPPegIAmdMDBUNbLV6LrEatWw8N+rFEg
-	 bYfk26kcK/7vD33nbBdAKVy8SMIB1oVU4QK0gcpIDjwHEr/J5DPFTl3V0QfKxAzFFisU3
-	 yqj/Wuy1ut0hkk1rAVbjFrG/0p58F+IuT8sVPpDuLuxhldUFsZwTQ27uCEL8/F0QijA==
+	bh=qOHVyBRXjHWi1mOBJdz3EccxQFlimPMcrzxTNcXynkw=;
+	b=jyHBEdG1UDxxaQJVSknvPLtaOUt+Q/oZcOccI6FYIdfCsXLKMvt2fGwRTVuJVxx1oAK2
+	 LwbAwg5qpvroEfn378EfVKMHuUG633nzgsLHOsyJosFSCx7vTWzTtIUmkEhinjeDPrEuK
+	 KIGg4r2VHKb9Fu5BaODzazMZO0R5qY3eSPa7oguPt4Nwgm2RlvDuLZAP34LAM16CJUF7C
+	 kYNfzQxMYK+DAMoG0wOkY3t2t9mjDt269PMBKNRTe9nN0uAaONWf3amLob71NB2Z+uGTI
+	 Q/r7pw3h0K9lpbKMT7DORca9HGN6hShRAxllCVeoGTkW6yxWL/C+h0Tv/LO9x1hHE4w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.alibaba.com;
 	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=bHBkGuGG;
-	arc=none smtp.remote-ip=115.124.30.100
-Received: from out30-100.freemail.mail.aliyun.com (out30-100.freemail.mail.aliyun.com [115.124.30.100])
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=NMoOxfVJ;
+	arc=none smtp.remote-ip=115.124.30.131
+Received: from out30-131.freemail.mail.aliyun.com (out30-131.freemail.mail.aliyun.com [115.124.30.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 256C0606A31F;
-	Tue, 15 Dec 2026 10:49:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 256C0606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2038B606A689;
+	Tue, 15 Dec 2026 10:49:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2038B606A689
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=bHBkGuGG
+	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=NMoOxfVJ
 DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=linux.alibaba.com; s=default;
-	t=1797331739; h=From:To:Subject:Date:Message-Id:MIME-Version;
-	bh=4GSq4I88h/PRpdVR2wZ0wCugvpPMtW0f4m3Aq0ONz2I=;
-	b=bHBkGuGGuo+iDU5WMBOV/7+HyopU4daUecBW1h0XWSuSWeFrDa5UwkyTToCuE2DNUtESVFeH4hhCh8YTwrmalYy2A04haUcgdRTB31Ks584+YevsQdiVNSCBY1CYevI3sUHE2EvVkaEyvR4y3KtRJYK/7wRU4TuYuZ8ZQ7oZCEA=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R111e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033040069076;MF=yunye.zhao@linux.alibaba.com;NM=1;PH=DS;RN=4;SR=0;TI=SMTPD_---0XHQ5zow_1797331738;
-Received: from j66c13357.sqa.eu95.tbsite.net(mailfrom:yunye.zhao@linux.alibaba.com fp:SMTPD_---0XHQ5zow_1797331738 cluster:ay36)
+	t=1797331742; h=From:To:Subject:Date:Message-Id:MIME-Version;
+	bh=qOHVyBRXjHWi1mOBJdz3EccxQFlimPMcrzxTNcXynkw=;
+	b=NMoOxfVJo6/L0At3nG1/DTqM6o/GEOqMttvdGKWwwFfSSR8fKD3dRZRIgnAtvEOKVEHbex0s2iUi+E49QfzXGnay0zAN70H2U8YiR+ZCg5Npj7QWq369Rfrvly0jlyXvEI2i6jjb2yOo4tpDoawMAhomdMpxMI0Qjtw7pEDgHW8=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R451e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037033178;MF=yunye.zhao@linux.alibaba.com;NM=1;PH=DS;RN=4;SR=0;TI=SMTPD_---0XHQ5zqJ_1797331741;
+Received: from j66c13357.sqa.eu95.tbsite.net(mailfrom:yunye.zhao@linux.alibaba.com fp:SMTPD_---0XHQ5zqJ_1797331741 cluster:ay36)
           by smtp.aliyun-inc.com;
-          Tue, 15 Dec 2026 18:48:58 +0800
+          Tue, 15 Dec 2026 18:49:01 +0800
 From: Yunye Zhao <yunye.zhao@linux.alibaba.com>
 To: stable@vger.kernel.org
 Cc: linux-raid@vger.kernel.org,
 	dm-devel@lists.linux.dev,
 	sashiko-bot@kernel.org
-Subject: Re: [PATCH 6.6.y 10/17] md/dm-raid: don't call md_reap_sync_thread() directly
-Date: Tue, 15 Dec 2026 18:48:58 +0800
-Message-Id: <20261215104858.33884-1-yunye.zhao@linux.alibaba.com>
+Subject: Re: [PATCH 6.6.y 17/17] md/raid5: clear bio status after waiting for reshape
+Date: Tue, 15 Dec 2026 18:49:01 +0800
+Message-Id: <20261215104901.34234-1-yunye.zhao@linux.alibaba.com>
 X-Mailer: git-send-email 2.19.1.6.gb485710b
-In-Reply-To: <sashiko-outbox-270341@kernel.org>
-References: <sashiko-outbox-270341@kernel.org>
+In-Reply-To: <sashiko-outbox-270362@kernel.org>
+References: <sashiko-outbox-270362@kernel.org>
 X-Mailing-List: linux-raid@vger.kernel.org
 List-Id: <linux-raid.vger.kernel.org>
 List-Post: <mailto:linux-raid@vger.kernel.org>
@@ -64,15 +64,27 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On Tue, 15 Dec 2026 09:59:28 +0000, sashiko-bot@kernel.org wrote:
-> Do the "frozen" and "idle" branches fall through into
-> clear_bit(MD_RECOVERY_FROZEN) and the remaining action checks?
+On Tue, 15 Dec 2026, sashiko-bot@kernel.org wrote:
+> Can front_bio be a split bio from chunk_aligned_read(), leaking the
+> split and double-submitting the remainder?
 
-Yes. The "frozen"/"idle" branches fall through, clear MD_RECOVERY_FROZEN
-and return -EINVAL. This is upstream behavior: cd32b27a66db introduced
-this structure and mainline raid_message() is unchanged here, so the
-backport reproduces it faithfully. It is an upstream-common issue, not
-introduced by this backport.
+No. chunk_aligned_read() is gated on reshape_position == MaxSector, so
+it is skipped during reshape; front_bio is the caller's bio here.
+
+> Can unconditionally clearing front_bio->bi_status drop real I/O errors
+> on a chained parent bio?
+
+No. bio_chain() is child -> parent; front_bio is the child and errors
+propagate child -> parent (__bio_chain_endio). Matches upstream
+661102bb87e4's non-split path.
+
+> Can returning false on STRIPE_WAIT_RESHAPE trigger the flush WARN /
+> -EIO, or a 100% CPU busy-loop on native md frozen reshape?
+
+The busy-loop is upstream-common (see patch 14). The flush WARN is via
+6.6's old md_submit_flush_data(), removed upstream in b75197e86e6d
+(v6.12); same upstream-common native-md false-return root cause. This
+patch only clears the stale bi_status.
 
 Thanks,
 Yunye
