@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797366945;
-	b=F90R/ZydtZyeD/mF1vfGWihlxqRgn8E2CJFeeEZQA8DJsUpVhniwNl3FiFHmCJ/BPZp0
-	 hC1wlFv2uKBgmaG1+HZCzQeImutqnWkfGrZ/XFqXx5ASxJ1I2OUXNWPd5rWgLS0+P1FZ8
-	 efiBzJ8sttRkG1kq9hcYPG8ORWs5dEwkQAf1MCWGEqDIqCM9+g5IOrp9v5HxtDHAwhv/V
-	 /TDE0GMGXDV/dI4o/rbeILn9g65PavZk0vn4nCzwEONQmtlYcjRQT94YNW0a07vpBniM5
-	 v6sLxlpvQ4JvjjN6yk9m67OjGlvaisqEIOnNsTWGXVQ6THpmonYD9adrME9apR1ZXGQ==
+	t=1797366947;
+	b=bafiM2m75ZWbPVn6NfyMWNhw9sebHqCfF0C+KI0mbZwV3tlmyGBx+2HsvzOrRfka+LSq
+	 1bdrTQ7+MThjoe7dJdD+i8iHCgNaCJyrj4gOJTJ1VRArbucYZQewms6dRcfgiHGKN5Wy0
+	 T8Tqgob4DTJjxNmFWqfAKN52zALzoU+kydXZ1QO/Zaf43bGqlJFZiKFrQowCfX6/7HcC4
+	 HNT9E1F1q3yhfpkIv4xHUBOi12xG2xYmGeIut7f6b2Ri2sPb9K2MXgjn8e8ucLxCVHc5u
+	 ZC41XVesU2MwofU6WBnEf+Y88U5SZD83B/IMx1DmcMgmcR6iMp8nf5uZcEUcW8c1MVQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797366945;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797366947;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=inaU/3n6LuwjzpUP847X8ctS/aEt3E+YhfqSxFTGrvQ=;
-	b=Vn5FxmFD0KeF0xWCsrY2nDWutaciNlh+A4Sv1D0jgAKYrbrQRISgTlKMeDeZXzYhzPtn
-	 wyYH9w9SZ1iy0yWjbZ5y0FxnVPLRJFyRBzJkuhKgDzPi4kMb06672JAxGLs3I787btwRm
-	 Gfl52PLRAzCh7DJ7Skz6Q0xPStcNxxq7ltsfRP98jM0nbMSXZmpevr8wirf7V4UvDKP6s
-	 ULWXkL4L8GPh+liBsKjQn65Kr8/FStyKb6kQBTCEBYm4HSJaZ4je1lFoAHos0OAN+vP2a
-	 1PIj6CTjtEdoEwkYYXoJJWcuR7GQwL2PMRCYvxtMXrNMpm34GXgW4Vov3ufArJqYoxQ==
+	bh=tLANiCby2hEH4TSe85X/eLnh5jrtfM745sUamylH1C4=;
+	b=oILzm6ed/u1kkqoLflrZbXb3C6pbQwbvD3i0c/AVdomryhDIW7XMGI8/Bnov7JemNCsn
+	 1IveeiFc6+rchIAMqB7k8H6+tjHAwjKTbHePLxITBUgtB7PbraM/tlQubzWSz3r/avkmd
+	 BmWxARBh65weSFlRmQi/lxSH1pE+7Blw8v2D+WF5RG1+5BJAFIEovezgCisTye/ybZsMf
+	 aXUP4/TafRvmPcbgLMTpq7swAtwXBWFdJaWzCVT2hsp0IdRH2+nVuA+8bnyvDCasvBHrF
+	 COjgyQvVKzccPvixx0upYwhg0IlLoNLgompMiZ01pNyYaSTjN+85ehcr2CJHHHqkw1Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ADqkLeBI;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mUnljjyH;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 359C7606A32E;
-	Tue, 15 Dec 2026 20:35:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 143F3606A696;
+	Tue, 15 Dec 2026 20:35:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ADqkLeBI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 60C2D1F01568;
-	Tue, 15 Dec 2026 20:35:43 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mUnljjyH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4D2631F01564;
+	Tue, 15 Dec 2026 20:35:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797366945;
-	bh=inaU/3n6LuwjzpUP847X8ctS/aEt3E+YhfqSxFTGrvQ=;
+	s=k20260515; t=1797366946;
+	bh=tLANiCby2hEH4TSe85X/eLnh5jrtfM745sUamylH1C4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ADqkLeBIwLCanbHOHvXTz5Xd6TAF5rS74j+9B29bOVwUa4gwIEv3BbDVfeoZD7MAF
-	 z9CMI8QyuL+NkJtO1l4fFfPa0Clzm2LSE/yl6Yt5SllBLQqNwZkhZufgVigFlQJHsB
-	 Sms/vJg4VTa8QuSn+LatV23Crk4YGSrrv4qG1C01MuABifweT5jmv2SrtzqcBM6Wul
-	 Ct18FOxHs4ITyX7f634WR10h8MZpOqLvLoARQkOmwbfl+IhQgQxnwV0jrcbxGtAIOS
-	 +VkTIDNCTtgFQiTbZvAyj3OUu3mCQ6AmEEAasvoPrmLSaQ/BvQ/YEy3mx4Pq6kw1z8
-	 rmu1yVyzxex1Q==
+	b=mUnljjyHJZHZCPFLeTMLd3I19bIJvFEnci//uviUZVAmjyhmAm0ifRA0PxVCLnjwV
+	 2JazsJO/49v47XDGS5d/If6nZVu8GMQPzsssDJaIBIrNdILaaRUi/RdERyWqgrgjqk
+	 g8ZP6AHVBzC2wKfchd4ZcB+N0LrXs7GnrIn8SvlEWXbUKMB/rMWrGQHOqRNaYUy/9b
+	 bintnLpIqNvJ2ntEU0sHZP0noO98aftTsSuCW5+q+m4v2nhCQB8a7PsCtwF/7+Urjj
+	 F97DANznPwmduIzA9qDcwc7vl2siLttdcgsBLeu+vn+KS4t/4wCTevcXDOb+tczPCZ
+	 qLlojnxfzXOHQ==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
 Cc: Sasha Levin <sashal@kernel.org>,
@@ -56,12 +56,12 @@ Cc: Sasha Levin <sashal@kernel.org>,
 	dm-devel@lists.linux.dev,
 	linux-kernel@vger.kernel.org,
 	Yunye Zhao <yunye.zhao@linux.alibaba.com>
-Subject: Re: [PATCH 6.6.y 05/17] md: Don't register sync_thread for reshape directly
-Date: Tue, 15 Dec 2026 15:35:23 -0500
-Message-ID: <2026-12-15-1-daily-reply-0005@kernel.org>
+Subject: Re: [PATCH 6.6.y 12/17] dm-raid456, md/raid456: fix a deadlock for dm-raid456 while io concurrent with reshape
+Date: Tue, 15 Dec 2026 15:35:24 -0500
+Message-ID: <2026-12-15-1-daily-reply-0006@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261215094737.97638-6-yunye.zhao@linux.alibaba.com>
-References: <20261215094737.97638-6-yunye.zhao@linux.alibaba.com>
+In-Reply-To: <20261215094737.97638-13-yunye.zhao@linux.alibaba.com>
+References: <20261215094737.97638-13-yunye.zhao@linux.alibaba.com>
 X-Mailing-List: linux-raid@vger.kernel.org
 List-Id: <linux-raid.vger.kernel.org>
 List-Post: <mailto:linux-raid@vger.kernel.org>
@@ -73,22 +73,21 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-> Fix this problem by remove the code to register sync_thread directly
-> from raid10 and raid5. And let md_check_recovery() to register
-> sync_thread.
+> -	md_handle_request(mddev, bio);
+> +	if (unlikely(!md_handle_request(mddev, bio)))
+> +		return DM_MAPIO_REQUEUE;
 
-This isn't safe on 6.6 as sent. Upstream relies on db5e653d7c9f ("md:
-delay choosing sync action to md_start_sync()") and b42cd7b3a20d
-("md/raid5: replace suspend with quiesce() callback"), which 6.6 doesn't
-have.
+This regresses dm-raid456 on 6.6. 6.6 lacks 03e792eaf18e ("md: change
+the return value type of md_write_start to void"), so md_write_start()
+still returns false when the array is suspended while a write waits on
+MD_SB_CHANGE_PENDING. With this patch that false goes back to dm as
+DM_MAPIO_REQUEUE, and dm_handle_requeue() on 6.6 fails the IO with
+BLK_STS_IOERR unless a noflush suspend is in progress.
+r5c_disable_writeback_async() after a member disk failure gets there.
 
-With raid5_run() no longer setting MD_RECOVERY_RUNNING, a reassembled
-array with a reshape in progress gets its first check_reshape() from
-md_check_recovery() in raid5d. 6.6's setup_conf() sizes the scribble
-buffer before prev_chunk_sectors is set, so for a reshape that adds disks
-and shrinks the chunk size, resize_chunks() calls mddev_suspend() from
-raid5d: the WARN_ON_ONCE fires and raid5d can deadlock waiting on
-active_io.
+The 6.6 version should return false to dm only for STRIPE_WAIT_RESHAPE
+and keep the retry when md_write_start() fails. sashiko-bot raised this
+one on the list too.
 
 -- 
 Thanks,
