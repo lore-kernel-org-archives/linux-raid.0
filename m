@@ -1,76 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797329414;
-	b=rkF6Y+I+47GMqCccMKlF65Sd70b2HMEfbpMJj+xKe1FatIOHJpMp8VgqzK+S069068bH
-	 1L1YCclwcEiZVLV3Hg9BQ4eICG6AnQhE2fm+QeImal91KyGALaIHl1MPcUDnwswGi1cuK
-	 saPwg86ZQtZbfmB1oUOr8kSnXq0PfLKKCsTC7p2ctF7Wtx0wyOs9xXjiXn841Z4IemVol
-	 fcscpxGlLEKNVjikH1ZT55dGpwlrMDFyl+/JuzNivgBuUhVmrwGAcsRPHH4u8/V4xZ1L3
-	 o9y//9xOEQRJK4XcZ1/fJHzkvQvUv0k9YS6n5E5DeQ3PuT1c35/fL+XleXeyAIxb++Q==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797329414;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=taTwUXeO3TdohknxnLAP1rY3P+oJL81gakTsi6NiK+8=;
-	b=smwXC1V6N/d+M9jIi+KhcToGEZhj8Kx4HN+pYJCifbSbnVSxtYa3VTXxDxG2hBMw5dq4
-	 mDQq6g2EJZmctgjR2H7NimVvggFdrbhmYcWDItZgxbfQwrixXvcs6Qk/M94DnoqKG6MQE
-	 d3kaiBHMCL/Suf3hGbybrSUWz4SubBevi6Ip4fqEgW0cFCQ+nu+qYulvdd+C3mSsbh9r6
-	 cy9FqrGUJezWSkKYOaQ+ucpYd8xYI2NH432J6YDLBVSWBmJzCfeLvWNSzzyqLBD+jBSf5
-	 Es0ks1BORy49/3L7Mg+yAUenBl1jn24CSsu7CP11qBfci+eH0hlS5QssQaAAgYCmO6g==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AomH5F0d;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.229.2
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797331041;
+	b=nSlVWtYscTpmwaGDdu+jnmZHYRiwKYc/9o342Ba+s/6JlsGQJJrtDWEDezy/l21x14pZ
+	 H+pawBUumJisfHSWQMqQcG1VvMlw/SlEeweKcW6a5yjmMwm13BElrNWUe0nu4FWHSn28E
+	 fgfWUI8MVCWE3Jt27RV7MmVzvv+gq9+57iLZqBg4i9at8UOFyI0SKGUvp0NoXN0QnuMv3
+	 sTfWqfTZKjmicfbiJ7xS+LUwpSt5BAu8GLqk+C6JAeavTCHSDz8vy6rtirmJFvqqJYvvr
+	 g5DkSq95+oAQHx/xDEwtgZauGUWCYxUkb1blLYwabUUvFCUiB21rVH/VehW3QQ/GZJw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797331041;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type;
+	bh=EOba3pMu5AsFZ6figHtyVhHuZNez9kzjUIESHJRzToA=;
+	b=els7ERxcSGyDCLRGk5uh8aqshK3BPSIFAtbC7Jnydyu/v+RjndGakRQ9Z117q3xmkMpr
+	 yaIGDh+YYhDXDu2+zD8l79LwAZN/+AHaouWxlB1JDwD5GzN77f5nL9yOypmmQ7xqFVcJE
+	 XTjwWUkosMg4hhjLLIjbamRF9/nHEZ/Nb5+6bIdwwDdzez9E0vNhWLtUURPBYBCsgdcpQ
+	 CObUz9e+WmBAdvBKrHeXCXWkrfNXi657qNrmvDTjw/nYh8KHvJ/a1bpGlH2OBBhH61nBp
+	 4fp+7sHHVxe42TFaiZqj6HGUKddKpc3mcDFDAExqOdFp4ut5jjntZymyl4vHUY77OOQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=McYqTUCp;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.229.2
+Received: from mail-dy2-f2.google.com (mail-dy2-f2.google.com [74.125.229.2])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7AD92606A31D;
-	Tue, 15 Dec 2026 10:10:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31331606A31F
+	for <linux-raid@vger.kernel.org>; Tue, 15 Dec 2026 10:37:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 31331606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AomH5F0d
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 86A8F1F00936;
-	Tue, 15 Dec 2026 10:10:13 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797329414;
-	bh=taTwUXeO3TdohknxnLAP1rY3P+oJL81gakTsi6NiK+8=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=AomH5F0d15aXixUmBcoi+w9Ev209qcLnzfC10xdu/fAS28KA7BrQXNUO1Yv+iEZqr
-	 Doc30I+zDU/I9WOyJ9aSK6911f4JCHtOvY65wSjm7JcPZUYC47IhBTUGYyT+dNo6Vr
-	 npAY+XqWFMeyjOpJmNm0lFDDeGYSBFAd9fCKN6Zz7fBMvIA/njKjTdTmosO1asuCum
-	 lUDtG3mTbhuopPoBlEGIMSqFvNkx7wLwJGkFO2D0kBFDS6GlYrs0UquC5YYzquWx0j
-	 8CqxZ11h1vZxYkQa3To2Y20eUHO9ArAtP5W0f+Jm011vmy6gx4bWmcMISc1Gn7Qnui
-	 7gEe0eouwWBeQ==
-Message-ID: <sashiko-outbox-270362@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 6.6.y 17/17] md/raid5: clear bio status after waiting
- for reshape
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Yunye Zhao" <yunye.zhao@linux.alibaba.com>
-Cc: "Song Liu" <song@kernel.org>, "Yu Kuai" <yukuai@fygo.io>, "Yu Kuai" <yukuai@fnnas.com>, "Xiao
- Ni" <xiao@kernel.org>, "Li Nan" <magiclinan@didiglobal.com>, "Mikulas
- Patocka" <mpatocka@redhat.com>, "Mike Snitzer" <snitzer@kernel.org>, "Alasdair
- Kergon" <agk@redhat.com>, "Benjamin Marzinski" <bmarzins@redhat.com>, joseph.qi@linux.alibaba.com, linux-raid@vger.kernel.org, dm-devel@lists.linux.dev
-In-Reply-To: <20261215094737.97638-18-yunye.zhao@linux.alibaba.com>
-References: <20261215094737.97638-1-yunye.zhao@linux.alibaba.com>
- <20261215094737.97638-2-yunye.zhao@linux.alibaba.com>
- <20261215094737.97638-3-yunye.zhao@linux.alibaba.com>
- <20261215094737.97638-4-yunye.zhao@linux.alibaba.com>
- <20261215094737.97638-5-yunye.zhao@linux.alibaba.com>
- <20261215094737.97638-6-yunye.zhao@linux.alibaba.com>
- <20261215094737.97638-7-yunye.zhao@linux.alibaba.com>
- <20261215094737.97638-8-yunye.zhao@linux.alibaba.com>
- <20261215094737.97638-9-yunye.zhao@linux.alibaba.com>
- <20261215094737.97638-10-yunye.zhao@linux.alibaba.com>
- <20261215094737.97638-11-yunye.zhao@linux.alibaba.com>
- <20261215094737.97638-12-yunye.zhao@linux.alibaba.com>
- <20261215094737.97638-13-yunye.zhao@linux.alibaba.com>
- <20261215094737.97638-14-yunye.zhao@linux.alibaba.com>
- <20261215094737.97638-15-yunye.zhao@linux.alibaba.com>
- <20261215094737.97638-16-yunye.zhao@linux.alibaba.com>
- <20261215094737.97638-17-yunye.zhao@linux.alibaba.com>
- <20261215094737.97638-18-yunye.zhao@linux.alibaba.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=McYqTUCp
+Received: by mail-dy2-f2.google.com with SMTP id 5a478bee46e88-327b1d5824fso223341eec.1
+        for <linux-raid@vger.kernel.org>; Tue, 15 Dec 2026 02:37:21 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797331040; cv=none;
+        d=google.com; s=arc-20260327;
+        b=S7RESG7dLFsMMAn7zbBMSM8VD8hxaS6ndei0nDHDqcKKRDYNvQkM1RCfAjprCIc2GH
+         qE+FUCSbqju0yWLQoQIugLcx+oLHPEkYH3Q9WLht+xcgr/QBgFU2WwHYOkmDn+k3ljN+
+         P1EmU/FmeUoPXrdb7b5CBC8paTQBJmhKu0RJI3gmB5q+9bO2Gsnx9UzmVd3cRkzTa4IT
+         aRrhLfweCEJe+UiJ6Eze8LeKOz0Aajl2J2UEtrwD2hjrGTgxS6EtVRDCChsy9U3O0fef
+         kq/ZiSFLIm/FavZe9N3ZrWP29xGZSlohBlVwqbr+aiD8Sy9vSbBR+H2uPAkPC32YdAi3
+         d4fQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=EOba3pMu5AsFZ6figHtyVhHuZNez9kzjUIESHJRzToA=;
+        fh=/B0HWSLmvk0WT+PXo1k5NUQf6MbNN3AAIUNqLcLWOQk=;
+        b=mx001/YCj60GucNf/rs9i92aVj1Uro2NaVn/Zgg7tdsMmHE+3zBAPDVt4GjxCKA9p/
+         Y3dmWn6uHMhrsX92mbgaHFOm66qJ92W2tsZXt0V2HcCzHxSPi8tVSRhiMgjWV3u2aZS3
+         qRhp/AmCGNWoxfkpGRGdEcxE7f2NMFFTSTA59elR40BBy93DpY5Pn5G3/ITerOY4UQlV
+         iRI26a4QIjPsmyxcjm5ystEe1SH5U4+IY0WKzpbutBm/3tcabSmpwW9xyLkgxdOOQxi2
+         eoz2omxQEHDLpo/8lFAkNTrEdUKOPMgDsK/DpfAzPEEA08riGbb1TCOoNSTve3ocyoNs
+         oVNQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797331040; x=1797935840; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=EOba3pMu5AsFZ6figHtyVhHuZNez9kzjUIESHJRzToA=;
+        b=McYqTUCp+A4PZt+Kr9ro6oROzGsI6Hu2PGDF43tSrmUu+IuwfZlw9nkTWe+M8eGtLK
+         WETSjIXNG6Yyj5MROQYpkQ4jC8XFz6SE875x8x6iuBxfiD5rUTcS3z0s+hgrh1s1BVaq
+         Mi+faiNRfJI8Fn3yJs+Vl5+8SoYDhtqijLZ6TQ12auihooCaFbB72A3wQTCnxNEblYj/
+         1M9QEaaa5uI7S02HFNzPrN2gO3yJc/UZQ1xg2Pc6gViZy+xj/KubIl6obAIxMSLJQk60
+         Y0E/sj1kwf2zciBSlB4JM96pvTzZ0UAGUVcW1fnh/G0a6br98KGBWbkRFyTUm01Lv8me
+         770g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797331040; x=1797935840;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=EOba3pMu5AsFZ6figHtyVhHuZNez9kzjUIESHJRzToA=;
+        b=hidS96RS4y17U/Q7gHfdeL+5BJV+7AyoBb/i8C/gD9mI2Ez/hEP++KRrMOnw/aqLny
+         24+NpyFSUIsGF3gczmvjWn1DJyYT++n0LzO8Fa/8pj8kh+JAlDJSNP/fmbycczoOMwen
+         4wmvwGOv7RX430C2/RT+janZhxSDE/ERkhRSae948Lf8PGU3+G4v+caU0DW3M7DefGhI
+         Ml1MSdBlZ1inG+ngkF9wtwM6T4W5UT4XRtuSwqidC4vYiLOJf0oTQBE6JtfHq9Ejofdu
+         fQ7Mj6Oc+Z5LPXm7Xhaqr/Z8j6kKL87TTfZ4RBG5qZk/y0NzpgWhoWzz5zId2vA6U7KE
+         YcFw==
+X-Forwarded-Encrypted: i=1; AL+hErE1/JNCtf0VsmYTmB+s6S07xL4eO55g54S/MPKMi39OuoVobyAHjrHUMCIOgvUAOEvVNb58zzXFdxjc@vger.kernel.org
+X-Gm-Message-State: AB4q+uH3MVL6x84A/mNzBZySS71xgVv8HDiUZbUBngese02vTkxM1prc
+	hfeYb2WrYT4JVzYG3iUSzv147Zd/rccVFgbdfcrl8Yh5oYqiDWfvWx8YRcK+pc0/z7eNL+5gJ+g
+	i57q1EGm+Kj3Z1I/yOsYrJP4OsuKjVcA=
+X-Gm-Gg: AZFdTZe3Tbw47GjIR6jxGVTPt7o3R2nv1eTi9iuCEmyQAT7WnN9zt1wqCmHkT6okKI5
+	3NPGAw0GoBuiiCsuYtTHqlnTE0fNKPNq8/QtLDEHFEbH+ZORZGHKwxbpK8bOWHpWzc9CZnpZV8K
+	oVHPrHyWsp90sCxqztSL1xu0y6qaNjjz3C8+uewkH0IjD+89kR05upXxWPTE7UzWF0fZG6I8s3C
+	oslCoM0PqNTpoAmDwiqXwwSS5VLpxnxD4YNS4PGWSHiojJfy8fhPVBqRtnLfhSQtB1LhtCbETfY
+	tX0lSbzcG/uXbimXtRKpQAjn8sG4+NUfcsRyMNo4tO8NbYmu+DGlB/xUHr7wr5p00eTZ47vUKks
+	7WrTslITQrhsu8gBFsVySexozPgKEHxZ7pv3hBXMeaEpXwQX2P+7qBgNM
+X-Received: by 2002:a05:7300:430c:b0:376:a6d7:8f6f with SMTP id
+ 5a478bee46e88-38a40aa9886mr2573292eec.17.1797331039979; Tue, 15 Dec 2026
+ 02:37:19 -0800 (PST)
 X-Mailing-List: linux-raid@vger.kernel.org
 List-Id: <linux-raid.vger.kernel.org>
 List-Post: <mailto:linux-raid@vger.kernel.org>
@@ -80,178 +101,103 @@ List-Unsubscribe: <mailto:linux-raid+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-raid+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 10:10:13 +0000
+From: Xiangpeng Wang <oos086914@gmail.com>
+Date: Tue, 15 Dec 2026 18:37:06 +0800
+X-Gm-Features: Aa3M54rhVFRRAGUyx8BCFXMDaeJ3lyVse_fkQzsNM9nmfteTWIaxUM2WSm-OT-g
+Message-ID: <CAN-7FDFhrv=Pg9FfwJ8C8jEqfQaAqeJyJryjoN+_6+M+AzkpcA@mail.gmail.com>
+Subject: [BUG] md/raid5: abort reshape on unrecoverable bad blocks in handle_failed_reshape()
+To: Song Liu <song@kernel.org>, Yu Kuai <yukuai@fygo.io>
+Cc: Li Nan <magiclinan@didiglobal.com>, Xiao Ni <xiao@kernel.org>, 
+	linux-raid@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [High] md/raid5: unconditional front_bio->bi_status clear drops
-  chained bio errors
-- [High] md: md_submit_flush_data() fails PREFLUSH writes on
-  STRIPE_WAIT_RESHAPE
-- [High] md/raid5: CPU busy-loop in md_handle_request() on interrupted
-  reshape
-- [Medium] md/raid5: chunk_aligned_read() split leaks bio on
-  STRIPE_WAIT_RESHAPE
---
+Dear maintainers,
 
-commit b30ad9ada15a336cf13574c51a845e00a488ff3a
-Author: Yunye Zhao <yunye.zhao@linux.alibaba.com>
+I would like to report and propose a fix for a silent data corruption and
+collateral data loss issue in MD RAID5 online reshape when multiple member
+disks have overlapping bad blocks on the same stripe.
 
-md/raid5: clear bio status after waiting for reshape
+This MD RAID5 issue reproduces on Linux 7.4.0-rc7-next-20261214 (18bc3012f24c).
+It can be triggered with a reproducer, which can be accessed at:
 
-This patch saves the incoming bio in front_bio before md_account_bio()
-and resets front_bio->bi_status to BLK_STS_OK after waiting for
-completion in the STRIPE_WAIT_RESHAPE path of raid5_make_request().
+https://drive.google.com/drive/folders/17mPjznyommFyo6h5VKuSXxz7n_Csh7AY
 
-> diff --git a/drivers/md/raid5.c b/drivers/md/raid5.c
-> index 1bf829fd57091..5a91b5c93e829 100644
-> --- a/drivers/md/raid5.c
-> +++ b/drivers/md/raid5.c
+The bug unfolds in three steps:
 
-[ ... ]
+1. An array with all members In_sync (degraded == 0) can still hold bad block
+   records on two disks for the same stripe. In the reproducer, disk A records
+   a bad block on a write error. Later, disk B fails and is rebuilt;
+during recovery,
+   handle_failed_sync() propagates that bad block record to disk B.
 
-> @@ -6252,6 +6253,7 @@ static bool raid5_make_request(struct mddev *mddev,=
- struct bio * bi)
->  			md_write_end(mddev);
->  		return true;
->  	}
-> +	front_bio =3D bi;
->  	md_account_bio(mddev, &bi);
+2. When reshape processes this source stripe, analyse_stripe() reports
+   s.failed > conf->max_degraded, and handle_stripe() invokes
+   handle_failed_reshape(). However, handle_failed_reshape() assumes a
+   disk has already been marked Faulty (setting MD_RECOVERY_INTR).
+   On an In_sync array, it signals no error and simply calls md_done_sync(),
+   which allows md_do_sync() to silently skip the stripe and continue.
 
-[Severity: Medium]
-Can front_bio be a split bio from chunk_aligned_read() rather than the
-original bio, leaking the split bio and double-submitting the remainder
-on STRIPE_WAIT_RESHAPE?
+3. Reshape finishes without updating bad block sector addresses: Because
+   MD_RECOVERY_INTR is never set, end_reshape() proceeds to call
+   md_finish_reshape(). This switches rdev->data_offset to
+rdev->new_data_offset,
+   while leaving rdev->badblocks unchanged at the old physical sector addresses.
 
-raid5_make_request() checks mddev->reshape_position =3D=3D MaxSector before
-calling chunk_aligned_read().  During raid5_start_reshape(),
-mddev_resume() runs before mddev->reshape_position is updated (leaving
-MD_RECOVERY_RUNNING clear):
+Once the reshape completes, logical data and physical bad blocks are
+misaligned. The skipped unrecoverable region now maps to unwritten
+healthy sectors, so O_DIRECT reads silently return stale data
+instead of -EIO. Furthermore, healthy logical regions that shift onto
+the old physical bad blocks on two disks now fail with -EIO.
 
-CPU0 (reshape)                    CPU1 (multi-chunk READ)
-raid5_start_reshape()
-  mddev_suspend()
-  mddev_resume()
-                                  md_handle_request(orig_bio)
-                                    raid5_make_request(orig_bio)
-                                      chunk_aligned_read()
-                                        split =3D bio_split(orig_bio, ...)
-                                        bio_chain(split, orig_bio)
-                                        submit_bio_noacct(orig_bio)
-                                        return split
-                                      front_bio =3D split
-  mddev->reshape_position =3D ...
-                                      make_stripe_request(split)
-                                        -> STRIPE_WAIT_RESHAPE
-                                      return false  <-- split leaked
-                                    goto check_suspended
-                                      -> resubmits orig_bio
+Code flow summary:
 
-When raid5_read_one_chunk() falls back and returns split, returning
-false leaks split from conf->bio_split and causes md_handle_request() to
-resubmit the already-submitted orig_bio, risking bio corruption or
-use-after-free.
+1. Source stripe failure detection (STRIPE_EXPAND_SOURCE):
+   handle_stripe()
+   -> analyse_stripe()
+      -> rdev_has_badblock() -> is_badblock() -> badblocks_check()
+   (Clears R5_Insync on two slots; s.failed == 2 > conf->max_degraded
+   while mddev->degraded == 0.)
 
-Both completions of orig_bio then drop orig_bio->__bi_remaining to zero
-and finish the read with BLK_STS_OK even though the first chunk in split
-was never read.
+2. Silent stripe skip (STRIPE_EXPANDING):
+   handle_stripe()
+   -> handle_failed_reshape()
+      -> md_done_sync()
+   (Clears STRIPE_EXPAND_* flags without calling md_sync_error(), unlike
+   handle_failed_sync().)
 
-[ ... ]
+3. Reshape completion without updating rdev->badblocks:
+   md_do_sync()
+   -> raid5_sync_request()
+      -> end_reshape()          [!test_bit(MD_RECOVERY_INTR, ...)]
+         -> md_finish_reshape() [rdev->data_offset = rdev->new_data_offset]
 
-> @@ -6314,6 +6316,7 @@ static bool raid5_make_request(struct mddev *mddev,=
- struct bio * bi)
->  		bio_endio(bi);
-> =20
->  		wait_for_completion(&done);
-> +		front_bio->bi_status =3D BLK_STS_OK;
->  		return false;
->  	}
+Note that raid5_start_reshape() also only checks has_failed(conf) and
+does not inspect existing rdev->badblocks entries.
 
-[Severity: High]
-Can unconditionally clearing front_bio->bi_status drop real I/O errors
-recorded on a chained parent bio?
+Sector mapping example from the reproducer (64 KiB chunk, left-symmetric,
+3 -> 4 disks, data_offset 2048 -> 1536 sectors, badblocks=[2048, len=8]
+on loop0 and loop1):
 
-md_submit_bio() splits oversized bios via bio_split_to_limits(), which
-chains the front split onto the remainder bio with bio_chain(split, bio)
-before the remainder enters raid5_make_request() as front_bio.
+Before reshape (3 disks, 2 data disks, data_offset=2048):
+- Logical   0 KiB (disk_sec=0)   -> physical sector 2048 (bad on 2 disks)
+  => pread() returns -EIO (expected)
+- Logical 768 KiB (disk_sec=768) -> physical sector 2816 (healthy, 0x11)
+  => pread() returns 0x11 (expected)
 
-If an earlier split fails with BLK_STS_IOERR, __bio_chain_endio()
-records it on front_bio->bi_status, and this patch overwrites it with
-BLK_STS_OK.  When the retried remainder succeeds, failed writes are
-silently lost and mpage_read_end_io() marks unread folios uptodate.
+After reshape (4 disks, 3 data disks, data_offset=1536, badblocks=2048):
+- Logical   0 KiB (disk_sec=0)   -> physical sector 1536 (unwritten)
+  => pread() silently returns 0x00 instead of -EIO
+- Logical 768 KiB (disk_sec=512) -> physical sector 2048 (stale badblock)
+  => pread() fails with -EIO on healthy data
 
-There is also an unsynchronized data race on front_bio->bi_status when a
-chained child fails concurrently after md_end_clone_io() propagates
-BLK_STS_RESOURCE:
+Proposed fix:
+1. In handle_failed_reshape(), call md_sync_error(conf->mddev) so
+   MD_RECOVERY_INTR is set and the reshape aborts.
+2. In raid5_start_reshape(), reject starting a reshape if any member
+   device has recorded bad blocks.
 
-CPU0 (raid5_make_request)         CPU1 (failed split child)
-md_end_clone_io()
-  orig_bio->bi_status =3D
-    BLK_STS_RESOURCE
-  complete(&done)
-                                  __bio_chain_endio()
-                                    if (bio->bi_status &&
-                                        !parent->bi_status)  <-- skipped
-                                      parent->bi_status =3D BLK_STS_IOERR
-front_bio->bi_status =3D BLK_STS_OK  <-- error lost
+I'm still getting familiar with the MD code and may be
+missing some details. Any guidance would be appreciated.
 
-Neither md_handle_request() nor dm-raid reads BLK_STS_RESOURCE from
-orig_bio->bi_status, so skipping status propagation in md_end_clone_io()
-when reshape_completion is non-NULL would avoid polluting
-orig_bio->bi_status in the first place.
-
-[Severity: High]
-Can returning false on STRIPE_WAIT_RESHAPE cause md_submit_flush_data()
-to trigger WARN_ON_ONCE and fail valid REQ_PREFLUSH writes with -EIO?
-
-On native MD RAID-4/5/6 without a journal or PPL, a write bio carrying
-REQ_PREFLUSH and data is queued via md_flush_request().  Once the disk
-flushes finish, md_submit_flush_data() invokes make_request() directly
-without retrying:
-
-drivers/md/md.c:md_submit_flush_data() {
-	...
-	if (WARN_ON_ONCE(!mddev->pers->make_request(mddev, bio)))
-		bio_io_error(bio);;
-}
-
-Because make_stripe_request() returns STRIPE_WAIT_RESHAPE whenever
-reshape_interrupted(mddev) is true on native MD (!mddev_is_dm(mddev)),
-raid5_make_request() returns false here and fails valid flush-data
-writes (such as journal commits) with -EIO instead of retrying.
-
-[Severity: High]
-Can returning false on STRIPE_WAIT_RESHAPE trigger a 100% CPU busy-loop
-in md_handle_request() when a native MD reshape is frozen?
-
-Freezing a reshape (echo frozen > sync_action) makes
-reshape_interrupted(mddev) true without suspending the array.  Any bio
-hitting LOC_INSIDE_RESHAPE or R5_Overlap then returns
-STRIPE_WAIT_RESHAPE without checking is_md_suspended(mddev).
-
-When no earlier stripes were attached, bio_endio(bi) completes &done
-synchronously so wait_for_completion(&done) never sleeps.  Because
-is_suspended(mddev, bio) is false, md_handle_request() loops directly
-back to check_suspended without sleeping or calling cond_resched():
-
-drivers/md/md.c:md_handle_request() {
-	...
-	if (!mddev->pers->make_request(mddev, bio)) {
-		percpu_ref_put(&mddev->active_io);
-		if (mddev_is_dm(mddev) && mddev->pers->prepare_suspend)
-			return false;
-		goto check_suspended;
-	}
-}
-
-This spins at 100% CPU (risking soft lockups) while hammering
-conf->device_lock in get_reshape_loc() and starving unrelated I/O;
-multi-stripe bios with earlier stripes attached also resubmit from
-scratch.
-
-Native MD should only return STRIPE_WAIT_RESHAPE when
-is_md_suspended(mddev) is true.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215094737.9763=
-8-1-yunye.zhao@linux.alibaba.com?part=3D17
+Best regards,
+Xiangpeng Wang
