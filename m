@@ -1,56 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797342433;
-	b=gw5S1iZ7TRAjdxIrhGr93U9f5Q+dr0soUcplQvwFRZklMRcgrgfJyVwkQUaEzKF4B96/
-	 g5ZWr8mB26u6X9wOmvRYRQq6AtCLk0olSjDJ681OLhwe31tbcxQGUZPOPQs8PoMvR3MNp
-	 70lc6cQM17pwayySpCLJjfS3yBH490nvcMDo7XKpSwNNXCHzPK28LzPuqc0+hOfV5V7rB
-	 2H/ciAojmZnd2m8xp6got0FB4Q4FArbgvUOXfkq3Sjz6aiKgb0uVelxX2oBbbAhPifL+j
-	 O8suWXN58tcFIbzgU5tDMl+IiBfmYKSpIpzuJXKFlIsTcaAiRXKm4jQle/2+HC/SBRA==
+	t=1797343258;
+	b=CdfC/bOPh/SoTsG1byY7yzXeYykbr/M2Vfz8eLiijrQuuhRgMJeFfjvpwQzJ9Yj5qCh9
+	 4fxsZyDkV/xGDAFkrwXl5wzhU9iD8uXjT1VC6kKrG5pO3af9owx+P+nyF9DfOtxPdRBFd
+	 REB88DAWd0Qt3LBGxyhEHUuxKPHsdZ8Hiq3dd98KsrzZSuhlfp82q9oDUc6E4kLuJqJ3V
+	 sFK2s/SOuiPxzN2l83umVD4Wmi8DGnCHcr/HMre7gossNTfmOeqRXRnXgemc9uhuIsqbW
+	 Sc01ItXIK9GWQt1xh/XMCzu8ibE5ZYAq5+dlbOcRsSKTC4nnn5aAnHYn8N/8rXFqw5Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797342433;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:To:Cc:
-	 X-Mailer;
-	bh=7k+TiK055QAKMvY0YkxcMc/jP/NVegMamDoWMC4/Sd0=;
-	b=x5hvgUCFN4r5rvQQIrCFOckNZX/hdTaic9846d5N1oRWmJsJUtQUYodLaBlw3K8o77dw
-	 raT9voIHsObk9g/N6T0ubJRPUeJhVtZpSafJypER++0JVisjvZkNtUHSPgpN6Xq/8PB/K
-	 ZQnJoCpj6I3zAxFldHnyl4zK1nS4I5ghzoODy0EQLg8RtJwHNIj8l/qAedhFEjxmqCB6v
-	 a3FO1lpDnJ16HG8q5LQnCiJ9ZzI7aoHRECOwnTwXQ+J6kfnfOC4gHfbeTTRYrgk1c9A+w
-	 xl/s2KSXO7gGHkMLr9RU1IYvfIdrNxATVhAm5OB+0AGgNwTD0XeyWSbQqAXpxiiGTpA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797343258;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=sDTixUnirDRiI8uNdNovCWGNpLQtFmvaqE/NNPIt7Lg=;
+	b=gbas4MZJ2Zaso3BlXyRP8nEuvHaonUnD9PTa/WQP+OJEnOFQ6AygqLzesoy81Z4O3ShW
+	 B8eAZZuEguXXGaTaTiQSJcvOb7pj0ArVouZGmP35wMrLi7inbZUMBV0nh1uHLS3c44a4N
+	 PUur0M6lkZPXl7hpYfOQbwikqONnsb0LdR7DwvAhQ5gggKLG7a4+NlQeArt7n9y/n+9AX
+	 UHYVfJ6QTQZuv8YIAmWBHO3A4NOVKbKYRddT1z6NoHUh6lMLFF/CntpMPK9OadFMumob9
+	 K9fCHKSgiZ1DZS26j1dRzlscwJan5MpUzJKUqt5dbcoHxumeVU6I98IE7jGX5ZgMCVQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=wVohh8KN;
-	arc=none smtp.remote-ip=95.215.58.169
-Received: from mta1.migadu.com (out-169.mta1.migadu.com [95.215.58.169])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UFoFZ638;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E3FC606A31F
-	for <linux-raid@vger.kernel.org>; Tue, 15 Dec 2026 13:47:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6E3FC606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 954D0606A336
+	for <linux-raid@vger.kernel.org>; Tue, 15 Dec 2026 14:00:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=wVohh8KN
-X-Envelope-To: linux-raid@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=S+93CBb6bXiv0HsD/Z3Bx3Bjj2RWhaFxf3w7i8gA038=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797342430; v=1; x=1797947230;
- b=wVohh8KNE9O8GoeKRPftNY9qvgiFmcaDbYH+0w8Z+DLEfrNwrBAQ7kPzTgL4UsyTGPmm58E0
- V11K8A9LG4Oi2VpPQ8tYcUxxgYH4DdCGzZmpG9v7hXEw4G3gmurENUXGGA5w3ojNMVhZFEF9FXg
- eoCT2lQg0AKPBBtkl+WpHw9I=
-X-Envelope-To: linux-raid@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 5b813effd716f6d5;
-	Tue, 15 Dec 2026 13:47:10 +0000
-X-Mizu-Trace-ID: 5b813effd716f6d5
-X-Migadu-Flow: FLOW_OUT
-From: Qiliang Yuan <qiliang.yuan@linux.dev>
-Date: Tue, 15 Dec 2026 08:47:06 -0500
-Subject: [PATCH v2] md/raid5: share the stripe_head slab caches between
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UFoFZ638
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F3ABC1F01569;
+	Tue, 15 Dec 2026 14:00:57 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797343258;
+	bh=sDTixUnirDRiI8uNdNovCWGNpLQtFmvaqE/NNPIt7Lg=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=UFoFZ638yjTpef/X9bU5XbhSW4e8H72c+TV+89F0v2O4On2tS6oSda2cvYuREbUHe
+	 rJnkS75FsLMCdLXmTzq7d/LzD/Jmi/KuE4KwG+iy+t+lady36ndPXUbpev4GEItuDY
+	 R6XlS8kdtPhpWRFXxoMZjZQcdkVUjf6zuh7n0vNQOEczY9p4lHorkV9kJ5A1HBs84U
+	 cspg006O1JRrUfNXDVLjzs49OhBedU2XnM5hO28Pg2Qkiyu/O0qFD1J5GV0b6C2URr
+	 AlRZcjSx9CaRrHg1YeK4YY4cZk6RdOienJji1bqHdPGExtAoGP/aVar1Ql+ccxdcGC
+	 8dOmhylcFDCwA==
+Message-ID: <sashiko-outbox-270743@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2] md/raid5: share the stripe_head slab caches between
  arrays
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Qiliang Yuan" <qiliang.yuan@linux.dev>
+Cc: linux-raid@vger.kernel.org, yukuai@fygo.io
+In-Reply-To: <20261215-feat-raid5-stripe-slab-v2-1-1c82143454e8@linux.dev>
+References: <20261215-feat-raid5-stripe-slab-v2-1-1c82143454e8@linux.dev>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-raid@vger.kernel.org
 List-Id: <linux-raid.vger.kernel.org>
 List-Post: <mailto:linux-raid@vger.kernel.org>
@@ -60,252 +60,56 @@ List-Unsubscribe: <mailto:linux-raid+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-raid+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261215-feat-raid5-stripe-slab-v2-1-1c82143454e8@linux.dev>
-X-B4-Tracking: v=1; b=H4sIANlEIWsC/4WNTQqDMBBGryKz7hRnMOnPynsUF6mOdUBUEhssk
- rs39QJdvgff+3YI4lUC3IsdvEQNOk8Z+FRAO7jpJahdZuCSLTFV2Itb0TvtDIbV6yIYRvdEw1d
- qK2ONtCXk8eKl1+0IP5rMg4Z19p/jJ9LP/k1GQsJbeWEr1jnuqR51em/nTiI0KaUvTPGOjrwAA
- AA=
-To: Song Liu <song@kernel.org>, Yu Kuai <yukuai@fygo.io>, 
- Li Nan <magiclinan@didiglobal.com>, Xiao Ni <xiao@kernel.org>
-Cc: linux-raid@vger.kernel.org, Qiliang Yuan <qiliang.yuan@linux.dev>
-X-Mailer: b4 0.13.0
+Date: Tue, 15 Dec 2026 14:00:57 +0000
 
-grow_stripes() creates a slab cache for the stripe_heads of every
-array, sized for its number of devices, and shrink_stripes() destroys
-it when the array is stopped. A reshape creates a cache for the new
-size and destroys the old one while the array is quiesced.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] md/raid5: raid5_init() error path omits
+  raid5_destroy_stripe_caches()
+--
 
-kmem_cache_destroy() waits for in-flight kfree_rcu() calls and RCU
-sheaves with rcu_barrier(), so stopping or reshaping an array waits for
-RCU callbacks only to tear down a cache of a size that the next array
-creates again.
+commit 5b2e5b02337fc9adb9873a9fa88f29d15c3c2be8
+Author: Qiliang Yuan <qiliang.yuan@linux.dev>
 
-Keep one cache per number of devices, create it the first time an
-array asks for that size, share it between all arrays and destroy it
-when the module is unloaded. The per-array cache names go away; the
-caches are mergeable, so slabinfo usually shows them merged into
-another cache already.
+md/raid5: share the stripe_head slab caches between arrays
 
-On a 32-vCPU VM, stopping a raid5 array of 512 MiB null_blk disks with
-mdadm --stop, booting each kernel three times alternately, median of
-the per-boot medians of 15 stops, range of the per-boot medians in
-parentheses:
+This commit shares stripe_head slab caches across RAID4/5/6 arrays by
+device count and defers destroying them until raid5_exit() on module
+unload instead of tearing them down on array stop or reshape.
 
-  disks  before (ms)          after (ms)           change
-      3  68.60 (65.15-69.41)  57.43 (55.47-57.78)    -16%
-      4  71.50 (69.32-71.73)  60.62 (59.77-61.53)    -15%
+> diff --git a/drivers/md/raid5.c b/drivers/md/raid5.c
+> index d52adf81065a7..26d5fd7e8dffc 100644
+> --- a/drivers/md/raid5.c
+> +++ b/drivers/md/raid5.c
 
-Signed-off-by: Qiliang Yuan <qiliang.yuan@linux.dev>
----
-V1 -> V2:
-- Keep reclaim from issuing I/O while creating a cache under
-  raid5_stripe_caches_lock, which a suspended array may wait for
-  (Sashiko review)
-- Remove the stale comment about the two cache names (Sashiko review)
+[ ... ]
 
-v1: https://lore.kernel.org/r/20261214-feat-raid5-stripe-slab-v1-1-90726e6aa2f1@linux.dev
----
- drivers/md/raid5.c | 97 ++++++++++++++++++++++++++++++++++++++++--------------
- drivers/md/raid5.h |  5 ---
- 2 files changed, 72 insertions(+), 30 deletions(-)
+> @@ -9415,6 +9461,7 @@ static void __exit raid5_exit(void)
+>  	unregister_md_submodule(&raid4_personality.head);
+>  	cpuhp_remove_multi_state(CPUHP_MD_RAID5_PREPARE);
+>  	destroy_workqueue(raid5_wq);
+> +	raid5_destroy_stripe_caches();
+>  }
+> =20
+>  module_init(raid5_init);
 
-diff --git a/drivers/md/raid5.c b/drivers/md/raid5.c
-index d52adf81065a7..26d5fd7e8dffc 100644
---- a/drivers/md/raid5.c
-+++ b/drivers/md/raid5.c
-@@ -2417,24 +2417,77 @@ static int grow_one_stripe(struct r5conf *conf, gfp_t gfp)
- 	return 1;
- }
- 
-+/*
-+ * Slab caches for struct stripe_head, one per number of devices, shared
-+ * by all arrays and kept until the module is unloaded, so that stopping
-+ * or reshaping an array does not wait for kmem_cache_destroy().
-+ */
-+struct raid5_stripe_cache {
-+	struct list_head list;
-+	int devs;
-+	struct kmem_cache *cache;
-+};
-+
-+static LIST_HEAD(raid5_stripe_caches);
-+static DEFINE_MUTEX(raid5_stripe_caches_lock);
-+
-+static struct kmem_cache *raid5_get_stripe_cache(int devs)
-+{
-+	struct raid5_stripe_cache *sc;
-+	struct kmem_cache *cache = NULL;
-+	unsigned int noio_flag;
-+	char name[32];
-+
-+	mutex_lock(&raid5_stripe_caches_lock);
-+	list_for_each_entry(sc, &raid5_stripe_caches, list) {
-+		if (sc->devs == devs) {
-+			cache = sc->cache;
-+			goto out;
-+		}
-+	}
-+
-+	/*
-+	 * A suspended array may be waiting for this lock, so keep reclaim
-+	 * from issuing I/O, possibly to that array, while holding it.
-+	 */
-+	noio_flag = memalloc_noio_save();
-+	sc = kmalloc_obj(*sc);
-+	if (!sc)
-+		goto out_restore;
-+	snprintf(name, sizeof(name), "raid5_stripe-%d", devs);
-+	sc->cache = kmem_cache_create(name,
-+				      struct_size_t(struct stripe_head, dev, devs),
-+				      0, 0, NULL);
-+	if (!sc->cache) {
-+		kfree(sc);
-+		goto out_restore;
-+	}
-+	sc->devs = devs;
-+	list_add(&sc->list, &raid5_stripe_caches);
-+	cache = sc->cache;
-+out_restore:
-+	memalloc_noio_restore(noio_flag);
-+out:
-+	mutex_unlock(&raid5_stripe_caches_lock);
-+	return cache;
-+}
-+
-+static void raid5_destroy_stripe_caches(void)
-+{
-+	struct raid5_stripe_cache *sc, *tmp;
-+
-+	list_for_each_entry_safe(sc, tmp, &raid5_stripe_caches, list) {
-+		kmem_cache_destroy(sc->cache);
-+		kfree(sc);
-+	}
-+}
-+
- static int grow_stripes(struct r5conf *conf, int num)
- {
- 	struct kmem_cache *sc;
--	size_t namelen = sizeof(conf->cache_name[0]);
- 	int devs = max(conf->raid_disks, conf->previous_raid_disks);
- 
--	if (mddev_is_dm(conf->mddev))
--		snprintf(conf->cache_name[0], namelen,
--			"raid%d-%p", conf->level, conf->mddev);
--	else
--		snprintf(conf->cache_name[0], namelen,
--			"raid%d-%s", conf->level, mdname(conf->mddev));
--	snprintf(conf->cache_name[1], namelen, "%.27s-alt", conf->cache_name[0]);
--
--	conf->active_name = 0;
--	sc = kmem_cache_create(conf->cache_name[conf->active_name],
--			       struct_size_t(struct stripe_head, dev, devs),
--			       0, 0, NULL);
-+	sc = raid5_get_stripe_cache(devs);
- 	if (!sc)
- 		return 1;
- 	conf->slab_cache = sc;
-@@ -2524,14 +2577,13 @@ static int resize_stripes(struct r5conf *conf, int newsize)
- 	 * New slots in each stripe get 'page' set to a new page.
- 	 *
- 	 * This happens in stages:
--	 * 1/ create a new kmem_cache and allocate the required number of
--	 *    stripe_heads.
-+	 * 1/ get the kmem_cache for the new size and allocate the required
-+	 *    number of stripe_heads.
- 	 * 2/ gather all the old stripe_heads and transfer the pages across
- 	 *    to the new stripe_heads.  This will have the side effect of
- 	 *    freezing the array as once all stripe_heads have been collected,
- 	 *    no IO will be possible.  Old stripe heads are freed once their
--	 *    pages have been transferred over, and the old kmem_cache is
--	 *    freed when all stripes are done.
-+	 *    pages have been transferred over.
- 	 * 3/ reallocate conf->disks to be suitable bigger.  If this fails,
- 	 *    we simple return a failure status - no need to clean anything up.
- 	 * 4/ allocate new pages for the new slots in the new stripe_heads.
-@@ -2554,9 +2606,7 @@ static int resize_stripes(struct r5conf *conf, int newsize)
- 	md_allow_write(conf->mddev);
- 
- 	/* Step 1 */
--	sc = kmem_cache_create(conf->cache_name[1-conf->active_name],
--			       struct_size_t(struct stripe_head, dev, newsize),
--			       0, 0, NULL);
-+	sc = raid5_get_stripe_cache(newsize);
- 	if (!sc)
- 		return -ENOMEM;
- 
-@@ -2577,7 +2627,6 @@ static int resize_stripes(struct r5conf *conf, int newsize)
- 			list_del(&nsh->lru);
- 			free_stripe(sc, nsh);
- 		}
--		kmem_cache_destroy(sc);
- 		mutex_unlock(&conf->cache_size_mutex);
- 		return -ENOMEM;
- 	}
-@@ -2616,7 +2665,6 @@ static int resize_stripes(struct r5conf *conf, int newsize)
- 			cnt = 0;
- 		}
- 	}
--	kmem_cache_destroy(conf->slab_cache);
- 
- 	/* Step 3.
- 	 * At this point, we are holding all the stripes so the array
-@@ -2648,7 +2696,6 @@ static int resize_stripes(struct r5conf *conf, int newsize)
- 		err = -ENOMEM;
- 
- 	conf->slab_cache = sc;
--	conf->active_name = 1-conf->active_name;
- 
- 	/* Step 4, return new stripes to service */
- 	while(!list_empty(&newstripes)) {
-@@ -2720,7 +2767,7 @@ static void shrink_stripes(struct r5conf *conf)
- 	 * grow_one_stripe() parks new stripes on released_stripes when
- 	 * mddev->thread is already set. Takeover leaves the previous
- 	 * personality's thread there, so raid5d never moves them to
--	 * inactive_list. Drain them before the cache is destroyed.
-+	 * inactive_list. Drain them so that they are freed below.
- 	 * slab_cache is assigned only after device_lock and the hash
- 	 * lists exist; earlier abort paths have nothing to drain.
- 	 */
-@@ -2748,7 +2795,6 @@ static void shrink_stripes(struct r5conf *conf)
- 	       drop_one_stripe(conf))
- 		;
- 
--	kmem_cache_destroy(conf->slab_cache);
- 	conf->slab_cache = NULL;
- }
- 
-@@ -9415,6 +9461,7 @@ static void __exit raid5_exit(void)
- 	unregister_md_submodule(&raid4_personality.head);
- 	cpuhp_remove_multi_state(CPUHP_MD_RAID5_PREPARE);
- 	destroy_workqueue(raid5_wq);
-+	raid5_destroy_stripe_caches();
- }
- 
- module_init(raid5_init);
-diff --git a/drivers/md/raid5.h b/drivers/md/raid5.h
-index 94b3e2c947ba9..f99b3472e8008 100644
---- a/drivers/md/raid5.h
-+++ b/drivers/md/raid5.h
-@@ -625,11 +625,6 @@ struct r5conf {
- 	struct list_head	*last_hold; /* detect hold_list promotions */
- 
- 	atomic_t		reshape_stripes; /* stripes with pending writes for reshape */
--	/* unfortunately we need two cache names as we temporarily have
--	 * two caches.
--	 */
--	int			active_name;
--	char			cache_name[2][48];
- 	struct kmem_cache	*slab_cache; /* for allocating stripes */
- 	struct mutex		cache_size_mutex; /* Protect changes to cache size */
- 
+[Severity: Low]
+Can raid5_init() leak entries on raid5_stripe_caches if a later
+register_md_submodule() call fails?
 
----
-base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
-change-id: 20261214-feat-raid5-stripe-slab-5281c4565ec0
+raid5_init() registers raid6, raid5, and raid4 personalities one by one.
+Because try_module_get() in get_pers() succeeds while the module is
+still initializing, a concurrent md_run() can bind to an earlier
+personality and populate raid5_stripe_caches.
 
-Best regards,
--- 
-Qiliang Yuan <qiliang.yuan@linux.dev>
+If a later register_md_submodule() fails, raid5_init() unwinds without
+calling raid5_destroy_stripe_caches(), and do_init_module() skips
+raid5_exit() on error.  That leaks the raid5_stripe_cache wrappers and
+their kmem_cache instances permanently.
 
+Calling raid5_destroy_stripe_caches() after destroy_workqueue(raid5_wq)
+in the raid5_init() error path would avoid this.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215-feat-raid5=
+-stripe-slab-v2-1-1c82143454e8@linux.dev?part=3D1
