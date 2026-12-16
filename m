@@ -1,47 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.113
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797415493;
-	b=ZfMivPj4V2fZ1HD2fVKZSJj1yR3FrRrxM+1pyuhkJ1YmyDKiDvWU3VVm3an9A1nSVMvh
-	 ILydYpNcTcTgvGiN2vpdPCGKEPK6c73VdeMCZt0Kt2nBQQ6T6hvUwbEFZOUU1VQicx2Kr
-	 qLKqwekgd+OA36zq4rWdVtAMQmvtffZI0lIeFp0u6Gvc1OsY+8WQE2FTdP8p4zHpWNVr6
-	 JC1n+FHkw56NXo+lf+xcvftFzvJaVN5qQQXQPN4HUvE+l9KGWRVmSRLyW8iOVMJDsBfyT
-	 eWHP4Fc0DqaK8vzo28D4B79E/dZlfd5My3feo143quwy+Xo67dp+Fk13nbx5EBHi6Wg==
+	t=1797415495;
+	b=BLbNifTkZ3RlOG4yT/bJ9M+NFRjqs8mqFCB9zo5rzKUs5gIbfMb3Zhj4slGyTynEQXxe
+	 aYqyjx089BvDAQ76ZBaVvG5X9yeHKJ1TIJSPfiAtVqFztmo+dEykI4RTDLNzndpgdwSWt
+	 l4y98GDcCCUR1pUDce8jSc8zIFAWPT0G64OskfJQpIMMGg9O1ZedZTpBoncL4eTynvcRN
+	 clwzIBCFF5cU+E5BJJIfbURCJeeE2rZnSa1DcNCdNxkucnAYqkSWwzVZyJErsYDbuldF8
+	 vjuqtIsfqyP/zMHp0tWnYt29CzumDALRm04lWf10fyOM4H3SYiFo9fpZgBYig16QDcA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797415493;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797415495;
 	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
 	 Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=P0PrrdpYpeNHVNck3iEOqmbWINH5iwylhpB/BtNkcsY=;
-	b=MpSOucDSXj4vDB87GMJRVeD2fnomkbN9RTEULxT6BZTrwEBe0nBNpb4jMSlmP64Y+FDX
-	 KZRc3vP4Kl3pJWXRtGfSOCSKq5evDepq3utGxIXJV43hi0XsYGhJ0mosI8ItnAhlRiB1N
-	 L3bIua8eMyCCJ+4srgXcZbnVwYk0L5i0+VS3r91tf31g64eRiKYBBl9hjgVzzhFafeiMx
-	 E887mxaLB8ZOa2sER5VlvVSGGMOu7flIDgydbU06aZgOgvhtARVXzMQcpnvT8MnSXDnbI
-	 z1CQA0FyLKfrBsn2Rcywz1++2iOFTTpwEF+5lJSOOJkC2nP0dEUSDH5enZnO5eFr2Uw==
+	bh=5IZXGFtr/dMvCE8E36+ujHcU9h5rY6SC7w1XIUGAzic=;
+	b=NKs1z+MnRH18Bqrk+xJjjiF4THXGUHFco67f4IA7rlzwlfDhgkz0xkPIwUtNrXSDWrBB
+	 982nmqywT0N0hOYo32JM645wldE6/rF3IYBy53sT2dDkSVb9hUA7+nfmy2c7l35YY9HA/
+	 Qw5kpOKKBJ/cv/eAyHcKDL2tOom95e5PsCYONxc7MbhmclAceebR7LCKn8xM3UEwbMlTG
+	 83kRM7DgkRenTDOkf0xSKp1P7zRWXn/rsGGk+716RPyz23nqHuGs4wVjlD1PxdMVUXsGM
+	 xoyvGvWykkwPYUOasF35k1MxoOYIDyLGitAqyCqRYaOcfFn0ZbdnCPpnMOLFZk8o0+w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.alibaba.com;
 	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=byX1n4Nu;
-	arc=none smtp.remote-ip=115.124.30.130
-Received: from out30-130.freemail.mail.aliyun.com (out30-130.freemail.mail.aliyun.com [115.124.30.130])
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=bdNmFdNH;
+	arc=none smtp.remote-ip=115.124.30.113
+Received: from out30-113.freemail.mail.aliyun.com (out30-113.freemail.mail.aliyun.com [115.124.30.113])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 175C360A3829;
-	Wed, 16 Dec 2026 10:04:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 175C360A3829
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E9EF60A5BC6;
+	Wed, 16 Dec 2026 10:04:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7E9EF60A5BC6
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=byX1n4Nu
+	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=bdNmFdNH
 DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=linux.alibaba.com; s=default;
-	t=1797415488; h=From:To:Subject:Date:Message-Id:MIME-Version;
-	bh=P0PrrdpYpeNHVNck3iEOqmbWINH5iwylhpB/BtNkcsY=;
-	b=byX1n4NuIGBHuEDtAookfVwldrPRDOnXHb6IycZiJ6IB9OFEJxuw7DqO8jDbUWmoPTZGA0W6oCZ8JWdIRnaNtO0f2jS9Zr9/XFXLocFO6d4XzFMPcwqyz8ryZNDxF9Kim5K9/Wycy2ddQD1nRfrRpMKuL/138W/TUudaniVoiv4=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R141e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033040069076;MF=yunye.zhao@linux.alibaba.com;NM=1;PH=DS;RN=17;SR=0;TI=SMTPD_---0XHXz2M9_1797415487;
-Received: from j66c13357.sqa.eu95.tbsite.net(mailfrom:yunye.zhao@linux.alibaba.com fp:SMTPD_---0XHXz2M9_1797415487 cluster:ay36)
+	t=1797415483; h=From:To:Subject:Date:Message-Id:MIME-Version;
+	bh=5IZXGFtr/dMvCE8E36+ujHcU9h5rY6SC7w1XIUGAzic=;
+	b=bdNmFdNHFjvB2PSYzcZhuNPVm4SuvR5x3FYZS5JCFCZmw0DFAXJSv5zQ8FOCt7dlfk+OQxec/P/2YYOZkgPPt8ixCTs4TXHDvYvf1FPXrTH0l5JQ52yQCbV178CSlMcAAME/4zLIHnZjYiudgzP6SrRRHU6DPsUl5qsb47bpwQE=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R451e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037009110;MF=yunye.zhao@linux.alibaba.com;NM=1;PH=DS;RN=18;SR=0;TI=SMTPD_---0XHXz2Kd_1797415482;
+Received: from j66c13357.sqa.eu95.tbsite.net(mailfrom:yunye.zhao@linux.alibaba.com fp:SMTPD_---0XHXz2Kd_1797415482 cluster:ay36)
           by smtp.aliyun-inc.com;
-          Wed, 16 Dec 2026 18:04:47 +0800
+          Wed, 16 Dec 2026 18:04:42 +0800
 From: Yunye Zhao <yunye.zhao@linux.alibaba.com>
 To: stable@vger.kernel.org,
 	linux-raid@vger.kernel.org
@@ -59,10 +59,11 @@ Cc: Song Liu <song@kernel.org>,
 	Greg KH <gregkh@linuxfoundation.org>,
 	yunye.zhao@linux.alibaba.com,
 	dm-devel@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH 6.6.y v2 19/19] md/raid5: clear bio status after waiting for reshape
-Date: Wed, 16 Dec 2026 18:04:34 +0800
-Message-Id: <a8fcff6907df56623d2dafaf3943226e171136a7.1797408897.git.yunye.zhao@linux.alibaba.com>
+	linux-kernel@vger.kernel.org,
+	Yu Kuai <yukuai3@huawei.com>
+Subject: [PATCH 6.6.y v2 12/19] md/dm-raid: don't call md_reap_sync_thread() directly
+Date: Wed, 16 Dec 2026 18:04:27 +0800
+Message-Id: <8e961e211e6ee3f0222576ef35eda0a26a591cd2.1797408898.git.yunye.zhao@linux.alibaba.com>
 X-Mailer: git-send-email 2.19.1.6.gb485710b
 In-Reply-To: <cover.1797408897.git.yunye.zhao@linux.alibaba.com>
 References: <cover.1797408897.git.yunye.zhao@linux.alibaba.com>
@@ -77,61 +78,82 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Commit 41425f96d7aa ("dm-raid456, md/raid456: fix a deadlock for
-dm-raid456 while io concurrent with reshape"), patch 14 of this series,
-sets BLK_STS_RESOURCE on the md clone in the STRIPE_WAIT_RESHAPE path,
-and md_end_clone_io() propagates it to the original bio. Neither the
-md_handle_request() retry nor the block layer clears a stale bi_status
-on a successful retry (req_bio_endio() only writes bi_status on error),
-so a retried IO completes with BLK_STS_RESOURCE (-ENOMEM) even after
-success.
+From: Yu Kuai <yukuai3@huawei.com>
 
-Upstream clears this in commit 661102bb87e4 ("md/raid5: split reshape
-bios before bitmap accounting"), which is an llbitmap feature rework
-rather than a fix; its non-split path does 'front_bio->bi_status =
-BLK_STS_OK; return false'. 6.6 has no bio split infrastructure, so take
-only that status clearing: save front_bio before md_account_bio() and
-clear front_bio->bi_status after wait_for_completion() in the
-STRIPE_WAIT_RESHAPE path of raid5_make_request(). Without split,
-front_bio is the original bio, matching the upstream non-split path.
+[ Upstream commit cd32b27a66db8776d8b8e82ec7d7dde97a8693b0 ]
 
-This is a stable-only patch rather than a full backport of the feature
-commit.
+Currently md_reap_sync_thread() is called from raid_message() directly
+without holding 'reconfig_mutex', this is definitely unsafe because
+md_reap_sync_thread() can change many fields that is protected by
+'reconfig_mutex'.
 
-Fixes: 41425f96d7aa ("dm-raid456, md/raid456: fix a deadlock for dm-raid456 while io concurrent with reshape")
+However, hold 'reconfig_mutex' here is still problematic because this
+will cause deadlock, for example, commit 130443d60b1b ("md: refactor
+idle/frozen_sync_thread() to fix deadlock").
+
+Fix this problem by using stop_sync_thread() to unregister sync_thread,
+like md/raid did.
+
+Fixes: be83651f0050 ("DM RAID: Add message/status support for changing sync action")
+Cc: stable@vger.kernel.org # v6.7+
+Signed-off-by: Yu Kuai <yukuai3@huawei.com>
+Signed-off-by: Xiao Ni <xni@redhat.com>
+Acked-by: Mike Snitzer <snitzer@kernel.org>
+Signed-off-by: Song Liu <song@kernel.org>
+Link: https://lore.kernel.org/r/20240305072306.2562024-7-yukuai1@huaweicloud.com
+
 Signed-off-by: Yunye Zhao <yunye.zhao@linux.alibaba.com>
 ---
- drivers/md/raid5.c | 3 +++
- 1 file changed, 3 insertions(+)
+ drivers/md/dm-raid.c | 28 ++++++++++++++++++----------
+ 1 file changed, 18 insertions(+), 10 deletions(-)
 
-diff --git a/drivers/md/raid5.c b/drivers/md/raid5.c
-index 1bf829fd5709..5a91b5c93e82 100644
---- a/drivers/md/raid5.c
-+++ b/drivers/md/raid5.c
-@@ -6193,6 +6193,7 @@ static bool raid5_make_request(struct mddev *mddev, struct bio * bi)
- 	const int rw = bio_data_dir(bi);
- 	enum stripe_result res;
- 	int s, stripe_cnt;
-+	struct bio *front_bio;
+diff --git a/drivers/md/dm-raid.c b/drivers/md/dm-raid.c
+index f228b4679138..6b383308bf4c 100644
+--- a/drivers/md/dm-raid.c
++++ b/drivers/md/dm-raid.c
+@@ -3720,6 +3720,7 @@ static int raid_message(struct dm_target *ti, unsigned int argc, char **argv,
+ {
+ 	struct raid_set *rs = ti->private;
+ 	struct mddev *mddev = &rs->md;
++	int ret = 0;
  
- 	if (unlikely(bi->bi_opf & REQ_PREFLUSH)) {
- 		int ret = log_handle_flush_request(conf, bi);
-@@ -6252,6 +6253,7 @@ static bool raid5_make_request(struct mddev *mddev, struct bio * bi)
- 			md_write_end(mddev);
- 		return true;
- 	}
-+	front_bio = bi;
- 	md_account_bio(mddev, &bi);
+ 	if (!mddev->pers || !mddev->pers->sync_request)
+ 		return -EINVAL;
+@@ -3727,17 +3728,24 @@ static int raid_message(struct dm_target *ti, unsigned int argc, char **argv,
+ 	if (test_bit(RT_FLAG_RS_SUSPENDED, &rs->runtime_flags))
+ 		return -EBUSY;
  
- 	/*
-@@ -6314,6 +6316,7 @@ static bool raid5_make_request(struct mddev *mddev, struct bio * bi)
- 		bio_endio(bi);
+-	if (!strcasecmp(argv[0], "frozen"))
+-		set_bit(MD_RECOVERY_FROZEN, &mddev->recovery);
+-	else
+-		clear_bit(MD_RECOVERY_FROZEN, &mddev->recovery);
++	if (!strcasecmp(argv[0], "frozen")) {
++		ret = mddev_lock(mddev);
++		if (ret)
++			return ret;
  
- 		wait_for_completion(&done);
-+		front_bio->bi_status = BLK_STS_OK;
- 		return false;
- 	}
- 
+-	if (!strcasecmp(argv[0], "idle") || !strcasecmp(argv[0], "frozen")) {
+-		if (mddev->sync_thread) {
+-			set_bit(MD_RECOVERY_INTR, &mddev->recovery);
+-			md_reap_sync_thread(mddev);
+-		}
+-	} else if (decipher_sync_action(mddev, mddev->recovery) != st_idle)
++		md_frozen_sync_thread(mddev);
++		mddev_unlock(mddev);
++	} else if (!strcasecmp(argv[0], "idle")) {
++		ret = mddev_lock(mddev);
++		if (ret)
++			return ret;
++
++		md_idle_sync_thread(mddev);
++		mddev_unlock(mddev);
++	}
++
++	clear_bit(MD_RECOVERY_FROZEN, &mddev->recovery);
++	if (decipher_sync_action(mddev, mddev->recovery) != st_idle)
+ 		return -EBUSY;
+ 	else if (!strcasecmp(argv[0], "resync"))
+ 		; /* MD_RECOVERY_NEEDED set below */
 -- 
 2.19.1.6.gb485710b
 
