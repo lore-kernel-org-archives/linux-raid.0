@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797417013;
-	b=UdknaHzg9bJk3hoMisYUEHhJEVTdcRsivkuk1SNcx701Q01MkAHhBgvC2Buhxd6UCIEz
-	 qxebUwzP1SiTyWS4tbC4yFmHDS5dgEuoTLnIsOSQc1tfrMN0Lz6LMHsF2sOGwRFIXHwQA
-	 jxHiTvzNi6EFR5AjlJPtBkmXcRaZodZV6krvfxDJmLb5r5ErEzOXroI8/79DFJpw5yOAV
-	 d+VvtXSZ36v8u3cFEk3KR4oK/jnu/T1Hws7H1g2qOiZqVFAVHxahQbtqw76us+RgpbPoW
-	 638bPQr1Y30FR+w6wFIxJIVMQCOIT64j0NL2pmvEYIb8/0oVQunKb55AgO26++pi1Nw==
+	t=1797417174;
+	b=zkcYBqwN2KvshagDeVyqkxKQCgmoo82vnw2W9c7Pz1mJ7Z7SnOE5JEp0Y+kWNrl5NDm+
+	 Az263GBYFFYo3ecW+vf9q5+XQmt+MX+X+C5Lz4K3q0ZVRI7+N/Ut77o4k8K9W95KVLOdk
+	 DdB8ma74ihMFJGSEfqIudCvzTAh5lGNIV1rJDjgA0I0vmah0HEKUhvi2JW7rjBT15mm0c
+	 cQBVH5QL6UpxQHlX1zslDxpK6DlVA4OPLkZfyMH0XEpiXscaVhqwgq0kx6gXmKW8ar5y6
+	 qqgcdEVZgd2OWj/so5rffNmWopD19162SyNK0EAmSZiHDUBDnm9spaM8nLl1Sz0aZtQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797417013;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797417174;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=ZdzNWYZMG8THox45x+5j4fU2rzptR+/ktlMfAo46axQ=;
-	b=D+7ajQDI86+Wh6FGY/F5oR4IarbbRDqEVDoOEAZqJQoHNct9H8ohQ4FzXYN0CdEfDKJC
-	 jzrvMANPXGi2cTZ6XBZf29Wa2UY2GXpCN5APkKXjRFHNQqhnAY3Z329NYPBDVYrxZHmHb
-	 p2hTJXH7Rk4egArM6NiRJqY+Ssnjhpd2cw3zBMs/ZGXfdzUR1OFNdmINNgHnZqc5DlCq9
-	 aj4TVOG0azRn28VrY4NxlArZgl8VUJONRVv6Ek9HGQSTG5ppgUtHsve0525DzPSEem1vk
-	 pBtSc2PJXRy2lldb9MZ+0sOaUp6Cl5mqLadgnGIqiZYrJQQKYaRFnuhnHEqYfVBt9Xw==
+	bh=2ZbCtAuaNO5CrIqEFIp+QkESL8ByWC2iormUrF3/a50=;
+	b=ZEDT+tcPfIaQTvniVCWu0Y68vp6PpZkNWpKPUhVGNBhHwdzmyce3mZieHb63HrdmwJZ0
+	 6SEAR794hkxzRFn6AkaS/psknRLbjDXBUfQrtxMxtjdKs+qFpRmZ+vYh+I633oiDxs4J3
+	 MSzvQQArzwQM6m7NVxvzgq5gkt0VqqoV36i2xta4jjIi5kOzA4iUi2Gi/4BZZk/MZnhTY
+	 8qljMXXkTzcWXMcERPMgU5LFWhsYCRn2FXiF3y0ulACOx881kXjTqTW7Bsm/EmPwv8WJt
+	 XTnoHcuilmL46OI6/D142QyYkUn1eel/HZ+ze2KrBkbY8x/px6m5VOIocbo2cFNJy1Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FWBSakTP;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nOcq1GRk;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7948C606A31F;
-	Wed, 16 Dec 2026 10:30:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 355D9606A32D;
+	Wed, 16 Dec 2026 10:32:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FWBSakTP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 63B0C1F01567;
-	Wed, 16 Dec 2026 10:30:12 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nOcq1GRk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2474A1F00936;
+	Wed, 16 Dec 2026 10:32:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797417013;
-	bh=ZdzNWYZMG8THox45x+5j4fU2rzptR+/ktlMfAo46axQ=;
+	s=k20260515; t=1797417173;
+	bh=2ZbCtAuaNO5CrIqEFIp+QkESL8ByWC2iormUrF3/a50=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=FWBSakTPzH3k7CEzH8XhOS5ZFqVRIdGNG31RU7qZUB5sZx9OsGYscbuirKqxGDY/H
-	 yQOeL8ePSlinUjZG1NSlvkE2du2BQEwyfS4wDWhV4XcIoNLK91gOCrm/cGZXkWUQuH
-	 TsOJ+g0CPnmf3GmY7NQULSE8Sy0snyF6mP6LTMylc0VdsvnlLvu1nGgzPM5IbMnQSg
-	 OxbWHO4FqGEKA6nW0h7L3c/mRdBJPFrobwVwXFL9faZtg2JkvZykoFiP9c5lv2wnoT
-	 Ci1G1TbvuKMffMrsphOWZAA7lYnaCji2PwirUJVuLoDpKKsP92Fq0FvahbjQvol8Nd
-	 tyXXeidN78icQ==
-Message-ID: <sashiko-outbox-272750@kernel.org>
+	b=nOcq1GRkn2whwkAN9uKJP75BRF22w+9/Q62qfzT3EG8cu8m0Gmt+y0AL3iXiLrsWe
+	 ch2HIq0zCpUZHeX7bmqL8p+GdG7IISfNSqzcRlXZI0AGlj4by4NLvW55+ogPFWixOk
+	 QH4fMcMHWsthAu9SR1PmteXqoBOnXuBzR3oIgimdhxcvYtuRShSw9RzbnlHeTg5Rf3
+	 tdZ0E+AUE52zv71sEEUUGMoEuBatLfIkiy7IBFsSTfsBzAa9IjMmPHfk1Z9C0yiths
+	 JLbXacL/6L5WW6yODaKN+mebdcqkjPhjwY/dxFgo3j36RYTC66blUInk93oZJX6cpc
+	 eaJ5V2YPJ5uqQ==
+Message-ID: <sashiko-outbox-272766@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 6.6.y v2 19/19] md/raid5: clear bio status after waiting
- for reshape
+Subject: Re: [PATCH 6.6.y v2 16/19] md: wake raid456 reshape waiters before
+ suspend
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Yunye Zhao" <yunye.zhao@linux.alibaba.com>, linux-raid@vger.kernel.org
 Cc: "Song Liu" <song@kernel.org>, "Yu Kuai" <yukuai@fygo.io>, "Yu Kuai" <yukuai@fnnas.com>, "Xiao
@@ -51,9 +51,9 @@ Cc: "Song Liu" <song@kernel.org>, "Yu Kuai" <yukuai@fygo.io>, "Yu Kuai" <yukuai@
  Patocka" <mpatocka@redhat.com>, "Mike Snitzer" <snitzer@kernel.org>, "Alasdair
  Kergon" <agk@redhat.com>, "Benjamin Marzinski" <bmarzins@redhat.com>, joseph.qi@linux.alibaba.com, "Sasha
  Levin" <sashal@kernel.org>, "Greg KH" <gregkh@linuxfoundation.org>, dm-devel@lists.linux.dev
-In-Reply-To: <a8fcff6907df56623d2dafaf3943226e171136a7.1797408897.git.yunye.zhao@linux.alibaba.com>
+In-Reply-To: <aceb377b3045b2bbc6f439e699544d72e3f6c341.1797408898.git.yunye.zhao@linux.alibaba.com>
 References: <cover.1797408897.git.yunye.zhao@linux.alibaba.com>
- <a8fcff6907df56623d2dafaf3943226e171136a7.1797408897.git.yunye.zhao@linux.alibaba.com>
+ <aceb377b3045b2bbc6f439e699544d72e3f6c341.1797408898.git.yunye.zhao@linux.alibaba.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-raid@vger.kernel.org
@@ -65,137 +65,58 @@ List-Unsubscribe: <mailto:linux-raid+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-raid+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 10:30:12 +0000
+Date: Wed, 16 Dec 2026 10:32:52 +0000
 
-Thank you for your contribution! Sashiko AI review found 5 potential
+Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [High] md/raid5: clearing front_bio->bi_status drops chained bio
-  errors
-- [High] md: md_submit_flush_data() fails PREFLUSH writes on
-  STRIPE_WAIT_RESHAPE
-- [High] md/raid5: CPU busy-loop in md_handle_request() on interrupted
-  reshape
-- [Medium] md/raid5: chunk_aligned_read() split leaks bio on
-  STRIPE_WAIT_RESHAPE
-- [Low] md/raid5: data race on clone bi->bi_status in
-  make_stripe_request()
+- [High] md: md_submit_flush_data() warns and fails flush writes during
+  frozen reshape
+- [Medium] md: suspend wakes shared wait_for_overlap and misclassifies
+  overlap IOs
 --
 
-commit 336a30d4fe6f724971d3f35f091b9c24ad1c2c9c
-Author: Yunye Zhao <yunye.zhao@linux.alibaba.com>
+commit e680990505015c813a135ea80afdfeba32643908
+Author: Yu Kuai <yukuai@fnnas.com>
 
-md/raid5: clear bio status after waiting for reshape
+md: wake raid456 reshape waiters before suspend
 
-This commit saves the incoming bio in front_bio before md_account_bio()
-and resets front_bio->bi_status to BLK_STS_OK after wait_for_completion()
-in the STRIPE_WAIT_RESHAPE path of raid5_make_request().
+This commit calls mddev->pers->prepare_suspend() from mddev_suspend() and
+__mddev_suspend() when reshape_interrupted(mddev) is true, so raid456 IOs
+sleeping on conf->wait_for_overlap wake up and release their active_io
+reference during suspend.
 
-> diff --git a/drivers/md/raid5.c b/drivers/md/raid5.c
-> index 1bf829fd57091..5a91b5c93e829 100644
-> --- a/drivers/md/raid5.c
-> +++ b/drivers/md/raid5.c
+Link: https://lore.kernel.org/linux-raid/20260327140729.2030564-1-yukuai@fn=
+nas.com/
 
-[ ... ]
-
-> @@ -6252,6 +6253,7 @@ static bool raid5_make_request(struct mddev *mddev,=
- struct bio * bi)
->  			md_write_end(mddev);
->  		return true;
->  	}
-> +	front_bio =3D bi;
->  	md_account_bio(mddev, &bi);
+> diff --git a/drivers/md/md.c b/drivers/md/md.c
+> index 086686baf1a6f..804fd36605657 100644
+> --- a/drivers/md/md.c
+> +++ b/drivers/md/md.c
+> @@ -466,6 +466,16 @@ void mddev_suspend(struct mddev *mddev)
+>  	set_bit(MD_ALLOW_SB_UPDATE, &mddev->flags);
+>  	percpu_ref_kill(&mddev->active_io);
 > =20
->  	/*
-
-[Severity: Medium]
-Can front_bio point to a split bio from chunk_aligned_read() instead of
-the original bio, leaking the split bio on STRIPE_WAIT_RESHAPE?
-
-In raid5_start_reshape(), mddev_resume() runs before
-mddev->reshape_position is updated while MD_RECOVERY_RUNNING is still
-clear.  A multi-chunk READ can pass the mddev->reshape_position =3D=3D
-MaxSector check, get split by chunk_aligned_read(), and then hit
-STRIPE_WAIT_RESHAPE:
-
-CPU0                              CPU1
-raid5_start_reshape()
-  mddev_resume(mddev)
-                                  md_handle_request(mddev, orig_bio)
-                                    raid5_make_request(mddev, orig_bio)
-                                      chunk_aligned_read()
-                                        split =3D bio_split(orig_bio, ...)
-                                        bio_chain(split, orig_bio)
-                                        submit_bio_noacct(orig_bio)
-                                        return split  /* fallback */
-  mddev->reshape_position =3D ...
-                                      make_stripe_request(..., split)
-                                        return STRIPE_WAIT_RESHAPE
-                                      return false  <-- split leaked
-
-Returning false drops split without completing or freeing it, while
-md_handle_request() retries orig_bio even though chunk_aligned_read()
-already queued orig_bio on current->bio_list.  The retry clears
-orig_bio->bi_next, corrupting current->bio_list, double-submits orig_bio,
-and lets the two completions drop orig_bio->__bi_remaining to 0 with
-BLK_STS_OK even though the first chunk in split was never read.
-
-> @@ -6314,6 +6316,7 @@ static bool raid5_make_request(struct mddev *mddev,=
- struct bio * bi)
->  		bio_endio(bi);
-> =20
->  		wait_for_completion(&done);
-> +		front_bio->bi_status =3D BLK_STS_OK;
->  		return false;
->  	}
+> +	/*
+> +	 * RAID456 IO can sleep in wait_for_overlap while still holding an
+> +	 * active_io reference. If reshape is already interrupted or frozen,
+> +	 * wake those waiters so they can abort and drop the reference instead
+> +	 * of deadlocking suspend.
+> +	 */
+> +	if (mddev->pers && mddev->pers->prepare_suspend &&
+> +	    reshape_interrupted(mddev))
+> +		mddev->pers->prepare_suspend(mddev);
+> +
+>  	wait_event(mddev->sb_wait, percpu_ref_is_zero(&mddev->active_io));
 
 [Severity: High]
-Can unconditionally clearing front_bio->bi_status wipe real I/O errors
-from an earlier split child bio?
+Can waking wait_for_overlap here (and in __mddev_suspend()) cause
+md_submit_flush_data() to warn and fail non-empty REQ_PREFLUSH writes
+with -EIO?
 
-When md_submit_bio() splits an oversized bio via bio_split_to_limits(),
-__bio_split_to_limits() chains split onto the remainder bio and submits
-split first.  When the queued remainder enters raid5_make_request(),
-front_bio is that chained parent bio.
-
-If split fails (for example synchronously on a REQ_RAHEAD stripe-cache
-miss in make_stripe_request()), __bio_chain_endio() records BLK_STS_IOERR
-in parent->bi_status.  Overwriting front_bio->bi_status with BLK_STS_OK
-wipes that error, so once the remainder retries and succeeds, the parent
-bio completes with BLK_STS_OK.  That silently drops write errors and lets
-read endio handlers such as __read_end_io() and iomap_read_end_io() mark
-split's unread folios uptodate via bio_for_each_folio_all().
-
-There is also a concurrent race where BLK_STS_RESOURCE transiently blocks
-error propagation from an in-flight split child:
-
-CPU0                              CPU1
-raid5_make_request()
-  make_stripe_request()
-    bi->bi_status =3D BLK_STS_RESOURCE
-  bio_endio(bi)
-    md_end_clone_io()
-      orig_bio->bi_status =3D BLK_STS_RESOURCE
-                                  __bio_chain_endio(split)
-                                    /* parent->bi_status !=3D 0 */
-                                    /* drops BLK_STS_IOERR */
-  front_bio->bi_status =3D BLK_STS_OK  <-- error lost
-
-In addition, writing front_bio->bi_status here and in md_end_clone_io()
-without locking races with __bio_chain_endio() reading and writing
-parent->bi_status.  Neither md_handle_request() nor dm-raid
-DM_MAPIO_REQUEUE checks orig_bio->bi_status for BLK_STS_RESOURCE, so
-skipping status propagation in md_end_clone_io() when reshape_completion
-is non-NULL (and removing the unused BLK_STS_RESOURCE store in
-make_stripe_request()) avoids polluting orig_bio->bi_status.
-
-[Severity: High]
-Will returning false on STRIPE_WAIT_RESHAPE cause md_submit_flush_data()
-to fail native MD REQ_PREFLUSH writes with EIO?
-
-On a native MD RAID-4/5/6 array without a journal or PPL, a write bio
-with REQ_PREFLUSH and data goes through md_flush_request() into
-md_submit_flush_data(), which clears REQ_PREFLUSH and calls
-mddev->pers->make_request() directly without a retry loop:
+On 6.6 without a raid5 journal or PPL, a non-empty flush write (such as a
+filesystem journal commit) is resubmitted directly from
+md_submit_flush_data(), which assumes make_request() never returns false
+for normal MD arrays:
 
 drivers/md/md.c:md_submit_flush_data() {
     ...
@@ -204,49 +125,49 @@ drivers/md/md.c:md_submit_flush_data() {
     ...
 }
 
-Because make_stripe_request() returns STRIPE_WAIT_RESHAPE for all native
-MD arrays (!mddev_is_dm(mddev)) whenever reshape_interrupted(mddev) is
-true, raid5_make_request() returns false here, triggering WARN_ON_ONCE
-and failing valid flush-data writes (such as filesystem journal commits)
-with EIO.
+When raid5_prepare_suspend() wakes that bio while reshape is interrupted,
+raid5_make_request() returns false on STRIPE_WAIT_RESHAPE, triggering
+WARN_ON_ONCE and failing the write with -EIO (which can abort a
+filesystem journal).
 
-[Severity: High]
-Does returning false on STRIPE_WAIT_RESHAPE without checking
-is_md_suspended() cause a tight CPU busy-loop on native MD arrays?
+Unlike upstream, 6.6 still uses md_submit_flush_data(), so it would need
+to retry the bio after suspend rather than failing it on a false return.
 
-When reshape is frozen on a live native MD array (for example via
-sync_action), MD_RECOVERY_FROZEN makes reshape_interrupted(mddev) true
-while is_suspended(mddev, bio) remains false.  Any bio hitting
-LOC_INSIDE_RESHAPE or an R5_Overlap collision takes STRIPE_WAIT_RESHAPE
-instead of sleeping in wait_woken().
+[Severity: Medium]
+Does calling raid5_prepare_suspend() on 6.6 also wake and misclassify
+unrelated non-reshape overlapping IOs on conf->wait_for_overlap?
 
-If no earlier stripes were attached to the clone bio, bio_endio(bi)
-completes done inline so wait_for_completion(&done) returns immediately.
-md_handle_request() then jumps back to check_suspended and re-enters
-raid5_make_request() without sleeping or calling cond_resched(), spinning
-at 100% CPU while repeatedly taking conf->device_lock in
-get_reshape_loc().  When earlier stripes were already attached, it
-re-submits those stripes in an infinite loop.  Native MD should only
-return STRIPE_WAIT_RESHAPE when is_md_suspended(mddev) is true.
+Unlike upstream, where ordinary stripe overlaps wait on R5_Overlap and
+return STRIPE_RETRY, 6.6 shares conf->wait_for_overlap and
+STRIPE_SCHEDULE_AND_RETRY between STRIPE_EXPANDING and ordinary
+!add_all_stripe_bios() overlaps:
 
-[Severity: Low]
-Is there a data race on the clone bio's bi_status in
-make_stripe_request()?
+drivers/md/raid5.c:make_stripe_request() {
+    ...
+	if (test_bit(STRIPE_EXPANDING, &sh->state) ||
+	    !add_all_stripe_bios(conf, ctx, sh, bi, rw, previous)) {
+		md_wakeup_thread(mddev->thread);
+		ret =3D STRIPE_SCHEDULE_AND_RETRY;
+		goto out_release;
+	}
+    ...
+out:
+	if (ret =3D=3D STRIPE_SCHEDULE_AND_RETRY && reshape_interrupted(mddev)) {
+		bi->bi_status =3D BLK_STS_RESOURCE;
+		ret =3D STRIPE_WAIT_RESHAPE;
+    ...
+}
 
-For a multi-stripe bio, once an earlier stripe is attached to the clone
-bio and released, it can fail asynchronously on another CPU while
-make_stripe_request() processes a later stripe:
+When suspend wakes conf->wait_for_overlap during a frozen reshape, an
+overlapping IO outside the reshape window is converted to
+STRIPE_WAIT_RESHAPE, logs a false reshape error, aborts its cloned bio,
+and returns false to md_handle_request().
 
-CPU0                              CPU1
-make_stripe_request()             handle_failed_stripe()
-  bi->bi_status =3D BLK_STS_RESOURCE  bio_io_error(bi)
-                                      bi->bi_status =3D BLK_STS_IOERR
-
-Both CPUs perform unsynchronized plain writes of different values to the
-same bi->bi_status field, triggering KCSAN data-race reports.  Removing
-the unused BLK_STS_RESOURCE assignment in make_stripe_request()
-eliminates the race.
+After resume, md_handle_request() retries immediately via
+goto check_suspended without sleeping, busy-spinning until the peer IO
+completes.  Separating !add_all_stripe_bios() from the
+STRIPE_WAIT_RESHAPE conversion would avoid misclassifying overlap waits.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1797408897.gi=
-t.yunye.zhao@linux.alibaba.com?part=3D19
+t.yunye.zhao@linux.alibaba.com?part=3D16
