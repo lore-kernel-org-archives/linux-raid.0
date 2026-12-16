@@ -1,47 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797415487;
-	b=NsrQy5JaHqMJThyUrAHH1sdudwq8sG8irGFvcdDmwuzenLWSCXnVN1oyshHQRk5DzkZY
-	 st5UyR7DqwlvpKH1cWbxGiEP1AjKphS1YTZdVD9iBj6ppBW5FekkkhO+XL3jKy27sUTn/
-	 1sxd5ldgXau4g4JzsG34/ot2wrYHtWoJsET665GvWMQivP3oTs4PisPqXXmqLqyoF+puj
-	 yLkJ8E6HgHC6872fWea6/TJ92HvJDwjFJL68PwRv+kRc8tx7ITpJcy6OailpyhAS8OnaO
-	 bEpzLNsUPUQbM3N9tooijBO1PziXJQPMfORZ1GavNVJiUXaZRgP7EPdXWEieFpL216A==
+	t=1797415495;
+	b=BVrELeO1rMUdV9Vrqq22aNzjOce0J3IFYVB/Cxk9dD821E3lkfJNB2N0W5rVc7A8CSYV
+	 oFEY5ur1VAqtgeKTT+wMKwxWXs6ilLdoaINuVYNpHyhxBzVphC0QEIY60adFdKYN13sBJ
+	 poML6C2TDQcrnZcwR+N9fAsuDrPNA/BZ/KyVrrtTbE6ubhO1umIcq2r2mTKQTTDkjQjYm
+	 Qbw6M1Z7l97sMaPvaK5275qE/SeqgqXMazDTB0h3qxtslKpzxfFKTFqHrGfZKZ/QQQgnD
+	 KIB6rO1gVNLAJiAhugsoZjqd0wfaTsymRkgg+doHNkfRZAfaPO7POGOg3Dj41YmCKvA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797415487;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797415495;
 	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
 	 Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=+iz4fIa1zFAIpuv+XYAlnRwZw4A2K9eq5Xbv2zPzl2o=;
-	b=CWDyBH5rVN6N+E5VIUgnVfizHIlGgOtIxP33KSfX8tQ0oJEdBZ17TncJBst5sod4lZDc
-	 zctBQwtM8hoF1DQ7OjnjUPs/u+XdN1lRVs45b3KYLAbKgZv5SOrXdg2SxbV1dQwuBMOfI
-	 ad4EYHhtUdiqKCgG3pP1gKjAW6NV3bTtpKD5iXifU4oQeAaJGoQF4d47oJlBBqoWcTi/X
-	 j1Z4MTiSewHSVET0K0mTI7O1xaLhLIJOhWbPW+qh4dfcz+d7r96j/gxgK7lESZEgraidR
-	 jv4IEN/hT66m/OTdnrkuUB3ZKcIHP+36XLbNDpj0j3qNugnAKw+DVuxBlh0/87k+hjA==
+	bh=3wksLUSe/A6/7weMUq36JFkIU16BWlbOBCRHtnOyHZg=;
+	b=ZdGYHEsjfsxsgKfxkd4SObLrJIrzlM+VFPIvQjCidS1Ih1OfGOWx356J9L8c3laFuqyc
+	 +RfxCaOuXNwLvp9UoeII1czE2TaPf4ibtGgz6zSaIvCR+8bPD1T9KGzOQtcXc9W7De5za
+	 s+PdzBbQX8aCXJt31zJaXFKiMefUUokHLRW3W+fVrb5kzCnnQO9hn+36EqClO4NYpq/fi
+	 sUVCpXt3VRnord1ryMgQe1r2uS1mfsg/ZQjQZUoek8H4htgxjQA0oz92BGyEfLY/h+E7n
+	 2I9ma55JVl2PkadEbIAYLVb5merFfMd1I/G04LKEXpiczeW4EwmnBaT7VQD13tR5XXw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.alibaba.com;
 	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=uOr7jr6M;
-	arc=none smtp.remote-ip=115.124.30.101
-Received: from out30-101.freemail.mail.aliyun.com (out30-101.freemail.mail.aliyun.com [115.124.30.101])
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=r15HAgRW;
+	arc=none smtp.remote-ip=115.124.30.130
+Received: from out30-130.freemail.mail.aliyun.com (out30-130.freemail.mail.aliyun.com [115.124.30.130])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03B15606A32C;
-	Wed, 16 Dec 2026 10:04:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 03B15606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4418160A382E;
+	Wed, 16 Dec 2026 10:04:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4418160A382E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=uOr7jr6M
+	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=r15HAgRW
 DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=linux.alibaba.com; s=default;
-	t=1797415477; h=From:To:Subject:Date:Message-Id:MIME-Version;
-	bh=+iz4fIa1zFAIpuv+XYAlnRwZw4A2K9eq5Xbv2zPzl2o=;
-	b=uOr7jr6MS1tb+1u5Kg4qai8WO7P1E/dLxKVDDEottIMA+nq/Ph7LX40Qu46j1gffa7AuFVMnJjQMi3op8FQejMoYw4eeGX+lp5kwZbb93ETHm3t4e3Vvu0fGvMBF7lGV6XeaKJ4Nf5aO/XEu/iLlpOoVSqRG/obRCpfUiDeZ3Eo=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R151e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033065142238;MF=yunye.zhao@linux.alibaba.com;NM=1;PH=DS;RN=18;SR=0;TI=SMTPD_---0XHXz2If_1797415476;
-Received: from j66c13357.sqa.eu95.tbsite.net(mailfrom:yunye.zhao@linux.alibaba.com fp:SMTPD_---0XHXz2If_1797415476 cluster:ay36)
+	t=1797415487; h=From:To:Subject:Date:Message-Id:MIME-Version;
+	bh=3wksLUSe/A6/7weMUq36JFkIU16BWlbOBCRHtnOyHZg=;
+	b=r15HAgRWxJKbBaULJknH2jK7SXzqYuL8ootw8zyd8YrKtc1Jx1qYu/bn5QOdni8mwI5EpARC+vLm/XRiKITrokyhHCTN9/w+G2wlaua7Uzxq9i+4nYS1z5B86+sYkFZqQd5aOkFr2sxkqSpiRhWkvZrRUAYfGcd9lDrmEw8236g=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R141e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033040069076;MF=yunye.zhao@linux.alibaba.com;NM=1;PH=DS;RN=17;SR=0;TI=SMTPD_---0XHXz2LW_1797415485;
+Received: from j66c13357.sqa.eu95.tbsite.net(mailfrom:yunye.zhao@linux.alibaba.com fp:SMTPD_---0XHXz2LW_1797415485 cluster:ay36)
           by smtp.aliyun-inc.com;
-          Wed, 16 Dec 2026 18:04:36 +0800
+          Wed, 16 Dec 2026 18:04:45 +0800
 From: Yunye Zhao <yunye.zhao@linux.alibaba.com>
 To: stable@vger.kernel.org,
 	linux-raid@vger.kernel.org
@@ -59,11 +59,10 @@ Cc: Song Liu <song@kernel.org>,
 	Greg KH <gregkh@linuxfoundation.org>,
 	yunye.zhao@linux.alibaba.com,
 	dm-devel@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	Yu Kuai <yukuai3@huawei.com>
-Subject: [PATCH 6.6.y v2 03/19] md: Don't ignore read-only array in md_check_recovery()
-Date: Wed, 16 Dec 2026 18:04:18 +0800
-Message-Id: <d347019fbdeeda5e14e94123f5c7f16180a601d8.1797408897.git.yunye.zhao@linux.alibaba.com>
+	linux-kernel@vger.kernel.org
+Subject: [PATCH 6.6.y v2 16/19] md: wake raid456 reshape waiters before suspend
+Date: Wed, 16 Dec 2026 18:04:31 +0800
+Message-Id: <aceb377b3045b2bbc6f439e699544d72e3f6c341.1797408898.git.yunye.zhao@linux.alibaba.com>
 X-Mailer: git-send-email 2.19.1.6.gb485710b
 In-Reply-To: <cover.1797408897.git.yunye.zhao@linux.alibaba.com>
 References: <cover.1797408897.git.yunye.zhao@linux.alibaba.com>
@@ -78,144 +77,77 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Yu Kuai <yukuai3@huawei.com>
+From: Yu Kuai <yukuai@fnnas.com>
 
-[ Upstream commit 55a48ad2db64737f7ffc0407634218cc6e4c513b ]
+[ Upstream commit cf86bb53b9c92354904a328e947a05ffbfdd1840 ]
 
-Usually if the array is not read-write, md_check_recovery() won't
-register new sync_thread in the first place. And if the array is
-read-write and sync_thread is registered, md_set_readonly() will
-unregister sync_thread before setting the array read-only. md/raid
-follow this behavior hence there is no problem.
+During raid456 reshape, direct IO across the reshape position can sleep
+in raid5_make_request() waiting for reshape progress while still
+holding an active_io reference. If userspace then freezes reshape and
+writes md/suspend_lo or md/suspend_hi, mddev_suspend() kills active_io
+and waits for all in-flight IO to drain.
 
-After commit f52f5c71f3d4 ("md: fix stopping sync thread"), following
-hang can be triggered by test shell/integrity-caching.sh:
+This can deadlock: the IO needs reshape progress to continue, but the
+reshape thread is already frozen, so the active_io reference is never
+dropped and suspend never completes.
 
-1) array is read-only. dm-raid update super block:
-rs_update_sbs
- ro = mddev->ro
- mddev->ro = 0
-  -> set array read-write
- md_update_sb
+raid5_prepare_suspend() already wakes wait_for_reshape for dm-raid. Do
+the same for normal md suspend when reshape is already interrupted, so
+waiting raid456 IO can abort, drop its reference, and let suspend
+finish.
 
-2) register new sync thread concurrently.
+The mdadm test tests/25raid456-reshape-deadlock reproduces the hang.
 
-3) dm-raid set array back to read-only:
-rs_update_sbs
- mddev->ro = ro
+Fixes: 714d20150ed8 ("md: add new helpers to suspend/resume array")
+Link: https://lore.kernel.org/linux-raid/20260327140729.2030564-1-yukuai@fnnas.com/
+Signed-off-by: Yu Kuai <yukuai@fnnas.com>
 
-4) stop the array:
-raid_dtr
- md_stop
-  stop_sync_thread
-    set_bit(MD_RECOVERY_INTR, &mddev->recovery);
-    md_wakeup_thread_directly(mddev->sync_thread);
-    wait_event(..., !test_bit(MD_RECOVERY_RUNNING, &mddev->recovery))
-
-5) sync thread done:
- md_do_sync
- set_bit(MD_RECOVERY_DONE, &mddev->recovery);
- md_wakeup_thread(mddev->thread);
-
-6) daemon thread can't unregister sync thread:
- md_check_recovery
-  if (!md_is_rdwr(mddev) &&
-      !test_bit(MD_RECOVERY_NEEDED, &mddev->recovery))
-   return;
-  -> -> MD_RECOVERY_RUNNING can't be cleared, hence step 4 hang;
-
-The root cause is that dm-raid manipulate 'mddev->ro' by itself,
-however, dm-raid really should stop sync thread before setting the
-array read-only. Unfortunately, I need to read more code before I
-can refacter the handler of 'mddev->ro' in dm-raid, hence let's fix
-the problem the easy way for now to prevent dm-raid regression.
-
-Reported-by: Mikulas Patocka <mpatocka@redhat.com>
-Closes: https://lore.kernel.org/all/9801e40-8ac7-e225-6a71-309dcf9dc9aa@redhat.com/
-Fixes: ecbfb9f118bc ("dm raid: add raid level takeover support")
-Fixes: f52f5c71f3d4 ("md: fix stopping sync thread")
-Cc: stable@vger.kernel.org # v6.7+
-Signed-off-by: Yu Kuai <yukuai3@huawei.com>
-Signed-off-by: Song Liu <song@kernel.org>
-Link: https://lore.kernel.org/r/20240201092559.910982-3-yukuai1@huaweicloud.com
-
-[yunye: the MD_RECOVERY_RUNNING check in the read-only path comes from
- 81e2ce1b3d5a ("md: delay remove_and_add_spares() for read only array to
- md_start_sync()"), which 6.6 lacks; add it here in the form this commit
- leaves it (unregister_sync_thread()). The rest of 81e2ce1b3d5a is not
- backported: read-only remove_and_add_spares() stays in md_check_recovery()
- as in 6.6.]
+[yunye: added the wakeup to both 6.6 suspend paths (void mddev_suspend()
+ and __mddev_suspend()); the waitqueue is wait_for_overlap in 6.6.]
 Signed-off-by: Yunye Zhao <yunye.zhao@linux.alibaba.com>
 ---
- drivers/md/md.c | 34 +++++++++++++++++++++++-----------
- 1 file changed, 23 insertions(+), 11 deletions(-)
+ drivers/md/md.c | 21 +++++++++++++++++++++
+ 1 file changed, 21 insertions(+)
 
 diff --git a/drivers/md/md.c b/drivers/md/md.c
-index 414eee2953bb..94d149ca93f6 100644
+index 086686baf1a6..804fd3660565 100644
 --- a/drivers/md/md.c
 +++ b/drivers/md/md.c
-@@ -9484,6 +9484,20 @@ static void md_start_sync(struct work_struct *ws)
- 	md_new_event();
- }
+@@ -466,6 +466,16 @@ void mddev_suspend(struct mddev *mddev)
+ 	set_bit(MD_ALLOW_SB_UPDATE, &mddev->flags);
+ 	percpu_ref_kill(&mddev->active_io);
  
-+static void unregister_sync_thread(struct mddev *mddev)
-+{
-+	if (!test_bit(MD_RECOVERY_DONE, &mddev->recovery)) {
-+		/* resync/recovery still happening */
-+		clear_bit(MD_RECOVERY_NEEDED, &mddev->recovery);
-+		return;
-+	}
++	/*
++	 * RAID456 IO can sleep in wait_for_overlap while still holding an
++	 * active_io reference. If reshape is already interrupted or frozen,
++	 * wake those waiters so they can abort and drop the reference instead
++	 * of deadlocking suspend.
++	 */
++	if (mddev->pers && mddev->pers->prepare_suspend &&
++	    reshape_interrupted(mddev))
++		mddev->pers->prepare_suspend(mddev);
 +
-+	if (WARN_ON_ONCE(!mddev->sync_thread))
-+		return;
-+
-+	md_reap_sync_thread(mddev);
-+}
-+
- /*
-  * This routine is regularly called by all per-raid-array threads to
-  * deal with generic issues like resync and super-block update.
-@@ -9533,7 +9547,8 @@ void md_check_recovery(struct mddev *mddev)
+ 	wait_event(mddev->sb_wait, percpu_ref_is_zero(&mddev->active_io));
+ 	clear_bit_unlock(MD_ALLOW_SB_UPDATE, &mddev->flags);
+ 	wait_event(mddev->sb_wait, !test_bit(MD_UPDATING_SB, &mddev->flags));
+@@ -527,6 +537,17 @@ int __mddev_suspend(struct mddev *mddev, bool interruptible)
  	}
  
- 	if (!md_is_rdwr(mddev) &&
--	    !test_bit(MD_RECOVERY_NEEDED, &mddev->recovery))
-+	    !test_bit(MD_RECOVERY_NEEDED, &mddev->recovery) &&
-+	    !test_bit(MD_RECOVERY_DONE, &mddev->recovery))
- 		return;
- 	if ( ! (
- 		(mddev->sb_flags & ~ (1<<MD_SB_CHANGE_PENDING)) ||
-@@ -9554,6 +9569,12 @@ void md_check_recovery(struct mddev *mddev)
- 
- 		if (!md_is_rdwr(mddev)) {
- 			struct md_rdev *rdev;
+ 	percpu_ref_kill(&mddev->active_io);
 +
-+			if (test_bit(MD_RECOVERY_RUNNING, &mddev->recovery)) {
-+				unregister_sync_thread(mddev);
-+				goto unlock;
-+			}
++	/*
++	 * RAID456 IO can sleep in wait_for_overlap while still holding an
++	 * active_io reference. If reshape is already interrupted or frozen,
++	 * wake those waiters so they can abort and drop the reference instead
++	 * of deadlocking suspend.
++	 */
++	if (mddev->pers && mddev->pers->prepare_suspend &&
++	    reshape_interrupted(mddev))
++		mddev->pers->prepare_suspend(mddev);
 +
- 			if (!mddev->external && mddev->in_sync)
- 				/* 'Blocked' flag not needed as failed devices
- 				 * will be recorded if array switched to read/write.
-@@ -9607,16 +9628,7 @@ void md_check_recovery(struct mddev *mddev)
- 		 * still set.
- 		 */
- 		if (test_bit(MD_RECOVERY_RUNNING, &mddev->recovery)) {
--			if (!test_bit(MD_RECOVERY_DONE, &mddev->recovery)) {
--				/* resync/recovery still happening */
--				clear_bit(MD_RECOVERY_NEEDED, &mddev->recovery);
--				goto unlock;
--			}
--
--			if (WARN_ON_ONCE(!mddev->sync_thread))
--				goto unlock;
--
--			md_reap_sync_thread(mddev);
-+			unregister_sync_thread(mddev);
- 			goto unlock;
- 		}
- 
+ 	if (interruptible)
+ 		err = wait_event_interruptible(mddev->sb_wait,
+ 				percpu_ref_is_zero(&mddev->active_io));
 -- 
 2.19.1.6.gb485710b
 
