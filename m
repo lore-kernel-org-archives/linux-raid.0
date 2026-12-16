@@ -1,48 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.95.11.211
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797426819;
-	b=1hCnJXGox6czdSCwMAOkBYvrX7RdRK6e7cl5nYE0dHhWSjv9p5O5MolckZSG/GFp89dx
-	 drMU9CTPqsH4/7jWbIT+KSKx6NboL24Ww56dXmU06Pv61VWkci6FU//6I0hhYRJ8Kiate
-	 JsDer1K4PEvT0ycha7CDK9dcDjoyZsSwLpt1H5ZwYObHPsZqb0Efev2qgO6k5X6Sat0np
-	 knRf9mi07UnlOrRV6b4KQPwKm8GpaLvY7f8sTW4blFwIi98yu/66Fspe5mWzN4dWNAahK
-	 eTg7/vGQ025DPJdmLDGRSLSVkNfLjd1oBot7Vd1Yyur8k8fbQvWsRP81h9JoFDA64CQ==
+	t=1797427602;
+	b=un70lw7xsXTv5W7VS6QU6h7sm4o/XJ9aI2meIn+eG/+264MeNKhFVrMxwBtCFYqejqV/
+	 QQUuGMA+joN74UgYaxiUTHKGZAukElq8Gdb2pJhwFW8pLX1kXaKTkcc9mcc6lh9TExwRG
+	 YB06iJSpZfpPy0VQVv+ML4ipxFIpOjZf0WmapBQQia7Wp/3zX94GdnCUG21vdIYl6rQV5
+	 friEnc5P5QQy1WXYkwXG/BTpOg6Tk+aowR3+B2rlrr4VA7/MVlkNf4X5MTVBX7N0ts7vf
+	 B6KHPkjI+LYUO5VjO5x7/ZJOm3VRi66OWxujB9ae+B/kTHvS7QlSMTSgti6a3t4QECA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797426819;
-	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To:User-Agent;
-	bh=LqSm/cb1EKc9rD8+Nrsjp16Ho5RPSRLzMvKw1X+7Xm4=;
-	b=NM0tYU/QVFM7ZVywGZ2ScxmAELnlnX6UykGvQuV4njv6HAX6OxpEL77mpPmTjdBjU5bL
-	 Rrxd5QZ0tsciP66QTQF9pDNXPBUeHWqakFx0J4ouqo4geMZ0fP95VnKHiw49q1F25AF1l
-	 G6PAKwVwX9gwZMEaQH/LTVygdBZYJvsjCPFbtHxWqXrj4mo81H+85g30l5DUqCrL6mE19
-	 /E/4a2sNORp6k5FRjuabhj+kUq5guYYhTkqdd3cho+FC2+YPmHKsKz6YhSXoNTghpUhDJ
-	 IeKq7PHOlITBM48lFXnd5DuEanN+opILmwDE278FzAxkllKX9W24VK87dtb4dmqq0Ag==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797427602;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=C8gjyGjng//EkP+vcdN3QeMGsNGF+wFipcai1l669jc=;
+	b=UEiiEfeZ84yfpbeZj6+ntrq4e/5mcx+4aWbvf241ar3BqZH+f1BlBqnaY+6SWqcZ438D
+	 OnFGo7OOD43z8vzuKLI80N5Bb3Q+TnZkt+fJfOqf9Mk/N4+MSUw4nmPBMkVVd1KIU2HjC
+	 tc1vhr9ypDeTd3wGxhofG1f9Q4SONFEwZyDAvXzWd5UKA0PtomKNIHVQp8Ys4L061IP9S
+	 zqxYM/HwKrAuF/800QB95wY1uNSfnErVM5XX9AJJ3s3Rov8TCZ96HX7BepdqV6utfRrC1
+	 g5br65+XqE/jGdCcvsiu7YDmqpGjXP3zSnJAwnsXLcuC+kQdnIVKrJLX7kENd/ExqzQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lst.de;
-	spf=pass smtp.mailfrom=lst.de;
-	arc=none smtp.remote-ip=213.95.11.211
-Received: from verein.lst.de (verein.lst.de [213.95.11.211])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=R1AGe4MV;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D86A2606A68B;
-	Wed, 16 Dec 2026 13:13:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D86A2606A68B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lst.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lst.de
-Received: by verein.lst.de (Postfix, from userid 2407)
-	id 6184B68D32; Wed, 16 Dec 2026 14:13:32 +0100 (CET)
-Date: Wed, 16 Dec 2026 14:13:31 +0100
-From: Christoph Hellwig <hch@lst.de>
-To: Jack Wang <jinpu.wang@ionos.com>
-Cc: Yu Kuai <yukuai@fygo.io>, Song Liu <song@kernel.org>,
-	Jens Axboe <axboe@kernel.dk>, Christoph Hellwig <hch@lst.de>,
-	Li Nan <linan122@huawei.com>, Xiao Ni <xni@redhat.com>,
-	linux-raid@vger.kernel.org, linux-block@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Jack Wang <jinpu.wang@cloud.ionos.com>
-Subject: Re: [PATCH v5 1/2] block: suspend bio based disks around queue
- limits updates
-Message-ID: <20261216131331.GB3279@lst.de>
-References: <20261216104908.609655-1-jinpu.wang@ionos.com> <20261216104908.609655-2-jinpu.wang@ionos.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86B93606A31D;
+	Wed, 16 Dec 2026 13:26:42 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=R1AGe4MV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DA2E81F00936;
+	Wed, 16 Dec 2026 13:26:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1797427602;
+	bh=C8gjyGjng//EkP+vcdN3QeMGsNGF+wFipcai1l669jc=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=R1AGe4MVFPIj6hyXklqlGI45Ad6A9UICfeCakHkcBBN4GA8ATgsDvcM9R857mgTPe
+	 nfEmw9R9kaFaXcg9RzHBzyBs32v+tkBkqVlo8pj6ENoDqDPpXoYpn8vHr8JBznZAZ0
+	 fsi5FkRQZUXTJm8pLCG3vbFc752W7fklwTg5FJUA=
+Date: Wed, 16 Dec 2026 14:26:06 +0100
+From: Greg KH <gregkh@linuxfoundation.org>
+To: Yunye Zhao <yunye.zhao@linux.alibaba.com>
+Cc: stable@vger.kernel.org, Song Liu <song@kernel.org>,
+	Yu Kuai <yukuai@fygo.io>, linux-raid@vger.kernel.org,
+	Sasha Levin <sashal@kernel.org>, joseph.qi@linux.alibaba.com
+Subject: Re: [PATCH 6.18.y] md/raid5: clear bio status after waiting for
+ reshape
+Message-ID: <2026121648-silencer-designate-b948@gregkh>
+References: <20261216130454.61083-1-yunye.zhao@linux.alibaba.com>
 X-Mailing-List: linux-raid@vger.kernel.org
 List-Id: <linux-raid.vger.kernel.org>
 List-Post: <mailto:linux-raid@vger.kernel.org>
@@ -54,25 +57,23 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261216104908.609655-2-jinpu.wang@ionos.com>
-User-Agent: Mutt/1.5.17 (2007-11-01)
+In-Reply-To: <20261216130454.61083-1-yunye.zhao@linux.alibaba.com>
 
-On Wed, Dec 16, 2026 at 11:49:07AM +0100, Jack Wang wrote:
-> From: Jack Wang <jinpu.wang@cloud.ionos.com>
+On Wed, Dec 16, 2026 at 09:04:53PM +0800, Yunye Zhao wrote:
+> The STRIPE_WAIT_RESHAPE path sets BLK_STS_RESOURCE on the md clone and
+> md_end_clone_io() propagates it to the original bio. A successful retry
+> never clears it (req_bio_endio() only writes bi_status on error), so the
+> IO completes with -ENOMEM. Clear front_bio->bi_status after the reshape
+> wait, as the non-split path of upstream commit 661102bb87e4 ("md/raid5:
+> split reshape bios before bitmap accounting") does.
 > 
-> queue_attr_store() freezes the queue under q->limits_lock. For md this can
-> deadlock: a bio parked while the array is suspended still holds a
-> q_usage_counter reference, so the freeze waits for it, while the suspender
-> waits for reconfig_mutex held by md_start_sync(), which waits for
-> q->limits_lock.
-> 
-> Add optional ->suspend() and ->resume() block_device_operations. When
-> present, queue_attr_store() and the integrity flag_store() suspend the disk
-> before taking q->limits_lock and commit the limits without freezing the
-> queue. Other disks behave as before.
+> This is a stable-only patch taking just that status clearing. It applies
+> on top of commit 418b3e64e445 ("md/raid5: Fix UAF on IO across the
+> reshape position") queued for 6.18.y/6.12.y, which replaces
+> md_free_cloned_bio() with the completion wait.
 
-I don't think adding new methods here is an all that good idea.
-We really should look into making queue freezing work for real for
-bio based drivers - i.e. don't drop the freeze protection after the
-call to ->submit_bio, but find a way to do it on I/O completion.
+Why not take what is in upstream instead?  That's always preferred.
 
+thanks,
+
+greg k-h
