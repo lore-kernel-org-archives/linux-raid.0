@@ -1,67 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797366947;
-	b=bafiM2m75ZWbPVn6NfyMWNhw9sebHqCfF0C+KI0mbZwV3tlmyGBx+2HsvzOrRfka+LSq
-	 1bdrTQ7+MThjoe7dJdD+i8iHCgNaCJyrj4gOJTJ1VRArbucYZQewms6dRcfgiHGKN5Wy0
-	 T8Tqgob4DTJjxNmFWqfAKN52zALzoU+kydXZ1QO/Zaf43bGqlJFZiKFrQowCfX6/7HcC4
-	 HNT9E1F1q3yhfpkIv4xHUBOi12xG2xYmGeIut7f6b2Ri2sPb9K2MXgjn8e8ucLxCVHc5u
-	 ZC41XVesU2MwofU6WBnEf+Y88U5SZD83B/IMx1DmcMgmcR6iMp8nf5uZcEUcW8c1MVQ==
+	t=1797394107;
+	b=UMWqg0AAK+fZY0R/tBp5dKokdFYHDvKlp2FjSpJPplcDDXinITKugRQc2GNuycSok8RC
+	 7khnmjGuVY6952btV6gteKbCgoB9JJHMrxSi9Jj//vnVePg6TbB32DtVCJMZ/CAf0lReu
+	 9hMNzBCzw0TL3+NqL1vBEFiuX2sOYo+IJANYo7oaCiyPQbzfSuYgL0ij4hFshuAoqJz1u
+	 pt/lyz5HtSqxgVZzOkxsANbCvhqVUN620u6rez4Jj417rcfWXQf9VvqU1Di7vrWfZ0Kdc
+	 bkky64JyZr5Ofn7/wJhqdJl2anjLYW7PHGl6vYn27x5HTjmPBqi50nw8DMeg14Gs83A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797366947;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797394107;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=tLANiCby2hEH4TSe85X/eLnh5jrtfM745sUamylH1C4=;
-	b=oILzm6ed/u1kkqoLflrZbXb3C6pbQwbvD3i0c/AVdomryhDIW7XMGI8/Bnov7JemNCsn
-	 1IveeiFc6+rchIAMqB7k8H6+tjHAwjKTbHePLxITBUgtB7PbraM/tlQubzWSz3r/avkmd
-	 BmWxARBh65weSFlRmQi/lxSH1pE+7Blw8v2D+WF5RG1+5BJAFIEovezgCisTye/ybZsMf
-	 aXUP4/TafRvmPcbgLMTpq7swAtwXBWFdJaWzCVT2hsp0IdRH2+nVuA+8bnyvDCasvBHrF
-	 COjgyQvVKzccPvixx0upYwhg0IlLoNLgompMiZ01pNyYaSTjN+85ehcr2CJHHHqkw1Q==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=YZsQCXBfikhTBjTMmj+1tKf8TcydAhDVKC4NhKsnabI=;
+	b=4Rj0Mc+8qmcgnJLl81eU/S3nuIRpa6ztFzO0iH5cSfKzTuUU8OUUgGz2/qQxKNetXQV+
+	 I5+ixpznawZA4k/kW8ldsWGUPtqzMRdqFTmTY8brPQQ7mZKa9uQ9HkoTHm8TBY/RfwdSn
+	 1x1/GG5FMPUFT1eRsDZD4NZnGIKn4VkZSbF5f0HiXEBZwK+oWCJ5LBES5LkgBL69NF8jM
+	 mp9XVu2GuHsVFRBRLRF6mcPlr844WjWnX/K1le0vo1DVoDJcbEGcP4FBhzX4RJCLSnq/A
+	 H/w4FhB7yu2bkYCE6m27twn7UiABiVhfJIhTGXnAdy9axNoPF9ByeX6MSXiZBgVWEQw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mUnljjyH;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ko+vfmqV;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 143F3606A696;
-	Tue, 15 Dec 2026 20:35:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EDA66606A33C;
+	Wed, 16 Dec 2026 04:08:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mUnljjyH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4D2631F01564;
-	Tue, 15 Dec 2026 20:35:45 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ko+vfmqV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5DAD11F00936;
+	Wed, 16 Dec 2026 04:08:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797366946;
-	bh=tLANiCby2hEH4TSe85X/eLnh5jrtfM745sUamylH1C4=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=mUnljjyHJZHZCPFLeTMLd3I19bIJvFEnci//uviUZVAmjyhmAm0ifRA0PxVCLnjwV
-	 2JazsJO/49v47XDGS5d/If6nZVu8GMQPzsssDJaIBIrNdILaaRUi/RdERyWqgrgjqk
-	 g8ZP6AHVBzC2wKfchd4ZcB+N0LrXs7GnrIn8SvlEWXbUKMB/rMWrGQHOqRNaYUy/9b
-	 bintnLpIqNvJ2ntEU0sHZP0noO98aftTsSuCW5+q+m4v2nhCQB8a7PsCtwF/7+Urjj
-	 F97DANznPwmduIzA9qDcwc7vl2siLttdcgsBLeu+vn+KS4t/4wCTevcXDOb+tczPCZ
-	 qLlojnxfzXOHQ==
-From: Sasha Levin <sashal@kernel.org>
-To: stable@vger.kernel.org
-Cc: Sasha Levin <sashal@kernel.org>,
-	Song Liu <song@kernel.org>,
-	Yu Kuai <yukuai@fygo.io>,
-	Yu Kuai <yukuai@fnnas.com>,
-	Xiao Ni <xiao@kernel.org>,
-	Li Nan <magiclinan@didiglobal.com>,
-	Mikulas Patocka <mpatocka@redhat.com>,
-	Mike Snitzer <snitzer@kernel.org>,
-	Alasdair Kergon <agk@redhat.com>,
-	Benjamin Marzinski <bmarzins@redhat.com>,
-	joseph.qi@linux.alibaba.com,
+	s=k20260515; t=1797394106;
+	bh=YZsQCXBfikhTBjTMmj+1tKf8TcydAhDVKC4NhKsnabI=;
+	h=From:To:Cc:Subject:Date;
+	b=Ko+vfmqVkbmcjGGltZ1f6M9LFUeCoHPao0HB/aur4MvQCBEz8n+jcB/SDxPzKuW4S
+	 2ebDm42t7U9OCDTjLkMwoLvdvVax+dbSZMutEJdB083NG2b8k+GGJd6L/Yx7KwyJr/
+	 ZtCg54xZ8ZiGY2N+kLPMatBHicluMnK0Cs3+02GFi+rEiQEjdMbZQmAdiuLSvDjSdz
+	 762N8U6z2l7iynElEqmGqGd4pncyS984zk9CXFutpjJ/d5P85d04Ml+kB/cIVkzArJ
+	 t+dTT5/HrZ2wv4SoFKpGVkoI47Io+NIhbUOIXOC2CUhbz8BouacCvGq6ILbFgguxkJ
+	 F2VgkR2aZAoHA==
+From: Yu Kuai <yukuai@kernel.org>
+To: Jens Axboe <axboe@kernel.dk>
+Cc: Yu Kuai <yukuai@fygo.io>,
 	linux-raid@vger.kernel.org,
-	dm-devel@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	Yunye Zhao <yunye.zhao@linux.alibaba.com>
-Subject: Re: [PATCH 6.6.y 12/17] dm-raid456, md/raid456: fix a deadlock for dm-raid456 while io concurrent with reshape
-Date: Tue, 15 Dec 2026 15:35:24 -0500
-Message-ID: <2026-12-15-1-daily-reply-0006@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261215094737.97638-13-yunye.zhao@linux.alibaba.com>
-References: <20261215094737.97638-13-yunye.zhao@linux.alibaba.com>
+	linux-block@vger.kernel.org,
+	Aibing Chen <chenaibing@cmss.chinamobile.com>,
+	Bart Van Assche <bvanassche@acm.org>,
+	Chandradhar Kumar <chandradhar.2003@gmail.com>,
+	Chen Cheng <chencheng@fygo.io>,
+	Chengyu Liu <lui2012qwq@gmail.com>,
+	Chris Down <chris@chrisdown.name>,
+	Corey Hickey <bugfood-c@fatooh.org>,
+	Hristos Nenkov <nenkov2004@gmail.com>,
+	Jack Wang <jinpu.wang@cloud.ionos.com>,
+	Konstantin Nikiforov <helllamer@gmail.com>,
+	Kyuwon Cho <kyuwoncho18@gmail.com>,
+	Li Youhong <liyouhong@kylinos.cn>,
+	Miroslav Cimerman <mc@raidlab.org>,
+	Nguyen Ngoc Thang <ngocthang2710.1999@gmail.com>,
+	Ni Xiao <nixiao@fygo.io>,
+	Qiliang Yuan <qiliang.yuan@linux.dev>,
+	Sajal Gupta <sajal2005gupta@gmail.com>,
+	Sanan Hasanov <sanan.hasanov@ucf.edu>,
+	Tal Zussman <tz2294@columbia.edu>,
+	Vasiliy Kovalev <kovalev@altlinux.org>,
+	Yingjie Wang <x-professor@outlook.com>,
+	Zheng Shuhao <viennaoffh@gmail.com>,
+	Zhou Minqiang <zhouminqiang2@huawei.com>,
+	incharilla <incharilla@incharilla.site>,
+	Shao Mingyin <shao.mingyin@zte.com.cn>,
+	zhanghao <zh_exit@163.com>
+Subject: [GIT PULL] md-7.5-20261216
+Date: Wed, 16 Dec 2026 12:08:09 +0800
+Message-ID: <20261216040809.1024309-1-yukuai@kernel.org>
+X-Mailer: git-send-email 2.51.0
 X-Mailing-List: linux-raid@vger.kernel.org
 List-Id: <linux-raid.vger.kernel.org>
 List-Post: <mailto:linux-raid@vger.kernel.org>
@@ -73,22 +85,185 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-> -	md_handle_request(mddev, bio);
-> +	if (unlikely(!md_handle_request(mddev, bio)))
-> +		return DM_MAPIO_REQUEUE;
+Hi Jens,
 
-This regresses dm-raid456 on 6.6. 6.6 lacks 03e792eaf18e ("md: change
-the return value type of md_write_start to void"), so md_write_start()
-still returns false when the array is suspended while a write waits on
-MD_SB_CHANGE_PENDING. With this patch that false goes back to dm as
-DM_MAPIO_REQUEUE, and dm_handle_requeue() on 6.6 fails the IO with
-BLK_STS_IOERR unless a noflush suspend is in progress.
-r5c_disable_writeback_async() after a member disk failure gets there.
+Please consider pulling the following changes into your for-7.5/block
+branch.
 
-The 6.6 version should return false to dm only for STRIPE_WAIT_RESHAPE
-and keep the retry when md_write_start() fails. sashiko-bot raised this
-one on the list too.
+This pull request contains:
 
--- 
+Bug Fixes:
+- Fix RAID5 bad-block handling and incorrect reconstruction with two failed
+  devices. (zhanghao, Miroslav Cimerman)
+- Prevent RAID5 stripe-plug list corruption and write stalls during stripe
+  drains. (Li Youhong, Miroslav Cimerman)
+- Reject personality changes on failed arrays. (Sanan Hasanov)
+- Complete unsupported RAID5 discards successfully to avoid failing stacked
+  bcache devices. (Konstantin Nikiforov)
+- Avoid spurious superblock-update warnings for auto-read-only arrays.
+  (incharilla)
+- Fix sysfs-control lifetime and interruption handling, and suspend arrays
+  before slot removal. (Sajal Gupta, Jack Wang, Miroslav Cimerman)
+- Restore bitmap missing-page accounting on resize rollback. (Chengyu Liu)
+- Roll back device binding if block-device holder linking fails. (Nguyen
+  Ngoc Thang)
+- Preserve RAID10 geometry and recovery flags when reshape setup fails.
+  (Chris Down, Hristos Nenkov)
+- Correct PPL disk-add rollback and preserve active logs when removing
+  replacements. (Yingjie Wang)
+- Correct sync-work flushing and teardown, idle-sync completion, and
+  recovery progress markers. (Li Youhong, Miroslav Cimerman)
+- Skip persistent superblock validation for nonpersistent journal
+  additions. (Zheng Shuhao)
+- Validate RAID5 chunk sizes when resuming reshape to prevent division
+  errors. (Vasiliy Kovalev)
+- Size RAID5 worker arrays correctly for sparse NUMA node IDs. (Bart Van
+  Assche)
+- Fix RAID10 resync bio reuse, replacement-write status, and waits on the
+  actual write devices. (Zhou Minqiang, Miroslav Cimerman)
+- Reject inconsistent reshape metadata and unknown metadata versions during
+  assembly. (Kyuwon Cho, Yingjie Wang)
+- Flush RAID5 PPL member devices for flush requests to preserve fsync
+  durability. (Miroslav Cimerman)
+- Enforce v0.90 descriptor, disk and slot bounds during metadata handling
+  and array configuration. (Chandradhar Kumar)
+- Reject oversized RAID1 disk counts before allocating mirrors and resync
+  pools. (Aibing Chen)
+
+Improvements:
+- Scale the RAID5 stripe hash with stripe-cache size to reduce lookup and
+  locking overhead. (Miroslav Cimerman)
+- Stop arrays with one RCU grace period instead of one per member. (Qiliang
+  Yuan)
+- Skip ineffectual RAID10 resync when no redundancy can be restored. (Corey
+  Hickey)
+- Identify the array and device in metadata write-error messages. (Chen
+  Cheng)
+
+Cleanups:
+- Remove a redundant RAID1 sysfs unlink. (Shao Mingyin)
+- Simplify superblock and bad-block page handling. (Tal Zussman)
+- Update Ni Xiao's MAINTAINERS email address. (Ni Xiao)
+
 Thanks,
-Sasha
+Kuai
+
+---
+
+The following changes since commit 6e6d4b23e92742a9f56008beb35c20ed4902611b:
+
+  loop: protect geometry changes in loop_set_status (2026-11-18 09:04:17 -0700)
+
+are available in the Git repository at:
+
+  https://git.kernel.org/pub/scm/linux/kernel/git/mdraid/linux.git tags/md-7.5-20261216
+
+for you to fetch changes up to e6a5c9f5756f762a884d847f8a38ca8dd7ed7ab4:
+
+  md/raid1: reject oversized raid_disks values (2026-12-11 14:39:37 +0800)
+
+----------------------------------------------------------------
+Aibing Chen (1):
+      md/raid1: reject oversized raid_disks values
+
+Bart Van Assche (1):
+      md/raid5: Fix out-of-bounds access on non-contiguous NUMA nodes
+
+Chandradhar Kumar (3):
+      md: validate v0.90 superblock disk bounds on load and sync
+      md: maintain max_disks for v0.90 arrays in metadata_store and ioctl
+      md: enforce max_disks and MD_SB_DISKS in raid_disks and slot sysfs stores
+
+Chen Cheng (1):
+      md: identify array and device in metadata write errors
+
+Chengyu Liu (1):
+      md/bitmap: fix missing_pages restore in resize rollback
+
+Chris Down (1):
+      md/raid10: Prevent data corruption after a rejected backwards reshape
+
+Corey Hickey (1):
+      md/raid10: avoid resync when there is no room for redundancy
+
+Hristos Nenkov (1):
+      md/raid10: Preserve recovery flags on reshape abort
+
+Jack Wang (1):
+      md: don't leak MD_CLOSING when array_state write is interrupted
+
+Konstantin Nikiforov (1):
+      md/raid5: complete unsupported discards successfully
+
+Kyuwon Cho (1):
+      md: reject inconsistent reshape state during assembly
+
+Li Youhong (4):
+      md/raid5: use dedicated llist for stripe plug
+      md: fix stop_sync_thread() hang on new sync in idle path
+      md: use work_busy() to flush sync_work in stop_sync_thread()
+      md: fix sync_work vs array teardown races
+
+Miroslav Cimerman (8):
+      md/raid5: fix write stalls when a write is queued during a drain
+      md/raid5: fix wrong read data on RAID-4/5 with two failed devices
+      md/raid5: grow stripe hash table with the size of stripe cache
+      md/raid10: don't fail a replacement on a successful resync write
+      md: suspend the array before slot_store() removes a device
+      md: don't update curr_resync_completed when curr_resync is ACTIVE
+      md/raid10: wait for the devices of the write in wait_blocked_dev()
+      md/raid5-ppl: flush the member disks for a flush request
+
+Nguyen Ngoc Thang (1):
+      md: don't ignore bd_link_disk_holder() failure in bind_rdev_to_array()
+
+Ni Xiao (1):
+      MAINTAINERS: Update Ni Xiao's email address
+
+Qiliang Yuan (1):
+      md: wait for a single grace period when stopping an array
+
+Sajal Gupta (1):
+      md: fix use-after-free in md_attr_store()
+
+Sanan Hasanov (1):
+      md: don't allow changing the personality of a failed array
+
+Tal Zussman (2):
+      md: remove ClearPageUptodate() from read_rdev()
+      md: free the superblock and bad block pages with __free_page()
+
+Vasiliy Kovalev (1):
+      md/raid5: reject an invalid chunk size when continuing a reshape
+
+Yingjie Wang (3):
+      md/raid5: roll back failed PPL disk additions
+      md/raid5: preserve active PPL log when removing a replacement
+      md: check major_version before indexing super_types[] in analyze_sbs()
+
+Zheng Shuhao (1):
+      md: skip superblock validation for nonpersistent arrays
+
+Zhou Minqiang (1):
+      md/raid10: fix stale bi_offset in sync_request_write()
+
+incharilla (1):
+      md: dont warn about sb update on auto read only arrays
+
+shao.mingyin@zte.com.cn (1):
+      md/raid1: drop the redundant sysfs_unlink_rdev()
+
+zhanghao (1):
+      md/raid5: fix inverted condition in rdev_set_badblocks call
+
+ MAINTAINERS            |   2 +-
+ drivers/md/dm-raid.c   |   7 ++
+ drivers/md/md-bitmap.c |   2 +-
+ drivers/md/md.c        | 265 ++++++++++++++++++++++++++++++++++++++++---------
+ drivers/md/raid1.c     |  19 +++-
+ drivers/md/raid10.c    |  18 ++--
+ drivers/md/raid5-log.h |   3 -
+ drivers/md/raid5-ppl.c |  21 ++--
+ drivers/md/raid5.c     | 169 ++++++++++++++++++++++++++-----
+ drivers/md/raid5.h     |  19 +++-
+ 10 files changed, 429 insertions(+), 96 deletions(-)
