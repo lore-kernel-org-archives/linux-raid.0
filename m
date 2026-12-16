@@ -1,47 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.100
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797426301;
-	b=IfO2CNVpChs24TkLb/klXmtArBa985afYK4FHSaclP5z06sVcE8U1gqIeaGoYMomTRut
-	 9XBkBtrT+arkAJbh6RwgeV0xloDQ5crj9EZ67zKYYyhn6yPZIEUPFQVSKX9SABABsJ2rg
-	 T2p1DmljqDN8TpbQHAcv0VUmJG88fhtjOS3gVlDk/d8KvhR3NqrQdBEra9EXxytb0csy0
-	 h74xUPzuiu38b3bE/67irsvf++2UCYN/E+0iR7R+BYKP+6pHYPvP4iCBXxqRZSI2sfE7T
-	 AkcrBv3gazY6TbSpw+P9v7ZXxFhupOSJz9hOO0vyS+wm8HmDrs+3w8Mh7q6nI/5rSaQ==
+	b=ITAxUPAOg/k6G7VEOkHRqh/Bc4PhNoIhEnib7FbYnY6Ng1bbtIXMH9fmWIdLvW+h1ks+
+	 4l10yrmtMrupOA3WL3XY6hzz0L34x021VppVjO3nTUwWuWi7u/k5mbzJtBfqX2vETxLX4
+	 m1fBdbObaPSIy5+ExsoZphPs4qmUPp1/kt1GmlOZq5Sr+JELdd/W61a+397bzAnRg5Xde
+	 4gK7GNb46O74CwVpBdbgCJoUXIorSBo4Vei1i39OFOA2T33O2bGmEz+tlKsRRPn48ioTH
+	 2MlfgsZJgo4BvV+S1TZbjW2fWWAr1axW/IrvdVfiN3wWNDdQL7mS78z2cuaXdS7XK7w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797426301;
 	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
-	 Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Subject:Date:Message-Id:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=ka+Xd4C5US4h1Yin+jYE5wRra4EPQlk72aa2vNrP3Kc=;
-	b=SoZUh4DESh6mdYtD1FBq9JlWmmCuWOonWsFDsyjt6we9BvJ44l8H/1Pkz1AudZPdxjc5
-	 XzUaSa8gOlro0GQv50ETCW4ZfjEAt3WEOIBKVcw9C1LfXmh/E0x7nN6fnn1EGAzrC4YOj
-	 FQH2N/eXlSIoXkwk78WY7IrjXaxPE9Hwo5pp2NPaAjFYIstsDB8k9MML8HuKm5n3jajy4
-	 W+ZQQjmP7UbwNM76s4nyMVr22/vSWJ7xdj99rhmOPPWVXpXpmiC9tgXeYe/yHXKBmD3kw
-	 K7MPh3QSKbXv0/6AY5KD8Jr8M0ye84ZZz0eSOatfevoGhPbUpMCCD8fQhrJN1ztqu1A==
+	bh=g/VQCMdaOOqiZjee/bdPjKi9NKyjOr5DK/G3Sg0ZxUA=;
+	b=ISX0NteNbYjjaXiDr/8wq57K0p4Z2fv6zQFt/vIsyvQ2hudIuX1YTPCuTd0YRdnwAv3H
+	 znsI7XbvGKQFMgJOgLcaB9VKgGbHTn5bLJUKx6BD7CNBkusXLSt6aQenTjm2dHvhxgs9u
+	 QgU+j+W7fwR6+6UOAsorf4L600Mofi8lzq5KfGqlQOSgMplmMkbSgSg2G0+7kDY09gvM9
+	 D4pM18z7KxRjGZu/z8oCPEd4RV4sr6LQF5Lz/hZ4+dceoIVJOvH8MavM/Wr03mXP8CjJh
+	 1JN4TdatSXD4xJwmAoaPS2jMjZ8DKZ30poXBLbSRD7yZyd+5ZDBFUREeo0N6JmR0VkA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.alibaba.com;
 	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=FrwVQ5tK;
-	arc=none smtp.remote-ip=115.124.30.131
-Received: from out30-131.freemail.mail.aliyun.com (out30-131.freemail.mail.aliyun.com [115.124.30.131])
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=Z2PnlOfh;
+	arc=none smtp.remote-ip=115.124.30.100
+Received: from out30-100.freemail.mail.aliyun.com (out30-100.freemail.mail.aliyun.com [115.124.30.100])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1183606A321;
-	Wed, 16 Dec 2026 13:04:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C1183606A321
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A747F606A320;
+	Wed, 16 Dec 2026 13:04:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A747F606A320
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=FrwVQ5tK
+	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=Z2PnlOfh
 DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=linux.alibaba.com; s=default;
 	t=1797426295; h=From:To:Subject:Date:Message-Id:MIME-Version;
-	bh=ka+Xd4C5US4h1Yin+jYE5wRra4EPQlk72aa2vNrP3Kc=;
-	b=FrwVQ5tKkawOwmJFLT7p0KmsFgXBoRdXFh4NM37ZlndaonMFYAT4sSFk5LdSLEHA8PQ5S7EMv+36esqplXTn3/RAopcywwzZZ/ocvTjmkL+XMVGHTOD0BI8JT1pwrsPiI+bhpNxfMz5OrmWpF8ni1nZCjuWEH9GJVmefXXQm0xw=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R111e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037009110;MF=yunye.zhao@linux.alibaba.com;NM=1;PH=DS;RN=7;SR=0;TI=SMTPD_---0XHYRCK3_1797426295;
-Received: from j66c13357.sqa.eu95.tbsite.net(mailfrom:yunye.zhao@linux.alibaba.com fp:SMTPD_---0XHYRCK3_1797426295 cluster:ay36)
+	bh=g/VQCMdaOOqiZjee/bdPjKi9NKyjOr5DK/G3Sg0ZxUA=;
+	b=Z2PnlOfh+BsslEbfyqzPwHW+/o8iMD8hBBWPUWNVPoTaOQAZzgPnwtVPubhqDsCefeqe/Npw8ss8VtgTco569Fp+Tbmu/oLgJQ9zZEjD9k1AuedoxeePISpi67jOI9lUR63xF9UjUAIwJMdpFb51EhcU8KbhM2u3/b9D+6vMoOY=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R781e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033065142238;MF=yunye.zhao@linux.alibaba.com;NM=1;PH=DS;RN=7;SR=0;TI=SMTPD_---0XHYRCJf_1797426294;
+Received: from j66c13357.sqa.eu95.tbsite.net(mailfrom:yunye.zhao@linux.alibaba.com fp:SMTPD_---0XHYRCJf_1797426294 cluster:ay36)
           by smtp.aliyun-inc.com;
-          Wed, 16 Dec 2026 21:04:55 +0800
+          Wed, 16 Dec 2026 21:04:54 +0800
 From: Yunye Zhao <yunye.zhao@linux.alibaba.com>
 To: stable@vger.kernel.org
 Cc: Song Liu <song@kernel.org>,
@@ -50,12 +50,10 @@ Cc: Song Liu <song@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
 	joseph.qi@linux.alibaba.com,
 	yunye.zhao@linux.alibaba.com
-Subject: [PATCH 6.12.y] md/raid5: clear bio status after waiting for reshape
-Date: Wed, 16 Dec 2026 21:04:54 +0800
-Message-Id: <20261216130454.61083-2-yunye.zhao@linux.alibaba.com>
+Subject: [PATCH 6.18.y] md/raid5: clear bio status after waiting for reshape
+Date: Wed, 16 Dec 2026 21:04:53 +0800
+Message-Id: <20261216130454.61083-1-yunye.zhao@linux.alibaba.com>
 X-Mailer: git-send-email 2.19.1.6.gb485710b
-In-Reply-To: <20261216130454.61083-1-yunye.zhao@linux.alibaba.com>
-References: <20261216130454.61083-1-yunye.zhao@linux.alibaba.com>
 X-Mailing-List: linux-raid@vger.kernel.org
 List-Id: <linux-raid.vger.kernel.org>
 List-Post: <mailto:linux-raid@vger.kernel.org>
@@ -86,10 +84,10 @@ Signed-off-by: Yunye Zhao <yunye.zhao@linux.alibaba.com>
  1 file changed, 3 insertions(+)
 
 diff --git a/drivers/md/raid5.c b/drivers/md/raid5.c
-index 30f7fd3b6..1552b48d5 100644
+index 764cfafe4..17d95e7cd 100644
 --- a/drivers/md/raid5.c
 +++ b/drivers/md/raid5.c
-@@ -6150,6 +6150,7 @@ static bool raid5_make_request(struct mddev *mddev, struct bio * bi)
+@@ -6154,6 +6154,7 @@ static bool raid5_make_request(struct mddev *mddev, struct bio * bi)
  	const int rw = bio_data_dir(bi);
  	enum stripe_result res;
  	int s, stripe_cnt;
@@ -97,15 +95,15 @@ index 30f7fd3b6..1552b48d5 100644
  
  	if (unlikely(bi->bi_opf & REQ_PREFLUSH)) {
  		int ret = log_handle_flush_request(conf, bi);
-@@ -6208,6 +6209,7 @@ static bool raid5_make_request(struct mddev *mddev, struct bio * bi)
- 			md_write_end(mddev);
- 		return true;
- 	}
+@@ -6203,6 +6204,7 @@ static bool raid5_make_request(struct mddev *mddev, struct bio * bi)
+ 	pr_debug("raid456: %s, logical %llu to %llu\n", __func__,
+ 		 bi->bi_iter.bi_sector, ctx.last_sector);
+ 
 +	front_bio = bi;
  	md_account_bio(mddev, &bi);
  
  	/*
-@@ -6276,6 +6278,7 @@ static bool raid5_make_request(struct mddev *mddev, struct bio * bi)
+@@ -6271,6 +6273,7 @@ static bool raid5_make_request(struct mddev *mddev, struct bio * bi)
  		bio_endio(bi);
  
  		wait_for_completion(&done);
