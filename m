@@ -1,60 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797416756;
-	b=TFYztFsfkBui0iv3zLTE6yVEciAhSRF/WMCjOd8F5PUNT2KsyNGtUvloV3LtXiDruVVW
-	 CDvCz+k9JRk2DtNeayFvjl0FTZ14NkiC+TCuUMb5bBxfW3X2sUNOo5+Wwc6RrF1VXp8OD
-	 MQVp5bAeMynlZNDyHCdqm9XsJXRZi/wTZTxa4ManII7lzrchhDpX9fbVBBkhdCYsRj0UH
-	 bmzugsL0QD3Y5MGM2JWTBEJTvhEQ4ghHF469IP20YSuaqdTMBZOrSF9pNsZx/YUL+RfD9
-	 NPQcYz+79MUk4HckHNttb3P68vHURwbMxcN/t/EbqJOQ+ryYd0DtRqxMed9AwbmkjTw==
+	t=1797416981;
+	b=RbB0KoNvDI83ythi+z7/GeORd4CxhHxHGETcr6gv3/Y6g7hKTBqxvPCA/tl0G81kDH5k
+	 Z4kC68No9qpJJipe7y0F4/dMWd0XocW/GRarvbH/K4j8vPqf3RA1N70vHvzjgBBGYRksA
+	 Y+PGhYDhmh8Ww9fUCAdyZXBFHRYJhnvaLDDNYdy7u9lTNc6bqpNQ//Sl7l+D0NhUz/qLp
+	 PlQYW9GgYRCcFk5h5wzYVfrw0LNZWUHM4IoPezTUiulcVkse6jAoPbhcvHPM01/OllP+G
+	 nZ0qXuFhx8s71gjNrYuHfZFynNEZahufafmYSH+1K2bVZ8N1tALUa2f0Xo7gIgNll/w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797416756;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797416981;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=7/V2loMpMR9Iqv25yxeM31+aZNAYFTSGyB+J/G5uauI=;
-	b=qQhKnNlclMT6ev5nBc8sWlTJu5WgMevm0UUN82YwmY4om+dCfbeoc8PGCoVjU2H2g690
-	 Z8CVAABKyziM9hNmMM5wtUABis08RRdC1VHm0ywVGlC8QQkZ0Ahb4JyXS3HkDpfUs5TEw
-	 mMUiy2qCQYB7n64hOmzz5wxtLUSWWhTtsDAJWZf+/DFBtyZ2DCgNUuTtr82C93jg77jtf
-	 gftLW/k6u2BrA0nFW/0mbcGPeXwFZVW6k9WN7TpHjfayEa5Nz5l0+ObxekaHDkHM9jpaN
-	 2o8BkOWHmYgTzzSFj+LaL9qZBjVbjxd3sKrmZW4pmhSx17NIJasw1vc3hYLz2IJvXkw==
+	bh=8Ir9k9Mpy4GGp6UwfYiVkI58qsSmY29kt2WeOxli0tI=;
+	b=jobe4gSoJaTWhZu3dCDJ0rfJTEsYueReIg+fbSVjp9CEoiL8wDKsdGLmzreIG20SrXRf
+	 QNm8zJaHOgQ3om0MS1iz1J5J+9Z4Igr4L3bRsbmJQjqkJseMqBNmXD52VqS+uphzjvRNe
+	 ZCbc9LT+UaYJLiUoLQyzhYe3kMMRZKbE9lKuwr2THVnOrD6/1agrclpNvW5K8CC52d8Ij
+	 Huc0ZdkNdo3BpvoOGmIxz7LL3ZGZhK2V3BP0AwcX6TLsPGvW0DJ/aSKLkbvcdLqid4lEo
+	 NHoqK2VUR+WB0rmyWq2JCMI+yANi9Lpx58+frIVR+gVkPZb1zD3E80QIta9CTHisHgg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cG9qgJox;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TlwByoU0;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68AC0606A320;
-	Wed, 16 Dec 2026 10:25:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6CF9606A31F;
+	Wed, 16 Dec 2026 10:29:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cG9qgJox
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6DA7E1F00936;
-	Wed, 16 Dec 2026 10:25:55 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TlwByoU0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D152A1F00936;
+	Wed, 16 Dec 2026 10:29:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797416756;
-	bh=7/V2loMpMR9Iqv25yxeM31+aZNAYFTSGyB+J/G5uauI=;
+	s=k20260515; t=1797416981;
+	bh=8Ir9k9Mpy4GGp6UwfYiVkI58qsSmY29kt2WeOxli0tI=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=cG9qgJoxIal4yhhADPhd5O8vNaokXUx64F5YPvNghXXmFmMMVWCO1bLrdZc0gOHJl
-	 m5ulJaqX/0yfyLvdO96y6MSNE1+1zgkBHhmb8aamkBxF3U7w0/dNr1YzjEZ+dg2fGs
-	 aiYA+ybfBc/oxSxU8p3SciLAW9hDUZIJxkvhgd9gbrqnHWLc44hvEZ4yiN5LxvzMWp
-	 Ce/P1V0wK9QBt71nWbNO+ZtPiBOHipTRsW1E1Q4fHb+BlfdB9l3NS9HrwZamNR3Ifi
-	 CSGeiwjJdryf8esRpYmCeZI8P2adGXrQoCAs3fuvmssgUWn6efsReOR7Q3bxjP1CB1
-	 W+qwbFZ5k9/kQ==
-Message-ID: <sashiko-outbox-272747@kernel.org>
+	b=TlwByoU0CEaIAJD0JYt0aMChdAKjlQOcRG/0fvmrNT9fIX575ATuFsxNJtDm2ET42
+	 bAorHv/OAPz7LsiOI+J09JUa+a/GJyrc9zgPCzZ5sHxh8/2l5KKYAwsxaGqpzpSBrB
+	 7EKfX5DNlQDMBNZG1GtrtFDf37ZiN2krKlpMN1DuTHEyg5rDpJjk9KlOGK0IgalKC7
+	 YArFKvr9wJhlEbNDo8y0jvuc5MqPtVSzFk676Naww2k6cgWFRq0j/BV0X2cwhaRbNZ
+	 uYet9PGzQDcJ+IJFotK0WodqeBxzJep8ULkL0ykiDCbX2dLBIP1ddBSVejRCq/KDem
+	 MiROzHT8IjlVg==
+Message-ID: <sashiko-outbox-272749@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 6.6.y v2 07/19] md: Don't register sync_thread for
- reshape directly
+Subject: Re: [PATCH 6.6.y v2 18/19] dm-raid: only requeue bios when dm is
+ suspending
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Yunye Zhao" <yunye.zhao@linux.alibaba.com>, linux-raid@vger.kernel.org
 Cc: "Song Liu" <song@kernel.org>, "Yu Kuai" <yukuai@fygo.io>, "Yu Kuai" <yukuai@fnnas.com>, "Xiao
  Ni" <xiao@kernel.org>, "Li Nan" <magiclinan@didiglobal.com>, "Mikulas
  Patocka" <mpatocka@redhat.com>, "Mike Snitzer" <snitzer@kernel.org>, "Alasdair
  Kergon" <agk@redhat.com>, "Benjamin Marzinski" <bmarzins@redhat.com>, joseph.qi@linux.alibaba.com, "Sasha
- Levin" <sashal@kernel.org>, "Greg KH" <gregkh@linuxfoundation.org>, dm-devel@lists.linux.dev, "Yu
- Kuai" <yukuai3@huawei.com>
-In-Reply-To: <52dbc4386281f069a3575866eb814f09bdce2a8d.1797408897.git.yunye.zhao@linux.alibaba.com>
+ Levin" <sashal@kernel.org>, "Greg KH" <gregkh@linuxfoundation.org>, dm-devel@lists.linux.dev
+In-Reply-To: <371cf578a976de42322458900d32d0c01093a682.1797408898.git.yunye.zhao@linux.alibaba.com>
 References: <cover.1797408897.git.yunye.zhao@linux.alibaba.com>
- <52dbc4386281f069a3575866eb814f09bdce2a8d.1797408897.git.yunye.zhao@linux.alibaba.com>
+ <371cf578a976de42322458900d32d0c01093a682.1797408898.git.yunye.zhao@linux.alibaba.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-raid@vger.kernel.org
@@ -66,142 +65,99 @@ List-Unsubscribe: <mailto:linux-raid+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-raid+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 10:25:55 +0000
+Date: Wed, 16 Dec 2026 10:29:40 +0000
 
 Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [High] md: AB-BA deadlock between mddev_suspend() and md_start_sync()
-  on reshape
-- [High] md: read-only mid-reshape assembly wrongly calls
-  md_reap_sync_thread()
+- [Medium] md: md_handle_request() misclassifies md_write_start()
+  failure as DM requeue
+- [Medium] md: percpu_ref_put() before MD_DM_SUSPENDING check deadlocks
+  __dm_destroy()
 --
 
-commit 7f007132545fa14aa58647d3b1ea293b1ebdae04
-Author: Yu Kuai <yukuai3@huawei.com>
+commit bd2629ef9a31d35bdf26940bf23f1f6c4b62516d
+Author: Benjamin Marzinski <bmarzins@redhat.com>
 
-md: Don't register sync_thread for reshape directly
+dm-raid: only requeue bios when dm is suspending
 
-This backport removes direct sync_thread registration from raid10 and
-raid5 when starting or resuming a reshape, instead setting
-MD_RECOVERY_NEEDED so md_check_recovery() and md_start_sync() register
-the reshape thread.
+This commit adds an MD_DM_SUSPENDING flag set during dm-raid suspend so that
+raid5 only returns STRIPE_WAIT_RESHAPE and md_handle_request() only requeues
+bios back to dm while the dm device is suspending.
 
-Link: https://lore.kernel.org/r/20240201092559.910982-5-yukuai1@huaweicloud=
-.com
+[ ... ]
 
 > diff --git a/drivers/md/md.c b/drivers/md/md.c
-> index b1696e50a54b9..d59c98e197ac4 100644
+> index 7a7a3fba2fa71..4bb114a9f115a 100644
 > --- a/drivers/md/md.c
 > +++ b/drivers/md/md.c
-> @@ -9510,6 +9510,7 @@ static void md_start_sync(struct work_struct *ws)
->  {
->  	struct mddev *mddev =3D container_of(ws, struct mddev, sync_work);
->  	int spares =3D 0;
-> +	char *name;
-> =20
->  	mddev_lock_nointr(mddev);
-> =20
-> @@ -9526,8 +9527,10 @@ static void md_start_sync(struct work_struct *ws)
->  	if (spares)
->  		md_bitmap_write_all(mddev->bitmap);
-> =20
-> +	name =3D test_bit(MD_RECOVERY_RESHAPE, &mddev->recovery) ?
-> +			"reshape" : "resync";
->  	rcu_assign_pointer(mddev->sync_thread,
-> -			   md_register_thread(md_do_sync, mddev, "resync"));
-> +			   md_register_thread(md_do_sync, mddev, name));
->  	if (!mddev->sync_thread) {
->  		pr_warn("%s: could not start resync thread...\n",
->  			mdname(mddev));
-
-[Severity: High]
-Can deferring reshape thread registration to md_start_sync() cause an
-ABBA deadlock with mddev_suspend() on 6.6?
-
-In 6.6, callers such as suspend_lo_store() still invoke mddev_suspend()
-while holding mddev->reconfig_mutex, waiting uninterruptibly for
-mddev->active_io to drain.  With reshape thread registration moved into
-md_start_sync(), starting or restarting a reshape requires acquiring
-mddev->reconfig_mutex.
-
-If normal RAID4/5/6 I/O holding active_io hits LOC_INSIDE_RESHAPE after
-an interrupted reshape (conf->reshape_progress ahead of
-conf->reshape_safe), it sleeps uninterruptibly on conf->wait_for_overlap
-waiting for reshape progress:
-
-CPU0 (I/O)            CPU1 (suspend)            CPU2 (kworker)
-----------            --------------            --------------
-raid5_make_request()
-  [holds active_io]
-  wait_woken()
-  (needs reshape)
-                      suspend_lo_store()
-                        mddev_lock()
-                        [holds reconfig_mutex]
-                        mddev_suspend()
-                          wait_event(active_io =3D=3D 0)
-                                                md_start_sync()
-                                                  mddev_lock_nointr()
-                                                    <-- deadlock
-
-This wedges the array, its I/O, and any thread waiting on
-reconfig_mutex until reboot.  Note that commit "md: wake raid456
-reshape waiters before suspend" later in this series does not fully
-close this window: once md_check_recovery() sets MD_RECOVERY_RUNNING
-and queues sync_work, reshape_interrupted() returns false while
-md_start_sync() is still waiting on reconfig_mutex.
-
-> diff --git a/drivers/md/raid10.c b/drivers/md/raid10.c
-> index 90849d282adc5..a179fd3d76d4d 100644
-> --- a/drivers/md/raid10.c
-> +++ b/drivers/md/raid10.c
-> @@ -4352,11 +4352,7 @@ static int raid10_run(struct mddev *mddev)
->  		clear_bit(MD_RECOVERY_SYNC, &mddev->recovery);
->  		clear_bit(MD_RECOVERY_CHECK, &mddev->recovery);
->  		set_bit(MD_RECOVERY_RESHAPE, &mddev->recovery);
-> -		set_bit(MD_RECOVERY_RUNNING, &mddev->recovery);
-> -		rcu_assign_pointer(mddev->sync_thread,
-> -			md_register_thread(md_do_sync, mddev, "reshape"));
-> -		if (!mddev->sync_thread)
-> -			goto out_free_conf;
-> +		set_bit(MD_RECOVERY_NEEDED, &mddev->recovery);
+> @@ -400,7 +400,8 @@ bool md_handle_request(struct mddev *mddev, struct bi=
+o *bio)
 >  	}
-> =20
->  	return 0;
+>  	if (!mddev->pers->make_request(mddev, bio)) {
+>  		percpu_ref_put(&mddev->active_io);
+> -		if (!mddev->gendisk && mddev->pers->prepare_suspend)
+> +		if (mddev_is_dm(mddev) && mddev->pers->prepare_suspend &&
+> +		    test_bit(MD_DM_SUSPENDING, &mddev->flags))
+>  			return false;
+>  		goto check_suspended;
+>  	}
 
-[Severity: High]
-Does dropping MD_RECOVERY_RUNNING here (and in raid5_run()) cause
-md_check_recovery() to call md_reap_sync_thread() and clear
-MD_RECOVERY_RESHAPE when assembling an interrupted reshape read-only?
+[Severity: Medium]
+Can gating the dm requeue on MD_DM_SUSPENDING here misclassify an
+md_write_start() failure as STRIPE_WAIT_RESHAPE and fail valid writes?
 
-Because upstream commit 81e2ce1b3d5a ("md: delay remove_and_add_spares()
-for read only array to md_start_sync()") is not in this 6.6 tree,
-md_check_recovery() still falls through to md_reap_sync_thread() on a
-read-only array whenever MD_RECOVERY_RUNNING is clear:
+Because 6.6 still has bool md_write_start(), raid5_make_request() also
+returns false when md_write_start() wakes on is_md_suspended() with
+MD_SB_CHANGE_PENDING set.  During a flushing dm suspend, raid_presuspend()
+sets MD_DM_SUSPENDING before lock_fs() flushes dirty writes.
 
-drivers/md/md.c:md_check_recovery() {
-    ...
-		if (!md_is_rdwr(mddev)) {
-			if (test_bit(MD_RECOVERY_RUNNING, &mddev->recovery)) {
-				unregister_sync_thread(mddev);
-				goto unlock;
-			}
-    ...
-			set_bit(MD_RECOVERY_INTR, &mddev->recovery);
-			md_reap_sync_thread(mddev);
+On a dm-raid456 array with a write-back journal, a disk or journal error
+can concurrently run r5c_disable_writeback_async() -> mddev_suspend().  A
+write bio that returns false from md_write_start() then sees MD_DM_SUSPENDI=
+NG
+set and returns false instead of looping to check_suspended.
 
-When do_md_run() wakes mddev->thread on a read-only array assembled
-mid-reshape (for example via mdadm --assemble --readonly),
-md_reap_sync_thread() clears MD_RECOVERY_RESHAPE while
-conf->reshape_progress !=3D MaxSector.
+raid_map() returns DM_MAPIO_REQUEUE, which dm_handle_requeue() turns into
+BLK_STS_IOERR because the suspend is not a noflush suspend, failing a valid
+write even when no reshape is in progress.  Distinguishing
+STRIPE_WAIT_RESHAPE explicitly, or backporting 03e792eaf18e ("md: change the
+return value type of md_write_start to void"), would avoid this.
 
-On RAID10, choose_data_offset() then sees MD_RECOVERY_RESHAPE cleared
-and returns rdev->data_offset instead of rdev->new_data_offset for
-already-reshaped sectors, causing silent misdirected reads.  On
-read-only clustered RAID5/RAID10 arrays, md_reap_sync_thread() also
-sets is_reshaped and calls md_cluster_ops->update_size(), broadcasting
-a premature size update to peers.
+[Severity: Medium]
+Does dropping mddev->active_io before testing MD_DM_SUSPENDING open a
+deadlock with __dm_destroy()?
+
+__dm_destroy() calls raid_presuspend() and raid_postsuspend() back-to-back
+without draining in-flight bios:
+
+CPU0 (bio submission)               CPU1 (__dm_destroy)
+dm_submit_bio()
+  srcu_read_lock(&md->io_barrier)
+  md_handle_request()
+    raid5_make_request() -> false
+                                    raid_presuspend()
+                                      set_bit(MD_DM_SUSPENDING, ...)
+                                    raid_postsuspend()
+                                      mddev_suspend()
+                                        percpu_ref_kill(&mddev->active_io)
+                                        wait active_io =3D=3D 0
+    percpu_ref_put(&mddev->active_io)
+                                      clear_bit(MD_DM_SUSPENDING, ...)
+    test_bit(MD_DM_SUSPENDING) -> 0
+    goto check_suspended
+    sleep on sb_wait                <-- sleeps forever, holds io_barrier
+                                    __unbind() -> dm_sync_table()
+                                      synchronize_srcu(&md->io_barrier)
+                                                              <-- deadlock
+
+Once active_io drops to zero, raid_postsuspend() finishes mddev_suspend()
+and clears MD_DM_SUSPENDING before CPU0 tests it.  CPU0 then loops to
+check_suspended and sleeps forever because __dm_destroy() never calls
+mddev_resume(), blocking synchronize_srcu(&md->io_barrier) permanently.
+
+Testing MD_DM_SUSPENDING before percpu_ref_put(&mddev->active_io) would
+close this race.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1797408897.gi=
-t.yunye.zhao@linux.alibaba.com?part=3D7
+t.yunye.zhao@linux.alibaba.com?part=3D18
