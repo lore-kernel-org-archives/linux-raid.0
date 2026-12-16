@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797419168;
-	b=iw7z6TZpaDpdIQ8usqARCzu3EBAZNMg2fjKLFkY2qHtwQO3BOkxExA+IYS1AfDZgjD6Z
-	 L+8bp6JH3x8AI5Mlv1/kkycRUm+SPueMoSQkwaTQ08bTGoBDIjoDhI8k/50U0s18epILe
-	 Wp0+IkbJsyyAwvzCd5x4aBun55/ZDnLJm0B5oNQNfH8wcojO7h2/AZFdTupNPz2Pi+oOe
-	 iWaJJaXcH3Nwei/iTuyuAC6Wk2qjAP8t46lHnFBG9MHgVI8c/KpVSeRwCLlUxMFQahykf
-	 BRcTZnPAjZaL6Ow8alUKDSSTncdjOkSXOmKsQZxOLL6JmQuo45sO6s+GZdF9wcDEHbg==
+	t=1797419484;
+	b=Cq9mqNdP2RDeA2MNkwZ4U3SE40WGe38GHQx6wVOuMhRAKlJffVasqpbhvNzX/I7tr76c
+	 47I6/Rn8I07SmnyI2rROVMKwC95eoi0PxY3qimU7iFOvSgtrr/MH8AuhxYkzVdsceEAQM
+	 y2qD145bkjiLkC+YUyLWWMIAjLzSRFJnhhkK/a8sun81XgRJC9Db0QVedWI+qLJqAoZS3
+	 GLO8WeEspSACubzRbnPmLkO8sFWWlTIgLyyJ+oOEM/7yOAoucgQ2/j6ZR5abGDLSOUua3
+	 lfbZz3WrS37kT1pHylO6JM99zoCynD2AD0S66yQ6Jkq8/45LYFcxdanBlcklsmFwUFg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797419168;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797419484;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=c9N/a/LxjiZev7aMsn+wZ9q2S8eJQDtlvvGAl2T50Sc=;
-	b=iwI2PeaOQLBED1jIDjRlEA2EhZVQHH/VOdWIPni2m6Ug+CrstnYriO96XUetYvsxHW6u
-	 3QSKOUZ2FN3QFCm6Z/8zxEe3SlaukWVHAU6upQgZ9tKaOqw8CxPHPHH+pjehQ6rKGW4G2
-	 b/NLbUxFHnsJJ+18MkGxTVb5yRd60l73dMlqtDBDEFeRfY/pY2zIFz+t9EEOIXgX+IUDK
-	 6KrpEpIVTB1E4jZXaazcKB/ExyCQqElU8rztpTYp7bl1GMcjBphxPOjJkvkJVtGxj8IN/
-	 Qs9US6NpeuxuyD+TGnhj8c8ZYwPxxeNfjyeSDWsl+OvxVH0vWbbrA0dc+gfTvCXpJ/Q==
+	bh=10b2177s1Pv9xpjCrhzGRgfqtomsSvmK/plwccXAxGM=;
+	b=nuoPI3H8NoOPdZI3FG5WMf01KS/WifYFcCw5hilCU/7aGyekBdAFSql6Hm9pejyhjHXv
+	 fMcTciG9O59RLLegJ+TDQlRF7eGSG4lEW2FmapCgA94Sb5i5JvYQEmGKMXNfR132WJGpi
+	 L3l2jrMv59TGdWh4+HhntmaOFhgzFjbQ44sxOvKNTPg6hHu0+qqiO81D0UMJUervsJbF6
+	 YzY4dWGJqbIpa5C231YRdFLVEZ0ru6u19FH/ZqJx+RikidRIxc5YuYgZEavRvuwVWeRHB
+	 RC+DXzmIJZIY3cdGloS3/N6+CSAEqu4cbsVuoJEBEiXVjjOJ+FyxuVTJFQ4d1rJ6HFQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FdXg7JiL;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RYJtscHD;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5771606A31F
-	for <linux-raid@vger.kernel.org>; Wed, 16 Dec 2026 11:06:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE390606A31D
+	for <linux-raid@vger.kernel.org>; Wed, 16 Dec 2026 11:11:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FdXg7JiL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 198931F00936;
-	Wed, 16 Dec 2026 11:06:08 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RYJtscHD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7EB801F00936;
+	Wed, 16 Dec 2026 11:11:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797419168;
-	bh=c9N/a/LxjiZev7aMsn+wZ9q2S8eJQDtlvvGAl2T50Sc=;
+	s=k20260515; t=1797419484;
+	bh=10b2177s1Pv9xpjCrhzGRgfqtomsSvmK/plwccXAxGM=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=FdXg7JiLqv5Qr0kSxl4/xxNKUVzBz6VV4wqrMYM91T+/xu9xr3j4weTCFG5NRJCJr
-	 XgZ2DyRy5WQ1BCSiZ3Qit56N2qBPW83CKnkgiwPIqoKWr8S8RLx/04tfLC6vlroJvR
-	 qLrEFulWfVAanmF0I5hlpjUota9KIxSdUjK35Vj4nj21x9PH66XgzpgmlemTXTWZNZ
-	 TW5xpa5Sl9ZYH5BDsDi5Ce5BwLIwJkdPztqp4zdFOBU7S3gRSidRX5I3MiEmH8ugfB
-	 D5VOgXByORxnSLNaOHg0fv+9StOyPegReq08+m0mnSeKVlLUEdVE4VjaIiZeaBEeew
-	 DZaFH81YdzFEw==
-Message-ID: <sashiko-outbox-272842@kernel.org>
+	b=RYJtscHD866TKnLEjmb8JNEzpNzsW1D5No3lPlE0iKCqaKAWEEeZW5xUKz3GjNkxL
+	 kghq/9QHtlxveRvjj09C1vqxhtZEn3m443b6Fl63sVQ6oDTZonchpFQqY4+epqhov6
+	 lIey0lNLw0Uj7hB88bZWEt5i8EahvW1fi/pD+oxmMQxdK9hEaqS8IavKsS0ph0Vh6R
+	 dkBEKzeokR0LKdTOtcYdHiv4gF4QN3+bO9jDvxkbs3rJIa7GYm1NVM4vNh3J8jXbqe
+	 EevdZ8+D714/8oI2/lMETmtTS0A1HepEZFwFgeiOUxlTyoC2jy2mCKpypFd98vLVXd
+	 t37Y+ECXVVmrg==
+Message-ID: <sashiko-outbox-272859@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v5 1/2] block: suspend bio based disks around queue
- limits updates
+Subject: Re: [PATCH v5 2/2] md: suspend the array instead of freezing the
+ queue for limits updates
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Jack Wang" <jinpu.wang@ionos.com>
 Cc: linux-raid@vger.kernel.org, yukuai@fygo.io
-In-Reply-To: <20261216104908.609655-2-jinpu.wang@ionos.com>
+In-Reply-To: <20261216104908.609655-3-jinpu.wang@ionos.com>
 References: <20261216104908.609655-1-jinpu.wang@ionos.com>
- <20261216104908.609655-2-jinpu.wang@ionos.com>
+ <20261216104908.609655-3-jinpu.wang@ionos.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-raid@vger.kernel.org
@@ -61,109 +61,87 @@ List-Unsubscribe: <mailto:linux-raid+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-raid+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 11:06:07 +0000
+Date: Wed, 16 Dec 2026 11:11:22 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] block: blk_disk_commit_limits() races with bio submission on
-  q->limits
-- [Low] block: undocumented concurrency and lock rules for
-  fops->suspend/resume
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] md: data race on q->limits during md_suspend_disk() sysfs
+  limit updates
 --
 
-commit 23902af691304d6ce418b815b16a6911da546f54
+commit fb4e7f8f7b2ddc5bf9fab4b497ad2f4a5d3fd5eb
 Author: Jack Wang <jinpu.wang@cloud.ionos.com>
 
-block: suspend bio based disks around queue limits updates
+md: suspend the array instead of freezing the queue for limits updates
 
-This commit adds optional ->suspend() and ->resume() callbacks to
-block_device_operations so sysfs queue limit updates can suspend
-bio-based disks before taking q->limits_lock instead of freezing the
-queue under q->limits_lock.
+This patch wires mddev_suspend() and mddev_resume() into md_fops so that
+sysfs queue limit updates suspend the MD array instead of freezing the
+block queue.
 
-> diff --git a/block/blk.h b/block/blk.h
-> index ed21724726223..980abf56078a9 100644
-> --- a/block/blk.h
-> +++ b/block/blk.h
-> @@ -661,6 +661,27 @@ void bdev_set_nr_sectors(struct block_device *bdev, =
-sector_t sectors);
-
-[ ... ]
-
-> +static inline int blk_disk_commit_limits(struct gendisk *disk,
-> +					 struct queue_limits *lim)
-> +	__releases(&disk->queue->limits_lock)
+> diff --git a/drivers/md/md.c b/drivers/md/md.c
+> index 03e35386a8028..c9fa4e99569a7 100644
+> --- a/drivers/md/md.c
+> +++ b/drivers/md/md.c
+> @@ -8669,6 +8669,16 @@ static unsigned int md_check_events(struct gendisk=
+ *disk, unsigned int clearing)
+>  	return ret;
+>  }
+> =20
+> +static int md_suspend_disk(struct gendisk *disk)
 > +{
-> +	if (disk->fops->suspend)
-> +		return queue_limits_commit_update(disk->queue, lim);
-> +	return queue_limits_commit_update_frozen(disk->queue, lim);
+> +	return mddev_suspend(disk->private_data, true);
 > +}
+> +
+> +static void md_resume_disk(struct gendisk *disk)
+> +{
+> +	mddev_resume(disk->private_data);
+> +}
+> +
+>  static void md_free_disk(struct gendisk *disk)
+>  {
+>  	struct mddev *mddev =3D disk->private_data;
+> @@ -8689,6 +8699,8 @@ const struct block_device_operations md_fops =3D
+>  	.getgeo		=3D md_getgeo,
+>  	.check_events	=3D md_check_events,
+>  	.set_read_only	=3D md_set_read_only,
+> +	.suspend	=3D md_suspend_disk,
+> +	.resume		=3D md_resume_disk,
+>  	.free_disk	=3D md_free_disk,
+>  };
 
 [Severity: Medium]
-Can calling queue_limits_commit_update() without freezing the queue race
-with concurrent bio submissions reading q->limits?
+Can committing q->limits under mddev_suspend() race with concurrent
+readers in bio_split_to_limits() and fail valid I/O with -EINVAL?
 
-Without blk_mq_freeze_queue(), bio_queue_enter() still succeeds while the
-disk is suspended, so __submit_bio() reads disk->queue->limits.features
-and enters disk->fops->submit_bio() concurrently with the plain struct
-assignment q->limits =3D *lim in queue_limits_commit_update():
+When md_fops.suspend is set, blk_disk_commit_limits() calls
+queue_limits_commit_update() without freezing the queue.  Because
+mddev_suspend() only drains mddev->active_io and sets mddev->suspended,
+newly submitted bios still enter __submit_bio() and md_submit_bio() before
+md_handle_request() checks is_suspended():
 
-CPU0 (sysfs store)                CPU1 (bio submission)
-blk_disk_suspend(disk)
-queue_limits_start_update(q)
-                                  __submit_bio()
-                                    bio_queue_enter(bio) (succeeds)
-                                    read limits.features
-                                    md_submit_bio()
-blk_disk_commit_limits()
-  queue_limits_commit_update()
-    q->limits =3D *lim                bio_split_to_limits(bio)  <-- data ra=
-ce
+CPU0                              CPU1
+queue_attr_store()
+  blk_disk_suspend()
+    mddev_suspend()               __submit_bio()
+  blk_disk_commit_limits()          md_submit_bio()
+    queue_limits_commit_update()      bio_split_to_limits()
+      q->limits =3D *lim;                 get_max_io_size()
+                                          lim->max_sectors  <-- data race
+                                      md_handle_request()
+                                        is_suspended()
 
-In md, md_submit_bio() calls bio_split_to_limits() before
-md_handle_request() checks for array suspension.  A concurrent store can
-cause torn or inconsistent reads of q->limits, such as max_sectors tearing
-to 0 and failing valid I/O with -EINVAL in bio_split_io_at().
+queue_limits_commit_update() performs an unannotated struct copy
+q->limits =3D *lim concurrently with unlocked plain reads of q->limits
+(such as lim->max_sectors in get_max_io_size() and limits.features in
+__submit_bio()), which triggers KCSAN data-race reports during sysfs
+limit updates.
 
-Bios already split under old limits and parked at the driver suspend point
-can also execute after blk_disk_resume() violating the newly committed
-limits.
-
-> diff --git a/include/linux/blkdev.h b/include/linux/blkdev.h
-> index 0c20102306329..0011b7c0740fc 100644
-> --- a/include/linux/blkdev.h
-> +++ b/include/linux/blkdev.h
-> @@ -1601,6 +1601,13 @@ struct block_device_operations {
->  			enum blk_unique_id id_type);
->  	int (*init_dma_buf_io_ctx)(struct block_device *,
->  				   struct dma_buf_io_ctx *);
-> +	/*
-> +	 * Optional, for bio based drivers that cannot be frozen under
-> +	 * q->limits_lock: stop I/O around a sysfs limits update.  Called
-> +	 * before q->limits_lock is taken, with no queue frozen.
-> +	 */
-> +	int (*suspend)(struct gendisk *disk);
-> +	void (*resume)(struct gendisk *disk);
->  	struct module *owner;
->  	const struct pr_ops *pr_ops;
-
-[Severity: Low]
-Should this comment document the concurrency, lock ordering, and return
-value contracts for ->suspend() and ->resume()?
-
-queue_attr_store() and flag_store() call blk_disk_suspend() and
-blk_disk_resume() with no outer lock held, so concurrent sysfs writes can
-overlap.  Implementations must be thread-safe and refcount nested suspends
-so one ->resume() does not unblock I/O while another update is in flight.
-
-Both callers also run under kernfs active protection, which del_gendisk()
-waits on, so ->suspend() and ->resume() must not acquire locks held across
-del_gendisk() or q->limits_lock.
-
-Both callbacks must also be set together, and ->suspend() must return 0 or
-a negative errno since non-zero values are returned directly as the sysfs
-store result without calling ->resume().
+On non-word-atomic memcpy implementations (such as generic byte-wise
+memcpy or rep movsb), updating max_sectors_kb across a byte boundary (for
+example 64 KB to 128 KB) can transiently tear q->limits.max_sectors to 0.
+Since bio_split_rw() has no zero guard, get_max_io_size() returns 0 and
+bio_split_io_at() fails a valid read or write bio with BLK_STS_INVAL.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216104908.6096=
-55-1-jinpu.wang@ionos.com?part=3D1
+55-1-jinpu.wang@ionos.com?part=3D2
