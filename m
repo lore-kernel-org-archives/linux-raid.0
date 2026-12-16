@@ -1,100 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.53
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797428540;
-	b=gyReCwB9iTobLNgJWB2fRKLdsaV2SsIMblNGN50GCTYFYCwMiibbdMHgiQcIVBnyNdfJ
-	 sYavcWWhnpso41g4yuaJ82Szb9KgsI6yGtgo3ZZlhNKA9VOqRGtracgIe0mIFTcNJByjo
-	 zEoV2lPw8k4La9mkws9ondBgCr+LiKpKjhNrhFCcslQ5+iq8D9sraZKpz9ECgK7P0dANq
-	 cjlP0l9/bZFOqaqqpQbJ0msV9n0VTHY/pYMTFlQbu2Rqwa/KI+qJIHSMB9SVWYjc+rVt2
-	 tko4BNdzIVBE+Xcab5Rm7ezUWMhOjejK6CrVTxjaJ5208LfapeqY2yluMMO0oEQ3uQA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797428540;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=T8nP4gZlBrIBNex8M0nvmOzgT4NTwD6Ys14e7/dSPTA=;
-	b=pLe1sGTrnGyd+dzJYKCk8SPGI6X6N3JXVPinWWl0kPcJkmgpLJ0xuW9e1557l+7xY38M
-	 wKJwznAfjr3F7IhIlOlxHkbGtaw6E9qzvuda49/24D7AplOZeJWLjW0sWa0JYE9maTn1Z
-	 EWz2JRbjbykaMkTZsmN8Du0MHWF4DS3EDusuNYJzZL+Iqrc/mP7018aOhlFWstbZPS/Ec
-	 j92Ykh7gdiu1kB4tsn5KVPnTdLd259F35fhKII5vp2x2jrTI7zQ1XOwhvEpPSREcQF71h
-	 1itZi2ddska56NTBhjECirEgX1A/4aY/5e9GpIj6S+FTGB0GWsu96QazPB0YqNvSKfA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cloud.ionos.com;
-	spf=pass smtp.mailfrom=ionos.com;
-	dkim=pass header.d=cloud.ionos.com header.i=@cloud.ionos.com header.a=rsa-sha256 header.s=google header.b=Mz1ofT8Q;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.53
-Received: from mail-ed1-f53.google.com (mail-ed1-f53.google.com [209.85.208.53])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.44
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797428891;
+	b=soBxEMAM8B7Bdx750SKraQsMjusmvATUIk6SHLnl9oZw4PdjGDPEu2nfF6WX1r/Hr7VN
+	 cD8DAZLf7HwRfKmU85WMrltBsbRUlCFW6hyj9mLt1O+IUrD/u+Y7orRAtQ+5dJ5Hyb/Kv
+	 wxl0qnbm+dKfFR+54bhijASro6e3ozSuPXWYroGapRvmI+eOrgzxSddABMokeWmelbbbw
+	 sHIbXMQi7IL+S9LaLVEjEmy2Vp5zlj6Xm9+b/1YKk4JhR6hNfIyR315uvQjHX2JoLZnKs
+	 SwmPvElqmI7hxy9NHJxIyZmJp7EEE49PqeVitq+bTHvO4mNCksygRkps+vTf+55Wcbg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797428891;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:To:Cc:
+	 X-Mailer;
+	bh=23Do82U4DNmjGKFWxgX2h1+NPPKUjGBFEjPt5NM45QI=;
+	b=058qC3QLMC0YlXeq7QMh1nYuB/RNAy20b3trefdsqttF8h/DyG7+45IYNnd4o2qb9l7n
+	 1RTXEtTlIpC47NiGCsEERrLkFJQ2+DdCAQSZdIJMBQh/YVYUYVrKv28mVXhahBDfpU3Ic
+	 3oOFebcv3CI0cjbUidEbA14X8DJ84cgP0d3HDAe0IYpTLX1fONER/2sYvtCyzVHKvBanB
+	 JJTVZFm6+OCFFT3fifilZSrkTlaTgT2kTZq982KG+XXaxiBbmOoMYEU+TU9CgkB3DYzzH
+	 RvspymVZuIZrD3lwmuBeZyuLr5jntHzVM2RpYeGxWhWsyTojDLMHqJcHM2toEB7tYRA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=H+b9g4Yp;
+	arc=none smtp.remote-ip=91.218.175.44
+Received: from mta0.migadu.com (out-44.mta0.migadu.com [91.218.175.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41823606A320
-	for <linux-raid@vger.kernel.org>; Wed, 16 Dec 2026 13:42:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 41823606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cloud.ionos.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ionos.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBF3A606A31D
+	for <linux-raid@vger.kernel.org>; Wed, 16 Dec 2026 13:48:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EBF3A606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=cloud.ionos.com header.i=@cloud.ionos.com header.a=rsa-sha256 header.s=google header.b=Mz1ofT8Q
-Received: by mail-ed1-f53.google.com with SMTP id 4fb4d7f45d1cf-6bb20f5e97aso253445a12.1
-        for <linux-raid@vger.kernel.org>; Wed, 16 Dec 2026 05:42:19 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797428538; cv=none;
-        d=google.com; s=arc-20260327;
-        b=ChKa4s02se3XDDsIZtMScyJXXEPWTNcTCZACHN/UeaHHJqr/i2+CL3Hb13yPieKLvE
-         KkqiMjBZcJBSlCD747PiCH0/1dO4lUrvJsY3JLGOpd+fIaDp/Y3YXdq9K4pcfC7L9pmn
-         JvlUjcVgdRxyNyO3/AtVxksjYHDJCyu1NVqEYtdErbBmduLAjpKoxHymWDDZtKcUIL/z
-         WrlJwmoV3KxEc9xnOvwSCfxtC6EYVfvtc7RP5raGMLM6py1sG1FNSQvcJEo4RBFj52BC
-         xG6X9UMuHm0wckwAVTD9s3ASsjf3Tx4Lqw4KHZHUO3q1euT0v/7OP5D9r4hni1/puM1H
-         KAyQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=T8nP4gZlBrIBNex8M0nvmOzgT4NTwD6Ys14e7/dSPTA=;
-        fh=um4ISCxmyXAjXsEer+2MWnwqedNpx6AelSAu+NBFxvk=;
-        b=RFPvX9rBnAShfEc8eAYOGsGsL0+vJt+sWxDXBjo6JGsaAWF/xdbsIFuxVcQ+9tXAap
-         S4aLKq1SDavN4slj5uOogGct2NcSHD55Ym+N4Zzo1Fm15QGqV9uiiB0dbid7S+nAbC9V
-         4RkyVcXzRyxGXCTlyUEVt32KykiX9M3lAGXzDHAs7paFKaeQRtYsA3QejpsP4LiclXne
-         QaYoPlsXoPDO/+t4kEt45QisVo+HFYUR0csFxqCkoPjuyRRQTYp8Vc4nFPLPJi0WX1oo
-         1CtJWCBkXSpQh/R2iCFVat/3+hmG9U1Usa1QaiP/Ep4DWP1zEgW35mEtnm1c7wDRyOi9
-         S7kA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=cloud.ionos.com; s=google; t=1797428538; x=1798033338; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=T8nP4gZlBrIBNex8M0nvmOzgT4NTwD6Ys14e7/dSPTA=;
-        b=Mz1ofT8Q+lgtx9TxNThrbT1zRYdqsUAC20DY35iF0vpIWR1Fg774RpzXmBNjbruQGz
-         flp2fQP/X+58HgCaWO+OoB6uroWZ++go0QCx6wzOyg43f2yjM0hoB9/NOvdbNO216TvE
-         AtypLh+Bp02p/WQJOhSx658Fq+KOIWWCM1u7ontRaV3w+OOBo5bBHESfH3iARCjrVOkh
-         c3gXocbrZYVb+jWODhW1HyD9bqnTPP8Ifhztw8NzgbnkblHid0noLkyWq/yr9YC1HtR+
-         j8mFdQRk5cD+coPmEaCCL8sYEOcjwEefxp98ogLPSoIuZuaJKmbKq5ToOvQq5eYFxZPH
-         vHLw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797428538; x=1798033338;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=T8nP4gZlBrIBNex8M0nvmOzgT4NTwD6Ys14e7/dSPTA=;
-        b=Bbxujy1nTrBlqfoarQkb/sWoh5Fbh7t61c516+aybb/La3xgat8aTmG87j/pHlGegi
-         Dl20wqoRLmTdl71amSgGRmz05JLVIx1XdRE2/i8ooK9HVwnE6IMfOiLsHP0Iw6N9Jr7m
-         J7OLh2NmfTT2CeSNbWJMskouiXFYRKIhTn2MNn0fwpZ/8bSSXhaI2Si7Of/YHD/rbKJN
-         1jx9FQLuNnsDtbf3MKeGYdCWqgaMlsSUyLwS6MxGwQVYf3vHyj1lWx/24R5aThr5A+3a
-         XdwSYaGNyfkJR3rWzDoRRse2BpjY0+rKQoXQE5DvhMz+THHDY8cUS0LU013cRIShaISt
-         EWzA==
-X-Forwarded-Encrypted: i=1; AL+hErGEVDo7ICS+tHMZZbEO130q6PulUHldHolHTGINXy0VpYlP0Gt/f86UOImUEo8uyjiy/AcOzXWsInM7@vger.kernel.org
-X-Gm-Message-State: AB4q+uFDanX01JPCgNrMO8ZLsFlV0sMroz4Rx1z2F31iJESiMjPOgLK8
-	mnfakp7JKPgIXy/DKF+ugmiEG+QUbYdEo9jf0SOyWUQKivux0eid0lJO9o3C5MGA8RDBh8dh1xP
-	a1W/JAIvkPoeWRrc8xtxRoeWYGNACS5Ugm61f9Irwgg==
-X-Gm-Gg: AZFdTZcStO9IBCmTwYONgWZgoSpDRyJj/7IWXoZzRslMOXyWimsXe1t3CXJkLPfmt85
-	JL7jEq2MKt6MRxT474VYBWuom2BobeYTlgB8A1sUOzBxywi+b85lM3AoA4iLqGBtUFvJ5R5krLn
-	pXs475urTDx/eqZ3dSXQNnnb80JqRCo/bXKL59YBzPzpE6gzBTQ2dFUrG1NAR0TUnuLvgxMFKSJ
-	S8hal2u4Rt4a1iSDWUIN80IPO99FcF/uEIfhE9W2iSPsoF/cx2SieP7btKuBHp643IaCulK+dhV
-	NLp5TJK+kgBsZ03Nd7NO9cBdk/qrt5VQ72XB6CUc1JcolJa567XXePasyHss5MBgrFApj7GJI3V
-	rEYTVOV8uZEgSFyAIG21xDIcJqnCXHw7RZ4WSr+HVq6+pQKbab8X7l/P5Ww==
-X-Received: by 2002:a17:906:2814:b0:c55:71e9:cd85 with SMTP id
- a640c23a62f3a-c566e432953mr281833166b.1.1797428537512; Wed, 16 Dec 2026
- 05:42:17 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=H+b9g4Yp
+X-Envelope-To: linux-raid@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=kiPF35L1kfqpPjdw8OjtH8i5mINHp1OpU82GEeDK7Qs=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797428887; v=1; x=1798033687;
+ b=H+b9g4Ypluap0szF/wPq6KGPIf0KFmU9jhwlt9qPCarrlYVeVPlG1AfhFZAg7sDscVAP8JeG
+ JYopuTxAvJpMj2KMQle+IQbLXYEcsDShA0d+65zM/yZOSSaYjntwMxpKS2szSJ4+UDVJPhd4KTC
+ DZlx/P4GPgtl/3Eoe50hQjtM=
+X-Envelope-To: linux-raid@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id c0fff9522de95ce4;
+	Wed, 16 Dec 2026 13:48:07 +0000
+X-Mizu-Trace-ID: c0fff9522de95ce4
+X-Migadu-Flow: FLOW_OUT
+From: Qiliang Yuan <qiliang.yuan@linux.dev>
+Date: Wed, 16 Dec 2026 08:48:03 -0500
+Subject: [PATCH v3] md/raid5: share the stripe_head slab caches between
+ arrays
 X-Mailing-List: linux-raid@vger.kernel.org
 List-Id: <linux-raid.vger.kernel.org>
 List-Post: <mailto:linux-raid@vger.kernel.org>
@@ -104,48 +60,265 @@ List-Unsubscribe: <mailto:linux-raid+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-raid+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261216104908.609655-1-jinpu.wang@ionos.com> <20261216104908.609655-2-jinpu.wang@ionos.com>
- <20261216131331.GB3279@lst.de>
-In-Reply-To: <20261216131331.GB3279@lst.de>
-From: Jinpu Wang <jinpu.wang@cloud.ionos.com>
-Date: Wed, 16 Dec 2026 14:42:06 +0100
-X-Gm-Features: Aa3M54rz_3RSkuxdrqTS_nAcfY1aNY4nijirevScXEWmU07urWOE2kGqAaFqpzE
-Message-ID: <CAMGffEn1SB8TVYRTJgiLfF3BQF0gvkEL2qi+-d_iAZ=0JRBihA@mail.gmail.com>
-Subject: Re: [PATCH v5 1/2] block: suspend bio based disks around queue limits updates
-To: Christoph Hellwig <hch@lst.de>
-Cc: Yu Kuai <yukuai@fygo.io>, Song Liu <song@kernel.org>, Jens Axboe <axboe@kernel.dk>, 
-	Li Nan <linan122@huawei.com>, Xiao Ni <xni@redhat.com>, linux-raid@vger.kernel.org, 
-	linux-block@vger.kernel.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261216-feat-raid5-stripe-slab-v3-1-f033262d5b30@linux.dev>
+X-B4-Tracking: v=1; b=H4sIAJKWImsC/4XNwQ6CMAzG8VcxO1tDy4boyfcwHuYo0oQA2XDBE
+ N7dwYmL8fhv0t83q8BeOKjrYVaeowTpuxT58aBcY7sXg1SpFWVUIKGGmu0I3kplIIxeBobQ2ic
+ YKtFpUxh2mUrPg+dapg2+P1I3Esbef7adiOv1LxkREC7ZmQourKUab6107+lUcVQrGWnPmJ8MJ
+ QZdmZZybTSXe2ZZli/1D9HVAwEAAA==
+To: Song Liu <song@kernel.org>, Yu Kuai <yukuai@fygo.io>, 
+ Li Nan <magiclinan@didiglobal.com>, Xiao Ni <xiao@kernel.org>
+Cc: linux-raid@vger.kernel.org, Qiliang Yuan <qiliang.yuan@linux.dev>
+X-Mailer: b4 0.13.0
 
-On Wed, Dec 16, 2026 at 2:13=E2=80=AFPM Christoph Hellwig <hch@lst.de> wrot=
-e:
->
-> On Wed, Dec 16, 2026 at 11:49:07AM +0100, Jack Wang wrote:
-> > From: Jack Wang <jinpu.wang@cloud.ionos.com>
-> >
-> > queue_attr_store() freezes the queue under q->limits_lock. For md this =
-can
-> > deadlock: a bio parked while the array is suspended still holds a
-> > q_usage_counter reference, so the freeze waits for it, while the suspen=
-der
-> > waits for reconfig_mutex held by md_start_sync(), which waits for
-> > q->limits_lock.
-> >
-> > Add optional ->suspend() and ->resume() block_device_operations. When
-> > present, queue_attr_store() and the integrity flag_store() suspend the =
-disk
-> > before taking q->limits_lock and commit the limits without freezing the
-> > queue. Other disks behave as before.
->
-> I don't think adding new methods here is an all that good idea.
-> We really should look into making queue freezing work for real for
-> bio based drivers - i.e. don't drop the freeze protection after the
-> call to ->submit_bio, but find a way to do it on I/O completion.
->
-Thanks for suggestion, Chirstoph!
-IIUC, you want to hold q_usage_counter until bio complete, so we may
-need per bio work at completion in  a bi_end_io hook?  that would not
-remove deadlock we saw above, so md still need some lock-ordering
-fixes we tried in v2
+grow_stripes() creates a slab cache for the stripe_heads of every
+array, sized for its number of devices, and shrink_stripes() destroys
+it when the array is stopped. A reshape creates a cache for the new
+size and destroys the old one while the array is quiesced.
+
+kmem_cache_destroy() waits for in-flight kfree_rcu() calls and RCU
+sheaves with rcu_barrier(), so stopping or reshaping an array waits for
+RCU callbacks only to tear down a cache of a size that the next array
+creates again.
+
+Keep one cache per number of devices, create it the first time an
+array asks for that size, share it between all arrays and destroy it
+when the module is unloaded. The per-array cache names go away; the
+caches are mergeable, so slabinfo usually shows them merged into
+another cache already.
+
+On a 32-vCPU VM, stopping a raid5 array of 512 MiB null_blk disks with
+mdadm --stop, booting each kernel three times alternately, median of
+the per-boot medians of 15 stops, range of the per-boot medians in
+parentheses:
+
+  disks  before (ms)          after (ms)           change
+      3  68.60 (65.15-69.41)  57.43 (55.47-57.78)    -16%
+      4  71.50 (69.32-71.73)  60.62 (59.77-61.53)    -15%
+
+Signed-off-by: Qiliang Yuan <qiliang.yuan@linux.dev>
+---
+V2 -> V3:
+- Destroy the stripe caches on the raid5_init() error path
+  (Sashiko review)
+
+V1 -> V2:
+- Keep reclaim from issuing I/O while creating a cache under
+  raid5_stripe_caches_lock, which a suspended array may wait for
+  (Sashiko review)
+- Remove the stale comment about the two cache names (Sashiko review)
+
+v2: https://lore.kernel.org/r/20261215-feat-raid5-stripe-slab-v2-1-1c82143454e8@linux.dev
+v1: https://lore.kernel.org/r/20261214-feat-raid5-stripe-slab-v1-1-90726e6aa2f1@linux.dev
+---
+ drivers/md/raid5.c | 98 ++++++++++++++++++++++++++++++++++++++++--------------
+ drivers/md/raid5.h |  5 ---
+ 2 files changed, 73 insertions(+), 30 deletions(-)
+
+diff --git a/drivers/md/raid5.c b/drivers/md/raid5.c
+index d52adf81065a7..e9f23c5300d21 100644
+--- a/drivers/md/raid5.c
++++ b/drivers/md/raid5.c
+@@ -2417,24 +2417,77 @@ static int grow_one_stripe(struct r5conf *conf, gfp_t gfp)
+ 	return 1;
+ }
+ 
++/*
++ * Slab caches for struct stripe_head, one per number of devices, shared
++ * by all arrays and kept until the module is unloaded, so that stopping
++ * or reshaping an array does not wait for kmem_cache_destroy().
++ */
++struct raid5_stripe_cache {
++	struct list_head list;
++	int devs;
++	struct kmem_cache *cache;
++};
++
++static LIST_HEAD(raid5_stripe_caches);
++static DEFINE_MUTEX(raid5_stripe_caches_lock);
++
++static struct kmem_cache *raid5_get_stripe_cache(int devs)
++{
++	struct raid5_stripe_cache *sc;
++	struct kmem_cache *cache = NULL;
++	unsigned int noio_flag;
++	char name[32];
++
++	mutex_lock(&raid5_stripe_caches_lock);
++	list_for_each_entry(sc, &raid5_stripe_caches, list) {
++		if (sc->devs == devs) {
++			cache = sc->cache;
++			goto out;
++		}
++	}
++
++	/*
++	 * A suspended array may be waiting for this lock, so keep reclaim
++	 * from issuing I/O, possibly to that array, while holding it.
++	 */
++	noio_flag = memalloc_noio_save();
++	sc = kmalloc_obj(*sc);
++	if (!sc)
++		goto out_restore;
++	snprintf(name, sizeof(name), "raid5_stripe-%d", devs);
++	sc->cache = kmem_cache_create(name,
++				      struct_size_t(struct stripe_head, dev, devs),
++				      0, 0, NULL);
++	if (!sc->cache) {
++		kfree(sc);
++		goto out_restore;
++	}
++	sc->devs = devs;
++	list_add(&sc->list, &raid5_stripe_caches);
++	cache = sc->cache;
++out_restore:
++	memalloc_noio_restore(noio_flag);
++out:
++	mutex_unlock(&raid5_stripe_caches_lock);
++	return cache;
++}
++
++static void raid5_destroy_stripe_caches(void)
++{
++	struct raid5_stripe_cache *sc, *tmp;
++
++	list_for_each_entry_safe(sc, tmp, &raid5_stripe_caches, list) {
++		kmem_cache_destroy(sc->cache);
++		kfree(sc);
++	}
++}
++
+ static int grow_stripes(struct r5conf *conf, int num)
+ {
+ 	struct kmem_cache *sc;
+-	size_t namelen = sizeof(conf->cache_name[0]);
+ 	int devs = max(conf->raid_disks, conf->previous_raid_disks);
+ 
+-	if (mddev_is_dm(conf->mddev))
+-		snprintf(conf->cache_name[0], namelen,
+-			"raid%d-%p", conf->level, conf->mddev);
+-	else
+-		snprintf(conf->cache_name[0], namelen,
+-			"raid%d-%s", conf->level, mdname(conf->mddev));
+-	snprintf(conf->cache_name[1], namelen, "%.27s-alt", conf->cache_name[0]);
+-
+-	conf->active_name = 0;
+-	sc = kmem_cache_create(conf->cache_name[conf->active_name],
+-			       struct_size_t(struct stripe_head, dev, devs),
+-			       0, 0, NULL);
++	sc = raid5_get_stripe_cache(devs);
+ 	if (!sc)
+ 		return 1;
+ 	conf->slab_cache = sc;
+@@ -2524,14 +2577,13 @@ static int resize_stripes(struct r5conf *conf, int newsize)
+ 	 * New slots in each stripe get 'page' set to a new page.
+ 	 *
+ 	 * This happens in stages:
+-	 * 1/ create a new kmem_cache and allocate the required number of
+-	 *    stripe_heads.
++	 * 1/ get the kmem_cache for the new size and allocate the required
++	 *    number of stripe_heads.
+ 	 * 2/ gather all the old stripe_heads and transfer the pages across
+ 	 *    to the new stripe_heads.  This will have the side effect of
+ 	 *    freezing the array as once all stripe_heads have been collected,
+ 	 *    no IO will be possible.  Old stripe heads are freed once their
+-	 *    pages have been transferred over, and the old kmem_cache is
+-	 *    freed when all stripes are done.
++	 *    pages have been transferred over.
+ 	 * 3/ reallocate conf->disks to be suitable bigger.  If this fails,
+ 	 *    we simple return a failure status - no need to clean anything up.
+ 	 * 4/ allocate new pages for the new slots in the new stripe_heads.
+@@ -2554,9 +2606,7 @@ static int resize_stripes(struct r5conf *conf, int newsize)
+ 	md_allow_write(conf->mddev);
+ 
+ 	/* Step 1 */
+-	sc = kmem_cache_create(conf->cache_name[1-conf->active_name],
+-			       struct_size_t(struct stripe_head, dev, newsize),
+-			       0, 0, NULL);
++	sc = raid5_get_stripe_cache(newsize);
+ 	if (!sc)
+ 		return -ENOMEM;
+ 
+@@ -2577,7 +2627,6 @@ static int resize_stripes(struct r5conf *conf, int newsize)
+ 			list_del(&nsh->lru);
+ 			free_stripe(sc, nsh);
+ 		}
+-		kmem_cache_destroy(sc);
+ 		mutex_unlock(&conf->cache_size_mutex);
+ 		return -ENOMEM;
+ 	}
+@@ -2616,7 +2665,6 @@ static int resize_stripes(struct r5conf *conf, int newsize)
+ 			cnt = 0;
+ 		}
+ 	}
+-	kmem_cache_destroy(conf->slab_cache);
+ 
+ 	/* Step 3.
+ 	 * At this point, we are holding all the stripes so the array
+@@ -2648,7 +2696,6 @@ static int resize_stripes(struct r5conf *conf, int newsize)
+ 		err = -ENOMEM;
+ 
+ 	conf->slab_cache = sc;
+-	conf->active_name = 1-conf->active_name;
+ 
+ 	/* Step 4, return new stripes to service */
+ 	while(!list_empty(&newstripes)) {
+@@ -2720,7 +2767,7 @@ static void shrink_stripes(struct r5conf *conf)
+ 	 * grow_one_stripe() parks new stripes on released_stripes when
+ 	 * mddev->thread is already set. Takeover leaves the previous
+ 	 * personality's thread there, so raid5d never moves them to
+-	 * inactive_list. Drain them before the cache is destroyed.
++	 * inactive_list. Drain them so that they are freed below.
+ 	 * slab_cache is assigned only after device_lock and the hash
+ 	 * lists exist; earlier abort paths have nothing to drain.
+ 	 */
+@@ -2748,7 +2795,6 @@ static void shrink_stripes(struct r5conf *conf)
+ 	       drop_one_stripe(conf))
+ 		;
+ 
+-	kmem_cache_destroy(conf->slab_cache);
+ 	conf->slab_cache = NULL;
+ }
+ 
+@@ -9405,6 +9451,7 @@ static int __init raid5_init(void)
+ 	cpuhp_remove_multi_state(CPUHP_MD_RAID5_PREPARE);
+ err_destroy_wq:
+ 	destroy_workqueue(raid5_wq);
++	raid5_destroy_stripe_caches();
+ 	return ret;
+ }
+ 
+@@ -9415,6 +9462,7 @@ static void __exit raid5_exit(void)
+ 	unregister_md_submodule(&raid4_personality.head);
+ 	cpuhp_remove_multi_state(CPUHP_MD_RAID5_PREPARE);
+ 	destroy_workqueue(raid5_wq);
++	raid5_destroy_stripe_caches();
+ }
+ 
+ module_init(raid5_init);
+diff --git a/drivers/md/raid5.h b/drivers/md/raid5.h
+index 94b3e2c947ba9..f99b3472e8008 100644
+--- a/drivers/md/raid5.h
++++ b/drivers/md/raid5.h
+@@ -625,11 +625,6 @@ struct r5conf {
+ 	struct list_head	*last_hold; /* detect hold_list promotions */
+ 
+ 	atomic_t		reshape_stripes; /* stripes with pending writes for reshape */
+-	/* unfortunately we need two cache names as we temporarily have
+-	 * two caches.
+-	 */
+-	int			active_name;
+-	char			cache_name[2][48];
+ 	struct kmem_cache	*slab_cache; /* for allocating stripes */
+ 	struct mutex		cache_size_mutex; /* Protect changes to cache size */
+ 
+
+---
+base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
+change-id: 20261214-feat-raid5-stripe-slab-5281c4565ec0
+
+Best regards,
+-- 
+Qiliang Yuan <qiliang.yuan@linux.dev>
+
