@@ -1,58 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.230.111
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.231.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797481641;
-	b=Aq84MKYXZmSiBgKVGgf6O8JnTd06hmb2wzMfKom9kEgRnnCNd6CD3lo/xQe7vhW7CWCD
-	 TcKwz9sl4M5mqELIDpW1HReaXi+AQhDEUoCVosDvYydQl69+hfA8kWVLANK1n6SQ/j6aA
-	 PLuKBdToNakexlnxUH48ch8rwmWgml67N4nXDiKDYYXHxb8VImiEFOpgEU9bDVJN9p1l1
-	 uI5WwhMqbFlBjhydE2IguS6FfbafgTypZeOn00qoFsObHRt21iTqO3DCxoOX09X1WQwRQ
-	 fMEgGNvcf/L7ozT13VLomwofGJQBbbSBE3mTFSoI2S5dEZofWECeuUwEHDQfV1sSPew==
+	t=1797483047;
+	b=EoW+7cP+7dpl8fzTwrK28gzoV1aqZ/5rgCZ3/wVv5ibT6alI8rQrKBFCojxqpwebdyau
+	 KRN+rd8FTEMC0jWSwlcDVA7ScoAQcTlXBMKB7kr2dlePIlDUN5qRHMGxccKguUdbq7PDW
+	 UiISMIbx+xzyi6g/LFPQl8rvM48YgxabRPjKlJDxoD4f01bKjwF+qoBTaL1rcv0GsXIhT
+	 8mecGh8jgnHNSSeVpfsmKcnTQ8F3DuUFWzj3h2yjeOz1Cz9PI6blGeVuUVd9HnQZWHqfL
+	 e6eS7S3fesuqVdTGiK/71Vmrj671WHSp9c/iyzo5nJoOenMD3S3gs4AzSSvVe/43elQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797481641;
-	h=DMARC-Filter:DKIM-Signature:Subject:Content-Type:Cc:
-	 X-Lms-Return-Path:X-Original-From:From:Message-Id:Mime-Version:
-	 Content-Transfer-Encoding:To:Date:X-Mailer;
-	bh=AM8Qd3JsaX5sWrfp8gNm9EjGRZHDIN4tNI3h3y5cE4E=;
-	b=SzyFPGeNmNglsGT4sqPf4dNiF/TILR6Mhd9UOicoDIjFUwbbqT7t5w4FwLXIsp2RHwGz
-	 d7Y1BlaQ8WvRrXpOXKKrXZ2snuPjczMqWxHvZV5ts7dlOSW8x3YcNyXfFw8acE2gHm0aV
-	 q8ZBCss1ND9JdpujtYyqGhy50cvB99wmjva6NHFXnEyeRq9BsfBPP+isnM/ccFWwxvY4+
-	 OPNDmM7uob/qTa0tjaGs7V/QjXDbTLYWEAGaeo3oc4brHJvJP7YS4poZbf7u0FXakZxjI
-	 Jx8OPkF6L+GQ6rYgj1eSLfPV1TU7kss0+clduOghm6MpTfwp20ThHV9ggvVa1l5P/dw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797483047;
+	h=DMARC-Filter:DKIM-Signature:From:Received:Content-Type:Subject:
+	 References:User-Agent:Reply-To:Cc:Message-Id:Mime-Version:In-Reply-To:
+	 Content-Transfer-Encoding:X-Lms-Return-Path:To:Date:X-Original-From;
+	bh=E+HehOwfQ7Ec92kz36qgGdCeALf8qWWwo/QFal3e3AM=;
+	b=StH7LNxWHjZP+VzsKk184kRveMC9P63MA3CBOLPOiCKMjd6KvvpFjxWMJstmxwNurgOP
+	 580x7CmfzGl9W6LhUXxm/nidwVAK2JH0LI8PIjKdXPIRsF3jAlo7Kxvwba4ctBLruImY7
+	 yafjwawot6pwGMfWUlbTgIwwqQb8i9Nwhuepn7+vyHcuLK04dNjFw9R3EOwQmxXHu1H79
+	 ZaPraMUHyFBIVgMuWHrlcbwVzDPMlphT/z3UB4N19OYV7npfH6dC9yvS7UXHFiXXzMz7p
+	 PuJ/VIfQ7n/bEDWTGQCvfKSdOmjMvdsVNsia8W87/KYfyzcSYDhwWyQ2NLl+3SOYiXw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bytedance.com;
-	spf=pass smtp.mailfrom=bytedance.com;
-	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=AOEzOJHl;
-	arc=none smtp.remote-ip=209.127.230.111
-Received: from va-1-111.ptr.blmpb.com (va-1-111.ptr.blmpb.com [209.127.230.111])
+	dmarc=pass header.from=fygo.io;
+	spf=pass smtp.mailfrom=fygo.io;
+	dkim=pass header.d=fygo.io header.i=@fygo.io header.a=rsa-sha256 header.s=lark2612080907 header.b=HyKfsxAn;
+	arc=none smtp.remote-ip=209.127.231.55
+Received: from va-2-55.ptr.blmpb.com (va-2-55.ptr.blmpb.com [209.127.231.55])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6495F606A321
-	for <linux-raid@vger.kernel.org>; Thu, 17 Dec 2026 04:27:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6495F606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF8A9606A321
+	for <linux-raid@vger.kernel.org>; Thu, 17 Dec 2026 04:50:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DF8A9606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=fygo.io
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fygo.io
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=AOEzOJHl
+	dkim=pass (2048-bit key) header.d=fygo.io header.i=@fygo.io header.a=rsa-sha256 header.s=lark2612080907 header.b=HyKfsxAn
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- s=2212171451; d=bytedance.com; t=1797481634; h=from:subject:
+ s=lark2612080907; d=fygo.io; t=1797483041; h=from:subject:
  mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
  mime-version:in-reply-to:message-id;
- bh=AM8Qd3JsaX5sWrfp8gNm9EjGRZHDIN4tNI3h3y5cE4E=;
- b=AOEzOJHlOYlnp9OyaX8bLjEaqXdImvVf37WInFEyK0kFFSDaM/RT5o4TiR+EXRuaXzBFUp
- jobfPKqTiJGhg9ls8h1a5JrSqtH3Hmkz3AP4ptMr/iBUFL70IFyuPKnU9PNLO3Qr0kgvok
- UqYgeELnQHJjiEYHJEDuMk3yM96oypX3bJpY6wtcOvMb3nRslmJMkJcsxFVGRIMbmdU19K
- udrIoAt75kUu81OSUDlIi6hB6E9ueIwDGqer9xTB/OU4O56S1cOxTnw1GyaVXIljOuSaDq
- gSoaSaoc8ihVK9WRHhMWxwmzWTkmgSPB1xBp4uQu9ugLB9DSkfd2Lyxu9EpERA==
-Subject: [PATCH] md: fix kobject refcount race in md_attr_store
+ bh=E+HehOwfQ7Ec92kz36qgGdCeALf8qWWwo/QFal3e3AM=;
+ b=HyKfsxAnEG5YS5+3OGhA9aeynJsAmhwE5WWAWcprc08nu9Ig9mkYcBtcXc1Uk+0Z+/AepC
+ ATX3B8xQknuIfRTLEicTNtVUK0XsIb2cvCnmQ1pIIJZVbqpc12RdtruucFFaOwDJgc3j1g
+ LJ558ECni3N/jmjxnsA5DtalOe6hZFRFcF0F86WB5tOLbcFF8g9jyM1a4Kibxtv7TWqi9/
+ Ea7YbAYtLHH2IYGX1FYLTPifevSvSqCjO6XJ91sBfUZSxBmTfZ9TKOlzUEUEz7PN78hhV4
+ /dAdavLprGwQYzmwN6dqh9kVMLSCuB9GqaGCFkm+9Py4jf7t9tLpaD9CKF6/ZA==
+From: "yu kuai" <yukuai@fygo.io>
+Received: from [192.168.1.104] ([39.182.0.158]) by smtp.larksuite.com with ESMTPS; Thu, 17 Dec 2026 04:50:39 +0000
 Content-Type: text/plain; charset=UTF-8
-Cc: "Jiacheng Xu" <jiacheng.98@bytedance.com>, "Song Liu" <song@kernel.org>, 
-	"Yu Kuai" <yukuai@fygo.io>, "Li Nan" <magiclinan@didiglobal.com>, 
-	"Xiao Ni" <xiao@kernel.org>, <linux-kernel@vger.kernel.org>, 
-	<stable@vger.kernel.org>
-X-Lms-Return-Path: <lba+26b2364a0+ba5572+vger.kernel.org+jiacheng.98@bytedance.com>
-X-Original-From: Jiacheng Xu <jiacheng.98@bytedance.com>
-From: "Jiacheng Xu" <jiacheng.98@bytedance.com>
-Message-Id: <20261217042658.95297-1-jiacheng.98@bytedance.com>
+Subject: Re: [PATCH] md/md-bitmap: keep dirty bits when starting a degraded array
+References: <20261213161404.488349-1-mykola@meshstor.io>
+User-Agent: Mozilla Thunderbird
+Reply-To: yukuai@fygo.io
+Cc: "Li Nan" <magiclinan@didiglobal.com>, "Ni Xiao" <nixiao@fygo.io>, 
+	"Corey Hickey" <bugfood-c@fatooh.org>, <linux-raid@vger.kernel.org>, 
+	<linux-kernel@vger.kernel.org>
+Message-Id: <e2d949fc-6f3b-44cb-8012-8dc1aeec0ffb@fygo.io>
 X-Mailing-List: linux-raid@vger.kernel.org
 List-Id: <linux-raid.vger.kernel.org>
 List-Post: <mailto:linux-raid@vger.kernel.org>
@@ -62,61 +63,84 @@ List-Unsubscribe: <mailto:linux-raid+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-raid+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
-Content-Transfer-Encoding: 7bit
-To: <linux-raid@vger.kernel.org>
-Date: Thu, 17 Dec 2026 12:26:58 +0800
-X-Mailer: git-send-email 2.39.5 (Apple Git-154)
+In-Reply-To: <20261213161404.488349-1-mykola@meshstor.io>
+Content-Transfer-Encoding: quoted-printable
+X-Lms-Return-Path: <lba+26b236a20+f05afa+vger.kernel.org+yukuai@fygo.io>
+To: "Mykola Marzhan" <mykola@meshstor.io>, "Song Liu" <song@kernel.org>, 
+	"yu kuai" <yukuai@fygo.io>
+Date: Thu, 17 Dec 2026 12:50:37 +0800
+X-Original-From: yu kuai <yukuai@fygo.io>
 
-md_attr_store() calls sysfs_break_active_protection() for
-array_state=clear before taking an mddev reference. In legacy async
-deletion mode, a concurrent final mddev_put() can queue
-mddev_delayed_delete() and drop the md kobject's last reference before
-the writer reaches sysfs_break_active_protection(). Its unconditional
-kobject_get() then increments a zero refcount and triggers a kernel BUG.
+Hi,
 
-Take the mddev reference before breaking sysfs active protection.
-mddev_get() checks MD_DELETED under all_mddevs_lock, and the active
-reference prevents the last mddev_put() from queuing delayed kobject
-deletion. A writer that races with deletion now returns -EBUSY without
-touching the kobject.
+=E5=9C=A8 2026/12/14 0:14, Mykola Marzhan =E5=86=99=E9=81=93:
+> If a raid1 or raid10 array with a bitmap loses power during writes
+> and is then started with one device of each mirror, the devices
+> re-added later can be marked in sync although they differ.
+>
+> While the array is complete, events_cleared catches up with events
+> within seconds of writing. After the power loss the array starts with
+> one copy of the data, so there is nothing to resync and resync_offset
+> is MaxSector. bitmap_load() then drops all dirty bits: on a degraded
+> array it keeps them only if events_cleared differs from events, and
+> otherwise drops those below resync_offset. The re-add skips the
+> regions that were being written.
+>
+> raid1 has always set MaxSector in this case; raid10 only since
+> commit 7cc75c4252e8 ("md/raid10: avoid resync when there is no room
+> for redundancy").
+>
+> Remove the events_cleared check. It was added for a new or out-of-date
+> bitmap, whose bits are all set; these bits now stay set until the
+> array is complete. The missing devices need a full recovery anyway.
+> The cost: if the array crashes before then, the mirrors that still
+> have two copies are resynced in full.
+>
+> Fixes: 7cc75c4252e8 ("md/raid10: avoid resync when there is no room for r=
+edundancy")
+> Signed-off-by: Mykola Marzhan <mykola@meshstor.io>
+> ---
+> 7cc75c4252e8 is only in md-7.5 so far. raid1 has had the same problem
+> since 2.6.14. md-llbitmap does not have it.
+>
+> Tested in VMs on loop devices; a power cut switches all devices to
+> the dm error target at once:
+>   - power cut during writes, start with one device per mirror, re-add
+>     the others; raid1 and raid10 (near, far, offset): the devices
+>     differ in 55 of 175 runs before the patch, in 0 of 238 after
+>   - the same, with dm-delay holding back the last write to the
+>     devices re-added later: 20 of 20 runs before, 0 of 20 after
+>   - raid10 created with 2 of 4 devices: still no resync, as that
+>     commit intends
+>   - mdadm test suite: same results before and after
+>
+> The reproducer script is available on request. The patch and the
+> tests were prepared with the help of an LLM.
+>
+>   drivers/md/md-bitmap.c | 3 +--
+>   1 file changed, 1 insertion(+), 2 deletions(-)
+>
+> diff --git a/drivers/md/md-bitmap.c b/drivers/md/md-bitmap.c
+> index 4ba934de186c..79c903cc2a94 100644
+> --- a/drivers/md/md-bitmap.c
+> +++ b/drivers/md/md-bitmap.c
+> @@ -2237,8 +2237,7 @@ static int bitmap_load(struct mddev *mddev)
+>   	}
+>   	bitmap_close_sync(mddev);
+>  =20
+> -	if (mddev->degraded =3D=3D 0
+> -	    || bitmap->events_cleared =3D=3D mddev->events)
+> +	if (mddev->degraded =3D=3D 0)
+>   		/* no need to keep dirty bits to optimise a
+>   		 * re-add of a missing device */
+>   		start =3D mddev->resync_offset;
 
-Keep sysfs_unbreak_active_protection() before mddev_put(). This
-preserves the ordering needed by the array_state=clear self-deletion
-path and the deadlock fix in 2aa72276fab9.
+Sashiko findings looks correct, bits can remain NEEDED even after the
+array becomes healthy.
 
-The fix leaves legacy_async_del_gendisk behavior unchanged, so old
-mdadm versions retain their existing assemble flow.
+>
+> base-commit: c526b7cd32f75fea6021ffdab287b81cf38ddeb7
 
-Fixes: 9e59d609763f ("md: call del_gendisk in control path")
-Cc: stable@vger.kernel.org
-Signed-off-by: Jiacheng Xu <jiacheng.98@bytedance.com>
----
- drivers/md/md.c | 9 ++++-----
- 1 file changed, 4 insertions(+), 5 deletions(-)
-
-diff --git a/drivers/md/md.c b/drivers/md/md.c
-index 03e35386a80283032e317e037a749eca23ce170e..26f17dd24bdf669741131790923572871a6f940e 100644
---- a/drivers/md/md.c
-+++ b/drivers/md/md.c
-@@ -6163,17 +6163,16 @@ md_attr_store(struct kobject *kobj, struct attribute *attr,
- 	if (!capable(CAP_SYS_ADMIN))
- 		return -EACCES;
- 
--	if (entry->store == array_state_store && cmd_match(page, "clear"))
--		kn = sysfs_break_active_protection(kobj, attr);
--
- 	spin_lock(&all_mddevs_lock);
- 	if (!mddev_get(mddev)) {
- 		spin_unlock(&all_mddevs_lock);
--		if (kn)
--			sysfs_unbreak_active_protection(kn);
- 		return -EBUSY;
- 	}
- 	spin_unlock(&all_mddevs_lock);
-+
-+	if (entry->store == array_state_store && cmd_match(page, "clear"))
-+		kn = sysfs_break_active_protection(kobj, attr);
-+
- 	rv = entry->store(mddev, page, length);
- 
- 	/*
+--=20
+Thanks,
+Kuai
