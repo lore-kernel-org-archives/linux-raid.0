@@ -1,61 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.231.58
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797492448;
-	b=qKdjNapgiP4sUHHQJr1+1nkZVMt/OOL1uR6KVkBknStX7ztf/ZOXOsnxljUcvROzrOxw
-	 jNepYg5WkBGKcL3URodjeVnSd4ZfJZK5Byzf6ip6cVuiU1r7LfkreyMl8pinHF0jy/4ax
-	 3AbH2O+hu4fvl2u/iCTJSWeKNo3NwvT8pB4YHiVdf74zg5zyKYOtNhiSYkW7HH/YNqFQF
-	 EhAacyzXw4ApMC5tuSbGCPinB9u/URqmX1M6qpcTi65w7uiCdBXBzBiLyEcWBj80uTn2W
-	 LVjlogMTYMcuPEJc3MvPtdTCI+2pNe7esVDs3spVF9GOj2bGUHdgYAV/np2f21M0iMw==
+	t=1797492639;
+	b=p+tQjeQbcGaPOeq1y9IialPZf/TZwAPc0OyLC7Dj9TtvHH8BE0h94FI8oEqnf9R9GGnV
+	 iR7zMEEznPQb3onYbK3lmX5bjgDskQhw635bFAPKx5lVg4k+ZQQ+/s3+h5rz4CXVcOkU7
+	 KyVIWXbkNzn0ve20Ry70lbMUQoaIwwPWvS+lokseFQ3FNzCbGwPQVEoK57xFkn3xmRJfc
+	 okH2rfoh7ryBXV4f81WcqQhtQ3Kc16S9hwBYae7j54wdbWuGtY0L7UPxM5dhyIKZSChu2
+	 HeHpIKkL1WOXKKcU9pZU1+VizI4r1GEsZqvqsx5v/+apmBK4tQYtiQ6Uo+6CcyCOf8g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797492448;
-	h=DMARC-Filter:DKIM-Signature:Cc:From:X-Original-From:User-Agent:
-	 Content-Transfer-Encoding:Reply-To:To:Date:References:Content-Type:
-	 Mime-Version:In-Reply-To:Subject:Message-Id:Received:
-	 X-Lms-Return-Path;
-	bh=+K173PWx6BcGAm2K5vz4FBcfjGq7Tbj3wAIJXejgpyw=;
-	b=ZHsNEV3otdniHC0iOt73CSTedn3AkQQ50RZ4whQSfovR9gnVKsQuiLdrnx+W4JyUnOI3
-	 nK6rgjolzJsgqzckjspFD+ACqAa5rFah6T30gzKvuJMGJVseY76eYECKRuKezP1+xeL/b
-	 9HTFTWGpMUwm9DwJjKKoYcADoGQ8jPKbR3XM9UOSX/tZavE4PJa7eOjK7mTWhQ/lANQSp
-	 8irE6glrXTVkLURLNMTzHUFwOLF4BZbSjLnEXT6h9B6o8pwpKX/yRJcoFb82JXoPF38e/
-	 YVI2/BLLjvRIFT/z70Nb4hsfy/CqlWXkrWVvWJs0ScNVVaHZH2Yc/wOLUbWdqhSx9aw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797492639;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=Uz5Y7XXpXUCM1mLOKIkPM8s4ZaZdz0UPHpp2z+WCMIs=;
+	b=tRRe+9sOIonCTHBkfrmRfq1twzOIu2uA71kvyGbTqlv/TfGfMeguL9f0JOElt/YsuMrW
+	 Zz6Yg2H+y70eeSX0vyr9ZllG060bu3Ue86bczjtpVOcdeQi3+UL4wtz6+LIILChY1dGdv
+	 5u3yNxVErN/jI6daQ/tLhZqTMfIDAivCThGuvA2MRLUdQmICuG60kmCFfhjajvYtMK4fQ
+	 u7GM7WezumM5uvqusYd/zIRZtlz/pMwfO84mPx7bNZiuE9RAg5n7OXj7H/r1+owoPrAZ4
+	 Bzvvw0aAHfKkgJ+LWyovoZpVzYI8dO9d7Ltd61nM3iSt98mSS95v0cYZ7tFOYQGs16A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=fygo.io;
-	spf=pass smtp.mailfrom=fygo.io;
-	dkim=pass header.d=fygo.io header.i=@fygo.io header.a=rsa-sha256 header.s=lark2612080907 header.b=OXT4Hohp;
-	arc=none smtp.remote-ip=209.127.231.58
-Received: from va-2-58.ptr.blmpb.com (va-2-58.ptr.blmpb.com [209.127.231.58])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mj0qNowr;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 760E5606A32C
-	for <linux-raid@vger.kernel.org>; Thu, 17 Dec 2026 07:27:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 760E5606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=fygo.io
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fygo.io
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82D38606A329
+	for <linux-raid@vger.kernel.org>; Thu, 17 Dec 2026 07:30:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=fygo.io header.i=@fygo.io header.a=rsa-sha256 header.s=lark2612080907 header.b=OXT4Hohp
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- s=lark2612080907; d=fygo.io; t=1797492442; h=from:subject:
- mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
- mime-version:in-reply-to:message-id;
- bh=+K173PWx6BcGAm2K5vz4FBcfjGq7Tbj3wAIJXejgpyw=;
- b=OXT4HohpVZDi8bEviv12MIJaax0dfA+gbR0yF2/vqvKECIAaMCjgiD7Kmj/t+ub/dbFYGV
- G7UOI2xD3XzEjK8vajCjw0rQt6iYsUw/2/nCgdNG2UP+cgmqdYw6MqTytXzSMVSaQ1wbfs
- AaISFHbn9YIb0EGEwtcQR0Bx/8zyZ0v+pul7dKXJmvg1wLP/55Ga35e02PLxatxzIQAahH
- conR4XGnV/50UUm3tYVxYeyGycUSk91wlH7p6p3M295RwVBxAnC4GQ3nDTln2JSQTOCsUH
- JC9CkC1qpQ8qYiBEFNsvxIlDau7dsw2WFxg53S4PWj6L9GD/qPG72YDh/Deftw==
-Cc: "Li Nan" <magiclinan@didiglobal.com>, "Ni Xiao" <nixiao@fygo.io>, 
-	<linux-raid@vger.kernel.org>, <linux-kernel@vger.kernel.org>
-From: "yu kuai" <yukuai@fygo.io>
-X-Original-From: yu kuai <yukuai@fygo.io>
-User-Agent: Mozilla Thunderbird
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mj0qNowr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E84CE1F01565;
+	Thu, 17 Dec 2026 07:30:38 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797492639;
+	bh=Uz5Y7XXpXUCM1mLOKIkPM8s4ZaZdz0UPHpp2z+WCMIs=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=Mj0qNowr+NP3KSoZvLGhOZFem2WHLMXInN2SMs3Ac1+laefDg6yY32YatUtoygTQI
+	 JlI7jcxLwkzum2iGJlYztpy3tGpp5t+qFqbChXiDuN8NRxmHfi7fXPfXQRNZERJJ/d
+	 S3HCPRRhrccTmqSLe45AhexE3xKtk8bqh5Lzm855pFoznxcLKVq9SZpyO/KHVpKVOB
+	 CwJbh5BBOc6RH+sZmFwuf80oM206E9dT5RmYm9SLKoJcSqwKDC2pFsI0VbkgrUrGxS
+	 Ec7UT+avbY8phN7aEQulJ5BfoN3kLBIfHvyH1Z2QrYQasQ8QybLp6pN2osYbBlFZbW
+	 4ImUrLt2ewbPg==
+Message-ID: <sashiko-outbox-274689@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 2/3] md: add polled clone and suspend deferral
+ infrastructure
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Fengnan Chang" <changfengnan@bytedance.com>
+Cc: linux-raid@vger.kernel.org, yukuai@fygo.io
+In-Reply-To: <20261217065839.3994629-3-changfengnan@bytedance.com>
+References: <20261217065839.3994629-1-changfengnan@bytedance.com>
+ <20261217065839.3994629-3-changfengnan@bytedance.com>
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Reply-To: yukuai@fygo.io
-To: "Mykola Marzhan" <mykola@meshstor.io>, "Song Liu" <song@kernel.org>, 
-	"yu kuai" <yukuai@fygo.io>
-Date: Thu, 17 Dec 2026 15:27:18 +0800
-References: <20261213193139.515148-1-mykola@meshstor.io>
-Content-Type: text/plain; charset=UTF-8
 X-Mailing-List: linux-raid@vger.kernel.org
 List-Id: <linux-raid.vger.kernel.org>
 List-Post: <mailto:linux-raid@vger.kernel.org>
@@ -64,178 +60,315 @@ List-Subscribe: <mailto:linux-raid+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-raid+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-raid+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-In-Reply-To: <20261213193139.515148-1-mykola@meshstor.io>
-Subject: Re: [PATCH] md/md-bitmap: merge the bitmap copies of all members on load
-Message-Id: <0e34eb48-efb0-46f4-8eb7-337e8ed72e3c@fygo.io>
-Received: from [192.168.1.104] ([39.182.0.158]) by smtp.larksuite.com with ESMTPS; Thu, 17 Dec 2026 07:27:21 +0000
-X-Lms-Return-Path: <lba+26b238eda+f165f5+vger.kernel.org+yukuai@fygo.io>
+MIME-Version: 1.0
+Date: Thu, 17 Dec 2026 07:30:38 +0000
 
-Hi,
+Thank you for your contribution! Sashiko AI review found 6 potential
+issues to consider:
+- [High] md: premature MD_POLL_READY publication races with lower DM
+  submission
+- [Medium] md: start_time sentinel leaks inflight IO accounting when
+  jiffies is 0
+- [Medium] md: use-after-free in md_finish_polled_group() after
+  bio_endio()
+- [Medium] md: deadlock calling bio_split_to_limits() under active_io
+- [Medium] md: O(N) IRQ-off list scan in md_suspend_defer_work_fn()
+- [Low] md: commit message misses dm-raid REQ_POLLED change in
+  md_handle_request()
+--
 
-=E5=9C=A8 2026/12/14 3:31, Mykola Marzhan =E5=86=99=E9=81=93:
-> If a member fails and the system crashes or loses power before the
-> superblocks record the failure, a raid1 or raid10 array with an
-> internal bitmap can be assembled again with all members In_sync
-> although their data differs.
->
-> Each member has a copy of the bitmap, and read_sb_page() loads it from
-> the first In_sync member. After a member fails, new writes wait until
-> the superblocks record the failure, but a write that is already past
-> that wait goes on. If its bitmap page is written after the member
-> failed, its bit and its data reach only the other members. After the
-> restart, if the bitmap is loaded from the failed member, the chunk is
-> not resynced, and reads return old or new data depending on the member.
->
-> OR the bits of all In_sync members that can be read, so a chunk is
-> clean only if all of these copies say so. This can only add chunks to
-> the resync. The resync then makes the members identical, with either
-> the old or the new data, as after any unclean shutdown.
->
-> Signed-off-by: Mykola Marzhan <mykola@meshstor.io>
-> ---
-> When the superblocks of the other members were updated before the
-> crash, assembly already handles the failed member:
-> commit dc1cc22ed58f ("md: Whenassemble the array, consult the superblock =
-of the freshest device")
-> Here they were not updated, and only the bitmap copies of the other
-> members show that the chunk was written.
->
-> Reproduced on md-7.5 in VMs with two-member raid1 and raid10 on dm
-> devices: one member is switched to the error target, a block is
-> written, and both members are cut off. dm-delay holds back the
-> superblock write of the other member to widen the window. Without the
-> patch, when the failed member is the one the bitmap is loaded from
-> (slot 0), the array comes back as [UU] and a check reports mismatch_cnt
-> 128. With the patch, the chunk is resynced and mismatch_cnt is 0.
->
-> raid4/5/6 share the load path but are not exposed to this sequence:
-> they handle no stripe while a superblock update is pending.
->
-> The patch and the tests were prepared with the help of an LLM. The
-> reproducer script is available on request.
->
->   drivers/md/md-bitmap.c | 47 +++++++++++++++++++++++++++++++++++-------
->   1 file changed, 40 insertions(+), 7 deletions(-)
+commit 28f6b65c625eadd9ec26bca02443d17e7c73c4c8
+Author: Fengnan Chang <changfengnan@bytedance.com>
 
-This looks like a corner case, because if a device become faulty, there sho=
-uld
-be a sb update to record that, so such device can't be re-add again. This p=
-roblem
-happens only in this strict order:
+md: add polled clone and suspend deferral infrastructure
 
-T1
-device A set faulty
-		T2
-		new write start
-		set bit dirty, A bypassed
-		new wrtie done, A bypassed as well
-update sb
+This commit adds core MD infrastructure for polled I/O clones and suspend
+deferral so bitmap-less striping personalities can support polling.
 
-There should already be a Blocked state that all writes will be blocked, I =
-think
-it can be set together with faulty, and be cleared after sb update.
+> RAID0 is wired up in the next patch; until a personality sets
+> supports_poll, this commit introduces no behavioral change.
 
->
-> diff --git a/drivers/md/md-bitmap.c b/drivers/md/md-bitmap.c
-> index 4ba934de186c..76301a4a8a50 100644
-> --- a/drivers/md/md-bitmap.c
-> +++ b/drivers/md/md-bitmap.c
-> @@ -344,14 +344,34 @@ static void md_bitmap_checkfree(struct bitmap_count=
-s *bitmap, unsigned long page
->  =20
->   /* IO operations when bitmap is stored near all superblocks */
->  =20
-> -/* choose a good rdev and read the page from there */
-> +/*
-> + * Choose a good rdev and read the page from there.
-> + *
-> + * A bit is set on all rdevs before the data is written to any of them, =
-and it
-> + * is cleared only after the data has reached all of them, so any copy w=
-ill do
-> + * as long as all rdevs got every update.  An rdev that failed did not, =
-and if
-> + * the array stopped before the superblocks recorded that, nothing tells=
- this
-> + * rdev from the others.  So with @merge a chunk is clean only if all go=
-od
-> + * rdevs say so: the bytes from @skip on are ORed from all of them.
-> + */
->   static int read_sb_page(struct mddev *mddev, loff_t offset,
-> -		struct page *page, unsigned long index, int size)
-> +		struct page *page, unsigned long index, int size,
-> +		bool merge, unsigned int skip)
->   {
-> -
->   	sector_t sector =3D mddev->bitmap_info.offset + offset +
->   		index * (PAGE_SIZE / SECTOR_SIZE);
-> +	unsigned int nbits =3D (round_up(size, sizeof(long)) - skip) *
-> +		BITS_PER_BYTE;
-> +	unsigned long *bits =3D page_address(page) + skip;
-> +	struct page *tmp =3D NULL, *dst =3D page;
->   	struct md_rdev *rdev;
-> +	int ret =3D -EIO;
+[Severity: Low]
+Is this claim accurate for dm-raid?  Bio-based DM targets inherit
+BLK_FEAT_POLL via dm_set_stacking_limits() and forward REQ_POLLED bios
+through raid_map() into md_handle_request().  Because mddev->poll_enabled is
+always false for DM arrays, md_handle_request() now clears REQ_POLLED on
+those bios immediately even before any MD personality sets supports_poll.
+
+> diff --git a/drivers/md/md.c b/drivers/md/md.c
+> index 03e35386a8028..3584c90ca4009 100644
+> --- a/drivers/md/md.c
+> +++ b/drivers/md/md.c
+
+[ ... ]
+
+> +static void md_suspend_defer_work_fn(struct work_struct *work)
+> +{
+> +	struct mddev *mddev =3D container_of(work, struct mddev,
+> +					   suspend_defer_work);
+> +	struct bio_list bios, requeue;
+> +	struct bio *bio;
+> +	unsigned long flags;
 > +
-> +	if (merge) {
-> +		tmp =3D alloc_page(GFP_KERNEL);
-> +		if (!tmp)
-> +			return -ENOMEM;
-> +	}
->  =20
->   	rdev_for_each(rdev, mddev) {
->   		u32 iosize =3D roundup(size, bdev_logical_block_size(rdev->bdev));
-> @@ -361,10 +381,20 @@ static int read_sb_page(struct mddev *mddev, loff_t=
- offset,
->   		    test_bit(Bitmap_sync, &rdev->flags))
->   			continue;
->  =20
-> -		if (sync_page_io(rdev, sector, iosize, page, REQ_OP_READ, true))
-> +		if (!sync_page_io(rdev, sector, iosize, dst, REQ_OP_READ, true))
+> +	bio_list_init(&bios);
+> +	bio_list_init(&requeue);
+> +	spin_lock_irqsave(&mddev->suspend_defer_lock, flags);
+> +	bio_list_merge_init(&bios, &mddev->suspend_defer_bios);
+> +	spin_unlock_irqrestore(&mddev->suspend_defer_lock, flags);
+> +
+> +	while ((bio =3D bio_list_pop(&bios)) !=3D NULL) {
+> +		if (is_suspended(mddev, bio)) {
+> +			bio_list_add(&requeue, bio);
 > +			continue;
-> +		if (!merge)
->   			return 0;
+> +		}
+> +		submit_bio_noacct(bio);
+> +		cond_resched();
+> +	}
 > +
-> +		if (dst =3D=3D tmp)
-> +			bitmap_or(bits, bits, page_address(tmp) + skip, nbits);
-> +		dst =3D tmp;
-> +		ret =3D 0;
->   	}
-> -	return -EIO;
+> +	if (!bio_list_empty(&requeue)) {
+> +		bool retry =3D false;
 > +
-> +	if (tmp)
-> +		__free_page(tmp);
-> +	return ret;
->   }
->  =20
->   static struct md_rdev *next_active_rdev(struct md_rdev *rdev, struct md=
-dev *mddev)
-> @@ -864,7 +894,7 @@ static int md_bitmap_read_sb(struct bitmap *bitmap)
->   				bitmap, bytes, sb_page);
->   	} else {
->   		err =3D read_sb_page(bitmap->mddev, offset, sb_page, 0,
-> -				   sizeof(bitmap_super_t));
-> +				   sizeof(bitmap_super_t), false, 0);
->   	}
->   	if (err)
->   		return err;
-> @@ -1370,8 +1400,11 @@ static int md_bitmap_init_from_disk(struct bitmap =
-*bitmap, sector_t start)
->   		if (file)
->   			ret =3D read_file_page(file, i, bitmap, count, page);
->   		else
-> +			/* the bitmap superblock is not part of the bits */
->   			ret =3D read_sb_page(mddev, 0, page, i + node_offset,
-> -					   count);
-> +					   count, true,
-> +					   i =3D=3D 0 && !mddev->bitmap_info.external ?
-> +					   sizeof(bitmap_super_t) : 0);
->   		if (ret)
->   			goto err;
->   	}
->
-> base-commit: c526b7cd32f75fea6021ffdab287b81cf38ddeb7
+> +		spin_lock_irqsave(&mddev->suspend_defer_lock, flags);
+> +		bio_list_merge_head(&mddev->suspend_defer_bios, &requeue);
+> +		bio_list_for_each(bio, &mddev->suspend_defer_bios) {
+> +			if (!is_suspended(mddev, bio)) {
+> +				retry =3D true;
+> +				break;
+> +			}
+> +		}
+> +		if (retry)
+> +			queue_work(md_defer_wq, &mddev->suspend_defer_work);
+> +		spin_unlock_irqrestore(&mddev->suspend_defer_lock, flags);
+> +	}
+> +}
+
+[Severity: Medium]
+Can md_suspend_defer_work_fn() hold IRQs disabled for O(N) over an unbounded
+list when suspend_lo..suspend_hi is active?
+
+Because md_handle_request() defers rather than blocks non-NOWAIT writers on=
+ a
+poll-enabled array, suspend_defer_bios can grow without bound under range
+suspension.  On every wakeup, the drain loop skips cond_resched() on the
+continue path for all still-suspended bios, and then re-walks the entire
+suspend_defer_bios list (including every bio just moved back from requeue,
+and even when is_md_suspended(mddev) is true) under spin_lock_irqsave(),
+causing IRQ latency spikes, lock contention, or softlockups.
+
+[ ... ]
+
+> @@ -428,6 +519,22 @@ bool md_handle_request(struct mddev *mddev, struct b=
+io *bio)
+>  		percpu_ref_put(&mddev->active_io);
+>  		return true;
+>  	}
+> +	if (bio->bi_opf & REQ_POLLED) {
+> +		bool skipped_split =3D md_bio_skip_split(mddev, bio);
+> +
+> +		/* The personality is stable while we hold active_io. */
+> +		if (!READ_ONCE(mddev->poll_enabled) || !md_bio_can_poll(bio)) {
+> +			bio_clear_polled(bio);
+> +			if (skipped_split) {
+> +				bio =3D bio_split_to_limits(bio);
+> +				if (!bio) {
+> +					percpu_ref_put(&mddev->active_io);
+> +					return true;
+> +				}
+> +				bio->bi_opf &=3D ~REQ_NOMERGE;
+> +			}
+> +		}
+> +	}
+
+[Severity: Medium]
+Can calling bio_split_to_limits() while holding mddev->active_io deadlock
+against mddev_suspend() and disk->bio_split?
+
+If a non-NOWAIT REQ_POLLED bio skips splitting in md_submit_bio() and a
+concurrent level_store() switches to a non-polling personality, the bio
+acquires mddev->active_io and then performs a blocking GFP_NOIO allocation
+from disk->bio_split inside bio_split_to_limits().  This inverts the normal
+ordering where md_submit_bio() splits before acquiring active_io:
+
+CPU0                     CPU1                     CPU2
+----                     ----                     ----
+percpu_ref_tryget_live(
+  &mddev->active_io)
+                         bio_split_to_limits()
+                           (exhausts bio_split)
+                                                  mddev_suspend()
+                                                    percpu_ref_kill(
+                                                      &mddev->active_io)
+                                                    wait(active_io =3D=3D 0)
+                         md_handle_request()
+                           wait_event(sb_wait)
+bio_split_to_limits()
+  mempool_alloc(
+    &disk->bio_split)
+    <-- deadlock
+
+Dropping mddev->active_io before calling bio_split_to_limits() would avoid
+this resource-ordering inversion.
+
+[ ... ]
+
+> +static void md_finish_polled_group(struct md_poll_io *head)
+> +{
+> +	struct bio *orig_bio =3D head->orig_bio;
+> +	struct mddev *mddev =3D head->mddev;
+> +	struct md_poll_io *io, *next;
+> +
+> +	orig_bio->bi_private =3D head->orig_private;
+> +	if (head->start_time)
+> +		bio_end_io_acct(orig_bio, head->start_time);
+> +
+> +	for (io =3D head; io; io =3D next) {
+> +		next =3D io->poll_next;
+> +		bio_put(&io->bio_clone);
+> +	}
+> +
+> +	bio_endio(orig_bio);
+> +	percpu_ref_put(&mddev->active_io);
+> +}
+
+[Severity: Medium]
+Can calling bio_endio(orig_bio) before percpu_ref_put(&mddev->active_io)
+cause a use-after-free on mddev during sysfs array teardown?
+
+When md_finish_polled_group() runs from lower-device completion context,
+neither q->q_usage_counter nor mddev->active is held.  Writing "clear" to
+array_state_store() does not call mddev_suspend(), so it never waits for
+mddev->active_io to reach zero before destroying mddev:
+
+CPU0 (softirq / lower endio)          CPU1 (opener / sysfs)
+md_end_polled_clone()
+  md_finish_polled_group()
+    bio_endio(orig_bio)
+                                      (opener wakes up, closes bdev)
+                                      array_state_store("clear")
+                                        do_md_stop(mddev, 0)
+                                        del_gendisk()
+                                        mddev_put() -> mddev_destroy()
+                                          percpu_ref_exit(&mddev->active_io)
+                                          kfree(mddev)
+    percpu_ref_put(&mddev->active_io)
+      <-- use-after-free
+
+Moving percpu_ref_put(&mddev->active_io) before bio_endio(orig_bio) closes
+this window.
+
+[ ... ]
+
+> +void md_submit_polled_clones(struct mddev *mddev, struct bio *orig_bio,
+> +			     struct md_poll_io *head, unsigned int nr_clones)
+> +{
+> +	struct md_poll_io *io;
+> +
+> +	percpu_ref_get(&mddev->active_io);
+> +	if (blk_queue_io_stat(orig_bio->bi_bdev->bd_disk->queue))
+> +		head->start_time =3D bio_start_io_acct(orig_bio);
+> +	else
+> +		head->start_time =3D 0;
+
+[Severity: Medium]
+Does using head->start_time =3D=3D 0 as the sentinel for disabled I/O stats=
+ leak
+the inflight counter when jiffies wraps through 0?
+
+bio_start_io_acct() returns raw jiffies, which legitimately hits 0 five
+minutes after boot on 32-bit kernels via INITIAL_JIFFIES.  For any polled b=
+io
+submitted during that tick, md_finish_polled_group() skips bio_end_io_acct(=
+),
+permanently leaking the per-CPU in_flight counter and leaving
+/sys/block/md*/inflight stuck non-zero.  A separate bool flag in struct
+md_poll_io would avoid overloading start_time.
+
+[ ... ]
+
+> +	if (likely(nr_clones =3D=3D 1)) {
+> +		head->poll_head =3D head;
+> +		/* Publish the clone to the poller that acquires the cookie. */
+> +		smp_store_release(&orig_bio->bi_cookie, MD_POLL_READY);
+> +		submit_bio_noacct(&head->bio_clone);
+> +		return;
+> +	}
+> +
+> +	/*
+> +	 * Hold one extra reference across the submission loop: although child
+> +	 * ->submit_bio calls are deferred via current->bio_list,
+> +	 * submit_bio_noacct() can still complete a clone synchronously on
+> +	 * validation or fault-injection errors before queuing it.
+> +	 */
+> +	atomic_set(&head->poll_remaining, nr_clones + 1);
+> +	for (io =3D head; io; io =3D io->poll_next)
+> +		io->poll_head =3D head;
+> +	for (io =3D head; io; io =3D io->poll_next)
+> +		submit_bio_noacct(&io->bio_clone);
+> +
+> +	/* Publish the group before dropping the submitter's guard reference. */
+> +	smp_store_release(&orig_bio->bi_cookie, MD_POLL_READY);
+> +	if (atomic_dec_and_test(&head->poll_remaining)) {
+> +		if (xchg(&orig_bio->bi_cookie, BLK_QC_T_NONE) =3D=3D MD_POLL_READY)
+> +			md_finish_polled_group(head);
+> +	}
+> +}
+> +EXPORT_SYMBOL_GPL(md_submit_polled_clones);
+> +
+> +static int md_poll_bio(struct bio *bio, struct io_comp_batch *iob,
+> +		       unsigned int flags)
+> +{
+> +	struct md_poll_io *head, *io;
+> +	blk_qc_t cookie =3D MD_POLL_READY;
+> +	int ret =3D 0;
+> +
+> +	if (!try_cmpxchg_acquire(&bio->bi_cookie, &cookie, MD_POLL_ACTIVE))
+> +		return 0;
+> +
+> +	head =3D bio->bi_private;
+> +	for (io =3D head; io; io =3D io->poll_next) {
+> +		if (!READ_ONCE(io->poll_done))
+> +			ret +=3D bio_poll(&io->bio_clone, iob,
+> +					flags | BLK_POLL_ONESHOT);
+> +	}
+
+[Severity: High]
+Can publishing MD_POLL_READY before child clones are submitted to lower
+devices race with dm_queue_poll_io() and cause a NULL pointer dereference in
+dm_poll_bio()?
+
+Because bio slabs use SLAB_TYPESAFE_BY_RCU, iocb_bio_iopoll() can enter
+md_poll_bio() on a recycled bio while it is still being submitted on another
+CPU.  Here, orig_bio->bi_cookie is set to MD_POLL_READY before
+submit_bio_noacct() runs (for nr_clones =3D=3D 1) and while clones are still
+queued on current->bio_list[0] (for all clone counts).  When MD is stacked
+over a poll-capable bio-based DM device, dm_queue_poll_io() sets
+REQ_DM_POLL_LIST and bi_cookie before assigning bio->bi_private =3D io:
+
+CPU0 (submitter)                      CPU1 (iocb_bio_iopoll)
+md_submit_polled_clones()
+  smp_store_release(&bi_cookie,
+                    MD_POLL_READY)
+  submit_bio_noacct(&bio_clone)
+    (queued on current->bio_list)
+                                      md_poll_bio()
+                                        try_cmpxchg_acquire(bi_cookie,
+                                          MD_POLL_READY -> MD_POLL_ACTIVE)
+__submit_bio_noacct()
+  dm_submit_bio(&bio_clone)
+    dm_queue_poll_io()
+      bi_opf |=3D REQ_DM_POLL_LIST
+      bi_cookie =3D ~BLK_QC_T_NONE
+                                        bio_poll(&bio_clone)
+                                          dm_poll_bio()
+                                            list =3D bio->bi_private (NULL)
+                                            bio->bi_private =3D list->data
+                                              <-- NULL pointer dereference
+      bio->bi_private =3D io
+
+If DM splits bio_clone across multiple targets, the same race can also
+corrupt REQ_DM_POLL_LIST and bi_private, orphaning a dm_io reference and
+permanently hanging orig_bio and mddev->active_io.
 
 --=20
-Thanks,
-Kuai
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217065839.3994=
+629-1-changfengnan@bytedance.com?part=3D2
