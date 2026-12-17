@@ -1,62 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.230.111
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797472811;
-	b=3SSChztK0dRWOcZ/YX3z3FGMy4scVEVf4es6JeTTqeBPpvTPVZhvH05q1VT2junwkUfO
-	 fPDVp1182RAMG5ZjDABzYn94lBKIN+R9P0jXIf+n+YerILk7ZVrnnc3jG/eKWeKOOLvit
-	 yX588xiFLiA/c1Lu7fzpHZab4vL6tyWfz1ghAkXH/xOB+4WTBbzNV5s4ZUeqkz4JGl1oP
-	 xRVrghPxFgYEl/B8sVZeQAXZr4eP6/6L62VdMeOd7iP3T8/jV/7gWHZtfsGKn2wIOff9S
-	 /HbKxH2OOOmcC5g+33SGe6FbT5srrkJG0ED7ERbBoRrV+Cmx/drD7g85gZwoVvwma9Q==
+	t=1797481641;
+	b=Aq84MKYXZmSiBgKVGgf6O8JnTd06hmb2wzMfKom9kEgRnnCNd6CD3lo/xQe7vhW7CWCD
+	 TcKwz9sl4M5mqELIDpW1HReaXi+AQhDEUoCVosDvYydQl69+hfA8kWVLANK1n6SQ/j6aA
+	 PLuKBdToNakexlnxUH48ch8rwmWgml67N4nXDiKDYYXHxb8VImiEFOpgEU9bDVJN9p1l1
+	 uI5WwhMqbFlBjhydE2IguS6FfbafgTypZeOn00qoFsObHRt21iTqO3DCxoOX09X1WQwRQ
+	 fMEgGNvcf/L7ozT13VLomwofGJQBbbSBE3mTFSoI2S5dEZofWECeuUwEHDQfV1sSPew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797472811;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
-	 Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=QVWEB5CO/YfmVarOrEgVmysaR3corwzkIikFx1LY1eA=;
-	b=ty8zNvDIwvmYghbXoJPqDNLjlTpQ1kY/mGd4qUUvaGiGjqg1BmXUb445lVMibR0YiPr6
-	 y/F/Fte17jJHDjvPj6wLAJG61d2ZPJs1MROXvW77RYlxai4J3fsKfeQqTzbwrNAcHqNtr
-	 exziej6Ghhy6MbeAb6bC324t1tQUTBcpfcAKIYHg9zOpXfhvSJf77BDXH7zirOdwyhw04
-	 S5qwYr6HiL+G0LI830w3qXxPqrJ7HUMHLHlrmg5gsMi48hvfC+YTV75nGOnpbo3Medfmg
-	 kP5/QFa0hVULA7cXYw6cEeQ+wXenTGPt9ashk3RQZ4x6WOQcXkGajY0TAK/i2uAOhRA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797481641;
+	h=DMARC-Filter:DKIM-Signature:Subject:Content-Type:Cc:
+	 X-Lms-Return-Path:X-Original-From:From:Message-Id:Mime-Version:
+	 Content-Transfer-Encoding:To:Date:X-Mailer;
+	bh=AM8Qd3JsaX5sWrfp8gNm9EjGRZHDIN4tNI3h3y5cE4E=;
+	b=SzyFPGeNmNglsGT4sqPf4dNiF/TILR6Mhd9UOicoDIjFUwbbqT7t5w4FwLXIsp2RHwGz
+	 d7Y1BlaQ8WvRrXpOXKKrXZ2snuPjczMqWxHvZV5ts7dlOSW8x3YcNyXfFw8acE2gHm0aV
+	 q8ZBCss1ND9JdpujtYyqGhy50cvB99wmjva6NHFXnEyeRq9BsfBPP+isnM/ccFWwxvY4+
+	 OPNDmM7uob/qTa0tjaGs7V/QjXDbTLYWEAGaeo3oc4brHJvJP7YS4poZbf7u0FXakZxjI
+	 Jx8OPkF6L+GQ6rYgj1eSLfPV1TU7kss0+clduOghm6MpTfwp20ThHV9ggvVa1l5P/dw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.alibaba.com;
-	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=W1xmgDCm;
-	arc=none smtp.remote-ip=115.124.30.101
-Received: from out30-101.freemail.mail.aliyun.com (out30-101.freemail.mail.aliyun.com [115.124.30.101])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=bytedance.com;
+	spf=pass smtp.mailfrom=bytedance.com;
+	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=AOEzOJHl;
+	arc=none smtp.remote-ip=209.127.230.111
+Received: from va-1-111.ptr.blmpb.com (va-1-111.ptr.blmpb.com [209.127.230.111])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3EEE8606A32E;
-	Thu, 17 Dec 2026 02:00:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3EEE8606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6495F606A321
+	for <linux-raid@vger.kernel.org>; Thu, 17 Dec 2026 04:27:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6495F606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=W1xmgDCm
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1797472807; h=From:To:Subject:Date:Message-Id:MIME-Version:Content-Type;
-	bh=QVWEB5CO/YfmVarOrEgVmysaR3corwzkIikFx1LY1eA=;
-	b=W1xmgDCmcaDUR8GONs+TACJlDN8EzU/cwyi43Yu/QOtKFzxUa+sq1whLezeVnr9FPURK2/cKhvq1N97WenjHYtvJWZZBIq1AIizRbIs3yPSgUnTwzaU0ocY9G38bN47iGgJhFFLz5K7wc2Bjtl461Y9xV23txfXSAlQWAn/SbPg=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R201e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033071064103;MF=yunye.zhao@linux.alibaba.com;NM=1;PH=DS;RN=8;SR=0;TI=SMTPD_---0XHa-CUf_1797472806;
-Received: from j66c13357.sqa.eu95.tbsite.net(mailfrom:yunye.zhao@linux.alibaba.com fp:SMTPD_---0XHa-CUf_1797472806 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Thu, 17 Dec 2026 10:00:07 +0800
-From: Yunye Zhao <yunye.zhao@linux.alibaba.com>
-To: Greg KH <gregkh@linuxfoundation.org>
-Cc: Yunye Zhao <yunye.zhao@linux.alibaba.com>,
-	stable@vger.kernel.org,
-	Song Liu <song@kernel.org>,
-	Yu Kuai <yukuai@fygo.io>,
-	linux-raid@vger.kernel.org,
-	Sasha Levin <sashal@kernel.org>,
-	joseph.qi@linux.alibaba.com
-Subject: Re: [PATCH 6.18.y] md/raid5: clear bio status after waiting for reshape
-Date: Thu, 17 Dec 2026 10:00:06 +0800
-Message-Id: <20261217020006.39898-1-yunye.zhao@linux.alibaba.com>
-X-Mailer: git-send-email 2.19.1.6.gb485710b
-In-Reply-To: <2026121648-silencer-designate-b948@gregkh>
-References: <20261216130454.61083-1-yunye.zhao@linux.alibaba.com> <2026121648-silencer-designate-b948@gregkh>
+	dkim=pass (2048-bit key, unprotected) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=AOEzOJHl
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+ s=2212171451; d=bytedance.com; t=1797481634; h=from:subject:
+ mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
+ mime-version:in-reply-to:message-id;
+ bh=AM8Qd3JsaX5sWrfp8gNm9EjGRZHDIN4tNI3h3y5cE4E=;
+ b=AOEzOJHlOYlnp9OyaX8bLjEaqXdImvVf37WInFEyK0kFFSDaM/RT5o4TiR+EXRuaXzBFUp
+ jobfPKqTiJGhg9ls8h1a5JrSqtH3Hmkz3AP4ptMr/iBUFL70IFyuPKnU9PNLO3Qr0kgvok
+ UqYgeELnQHJjiEYHJEDuMk3yM96oypX3bJpY6wtcOvMb3nRslmJMkJcsxFVGRIMbmdU19K
+ udrIoAt75kUu81OSUDlIi6hB6E9ueIwDGqer9xTB/OU4O56S1cOxTnw1GyaVXIljOuSaDq
+ gSoaSaoc8ihVK9WRHhMWxwmzWTkmgSPB1xBp4uQu9ugLB9DSkfd2Lyxu9EpERA==
+Subject: [PATCH] md: fix kobject refcount race in md_attr_store
+Content-Type: text/plain; charset=UTF-8
+Cc: "Jiacheng Xu" <jiacheng.98@bytedance.com>, "Song Liu" <song@kernel.org>, 
+	"Yu Kuai" <yukuai@fygo.io>, "Li Nan" <magiclinan@didiglobal.com>, 
+	"Xiao Ni" <xiao@kernel.org>, <linux-kernel@vger.kernel.org>, 
+	<stable@vger.kernel.org>
+X-Lms-Return-Path: <lba+26b2364a0+ba5572+vger.kernel.org+jiacheng.98@bytedance.com>
+X-Original-From: Jiacheng Xu <jiacheng.98@bytedance.com>
+From: "Jiacheng Xu" <jiacheng.98@bytedance.com>
+Message-Id: <20261217042658.95297-1-jiacheng.98@bytedance.com>
 X-Mailing-List: linux-raid@vger.kernel.org
 List-Id: <linux-raid.vger.kernel.org>
 List-Post: <mailto:linux-raid@vger.kernel.org>
@@ -65,37 +61,62 @@ List-Subscribe: <mailto:linux-raid+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-raid+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-raid+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+Content-Transfer-Encoding: 7bit
+To: <linux-raid@vger.kernel.org>
+Date: Thu, 17 Dec 2026 12:26:58 +0800
+X-Mailer: git-send-email 2.39.5 (Apple Git-154)
 
-On Wed, Dec 16, 2026 at 02:26:06PM +0100, Greg KH wrote:
-> On Wed, Dec 16, 2026 at 09:04:53PM +0800, Yunye Zhao wrote:
-> > The STRIPE_WAIT_RESHAPE path sets BLK_STS_RESOURCE on the md clone and
-> > md_end_clone_io() propagates it to the original bio. A successful retry
-> > never clears it (req_bio_endio() only writes bi_status on error), so the
-> > IO completes with -ENOMEM. Clear front_bio->bi_status after the reshape
-> > wait, as the non-split path of upstream commit 661102bb87e4 ("md/raid5:
-> > split reshape bios before bitmap accounting") does.
-> >
-> > This is a stable-only patch taking just that status clearing. It applies
-> > on top of commit 418b3e64e445 ("md/raid5: Fix UAF on IO across the
-> > reshape position") queued for 6.18.y/6.12.y, which replaces
-> > md_free_cloned_bio() with the completion wait.
->
-> Why not take what is in upstream instead?  That's always preferred.
+md_attr_store() calls sysfs_break_active_protection() for
+array_state=clear before taking an mddev reference. In legacy async
+deletion mode, a concurrent final mddev_put() can queue
+mddev_delayed_delete() and drop the md kobject's last reference before
+the writer reaches sysfs_break_active_protection(). Its unconditional
+kobject_get() then increments a zero refcount and triggers a kernel BUG.
 
-Hi Greg,
+Take the mddev reference before breaking sysfs active protection.
+mddev_get() checks MD_DELETED under all_mddevs_lock, and the active
+reference prevents the last mddev_put() from queuing delayed kobject
+deletion. A writer that races with deletion now returns -EBUSY without
+touching the kobject.
 
-The upstream clearing is in 661102bb87e4, which belongs to the llbitmap
-reshape series and depends on the reshape bio-split infrastructure
-(mddev_bio_split_at_reshape_offset(), added by ffd3e73d6e0c, and
-conf->bio_split). None of that is in 6.12.y/6.18.y, so taking the commit
-whole would backport a feature, not just the fix.
+Keep sysfs_unbreak_active_protection() before mddev_put(). This
+preserves the ordering needed by the array_state=clear self-deletion
+path and the deadlock fix in 2aa72276fab9.
 
-6.12.y/6.18.y never split bios at the reshape offset, so only the
-unsplit path of 661102bb87e4 is relevant: clear front_bio->bi_status
-after the reshape wait. This patch takes exactly that hunk.
+The fix leaves legacy_async_del_gendisk behavior unchanged, so old
+mdadm versions retain their existing assemble flow.
 
-Thanks,
-Yunye
+Fixes: 9e59d609763f ("md: call del_gendisk in control path")
+Cc: stable@vger.kernel.org
+Signed-off-by: Jiacheng Xu <jiacheng.98@bytedance.com>
+---
+ drivers/md/md.c | 9 ++++-----
+ 1 file changed, 4 insertions(+), 5 deletions(-)
+
+diff --git a/drivers/md/md.c b/drivers/md/md.c
+index 03e35386a80283032e317e037a749eca23ce170e..26f17dd24bdf669741131790923572871a6f940e 100644
+--- a/drivers/md/md.c
++++ b/drivers/md/md.c
+@@ -6163,17 +6163,16 @@ md_attr_store(struct kobject *kobj, struct attribute *attr,
+ 	if (!capable(CAP_SYS_ADMIN))
+ 		return -EACCES;
+ 
+-	if (entry->store == array_state_store && cmd_match(page, "clear"))
+-		kn = sysfs_break_active_protection(kobj, attr);
+-
+ 	spin_lock(&all_mddevs_lock);
+ 	if (!mddev_get(mddev)) {
+ 		spin_unlock(&all_mddevs_lock);
+-		if (kn)
+-			sysfs_unbreak_active_protection(kn);
+ 		return -EBUSY;
+ 	}
+ 	spin_unlock(&all_mddevs_lock);
++
++	if (entry->store == array_state_store && cmd_match(page, "clear"))
++		kn = sysfs_break_active_protection(kobj, attr);
++
+ 	rv = entry->store(mddev, page, length);
+ 
+ 	/*
