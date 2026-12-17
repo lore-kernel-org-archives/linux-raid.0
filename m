@@ -1,53 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.231.60
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797472794;
-	b=JRN5DXKdGM0mTdlqOkLVqFUy7/zl0XLGzhXSlgM3i4CvmEDujrE53+wfFvNMMgNY4KpA
-	 xvvAs/iRSWVsMn4l9QbzknHfKQiUpnB5P5EArwDNj3buIGH31o56K3GWRO7vtG2zqJJYh
-	 BK7+ARz2y7FA/zleMwVbTIsqv+oV369etjqxZRbNCkvmVOFnePBBv/r4dOC2xf8fV7Xcq
-	 dbTaxlHiluu7sEkpS81rdRwr6b+82uz9JaXjvWGdWMhOecnN9z+LfmHYf0ej4Ng2zOXos
-	 NLfmZECLxlO8+NlfcsOcLPhBQ1cu3fuVOkWKHsGAQFUr13U1WNn8GU+zP0M5VEidISQ==
+	t=1797472811;
+	b=3SSChztK0dRWOcZ/YX3z3FGMy4scVEVf4es6JeTTqeBPpvTPVZhvH05q1VT2junwkUfO
+	 fPDVp1182RAMG5ZjDABzYn94lBKIN+R9P0jXIf+n+YerILk7ZVrnnc3jG/eKWeKOOLvit
+	 yX588xiFLiA/c1Lu7fzpHZab4vL6tyWfz1ghAkXH/xOB+4WTBbzNV5s4ZUeqkz4JGl1oP
+	 xRVrghPxFgYEl/B8sVZeQAXZr4eP6/6L62VdMeOd7iP3T8/jV/7gWHZtfsGKn2wIOff9S
+	 /HbKxH2OOOmcC5g+33SGe6FbT5srrkJG0ED7ERbBoRrV+Cmx/drD7g85gZwoVvwma9Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797472794;
-	h=DMARC-Filter:DKIM-Signature:X-Original-From:Received:From:Date:
-	 Mime-Version:Content-Transfer-Encoding:Cc:Subject:References:
-	 Content-Type:In-Reply-To:Reply-To:To:Message-Id:User-Agent:
-	 X-Lms-Return-Path;
-	bh=NH4gflNr/k07c/bMHIFfFOQp47Nsz3Xk829HIlMPjgU=;
-	b=j1r1846AaWDeThIWyl3hNioUOFxcSRw+tTLNGHxn83bRqLfCLVX0RsWhEa92LllfpaKm
-	 hbw5Hy7b+A1ryA2Z3Gc8atBfUiZuCu48h9VxElOaFh3uv2cjBM4H5AAkEQIRKPRU5/hOn
-	 QzW5fXYTMbHoaFkgkkRqxLzzHOZI3q9Ew+Th3kQvF/EmnLATr8RwxuyAEmQLhrZQFWKl0
-	 Ga0tjZlZF/A2d9kkEUMMYmKQDKlo4MvCYEzevyvY7JdKzULMLVR8Kkb+Vet1ovjmivZWw
-	 h7Ngr/b22l6AdhzllmYutjJR7zzHDmMH06qVJnfWDvnWubcIXK9e592PgyA5qK1GlaQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797472811;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
+	 Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=QVWEB5CO/YfmVarOrEgVmysaR3corwzkIikFx1LY1eA=;
+	b=ty8zNvDIwvmYghbXoJPqDNLjlTpQ1kY/mGd4qUUvaGiGjqg1BmXUb445lVMibR0YiPr6
+	 y/F/Fte17jJHDjvPj6wLAJG61d2ZPJs1MROXvW77RYlxai4J3fsKfeQqTzbwrNAcHqNtr
+	 exziej6Ghhy6MbeAb6bC324t1tQUTBcpfcAKIYHg9zOpXfhvSJf77BDXH7zirOdwyhw04
+	 S5qwYr6HiL+G0LI830w3qXxPqrJ7HUMHLHlrmg5gsMi48hvfC+YTV75nGOnpbo3Medfmg
+	 kP5/QFa0hVULA7cXYw6cEeQ+wXenTGPt9ashk3RQZ4x6WOQcXkGajY0TAK/i2uAOhRA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=fygo.io;
-	spf=pass smtp.mailfrom=fygo.io;
-	dkim=pass header.d=fygo.io header.i=@fygo.io header.a=rsa-sha256 header.s=lark2612080907 header.b=F+Z7gn1+;
-	arc=none smtp.remote-ip=209.127.231.60
-Received: from va-2-60.ptr.blmpb.com (va-2-60.ptr.blmpb.com [209.127.231.60])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=linux.alibaba.com;
+	spf=pass smtp.mailfrom=linux.alibaba.com;
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=W1xmgDCm;
+	arc=none smtp.remote-ip=115.124.30.101
+Received: from out30-101.freemail.mail.aliyun.com (out30-101.freemail.mail.aliyun.com [115.124.30.101])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B714606A321
-	for <linux-raid@vger.kernel.org>; Thu, 17 Dec 2026 01:59:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8B714606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=fygo.io
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fygo.io
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3EEE8606A32E;
+	Thu, 17 Dec 2026 02:00:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3EEE8606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=fygo.io header.i=@fygo.io header.a=rsa-sha256 header.s=lark2612080907 header.b=F+Z7gn1+
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- s=lark2612080907; d=fygo.io; t=1797472788; h=from:subject:
- mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
- mime-version:in-reply-to:message-id;
- bh=NH4gflNr/k07c/bMHIFfFOQp47Nsz3Xk829HIlMPjgU=;
- b=F+Z7gn1+IsveNbXxc2dkH13XPEGCWYc7v8DZ9jlgA983cAjx27kGg7r01gdDWh/wEOORC1
- 8lGU8Ig9yf/SaSw0vnd3fQSoKZKV15d2b+6MreCfUwKg+3L9vqeKXCuahEOoOgNLQzBwC+
- hdZO/cc5axEtteWgop1yjSCCSrFb+8+f1R/PY+B++6/WqjXG3HV6gjCwbwliorEwzFLtQA
- u2rA8SX3fDIIJre9zdrMK2O4qD+QYu14jn6kbJTu5LRQhuoBAQMmbeTQLOF9HMbVDeDoDl
- CXeTKceIbQT80884uCYUVR53pKZRLB49AFMaE6o8SsHVCnAixD7MwR3RLm9dAg==
-X-Original-From: yu kuai <yukuai@fygo.io>
-Received: from [192.168.1.104] ([39.182.0.158]) by smtp.larksuite.com with ESMTPS; Thu, 17 Dec 2026 01:59:46 +0000
-From: "yu kuai" <yukuai@fygo.io>
-Date: Thu, 17 Dec 2026 09:59:44 +0800
+	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=W1xmgDCm
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1797472807; h=From:To:Subject:Date:Message-Id:MIME-Version:Content-Type;
+	bh=QVWEB5CO/YfmVarOrEgVmysaR3corwzkIikFx1LY1eA=;
+	b=W1xmgDCmcaDUR8GONs+TACJlDN8EzU/cwyi43Yu/QOtKFzxUa+sq1whLezeVnr9FPURK2/cKhvq1N97WenjHYtvJWZZBIq1AIizRbIs3yPSgUnTwzaU0ocY9G38bN47iGgJhFFLz5K7wc2Bjtl461Y9xV23txfXSAlQWAn/SbPg=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R201e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033071064103;MF=yunye.zhao@linux.alibaba.com;NM=1;PH=DS;RN=8;SR=0;TI=SMTPD_---0XHa-CUf_1797472806;
+Received: from j66c13357.sqa.eu95.tbsite.net(mailfrom:yunye.zhao@linux.alibaba.com fp:SMTPD_---0XHa-CUf_1797472806 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Thu, 17 Dec 2026 10:00:07 +0800
+From: Yunye Zhao <yunye.zhao@linux.alibaba.com>
+To: Greg KH <gregkh@linuxfoundation.org>
+Cc: Yunye Zhao <yunye.zhao@linux.alibaba.com>,
+	stable@vger.kernel.org,
+	Song Liu <song@kernel.org>,
+	Yu Kuai <yukuai@fygo.io>,
+	linux-raid@vger.kernel.org,
+	Sasha Levin <sashal@kernel.org>,
+	joseph.qi@linux.alibaba.com
+Subject: Re: [PATCH 6.18.y] md/raid5: clear bio status after waiting for reshape
+Date: Thu, 17 Dec 2026 10:00:06 +0800
+Message-Id: <20261217020006.39898-1-yunye.zhao@linux.alibaba.com>
+X-Mailer: git-send-email 2.19.1.6.gb485710b
+In-Reply-To: <2026121648-silencer-designate-b948@gregkh>
+References: <20261216130454.61083-1-yunye.zhao@linux.alibaba.com> <2026121648-silencer-designate-b948@gregkh>
 X-Mailing-List: linux-raid@vger.kernel.org
 List-Id: <linux-raid.vger.kernel.org>
 List-Post: <mailto:linux-raid@vger.kernel.org>
@@ -56,172 +65,37 @@ List-Subscribe: <mailto:linux-raid+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-raid+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-raid+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Cc: "Song Liu" <song@kernel.org>, "Li Nan" <magiclinan@didiglobal.com>, 
-	"Xiao Ni" <xiao@kernel.org>, <linux-raid@vger.kernel.org>, 
-	<syzbot+13eb8132f7693fe21d7d@syzkaller.appspotmail.com>
-Subject: Re: [PATCH 0/2] md: fix lockdep deadlocks between md_alloc() and reconfig_mutex
-References: <CAHce4T3V_TfLxCe6zVoBLkqO8TvNgyQzPz7x1kg5NYYJ+2q=HA@mail.gmail.com> <0b6b391f-7a97-46f8-931d-4341b7776f2d@fygo.io> <CAHce4T0aqOBT66xzYi1+gswc_fch3NhncyXPkmsD_AUWUgvMWw@mail.gmail.com>
+MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
-In-Reply-To: <CAHce4T0aqOBT66xzYi1+gswc_fch3NhncyXPkmsD_AUWUgvMWw@mail.gmail.com>
-Reply-To: yukuai@fygo.io
-To: "Chris Taylor" <chris.taylor.98@gmail.com>, "yu kuai" <yukuai@fygo.io>
-Message-Id: <39539dce-b525-4285-b7d7-aecf997cc2b1@fygo.io>
-User-Agent: Mozilla Thunderbird
-X-Lms-Return-Path: <lba+26b234213+b1cedd+vger.kernel.org+yukuai@fygo.io>
+Content-Transfer-Encoding: 8bit
 
-Hi,
+On Wed, Dec 16, 2026 at 02:26:06PM +0100, Greg KH wrote:
+> On Wed, Dec 16, 2026 at 09:04:53PM +0800, Yunye Zhao wrote:
+> > The STRIPE_WAIT_RESHAPE path sets BLK_STS_RESOURCE on the md clone and
+> > md_end_clone_io() propagates it to the original bio. A successful retry
+> > never clears it (req_bio_endio() only writes bi_status on error), so the
+> > IO completes with -ENOMEM. Clear front_bio->bi_status after the reshape
+> > wait, as the non-split path of upstream commit 661102bb87e4 ("md/raid5:
+> > split reshape bios before bitmap accounting") does.
+> >
+> > This is a stable-only patch taking just that status clearing. It applies
+> > on top of commit 418b3e64e445 ("md/raid5: Fix UAF on IO across the
+> > reshape position") queued for 6.18.y/6.12.y, which replaces
+> > md_free_cloned_bio() with the completion wait.
+>
+> Why not take what is in upstream instead?  That's always preferred.
 
-=E5=9C=A8 2026/12/12 3:55, Chris Taylor =E5=86=99=E9=81=93:
-> Hi Yu Kuai,
->
-> Thanks for the feedback. I tested initializing reconfig_mutex with a
-> per-mddev lockdep key (lockdep_register_key/lockdep_set_class in
-> mddev_init() and lockdep_unregister_key in mddev_destroy()) on 7.4.0-rc6
-> in QEMU, and unfortunately it doesn't resolve either cycle:
->
-> 1. Patch 1/2 (md_misc_wq / md_start_sync) is a real deadlock on the
->     same mddev->reconfig_mutex:
->
->     - Task A (md_ioctl ADD_NEW_DISK on md0): holds md0->reconfig_mutex,
->       calls md_import_device() -> bdev_file_open_by_dev() ->
->       blk_probe_dev(), waiting for major_names_lock.
->     - Task B (md_probe/md_alloc for md1): holds major_names_lock, calls
->       flush_workqueue(md_misc_wq), which globally waits on all queued
->       work on md_misc_wq =E2=80=94 including md0->sync_work.
->     - md_misc_wq worker (md_start_sync for md0): waits for
->       md0->reconfig_mutex.
->
->     Because flush_workqueue(md_misc_wq) blocks on md0->sync_work, a
->     per-mddev key cannot break the cycle (neither at runtime nor in
->     lockdep).
+Hi Greg,
 
-This looks a real deadlock. Introducing a dedicated workqueue looks fine to=
- me.
+The upstream clearing is in 661102bb87e4, which belongs to the llbitmap
+reshape series and depends on the reshape bio-split infrastructure
+(mddev_bio_split_at_reshape_offset(), added by ffd3e73d6e0c, and
+conf->bio_split). None of that is in 6.12.y/6.18.y, so taking the commit
+whole would backport a feature, not just the fix.
 
->
-> 2. Patch 2/2 (major_names_lock -> disks_mutex -> reconfig_mutex) still
->     triggers lockdep even with a per-mddev key, because both lock orders
->     happen on the exact same mddev (during its own md_alloc(), and then
->     later during md_ioctl(ADD_NEW_DISK) on that same array):
->
->     [    7.518349] WARNING: possible circular locking dependency detected
->     [    7.518764] 7.4.0-rc6 #15 Not tainted
->     [    7.518884] ------------------------------------------------------
->     [    7.519054] repro_bin/81 is trying to acquire lock:
->     [    7.519225] ffffffff8321ce20 (major_names_lock){+.+.}-{4:4}, at:
-> blk_probe_dev+0x17/0xa0
->     [    7.520163]
->     [    7.520163] but task is already holding lock:
->     [    7.520402] ffff8880067a1368 (&mddev->reconfig_key){+.+.}-{4:4},
-> at: md_ioctl+0x5fb/0x1280
->     [    7.520660]
->     [    7.520660] which lock already depends on the new lock.
->     [    7.520872]
->     [    7.520872] the existing dependency chain (in reverse order) is:
->     [    7.521084]
->     [    7.521084] -> #2 (&mddev->reconfig_key){+.+.}-{4:4}:
->     [    7.521572]        __mutex_lock+0xbb/0x1150
->     [    7.521695]        md_alloc+0x15f/0x600
->     [    7.521803]        md_probe+0x24/0x80
->     [    7.521905]        blk_probe_dev+0x6d/0xa0
->     [    7.522047]        blk_request_module+0xd/0x60
->     [    7.522221]        blkdev_get_no_open+0x6c/0xb0
->     [    7.522356]        blkdev_open+0x67/0x100
->     ...
->     [    7.523567] -> #1 (disks_mutex){+.+.}-{4:4}:
->     [    7.523877]        __mutex_lock+0xbb/0x1150
->     [    7.524026]        md_alloc+0x30/0x600
->     [    7.524167]        md_probe+0x24/0x80
->     [    7.524287]        blk_probe_dev+0x6d/0xa0
->     ...
->     [    7.525870] -> #0 (major_names_lock){+.+.}-{4:4}:
->     [    7.526476]        __mutex_lock+0xbb/0x1150
->     [    7.526589]        blk_probe_dev+0x17/0xa0
->     [    7.526702]        blk_request_module+0xd/0x60
->     [    7.526824]        blkdev_get_no_open+0x6c/0xb0
->     [    7.526988]        bdev_file_open_by_dev+0x48/0x120
->     [    7.527158]        md_import_device+0x122/0x1e0
->     [    7.527322]        md_add_new_disk+0x2e7/0x4f0
->     [    7.527450]        md_ioctl+0x1090/0x1280
+6.12.y/6.18.y never split bios at the reshape offset, so only the
+unsplit path of 661102bb87e4 is relevant: clear front_bio->bi_status
+after the reshape wait. This patch takes exactly that hunk.
 
-This still looks like a false positive lockdep report, although both lock o=
-rders
-can occur on the same mddev, but they can't happen concurrently. Because md=
-_ioctl
-can't hold the same reconfig_mutex before md_alloc hold it and call add_dis=
-k.
-
-This is because lockdep can't understand the initialization phases, it just=
- remembers
-historical lock dependencies. How about using a separate lockdep subclass f=
-or the
-acquisition in md_alloc() instead?
-
->
-> That's why the series separates del_work onto md_del_wq (patch 1/2) and
-> uses a completion instead of reconfig_mutex around add_disk()/kobject_add=
-()
-> in md_alloc() (patch 2/2).
->
-> Let me know what you think.
->
-> Thanks,
-> Chris
->
-> On Fri, 11 Dec 2026 at 19:39, yu kuai <yukuai@fygo.io> wrote:
->> Hi,
->>
->> =E5=9C=A8 2026/12/10 19:03, Chris Taylor =E5=86=99=E9=81=93:
->>> This 2-patch series resolves the syzbot-reported circular locking
->>> dependency involving md_alloc(), md_misc_wq (md_start_sync),
->>> major_names_lock, and mddev->reconfig_mutex:
->>>
->>>     https://syzkaller.appspot.com/bug?extid=3D13eb8132f7693fe21d7d
->> I don't think this is a real deadlock, the two reconfig_mutex belongs to
->> different mddev, so I'll suggest fixing this by initializing reconfig_mu=
-tex with
->> a mddev private lockdep key.
->>
->>> Patch 1/2 moves mddev_delayed_delete (del_work) onto a dedicated
->>> md_del_wq so md_alloc() no longer flushes sync_work (md_start_sync)
->>> while holding major_names_lock.
->>>
->>> Patch 2/2 replaces mddev_lock_nointr(mddev) around add_disk() and
->>> kobject_add() in md_alloc() with a completion (mddev->kobj_ready),
->>> resolving the second lockdep cycle (major_names_lock -> disks_mutex ->
->>> reconfig_mutex) exposed once Patch 1/2 is applied.
->>>
->>> Verification:
->>> - Built on Linux 7.4.0-rc6 (commit 07aa4b02b) with CONFIG_PROVE_LOCKING=
-=3Dy,
->>>     CONFIG_MD=3Dy, CONFIG_MD_RAID1=3Dy, CONFIG_BLK_DEV_RAM=3Dy.
->>> - Unpatched kernel reproduces the lockdep circular locking warning in
->>>     QEMU (~7.1s).
->>> - Patch 1/2 alone still triggers the second lockdep cycle through
->>>     disks_mutex -> reconfig_mutex (~7.4s).
->>> - Patches 1/2 + 2/2 pass both a deterministic 3-edge md_ioctl/RAID1
->>>     reproducer and a 30s soak of syzbot's C reproducer with 0 lockdep
->>>     warnings and 0 build warnings.
->>> - Note: dm-raid runtime testing was not performed; mddev_init() marks
->>>     kobj_ready completed so dm-raid paths that bypass md_alloc() do not
->>>     block.
->>>
->>> Tooling disclosure (Documentation/process/generated-content.rst):
->>> - An AI coding assistant (Google Antigravity) assisted with lockdep
->>>     trace analysis, drafting the patches and QEMU reproducer, and
->>>     formatting the changelogs. All patches were compiled, booted, and
->>>     verified under QEMU with CONFIG_PROVE_LOCKING=3Dy, and reviewed by
->>>     the submitter before adding Signed-off-by.
->>>
->>>     drivers/md/md.c | 39 +++++++++++++++++++++++++++++----------
->>>     drivers/md/md.h |  1 +
->>>     2 files changed, 30 insertions(+), 10 deletions(-)
->> --
->> Thanks,
->> Kuai
-
---=20
 Thanks,
-Kuai
+Yunye
