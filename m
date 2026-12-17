@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797491551;
-	b=YEYKqlp39HM28FQiK6QWZ07qp9yuXeUrSmfcCpsArCl1PllV+kVkcYqA+qLSbP/0XeAH
-	 GVgfH9wg2tzqwd93R5N4gDydIT3/MJJWXqBsuwjGORdJhb3jlaEqyrxXF0Jiq64GPKSl0
-	 UaepD39WJPvR//EJwNitoyoe/SaVUA0IDGo3llaiuHEJzC8zCrGxSMpY1E8pWtNfnZeVX
-	 1Blw2YQW6gN3oWUqFGml23eP+YyKgu6FOMh04sITCGkIPtB4QsHodhJzqxbWpkFKiKsPm
-	 Kq6mvVFZff7XQ5pyDqPtwp8N+Ix/BWPfkZ8xlc3chgrzj9rDFLB6fGfKW+sykI6HaWA==
+	t=1797492101;
+	b=h4awRwRnRgeGV0eHaJtZ7RN7g1OHhWuNcN36tPW4cYiR9uJR7RaCJndSd2WzbQxHuCp3
+	 EbY3jKKbSouK2p+yYn57Lef1kV477MRuLc7srJKHOJvDwOh3vMwPfslTsPB3/ICSX4KnS
+	 tBZ6UroyxWcCPCW3kZRuxTE+m+5wqQQThvyqYghFq3Odlb67kgZGzoBQyTiE/XnBlMs66
+	 bKx22/pWfH3q5bVx/xv15qZliDtcclpm0lpq3KXZAtzKyeW0pmTxnAI0flvVbQXC5jUaI
+	 EYxKzIyaGGRXKLQdNhYNfLlgc1K3DetfBqlw/eSxKT7gxEA6bs5z1+acBQQARREnFIw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797491551;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797492101;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=qozuN94yJ561gwgx1yzqKrnKbQ9d2Zip6EtUd7i0b0U=;
-	b=Yu5Gy9aSvvmuICfNkX5YCCpqtl9p85AyAa0YprdIcOX2UFdd8FdNCIcnXDVp2GcetmKS
-	 Hjh0DjiLfUtTdlBU5IpXAwhUYegheEDWzn0HmIa4tjoJPdnveXAJHGheYPU49dAhqjvsS
-	 kphLxnumghppnKb2oqEp0LLfUabxHlzlAeaAa6fu4E2AidVOyvhdLy4Lfdly25aCXDuNX
-	 9kmf9K2djoy9z5USBcWs85qh2zIIbeCP2FYRsnoC6adiv5zrrN/26+mq2tUZgAPRakL7a
-	 y3fCLJlu9UjzF5Wyj26RrJwen3Vluuu63W2JbysDnXqg5gk5Ru2ry49+9iVheUZg22g==
+	bh=eVmfsxHROKfv/uKjVmHMThlePtZyg8sGFr2WzlX7/jQ=;
+	b=d9KJofLZnHX0XBP5z8e35Y01YhV3IGOtdW9tn8ojhPI7P42tvMaGke7JNe7bMgFtQRFP
+	 GX+ONcryLGVe7C45vWHSnYjpT177+UMu//pcll1YO9C2CgBD8d5WBG8S1LcVCaqwzKfjj
+	 GwIUe9ij2l4JYSpOv55W0nOFrEnYfOCz1RRFwdKASZWUaOwEeg+0CpVr3bePhW+HLbgv6
+	 CyBpTl6yagWdqfGw5jPQSvEUh2Ky0dgqx1AZp0XK6IsofnLg+Zh2j3zOOqgcZE7E9cFQx
+	 Y3jlS+ye3Y1/9p+w5ufhxL8vAP46/lUgLwetdg3WlHQgadgpFlFpf2Ap/79f/Ky51gQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NAPVGkoD;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m6GMjpCS;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFB2F606A31D
-	for <linux-raid@vger.kernel.org>; Thu, 17 Dec 2026 07:12:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CFD0C606A6BA
+	for <linux-raid@vger.kernel.org>; Thu, 17 Dec 2026 07:21:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NAPVGkoD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9EB3A1F00936;
-	Thu, 17 Dec 2026 07:12:30 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m6GMjpCS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3ADC81F01569;
+	Thu, 17 Dec 2026 07:21:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797491550;
-	bh=qozuN94yJ561gwgx1yzqKrnKbQ9d2Zip6EtUd7i0b0U=;
+	s=k20260515; t=1797492101;
+	bh=eVmfsxHROKfv/uKjVmHMThlePtZyg8sGFr2WzlX7/jQ=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=NAPVGkoDWjCeT423dN8q6+YGhWAFPCn6TCbbsu2dOGdxqP7h21W6iE3WVXMWyK2qX
-	 br+hJvNfxNGCTWYkmMS7GcFYMwl/DvDrodoKOZSFy0p8xpV3jD9FGvN1Wv/RFTWNLo
-	 Hm3OqswiEKTKtSZ90FuhHphFRDsKVOllldPXA1BgEK8U4o6kx6e13fOW7+AD6wBYM3
-	 mkRSM+SpEmYT+W+cA05SRUWDT71Yylw1acePPa1wzWNQHvOjcutus4Rc8SWeIqXCzg
-	 xQi0fAjOjX7+n4Wi1afRjAEwDwRlTS9iWaZA56TpjkecVA8hr/TglyqpUIgwzspEYq
-	 oP7dydYT1pBcw==
-Message-ID: <sashiko-outbox-274664@kernel.org>
+	b=m6GMjpCSeKBjv99HRc/SJcTSZnK1onG9uiEI8leL0xhxt8Et5J5L+C8ua7BHQBwSH
+	 63UhzNm/M8G1Fus0dQiI5rXBSW8mOQ2WeKOjH5iHWEr6ix2PRsPTufUJAYm7wh+xwI
+	 w56bxDPMv0ejm5bT013HwiZWdoaESmo/kFnTv7j4DL78pC/KKq+m8bsxX38F5251ON
+	 hH6vLuTorReDSCM4OMgB6utvn6NoIqbTCeMgI1T5Y1XcyiRY/0tZBTgTYXqfGoYSRh
+	 GGif5EhHaQzh9s1E2hvqAECTQ+Mq2MObrmPFS7rlTuPSB/9eax5CPTehmDA6clgMnX
+	 unrnDAQqP1l9A==
+Message-ID: <sashiko-outbox-274674@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 1/3] block: fall back to IRQ queue when poll tag
- allocation would sleep
+Subject: Re: [PATCH v2 3/3] md/raid0: support single- and cross-chunk I/O
+ polling
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Fengnan Chang" <changfengnan@bytedance.com>
 Cc: linux-raid@vger.kernel.org, yukuai@fygo.io
-In-Reply-To: <20261217065839.3994629-2-changfengnan@bytedance.com>
+In-Reply-To: <20261217065839.3994629-4-changfengnan@bytedance.com>
 References: <20261217065839.3994629-1-changfengnan@bytedance.com>
- <20261217065839.3994629-2-changfengnan@bytedance.com>
+ <20261217065839.3994629-4-changfengnan@bytedance.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-raid@vger.kernel.org
@@ -61,122 +61,201 @@ List-Unsubscribe: <mailto:linux-raid+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-raid+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 07:12:30 +0000
+Date: Thu, 17 Dec 2026 07:21:40 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 5 potential
 issues to consider:
-- [Medium] block: partial blk_mq_alloc_data init regresses commit
-  9b79f86e0628
-- [Low] block: missing Fixes trailer for commit 47f28b493daf
+- [Medium] md/raid0: raid0_rdev_can_poll() ignores blk-mq HCTX_TYPE_POLL
+  queue count
+- [Medium] md/raid0: eager clone alloc and O(N^2) scan before
+  multi-stripe IRQ fallback
+- [Medium] md/raid0: incomplete member limit checks in
+  raid0_make_polled_request()
+- [Low] md/raid0: plain read of member max_sectors races with sysfs
+  updates
+- [Low] md/raid0: TOCTOU race between raid0_rdev_can_poll() and deferred
+  clone submit
 --
 
-commit aa34489fcd9ac54f7e91fcdfd00420734247e3f4
+commit 7aea21473aacdfb50193a9c5b149fdc1e21b1631
 Author: Fengnan Chang <changfengnan@bytedance.com>
 
-> block: fall back to IRQ queue when poll tag allocation would sleep
->
-> A bio submitted with REQ_POLLED but without REQ_NOWAIT can sleep in
-> blk_mq_get_tag() when all tags on the HCTX_TYPE_POLL hardware queue are
-> in use. For example, since commit 47f28b493daf ("iomap: don't make
-> REQ_POLLED imply REQ_NOWAIT"), fs/iomap/direct-io.c sets REQ_POLLED
-> without REQ_NOWAIT on general direct I/O writes because filesystem
-> writes are not idempotent (only __iomap_dio_read_simple() sets
-> REQ_NOWAIT). When the submitter is also the sole poller of those
-> in-flight polled requests (such as io_uring IOPOLL over XFS/iomap or
-> filesystems on dm-stripe), sleeping for a poll-queue tag self-deadlocks
-> until the block layer request timeout fires.
->
-> Reproducer (without MD):
->   # modprobe null_blk queue_mode=3D2 poll_queues=3D1 \
->       hw_queue_depth=3D64 memory_backed=3D1
->   # mkfs.xfs /dev/nullb0 && mount /dev/nullb0 /mnt
->   fio --ioengine=3Dio_uring --hipri=3D1 --direct=3D1 --filename=3D/mnt/fi=
-le \
->       --rw=3Drandwrite --bs=3D16k --iodepth=3D128 --size=3D64M --number_i=
-os=3D256
-> Without this patch, fio stalls until the block-layer request timeout
-> fires (30s).
->
-> Avoid sleeping on a poll-queue tag inside blk_mq_get_new_requests()
-> after rq_qos_throttle(): extract the request allocation setup into
-> __blk_mq_get_new_requests(), try the poll-queue allocation with
-> BLK_MQ_REQ_NOWAIT first, and if no poll tag is immediately available,
-> clear REQ_POLLED and retry on an IRQ hardware queue with plug =3D NULL
-> (so nr_tags stays 1 and we do not cache IRQ requests in plug->cached_rqs
-> that subsequent REQ_POLLED bios in the same batch cannot reuse).
->
-> An alternative is to flush the plug and poll HCTX_TYPE_POLL inside
-> blk_mq_get_tag() instead of sleeping. That would keep overflow I/O
-> polled and also cover BLK_MQ_F_TAG_HCTX_SHARED tagsets, but it would
-> invoke driver ->poll() (including paths that take sleeping locks such as
-> lock_sock() in nvme_tcp_poll()) and unrelated bio_endio() callbacks from
-> arbitrary submit_bio() contexts while callers may hold filesystem locks,
-> and would either spin or pay jiffy-scale timeout latency when hardware
-> completions are not yet ready. Falling back to an IRQ queue avoids
-> completion reentrancy in the submission path and dispatches without
-> jiffy-scale stalls when IRQ tags are available.
->
-> Known limitations:
-> - On BLK_MQ_F_TAG_HCTX_SHARED tagsets (e.g. SCSI HBAs with host_tagset
->   and mq_poll), poll and IRQ queues share one tag bitmap. We keep
->   shared-tagset polling enabled here; if all shared tags are occupied by
->   requests that nobody else will poll, the IRQ fallback still waits on
->   the same bitmap.
-> - When an I/O scheduler is attached, elevator limit_depth() may cap
->   shallow_depth and trigger IRQ fallback while tags are still free.
-> - This addresses tag-allocation deadlocks only and does not alter
->   rq_qos_throttle() (wbt skips REQ_SYNC|REQ_IDLE O_DIRECT writes;
->   iolatency/iocost throttling still precedes tag allocation).
->
-> Signed-off-by: Fengnan Chang <changfengnan@bytedance.com>
+md/raid0: support single- and cross-chunk I/O polling
 
-[Severity: Low]
-This fixes a poll-queue tag self-deadlock exposed by commit 47f28b493daf
-("iomap: don't make REQ_POLLED imply REQ_NOWAIT").  Should this include:
+This commit enables I/O polling on MD RAID0 by advertising BLK_FEAT_POLL
+in raid0_set_limits(), setting raid0_personality.supports_poll, and
+adding raid0_make_polled_request() to build and submit per-chunk polled
+clones with IRQ fallback.
 
-  Fixes: 47f28b493daf ("iomap: don't make REQ_POLLED imply REQ_NOWAIT")
+> diff --git a/drivers/md/raid0.c b/drivers/md/raid0.c
+> index 453e8abda22ba..6f03e1e0b8ee4 100644
+> --- a/drivers/md/raid0.c
+> +++ b/drivers/md/raid0.c
 
-> diff --git a/block/blk-mq.c b/block/blk-mq.c
-> index 54ccfc43c27c2..2f293af966344 100644
-> --- a/block/blk-mq.c
-> +++ b/block/blk-mq.c
-> @@ -3036,24 +3036,17 @@ static bool blk_mq_attempt_bio_merge(struct reque=
-st_queue *q,
->  	return false;
->  }
-> =20
-> -static struct request *blk_mq_get_new_requests(struct request_queue *q,
-> -					       struct blk_plug *plug,
-> -					       struct bio *bio)
-> +static struct request *__blk_mq_get_new_requests(struct request_queue *q,
-> +						 struct blk_plug *plug,
-> +						 blk_opf_t opf,
-> +						 blk_mq_req_flags_t flags)
->  {
->  	struct blk_mq_alloc_data data =3D {
->  		.q		=3D q,
-> -		.flags		=3D 0,
-> -		.shallow_depth	=3D 0,
-> -		.cmd_flags	=3D bio->bi_opf,
-> -		.rq_flags	=3D 0,
-> +		.flags		=3D flags,
-> +		.cmd_flags	=3D opf,
->  		.nr_tags	=3D 1,
-> -		.cached_rqs	=3D NULL,
-> -		.ctx		=3D NULL,
-> -		.hctx		=3D NULL
->  	};
+[ ... ]
+
+> +static bool raid0_rdev_can_poll(struct block_device *bdev)
+> +{
+> +	return !!(READ_ONCE(bdev_get_queue(bdev)->limits.features) &
+> +		  BLK_FEAT_POLL);
+> +}
 
 [Severity: Medium]
-Does dropping the explicit initializers for .shallow_depth, .rq_flags,
-.cached_rqs, .ctx, and .hctx regress commit 9b79f86e0628 ("block: ensure
-that struct blk_mq_alloc_data is fully initialized")?
+Should raid0_rdev_can_poll() also check whether a blk-mq member actually
+has HCTX_TYPE_POLL queues?
 
-Commit 9b79f86e0628 added those explicit initializers because partial
-initialization causes x86 compilers to emit rep stos, adding measurable
-overhead on the blk_mq_submit_bio() hot path.  Restoring them keeps this
-site consistent with the other stack initializations in block/blk-mq.c.
+blk_mq_alloc_queue() sets BLK_FEAT_POLL whenever set->nr_maps >
+HCTX_TYPE_POLL even if map[HCTX_TYPE_POLL].nr_queues is 0 (for example
+UFS hosts where poll_queues defaults to 0, or NVMe PCI after a reset
+reduces queues to 1).  blk_mq_submit_bio() gates REQ_POLLED on
+blk_mq_can_poll(q), which requires both BLK_FEAT_POLL and a non-zero
+HCTX_TYPE_POLL queue count.
+
+Without that check, raid0_set_limits() advertises polling on the array
+and raid0_make_polled_request() submits polled clones that
+blk_mq_submit_bio() immediately fails with BLK_STS_NOTSUPP instead of
+falling back to IRQ.  On cross-chunk writes spanning a polling-capable
+member and a 0-poll-queue member, the first chunk can also commit before
+the second fails.
+
+[ ... ]
+
+> +		if (unlikely(!raid0_rdev_can_poll(tmp_dev->bdev)))
+> +			goto fallback_irq;
+
+[Severity: Low]
+Can a concurrent member queue reconfiguration race with
+raid0_rdev_can_poll() before the deferred clones are submitted?
+
+Because current->bio_list is non-NULL during raid0_make_request(),
+md_submit_polled_clones() defers clone dispatch until after
+raid0_make_request() returns, and the member queue's q_usage_counter is
+not held across the check:
+
+CPU0                                    CPU1
+raid0_make_polled_request()
+  raid0_rdev_can_poll() -> true
+  md_submit_polled_clones()
+    submit_bio_noacct()  (deferred)
+                                        blk_mq_update_nr_hw_queues()
+                                          drops poll queues to 0
+blk_mq_submit_bio()
+  !blk_mq_can_poll(q)
+  bio_endio_status(..., BLK_STS_NOTSUPP)  <-- propagated to orig_bio
+
+md_end_polled_clone() propagates BLK_STS_NOTSUPP directly to orig_bio
+instead of falling back to IRQ.  Lowering member max_sectors in the same
+window also lets blk_mq_submit_bio() split and demote the clone to IRQ
+while orig_bio->bi_cookie stays MD_POLL_READY.
+
+> +		/* Re-check member max_sectors in case it was lowered via sysfs. */
+> +		rdev_max =3D queue_max_sectors(bdev_get_queue(tmp_dev->bdev));
+
+[Severity: Low]
+Does this plain read of q->limits.max_sectors race with concurrent sysfs
+updates?
+
+raid0_make_polled_request() does not hold the member queue's limits_lock
+or q_usage_counter, while writing /sys/block/<member>/queue/max_sectors_kb
+calls queue_limits_commit_update_frozen() on the member queue and
+overwrites q->limits =3D *lim.  Using READ_ONCE() on limits.max_sectors
+would avoid a KCSAN data race and match raid0_rdev_can_poll().
+
+> +		if (unlikely((md_max && piece_len > md_max) ||
+> +			     (rdev_max && piece_len > rdev_max)))
+> +			goto fallback_irq;
+
+[Severity: Medium]
+Are md_max and rdev_max sufficient here now that md_submit_bio() skips
+bio_split_to_limits()?
+
+raid0_make_polled_request() only splits at mddev->chunk_sectors and
+checks queue_max_sectors(), omitting member chunk_sectors,
+virt_boundary_mask, max_segments, max_segment_size, seg_boundary_mask,
+and dma_alignment.
+
+When a clone violates one of those limits (for example virt_boundary_mask
+on a PRP NVMe controller with vectored O_DIRECT I/O), blk_mq_submit_bio()
+-> __bio_split_to_limits() -> bio_split_io_at() clears REQ_POLLED and
+splits the clone into IRQ sub-bios with clone->bi_cookie =3D=3D
+BLK_QC_T_NONE, while orig_bio->bi_cookie remains MD_POLL_READY.  Each
+poll iteration then enters md_poll_bio() and runs two atomic try_cmpxchg
+transitions on orig_bio->bi_cookie, bouncing its cacheline against the
+remote IRQ completion CPU.
+
+On arrays with heterogeneous dma_alignment, an unaligned
+IORING_OP_WRITE_FIXED bio can also write chunk 0 before member 1 rejects
+chunk 1 with -EINVAL in bio_split_io_at().
+
+> +		/*
+> +		 * Allow at most one polled clone per member disk: bios that
+> +		 * wrap onto the same member disk benefit from blk_plug merging
+> +		 * on the normal IRQ split path.
+> +		 */
+> +		for (io =3D head; io; io =3D io->poll_next) {
+> +			if (unlikely(io->bio_clone.bi_bdev =3D=3D tmp_dev->bdev))
+> +				goto fallback_irq;
+> +		}
+> +
+> +		io =3D md_alloc_polled_clone(mddev, tmp_dev->bdev, bio);
+> +		if (unlikely(!io)) {
+> +			if (bio->bi_opf & REQ_NOWAIT) {
+> +				md_free_polled_clones(head);
+> +				bio_wouldblock_error(bio);
+> +				return true;
+> +			}
+> +			goto fallback_irq;
+> +		}
+> +
+> +		clone =3D &io->bio_clone;
+> +		if (piece_len < bio_sectors(bio)) {
+> +			if (unlikely(slow_trim)) {
+> +				bio_trim(clone, offset, piece_len);
+> +			} else {
+> +				clone->bi_iter =3D iter;
+> +				clone->bi_iter.bi_size =3D piece_len << SECTOR_SHIFT;
+> +				bio_advance_iter(bio, &iter,
+> +						 piece_len << SECTOR_SHIFT);
+> +			}
+> +		}
+> +		clone->bi_iter.bi_sector =3D mapped_sector;
+> +		mddev_trace_remap(mddev, clone, bio_sector);
+> +
+> +		if (!head)
+> +			head =3D io;
+> +		else
+> +			tail->poll_next =3D io;
+> +		tail =3D io;
+> +		nr_clones++;
+> +
+> +		bio_sector +=3D piece_len;
+> +		offset +=3D piece_len;
+> +		remaining -=3D piece_len;
+> +	}
+> +
+> +	md_submit_polled_clones(mddev, bio, head, nr_clones);
+> +	return true;
+> +
+> +fallback_irq:
+> +	md_free_polled_clones(head);
+> +	return false;
+
+[Severity: Medium]
+Can multi-stripe polled bios be rejected before allocating clones and
+scanning the list?
+
+Within a strip zone, map_sector() cycles round-robin across zone->nb_dev
+distinct disks, so any bio spanning more than zone->nb_dev chunks is
+guaranteed to wrap onto a repeated member disk.  Without an upfront
+stripe-span check, every multi-stripe polled bio runs up to N iterations
+of mapping, O(N^2) list scanning, clone allocation from poll_clone_set,
+and spurious mddev_trace_remap() events before freeing all N clones at
+fallback_irq.
+
+Even on single-stripe bios, the inner list scan is O(N^2) on wide arrays,
+and under bio_integrity() or bio_has_crypt_ctx(), bio_trim() walks from
+offset 0 on each chunk for O(N^2 * bvecs) work.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217065839.3994=
-629-1-changfengnan@bytedance.com?part=3D1
+629-1-changfengnan@bytedance.com?part=3D3
