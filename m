@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797585227;
-	b=jzvtkNYU0irnQGR2Xkuekr2YSRsjHCXqAd6gpNHbBGnkmat7fjlpnJkII4nm6G4L7/4g
-	 Oz0lxjPNAaN1mn+/0dP6C4a6vP9VMiu4NojWJFPH+ITHmlxbGJL80pYkgWbMnVPm/MfDa
-	 NhCAaBdy7ezvYvn9ncn/NjSToEKGEQxdX9hwovbNHKDAv8SkBy7DnLFeDvV/NWuYcHH2H
-	 tRty1sfLV81MtKH1hzA8Y/bhQUjqcBgfBLAOUazdhNTD+6l0VnEaObCYWAWycnUNIbwJg
-	 Z++jc6EMSlS8gBE27+kdfW1lyl6SXfiNHG0ved9T9wWQQr7Vbsy2o3Pd2E0hll8z6nw==
+	t=1797585446;
+	b=CLYWTUteRxSLacUrKSDHSVek4JaHWeigCExNw4tl+9QsX50dWB3+AkVCw52VD+B9j24a
+	 xFkAy5U+We+WupQXc4hH+EKSB1QQ3cW6UxgENRXKB32BNyeUdWTytSbg2HVCpE0TFWmQc
+	 o271rSICwE9/BeKNhDa71okAth+JzTXDIrCQo4QuxDxsPUr01iLNTrPfIPuLXMTiF2Zu9
+	 j7YFTFPyR4ToCpVRydTcoLxRnCN5GpVABeyj4chYlvlRRGG9vSzl1BcHIv1Gk5/X5va7J
+	 li4BaE5rlOVxBS0FOQUpiqqfFqaGwItecf+InUc0W1WGVjCtU5TghbaW8Mqx6nUWJsQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797585227;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797585446;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=97TdKaljcreyYmadW5Pv2MJRsVipPvGbnQGiY+oU4ag=;
-	b=QB3lKUrTDBx1teSWVcSGsPzf9eJfnGyVWXsaPI7ZqLtpBF5xNo0nQD4sUjcUrabri3SI
-	 GdYUWmoJ4wmGmD6FmoCLtJ04MpcQsU+yN6lR/VgEjiWy+aUiKBgYlAO+A6JsxVbRjENE5
-	 R3MfyIl4KgiR+p7d3QHety4ExxWEYeKLSPM4mIMB+VTyXWo8YES6Wsul4jjSSZ709WwjV
-	 PR8MFXlxsAoqAf8wII0LRdG/xHd/Oy63IoaqL45OKxB2I9vXMz0mFWalAD6CjGaMfMQn/
-	 2ryel9uALUOm1omxe1yY05pqsckTbQMssZeuukHKdlO/QO42/+zzwstMvR+7eFqhZeQ==
+	bh=Knlo/qrGNhUBIp8gonUz0GO9NR3E2L+XqepkoEWPc/A=;
+	b=Viq3fL0uT140tYtiFeitTNEwmjQihGtXGnpXtpe6t/VodrwN3M6g3V/H8RxyH1npLNdv
+	 twbGSqPUmoGH4JbZ6vsHeftj8DqF6VJDBfj5VAeeEA/vKd2TBBdwm6ngUpr/v8sq7+hnr
+	 WZ9X5ae2oh6yWhVex8pbvq+q4XnO6O0kZQtqbtP7cDFz2toemfrF8gNV5zCaD3pXBlh9B
+	 IHHRpUTKevQKRlKdiKgWIAjfXCk6XAKtK7DdDSto5RjhGeJJtwCGXBZqLmdFPu825SVrW
+	 HGEg+MhSuqJ/0ef42NG5ArYiEwSiamA2zD65UyijRWzHAibC2qmn32ZGgcjpsiPrcqw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ownufgge;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ksuVrDT2;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE3A8606A684
-	for <linux-raid@vger.kernel.org>; Fri, 18 Dec 2026 09:13:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E91A2606A32D
+	for <linux-raid@vger.kernel.org>; Fri, 18 Dec 2026 09:17:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ownufgge
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 47F871F000D9;
-	Fri, 18 Dec 2026 09:13:47 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ksuVrDT2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 64C311F000D9;
+	Fri, 18 Dec 2026 09:17:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797585227;
-	bh=97TdKaljcreyYmadW5Pv2MJRsVipPvGbnQGiY+oU4ag=;
+	s=k20260515; t=1797585445;
+	bh=Knlo/qrGNhUBIp8gonUz0GO9NR3E2L+XqepkoEWPc/A=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=OwnufggeG9CNJlVi381XmtnKYWv5EOKFj99GkZzsa96QSVS4PH1XWIM3Dbi2ATMnI
-	 AfLTYCzlXwqGFEdZd5raXcxUxK5f/DK3amplWemX6CMPy1VCHxembNygeZVX/BUzmL
-	 OcTxsg974ewMyFbBjneFvs0+2sNWER1u44F3lb4+Wnv3Oiiv96JMPWovcqZee7dMgK
-	 pchrdL+GGjWfnNxEthQ3FEQxYZrZKuE6slVRbPjh20im3n002rfR1Z7lrH+WPnr7EP
-	 7R7jzsf6O7d0YO43R9CzRYm106Ivth6xz3tt/E+p4KwKTNFI9AYNMCTomO0pDYdmv2
-	 1nWswfcd2Hdhw==
-Message-ID: <sashiko-outbox-277121@kernel.org>
+	b=ksuVrDT2h/1VNC/Ma4YeKV/1PjdvTSVvzbKSZi5uTTjqXEOmraJuhYD60Tiyv15p8
+	 bSQKkyAplR0ekbziyv3evF9bAY5+bi0GK0KRRQwgs5USnxS4ImDoG5bCqMi917khY9
+	 MNRxiF9YZWLttOKhZXDlKlHZzZdIvEeC3w9GHrRsStwzMHPZHhQPlv72F+Od9Tmbm6
+	 MrJZNeoLL2cvZTcKjFTLbu1mnPLb3FAwmHFa6vc6MlBGSNkGnQziFK73We2gLdxZWP
+	 CQD022UxqpynvJJUlpguQ4zPC1p2AlZp68h6WLprRhyK2cRwLfhXKM5uqnf+a5jnLR
+	 joCgdoPysQwZw==
+Message-ID: <sashiko-outbox-277129@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 3/6] md/raid10: fix wrong data offset for read error
- with reshape
+Subject: Re: [PATCH 6/6] md/raid10: fix lost write for write IO that waits
+ for blocked rdev
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Li Youhong" <dayou5941@163.com>
 Cc: linux-raid@vger.kernel.org, yukuai@fygo.io
-In-Reply-To: <20261218085425.1168894-4-dayou5941@163.com>
+In-Reply-To: <20261218085425.1168894-7-dayou5941@163.com>
 References: <20261218085425.1168894-1-dayou5941@163.com>
- <20261218085425.1168894-4-dayou5941@163.com>
+ <20261218085425.1168894-7-dayou5941@163.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-raid@vger.kernel.org
@@ -61,121 +61,58 @@ List-Unsubscribe: <mailto:linux-raid+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-raid+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 09:13:46 +0000
+Date: Fri, 18 Dec 2026 09:17:25 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [High] md/raid10: fix_read_error() uses wrong data_offset via
-  choose_data_offset()
+- [Medium] md/raid10: wait_blocked_dev() retries on stale layout after
+  barrier drop
 --
 
-commit 8ccd235cccacba8c88c0c3dc26ca33aeab60c5ca
+commit 0a482ea66633865fe2cc7cf085748f4886e129b4
 Author: Li Youhong <liyouhong@kylinos.cn>
 
-md/raid10: fix wrong data offset for read error with reshape
+md/raid10: fix lost write for write IO that waits for blocked rdev
 
-This commit adds sync_page_io_at() so callers can pass an explicit data
-offset, and updates raid10 read-error handling to use it with
-choose_data_offset() instead of sync_page_io().
+This commit makes wait_blocked_dev() return whether it waited for a blocked
+rdev, and retries raid10_write_request() from regular_request_wait() when it
+did so that the bio layout is recalculated.
 
 > diff --git a/drivers/md/raid10.c b/drivers/md/raid10.c
-> index 8a3bfd0421d37..70ae36ddd88cd 100644
+> index d49a64e9bd466..52abfdeba6819 100644
 > --- a/drivers/md/raid10.c
 > +++ b/drivers/md/raid10.c
 
 [ ... ]
 
-> @@ -2615,12 +2619,13 @@ static void fix_read_error(struct r10conf *conf, =
-struct mddev *mddev, struct r10
->  					      r10_bio->devs[sl].addr + sect,
->  					      s) =3D=3D 0) {
->  				atomic_inc(&rdev->nr_pending);
-> -				success =3D sync_page_io(rdev,
-> -						       r10_bio->devs[sl].addr +
-> -						       sect,
-> -						       s<<9,
-> -						       conf->tmppage,
-> -						       REQ_OP_READ, false);
-> +				success =3D sync_page_io_at(rdev,
-> +							  r10_bio->devs[sl].addr +
-> +							  sect,
-> +							  s<<9,
-> +							  conf->tmppage,
-> +							  REQ_OP_READ,
-> +							  choose_data_offset(r10_bio, rdev));
->  				rdev_dec_pending(rdev, mddev);
->  				if (success)
->  					break;
-> @@ -2666,7 +2671,8 @@ static void fix_read_error(struct r10conf *conf, st=
-ruct mddev *mddev, struct r10
->  			if (r10_sync_page_io(rdev,
->  					     r10_bio->devs[sl].addr +
->  					     sect,
-> -					     s, conf->tmppage, REQ_OP_WRITE)
-> +					     s, conf->tmppage, REQ_OP_WRITE,
-> +					     choose_data_offset(r10_bio, rdev))
->  			    =3D=3D 0) {
->  				/* Well, this device is dead */
->  				pr_notice("md/raid10:%s: read correction write failed (%d sectors at=
- %llu on %pg)\n",
-> @@ -2698,7 +2704,8 @@ static void fix_read_error(struct r10conf *conf, st=
-ruct mddev *mddev, struct r10
->  			switch (r10_sync_page_io(rdev,
->  					     r10_bio->devs[sl].addr +
->  					     sect,
-> -					     s, conf->tmppage, REQ_OP_READ)) {
-> +					     s, conf->tmppage, REQ_OP_READ,
-> +					     choose_data_offset(r10_bio, rdev))) {
->  			case 0:
->  				/* Well, this device is dead */
->  				pr_notice("md/raid10:%s: unable to read back corrected sectors (%d s=
-ectors at %llu on %pg)\n",
+> @@ -1318,8 +1324,11 @@ static void wait_blocked_dev(struct mddev *mddev, =
+struct r10bio *r10_bio)
+>  			__func__, blocked_rdev->raid_disk);
+>  		md_wait_for_blocked_rdev(blocked_rdev, mddev);
+>  		wait_barrier(conf);
+> +		waited =3D true;
+>  		goto retry_wait;
+>  	}
+> +
+> +	return waited;
+>  }
 
-[Severity: High]
-Can fix_read_error() read or overwrite the wrong data offset when a reshape
-is frozen, interrupted, or restarting?
+[Severity: Medium]
+Should wait_blocked_dev() return immediately after md_wait_for_blocked_rdev=
+()
+for non-discard writes instead of jumping back to retry_wait with a stale
+r10_bio->devs[] layout?
 
-choose_data_offset() checks MD_RECOVERY_RESHAPE rather than
-conf->reshape_progress:
+While the barrier is dropped, a concurrent reshape can advance past
+r10_bio->sector and remap it to different disks and offsets.  Looping back
+to retry_wait keeps inspecting the old r10_bio->devs[] entries, so an
+obsolete blocked disk can stall the write indefinitely.
 
-drivers/md/raid10.c:choose_data_offset() {
-	if (!test_bit(MD_RECOVERY_RESHAPE, &rdev->mddev->recovery) ||
-	    test_bit(R10BIO_Previous, &r10_bio->state))
-		return rdev->data_offset;
-	else
-		return rdev->new_data_offset;
-}
-
-When a reshape with new_data_offset !=3D data_offset is frozen via sysfs or
-interrupted, md_reap_sync_thread() clears MD_RECOVERY_RESHAPE while
-conf->reshape_progress and mddev->reshape_position stay active.  For an
-already-reshaped sector (R10BIO_Previous cleared by raid10_find_phys()),
-choose_data_offset() returns rdev->data_offset instead of
-rdev->new_data_offset, regressing against sync_page_io() which checked
-mddev->reshape_position !=3D MaxSector.
-
-In addition, fix_read_error() evaluates choose_data_offset() separately for
-the read, write-back, and read-back without exclusion against
-md_start_sync(), which skips mddev_suspend() when reshape_position !=3D
-MaxSector:
-
-CPU0 (raid10d)                    CPU1 (md_misc_wq)
-fix_read_error()
-  choose_data_offset() -> data_offset
-  sync_page_io_at(..., REQ_OP_READ)
-                                  md_start_sync()
-                                    md_choose_sync_action()
-                                      set_bit(MD_RECOVERY_RESHAPE, ...)
-  choose_data_offset() -> new_data_offset
-  r10_sync_page_io(..., REQ_OP_WRITE)
-    <-- writes stale data to new_data_offset
-
-That interleaving silently corrupts the mirror with stale data from
-rdev->data_offset.  Checking conf->reshape_progress =3D=3D MaxSector in
-choose_data_offset() (as raid5 does in use_new_offset()) and caching the
-chosen offset across the read and write-back in fix_read_error() would avoid
-both issues.
+The retry_wait iteration also checks rdev_has_badblock() against the stale
+devnum and addr, which can spuriously set BlockedBadBlocks on an unrelated
+disk.  Re-acquiring the barrier before returning also causes an unnecessary
+wait_barrier()/allow_barrier()/wait_barrier() cycle on every retry.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218085425.1168=
-894-1-dayou5941@163.com?part=3D3
+894-1-dayou5941@163.com?part=3D6
