@@ -1,96 +1,48 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.95.11.211
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797584215;
-	b=R+tJCcvJ+VQyZdVFSrhbKagxAvRmu1fu8BSo5hjHcN4eiHSWlVHbw1q2jwO1jPMzsdOE
-	 RLit3CY9JJfsFATtTEieVXcN+ILsfALlB/lGT0YJYAiEhA9musvelMwQa+ti3LhB/FK2w
-	 cU6xy7hf90kOK/E4l4g2CEB883/d8abQzyuuHxtNlcyOAHM23SI6JeO3V8EE9Jimx25c8
-	 gFW813oqEAV4pMNgGeesaM4v38FR5W99XWgs7lcKac7Itg98WgcFQT9VWTsv7rRx38rBS
-	 TxIwvlWCS7RCAK6EBH+n4b3PYKPpsQ9EboOhREsBppGHUmzpfWChQegoB55h1RgMGRQ==
+	t=1797584339;
+	b=xrFWynLXnDdIEVEgIMCxtScf2eLH1NHcvrEMAV103vwKBdI10pMWiKwfRalyQvtmrUVp
+	 OpF5fSeJ7e4O5uzABDjmolxw8dt7fpoV+Ob4Et0xP7JjGssptXsp1iuncZ8tnotc81Z40
+	 2ctLw8ZTYURtT0RGhE/DYrCf3cnDeOXoAEUXDWMsqkqFEx50OkLzBoJUMp2aloIeD8CVP
+	 iD32kNWctalD3q/Lkzc0HVUn6oMK7MhqPK9bxYcuWfvDUNyEQOXT6ScLiouNWQNDUjzpA
+	 QHI2UEdS9VLNZJfqEdmceyDcp6me8SuMLm6bZiqD5urcW/Rdn0G3w3viL95gHQE4RWg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797584215;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Subject:Date:
-	 Message-ID:In-Reply-To:References:To:Cc:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=KIZRWS5pMLfx4rHy6g/NVm9e9kDQTp73pZ4DJIjPWwQ=;
-	b=3cwWMguqrjr+4Qn5/7sX2zlI4yzC3K6FQO47t57e/t6rla/CEmDUb6fvxz1Hq2LNFZIh
-	 qQNtdQh6Vs74Z8OW2KSYvMh0XkY061HBM7ugmIk8aI9iNz9hWlxTMcHkaMf8JNGDGBCqX
-	 5lbSESwvBgQznC/+5eODL7r6Q/ZWd8VUpr9sSfok+GySe65+cnEBQtJ9eLtdtiH7/4MNN
-	 Js7mGsrHp+qDSERwUPEUUCC6E0njConeehDEhgJmBObrtyJlJpPfUShic/OHZWYo9YsRW
-	 xUkTyPd/ECuzuUdeXluBkwyRdBk4EIYsmWeiqL2xAt8bicBTP2r9we4VQzsCfg4oZCQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797584339;
+	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To:User-Agent;
+	bh=UOyWSUoRDl8kgtNHDxDOSIhvu9+1/A7hDzdDl8fSOK8=;
+	b=DXrxhILfJCBRi4N1CcNqItDjpu+0zAtIXpnC75aIxwbdo4FS+D0cWGWXmifRDUA9AVaq
+	 3ra8YI1Wuish389c7MrWqiTIy1H+2O/14i54s8ITSneCPsEgFjlR8DqQYTPjWzNfHexcB
+	 a7A5yGBl06jMFAMjg7BwSQyEFd4dbHaAF8IgK2kuQabzJkUJQgtL++QyEPb670JWEPGip
+	 g+um3yhTrBb/say8PtAMFJXqiCVuPLnnAiLEdu8vGWoSjPGO152+DdzDnBgnZYnRqkyQi
+	 TZB1qOyK6aZvisHeV3VXUwGYxzSmYzmZCyXcQGdB8TFAmlfBDWjpU4A9Vumf+QfNgEw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=z97sURpU;
-	arc=none smtp.remote-ip=209.85.161.49
-Received: from mail-oo1-f49.google.com (mail-oo1-f49.google.com [209.85.161.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=lst.de;
+	spf=pass smtp.mailfrom=lst.de;
+	arc=none smtp.remote-ip=213.95.11.211
+Received: from verein.lst.de (verein.lst.de [213.95.11.211])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED463606A32D
-	for <linux-raid@vger.kernel.org>; Fri, 18 Dec 2026 08:56:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ED463606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=z97sURpU
-Received: by mail-oo1-f49.google.com with SMTP id 006d021491bc7-71e022635e7so934898eaf.2
-        for <linux-raid@vger.kernel.org>; Fri, 18 Dec 2026 00:56:54 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797584214; x=1798189014; darn=vger.kernel.org;
-        h=mime-version:content-transfer-encoding:content-type:cc:to
-         :references:in-reply-to:message-id:date:subject:from:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=KIZRWS5pMLfx4rHy6g/NVm9e9kDQTp73pZ4DJIjPWwQ=;
-        b=z97sURpUr1tIZo/p0FHK/97vZFmStE+RZaUfC6SzSmdhiXBd6+TDQkbX/cDA9fpWcV
-         +o4YaSF3ajVPaIoto9ITPf0zLA+u566mbfueW+m78Y2+njAQq2mWPNPUAkOxRT5M2nx1
-         H7rpXSjeKBqqqgPW03vqsaFLicDUcsNeqn+RaZP6AntSdtITq+I50yYawvTXCc8U18TH
-         ky3/Z4Qso5/FENncgLquzQyz+/CjqgNbo+ti9GtHnvQJMk/B1ZdD1hBbaQ+gjMywV0mC
-         aeLIjoceJeYjbhvCeoZLHRtAUoo2/p4laaqs6AJo6YniehBgsAhDzVSDow8OEi3VVny4
-         N2QA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797584214; x=1798189014;
-        h=mime-version:content-transfer-encoding:content-type:cc:to
-         :references:in-reply-to:message-id:date:subject:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=KIZRWS5pMLfx4rHy6g/NVm9e9kDQTp73pZ4DJIjPWwQ=;
-        b=BRRurJI5zHuOE31qnCCQ4lL1nNN6dgrX67YjntzbzvR26G97JRSir6G3lGj2TG9AdE
-         wtoFIcO3eJDEQajYbukU88Qw5x6hd6ZsTPAGOudAavB9NoI5yqKC6jLyBXLt6UOzMs5D
-         NyXrKGKFgD0nmkjj0RLTyt+NhtWEVw7H7VSjIwfVvWbiHE3Ows8MNH3ecpejggmKBACi
-         mP/emFhAB9LOFik9ad5eJVETlj4SB4PABzne8FcJt3dMkKAmoiyq8+vELeiJvgxpYaR5
-         72vvElX0HRV7AfVLMDDKKPIycE4V8NJisNgsuhbE5s2aEnuJKO10wPsGR4V/W6cQHVyj
-         xKbw==
-X-Gm-Message-State: AB4q+uHsBl3QnoSrIdLnwXnqJcC1P2AXNuTgppM+6VY/28/NRMX45F9Q
-	ZfB+mi03y4GyyJFNwyLOhr/sxqHIWajZ04C5mG9K6c6iCWGyJuLdM2E0J1tvCk1s3nI=
-X-Gm-Gg: AZFdTZe6vg+4ST7GasKzDsiR3e/JhoFRwO5SGz5zwxXIVdf/QwW0tgMY+vX4eLswSFb
-	7g5LgLa7ITavv5l4PeM1Q13aegXzYoz7WKsMPRvd5BqCmAmjlm750Vrkav/Fe85HPquW62mCR1G
-	Jv0wa3n5aWkbjFw5DGJ8kz+2EAnuhK3qe3mgLw7iqWqD33EwDZSOsQSzyg4v3+3bxZoxUHmH/Mo
-	DUHl4K0SQhH0jux9DojWPzZ3YXaKNd/s04EbTtSNPEcduUImioOoWJYEU9ztHZNoPPsgaHdMce5
-	mMYmz3GKGPmp/7HSji1otlhaPDQkQM20zFcqcr+IFwJHnJv2seHGYR0Gk1+Jg54KqGp3olSmEcB
-	66/6rsINL/6pOs1C+/KsWTQinIWCBc8gUIVCPsTrhnL9XoWCE0995Nowcwo56YbBx2V9MZK4g1T
-	pJsIoWkC5PXMbUovpn8GOxI2gtGhzrnH24VjZrOmJF+QHrzNoEgFtwRYHqmq03IrHpk6ttn8Xwu
-	b57djBgEaUaqYZuNCm4C6+vAC3GMPvmR0xyj6spnTwzM0U+vMavY99JzISMp6tQlD1mtkJyFHEN
-	ZYZ5Q/Ngvo4cT0iWiBnvlDMjTrAeukFkjCpzLvpXeSr7I/IOjS2g28GL254ubnXeFPJnmXmOOjM
-	OgPTiGeSsJZ9bR3bD16z5HI4UunZFrCpR4kpjYbrP97kcFevX0paZF9CPqeHnMyo4Tk+bZXC9ZF
-	ajT+vDUlJa8WvGQPVGlfAVwZeAB9up2DGPZTbJjr6VEDgYyArTPi6blVWA0y+v8Jh6g4F6vh6qo
-	LW8MBksS1dF9cGhp6KveLNsaKVw
-X-Received: by 2002:a05:6820:1c86:b0:727:861b:a3b1 with SMTP id 006d021491bc7-727861ba5c4mr3018513eaf.9.1797584213803;
-        Fri, 18 Dec 2026 00:56:53 -0800 (PST)
-Received: from runnervmee2he.qtrmiorwypxulnanovj43eohub.jx.internal.cloudapp.net ([40.124.217.244])
-        by smtp.gmail.com with ESMTPSA id 006d021491bc7-7253fb74736sm4205742eaf.14.2026.12.18.00.56.53
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 00:56:53 -0800 (PST)
-From: Yang Luohan <ylh440104@gmail.com>
-Subject: Re: Confirm subscription to netdev@vger.kernel.org
-Date: Fri, 18 Dec 2026 08:56:52 +0000
-Message-ID: <20261218085633.2003-1-ylh440104@gmail.com>
-In-Reply-To: <1797583609-2631747-mlmmj-03c5fa11@vger.kernel.org>
-References: <1797583609-2631747-mlmmj-03c5fa11@vger.kernel.org>
-To: netdev+confsub-60af5fa95801f822@vger.kernel.org
-Cc: linux-raid@vger.kernel.org
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C253606A32F;
+	Fri, 18 Dec 2026 08:58:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7C253606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lst.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lst.de
+Received: by verein.lst.de (Postfix, from userid 2407)
+	id F016868D4F; Fri, 18 Dec 2026 09:58:54 +0100 (CET)
+Date: Fri, 18 Dec 2026 09:58:54 +0100
+From: Christoph Hellwig <hch@lst.de>
+To: Jinpu Wang <jinpu.wang@cloud.ionos.com>
+Cc: Christoph Hellwig <hch@lst.de>, Yu Kuai <yukuai@fygo.io>,
+	Song Liu <song@kernel.org>, Jens Axboe <axboe@kernel.dk>,
+	Li Nan <linan122@huawei.com>, Xiao Ni <xni@redhat.com>,
+	linux-raid@vger.kernel.org, linux-block@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v5 1/2] block: suspend bio based disks around queue
+ limits updates
+Message-ID: <20261218085854.GA13079@lst.de>
+References: <20261216104908.609655-1-jinpu.wang@ionos.com> <20261216104908.609655-2-jinpu.wang@ionos.com> <20261216131331.GB3279@lst.de> <CAMGffEn1SB8TVYRTJgiLfF3BQF0gvkEL2qi+-d_iAZ=0JRBihA@mail.gmail.com>
 X-Mailing-List: linux-raid@vger.kernel.org
 List-Id: <linux-raid.vger.kernel.org>
 List-Post: <mailto:linux-raid@vger.kernel.org>
@@ -100,5 +52,45 @@ List-Unsubscribe: <mailto:linux-raid+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-raid+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <CAMGffEn1SB8TVYRTJgiLfF3BQF0gvkEL2qi+-d_iAZ=0JRBihA@mail.gmail.com>
+User-Agent: Mutt/1.5.17 (2007-11-01)
 
-confirm
+On Wed, Dec 16, 2026 at 02:42:06PM +0100, Jinpu Wang wrote:
+> On Wed, Dec 16, 2026 at 2:13 PM Christoph Hellwig <hch@lst.de> wrote:
+> >
+> > On Wed, Dec 16, 2026 at 11:49:07AM +0100, Jack Wang wrote:
+> > > From: Jack Wang <jinpu.wang@cloud.ionos.com>
+> > >
+> > > queue_attr_store() freezes the queue under q->limits_lock. For md this can
+> > > deadlock: a bio parked while the array is suspended still holds a
+> > > q_usage_counter reference, so the freeze waits for it, while the suspender
+> > > waits for reconfig_mutex held by md_start_sync(), which waits for
+> > > q->limits_lock.
+> > >
+> > > Add optional ->suspend() and ->resume() block_device_operations. When
+> > > present, queue_attr_store() and the integrity flag_store() suspend the disk
+> > > before taking q->limits_lock and commit the limits without freezing the
+> > > queue. Other disks behave as before.
+> >
+> > I don't think adding new methods here is an all that good idea.
+> > We really should look into making queue freezing work for real for
+> > bio based drivers - i.e. don't drop the freeze protection after the
+> > call to ->submit_bio, but find a way to do it on I/O completion.
+> >
+> Thanks for suggestion, Chirstoph!
+> IIUC, you want to hold q_usage_counter until bio complete, so we may
+> need per bio work at completion in  a bi_end_io hook?  that would not
+> remove deadlock we saw above, so md still need some lock-ordering
+> fixes we tried in v2
+
+Well, it needs to be per-stacking driver which is not entirely trivial
+(and thus not not done yet).  So we might have to it in the driver
+before calling bi_end_io, maybe by using a helper to complete a bio
+that must be used by a stacking driver.  Or we bite the bullet and
+give up on the case where I bio is just handed on to a lower layer,
+which is is just used by a few stacking drivers.  It used to be nice
+performance optimization, but it has also caused a lot of pain like
+this.
