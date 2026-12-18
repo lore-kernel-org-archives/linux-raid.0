@@ -1,61 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.106
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797500483;
-	b=rENv2k2XuRmEnFEoUG5sxrMf/mPDO31y5akuYRIzRTK83pqL4P+2isSpyu9yK4ue7tDN
-	 lwVP5Wkkhu0Z9y97/6r697a1FkhYSyp9zn2Zyt0LO0kGvJicbD4nisO488ZW6nlXZ8i42
-	 itPk7OcWQxiEJOewRiSb1AgXfe9cmgxM2GLXOm/3C1qzVzPIveJM10uudr8x/rzxR03Rz
-	 CoSA7t7MTzPivnewDXcXmNot89sx43fwj4Bq+eqZYU4kIWXAGEmK6rbyUZDf22FBUkT2E
-	 toGbZemNGZ6EzAVy+gqWY1ox1WpMM7uFhpmB3C0EzTEo+iSbtiRQ0U+xQhpMRA9b9TA==
+	t=1797580026;
+	b=Gm7P4jG9gziIM+DtWAu6DHiJjcG7/eUYhXGlyDQaxhTmUny/weiPgeUVSFlRdwgSJSnw
+	 ile2IoUtCy2vJuAa28Z1gc1htXuGepda2JCgQbc1ypKvdnOkTK0oMWH7KFjkd9QiTUurO
+	 M/2IUyAUXI7TPSyY0bDucpxoQ+H29HM3jb6Hgw3FtLIdGrdvCTUCrGPUQ3rdbqt5SSQ/F
+	 rIP21+Gi3t0w7RzZ6jdZDCF5xLbfkuhSBZ57di1kWYdEnrmBFGvOiurU6PueyTIdE3+V6
+	 wOYN/Ae8Avcg5wl3bmVrNvdGGgIVceTWLLuHlLISKDPle+OdhAafCCliZBIXEbdUjJw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797500483;
-	h=DMARC-Filter:DKIM-Signature:X-Pm-Submission-Id:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=+lHOzSTWrqdd097kAzaaIlR4wBzkgIXovwV+eBht7mU=;
-	b=TgaXqQGqXl7DkUT7fu5glSE7mcTN8ujZs5DpHVyp9uMB3jx5do29nVhHy7b4hhL78Pvm
-	 kLOK2cRItMY3gtOOotcaNU4DxoYh6agyg1D+b6xlaqqFHL8Cz5TW4RJ0SXyBmGmiaiBei
-	 cafhZeybIs+4RCXxSxPdA/He3AAyzAG5AEQLqU31NmdFL7LFytRftXE+J/qYjUXvigmef
-	 Mr0JQ2OuXEF2h6wjEMIMIAgxdaznE6UXEvbygxCS+YFgUwP+5KXJwB01U0AVnuyr31Lyg
-	 rljcbn2/sissgmOeb/+2ZmDplZAPWjR5/lQ1lqzkY7T3dOX+nJ8c/DhnzYkRdFqpREQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797580026;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=QqSK60lpr868z5cmcf3Zj8sT0jK3QaGrpq+BVgtmU5I=;
+	b=coNGckobcYmetmCCT6h7F9dEPdJ8uuoGvu+wotyOlviPzRnv7EDRrd+PvbGOjDsqRjTz
+	 ShuvffRYU8/NWiUBYJ0orFj1kibLl4gBuuHr2UhYP9inBgc3MSW3WSbFqNX+7/7zZLm0u
+	 pZxT+gEsv67chbdgH17UnjsXvazV00KJrrZNtgh3AUgJAYSSAdBhnMQrvrx+HUnD5B8XA
+	 Nol4sojTCdmDQNVd9rCy+EX6m7w8DGuSMOZ8v8cJchYl2V+26j4vbPSIs1qYsyiJw645m
+	 qB2TvBmY1K0WtQgVw6QFoMcvx2Z85hx03LiBEwhUm61zogf90f2jfu3FWLFwfsobH9g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=raidlab.org;
-	spf=pass smtp.mailfrom=raidlab.org;
-	dkim=pass header.d=raidlab.org header.i=@raidlab.org header.a=rsa-sha256 header.s=protonmail header.b=lz7XLWC0;
-	arc=none smtp.remote-ip=109.224.244.106
-Received: from mail-244106.protonmail.ch (mail-244106.protonmail.ch [109.224.244.106])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=PEzetS7b;
+	arc=none smtp.remote-ip=192.198.163.4
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.4])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D870606A31D;
-	Thu, 17 Dec 2026 09:41:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1D870606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=raidlab.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=raidlab.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB8C1606A334;
+	Fri, 18 Dec 2026 07:47:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CB8C1606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=raidlab.org header.i=@raidlab.org header.a=rsa-sha256 header.s=protonmail header.b=lz7XLWC0
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=raidlab.org;
-	s=protonmail; t=1797500479; x=1797759679;
-	bh=+lHOzSTWrqdd097kAzaaIlR4wBzkgIXovwV+eBht7mU=;
-	h=From:To:Cc:Subject:Date:Message-ID:From:To:Cc:Date:Subject:
-	 Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=lz7XLWC0y8f9E7K14v5GGP//iqkxD3VirK9go4r/2L0q2OazxhFrp83dbSyxeCONn
-	 WsVQ3Nq/U1o5nQ8mqrxFZMEKydlrKXwxqxnqGcyP4O8l0IuSaV6IYbG4R7TApvkFD9
-	 qrxJNfQfwD4u3/cLTXbrwtikjku3XeiIjRZ7z3K2MceOm0jbvOknNHurshm7jHAPYP
-	 JNXL9+XpyBorn+s28UBfROFttYEc/F13g5ouQUkecRYDZ0HiYnGz4IgYF5flPSircM
-	 2+QZhCPJ+KsVp0eqpfeXXP3ROIGWy0PtglmwaT8NMykEumhG8+ONghj9eDcnb1JZjI
-	 LcvPUtuByKbjQ==
-X-Pm-Submission-Id: 4jqm4p6Zzdz2ScNZ
-From: Miroslav Cimerman <mc@raidlab.org>
-To: Song Liu <song@kernel.org>,
-	Yu Kuai <yukuai@fygo.io>
-Cc: Li Nan <magiclinan@didiglobal.com>,
-	Ni Xiao <nixiao@fygo.io>,
-	NeilBrown <neil@brown.name>,
-	linux-raid@vger.kernel.org,
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=PEzetS7b
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797580027; x=1829116027;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=JT4hgb8/2ra0lPQ+5Pf2FogK7GAgb+ksi+q7GwqhtuA=;
+  b=PEzetS7bWMME33teuvOog8zayaEU7MwW1maRxlgk4xW5FY11mtPR72BL
+   PjDIfTYr9HKlQ/9VcHC65Golk25iu/RCwjySCN5C7jAX50lIrt2b68vpO
+   6+7hqCz6nSIUFKXNuUQYjAX96dmq30L803YvZigodSx2BphzkDtxcF3AE
+   U/5o6n/sXe78kH8TyMHzp+kIYTBT6jKsZoWQ7g4m7P3obiP6+RAbmx4zv
+   fJiZEdgf8UoBpmLTE9wkXyhgiO2PBjb6BKDWA+/JiSVuPqy3K3qArT+0K
+   y3n/+XvnMH6PR1ZJPsAsBkpGKB97tgl9AEbirc6XW17OPeR8UH7FBpmmW
+   Q==;
+X-CSE-ConnectionGUID: FvZ/GlEfSmyPeSFPNUBFxA==
+X-CSE-MsgGUID: T25DIk8rRvqnqdU13y0nzg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11999"; a="1491303"
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="1491303"
+Received: from fmviesa011.fm.intel.com ([10.60.135.151])
+  by fmvoesa114.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 23:46:55 -0800
+X-CSE-ConnectionGUID: EUpl3zY5RKeYtrVKDHeYwA==
+X-CSE-MsgGUID: Jmio4eeNQteFvfMz9RzzBQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="19625420"
+Received: from igk-lkp-server01.igk.intel.com (HELO 3f013592f993) ([10.211.93.152])
+  by fmviesa011.fm.intel.com with ESMTP; 17 Dec 2026 23:46:52 -0800
+Received: from kbuild by 3f013592f993 with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xeSfy-000000004Uj-0WSM;
+	Fri, 18 Dec 2026 07:46:50 +0000
+Date: Fri, 18 Dec 2026 08:46:23 +0100
+From: kernel test robot <lkp@intel.com>
+To: Fengnan Chang <changfengnan@bytedance.com>, Song Liu <song@kernel.org>,
+	Yu Kuai <yukuai@fygo.io>, Jens Axboe <axboe@kernel.dk>
+Cc: oe-kbuild-all@lists.linux.dev, Li Nan <magiclinan@didiglobal.com>,
+	Xiao Ni <xiao@kernel.org>, Christoph Hellwig <hch@lst.de>,
+	linux-raid@vger.kernel.org, linux-block@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v2] md/raid1,raid10: fail held writes when the array fails
-Date: Thu, 17 Dec 2026 09:40:46 +0000
-Message-ID: <20261217094046.1397909-1-mc@raidlab.org>
-X-Mailer: git-send-email 2.53.0
+Subject: Re: [PATCH v2 2/3] md: add polled clone and suspend deferral
+ infrastructure
+Message-ID: <20261218083939.V4BMAFzH-lkp@intel.com>
+References: <20261217065839.3994629-3-changfengnan@bytedance.com>
 X-Mailing-List: linux-raid@vger.kernel.org
 List-Id: <linux-raid.vger.kernel.org>
 List-Post: <mailto:linux-raid@vger.kernel.org>
@@ -65,96 +86,61 @@ List-Unsubscribe: <mailto:linux-raid+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-raid+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261217065839.3994629-3-changfengnan@bytedance.com>
 
-raid1 and raid10 hold a write that failed on one device until the
-superblock records that device as faulty.
+Hi Fengnan,
 
-If the superblock write then fails on the last working device, the
-error handler sets MD_BROKEN, keeps that device In_sync and requests no
-new superblock update. md_update_sb() clears MD_SB_CHANGE_PENDING, and
-the held write completes with success. No superblock records the failed
-device. After a restart, both devices assemble as in sync with the same
-event count, and the array is dirty. The resync copies the first device
-to the other one. If the write failed on the first device, its old data
-replaces the only new copy, and reads return the old data without an
-error.
+kernel test robot noticed the following build warnings:
 
-Fail the held writes when MD_BROKEN is set. dm-raid does not reject
-writes when MD_BROKEN is set, so leave it unchanged.
+[auto build test WARNING on b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f]
 
-Found with FuzzyRAID, a fault injection tester for RAID.
+url:    https://github.com/intel-lab-lkp/linux/commits/Fengnan-Chang/block-fall-back-to-IRQ-queue-when-poll-tag-allocation-would-sleep/20261217-065837
+base:   b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f
+patch link:    https://lore.kernel.org/r/20261217065839.3994629-3-changfengnan%40bytedance.com
+patch subject: [PATCH v2 2/3] md: add polled clone and suspend deferral infrastructure
+config: s390-randconfig-r2302-20261218 (https://download.01.org/0day-ci/archive/20261218/20261218083939.V4BMAFzH-lkp@intel.com/config)
+compiler: s390-linux-gcc (GCC) 9.5.0
+sparse: v0.6.5-rc1-360-g56b9aef7
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261218/20261218083939.V4BMAFzH-lkp@intel.com/reproduce)
 
-Fixes: 55ce74d4bfe1 ("md/raid1: ensure device failure recorded before write request returns.")
-Fixes: 95af587e95aa ("md/raid10: ensure device failure recorded before write request returns.")
-Cc: stable@vger.kernel.org # v5.19+
-Signed-off-by: Miroslav Cimerman <mc@raidlab.org>
----
-v2: sent on its own, no code change. The commit message now says what
-the restart does. v1 was 1/8 of
-https://lore.kernel.org/linux-raid/20261127003231.1180197-1-mc@raidlab.org/
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261218083939.V4BMAFzH-lkp@intel.com/
 
-The check runs when the held write is released, after the superblock
-update has finished. If the last device fails later, its superblock
-already records the first failure, and it has the data. So there is no
-window between the check and the failure here.
+sparse warnings: (new ones prefixed by >>)
+>> drivers/md/md.c:9716:25: sparse: sparse: cast from restricted blk_status_t
+>> drivers/md/md.c:9716:25: sparse: sparse: cast to restricted blk_status_t
 
-Reproduced on md-7.5 in a VM with RAID1 and RAID10 over 2 devices (dm
-on brd). The write of one block fails on one device (on that block, or
-on the whole device), and the superblock writes of the other device
-fail. The array is then stopped, assembled without the errors, and
-resynced. Without this patch, the write completed with success. When
-it had failed on device 0, the block read back the old data (RAID1 and
-RAID10, with and without a bad block log). When it had failed on device
-1, the block read back the new data. With this patch, the write failed
-with EIO in all cases.
+vim +9716 drivers/md/md.c
 
-Prepared with help from an LLM.
+  9703	
+  9704	static void md_end_polled_clone(struct bio *clone)
+  9705	{
+  9706		struct md_poll_io *io = container_of(clone, struct md_poll_io,
+  9707						     bio_clone);
+  9708		struct md_poll_io *head = io->poll_head;
+  9709		struct bio *orig_bio = head->orig_bio;
+  9710	
+  9711		if (likely(!head->poll_next)) {
+  9712			if (unlikely(clone->bi_status) && !orig_bio->bi_status)
+  9713				orig_bio->bi_status = clone->bi_status;
+  9714		} else {
+  9715			if (unlikely(clone->bi_status))
+> 9716				cmpxchg(&orig_bio->bi_status, 0, clone->bi_status);
+  9717			WRITE_ONCE(io->poll_done, true);
+  9718			if (!atomic_dec_and_test(&head->poll_remaining))
+  9719				return;
+  9720		}
+  9721	
+  9722		/* An active poller finishes the group after returning from bio_poll(). */
+  9723		if (xchg(&orig_bio->bi_cookie, BLK_QC_T_NONE) == MD_POLL_READY)
+  9724			md_finish_polled_group(head);
+  9725	}
+  9726	
 
- drivers/md/raid1.c  | 8 ++++++++
- drivers/md/raid10.c | 8 ++++++++
- 2 files changed, 16 insertions(+)
-
-diff --git a/drivers/md/raid1.c b/drivers/md/raid1.c
-index 95f2d78e434e..f249690fa17f 100644
---- a/drivers/md/raid1.c
-+++ b/drivers/md/raid1.c
-@@ -2629,6 +2629,14 @@ static void raid1d(struct md_thread *thread)
- 			list_del(&r1_bio->retry_list);
- 			idx = sector_to_idx(r1_bio->sector);
- 			atomic_dec(&conf->nr_queued[idx]);
-+			/*
-+			 * If the array failed while this write was held, the
-+			 * failed copy might not be recorded. Fail the write,
-+			 * except for dm-raid.
-+			 */
-+			if (!mddev_is_dm(mddev) &&
-+			    test_bit(MD_BROKEN, &mddev->flags))
-+				clear_bit(R1BIO_Uptodate, &r1_bio->state);
- 			if (test_bit(R1BIO_WriteError, &r1_bio->state))
- 				close_write(r1_bio);
- 			raid_end_bio_io(r1_bio);
-diff --git a/drivers/md/raid10.c b/drivers/md/raid10.c
-index 8a3bfd0421d3..da6062d29b31 100644
---- a/drivers/md/raid10.c
-+++ b/drivers/md/raid10.c
-@@ -2943,6 +2943,14 @@ static void raid10d(struct md_thread *thread)
- 						   retry_list);
- 			list_del(&r10_bio->retry_list);
- 
-+			/*
-+			 * If the array failed while this write was held, the
-+			 * failed copy might not be recorded. Fail the write,
-+			 * except for dm-raid.
-+			 */
-+			if (!mddev_is_dm(mddev) &&
-+			    test_bit(MD_BROKEN, &mddev->flags))
-+				clear_bit(R10BIO_Uptodate, &r10_bio->state);
- 			if (test_bit(R10BIO_WriteError,
- 				     &r10_bio->state))
- 				close_write(r10_bio);
-
-base-commit: e6a5c9f5756f762a884d847f8a38ca8dd7ed7ab4
 -- 
-2.53.0
-
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
