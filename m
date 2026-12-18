@@ -1,92 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.3
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797583609;
-	b=nhza+6Vu/x98ZSYiU1sH2nso+ZJeF6rf6UjKFIiOOnkegLMdbESekGUqVssNFHhNFiO5
-	 y+bkPgRCylaR1JSDoUqlJCtK/YzbfbNsNFQ1+/LMKR19GPROS4Ho31WjAHAKmcLeW8ww2
-	 0utSSv+iIrh/Qpsq/P0SjZMKXtcIwKuouqzpCgBxPVxeePLLuJ4Cqin1DIe3AA5TqTU06
-	 h0mZaBWCNfEz4vktnc1rI14xl+NJHr0xfYwPH9/Hd0g0IOC/i+MB+hGoIBOf7qtZ4ce6e
-	 xWD6ejNtmUsZPlzyZV0BZ1NwK/IygBSiPvF9JM41YTKEQwnj+UtDUZI7apRDm6TkGeQ==
+	t=1797584096;
+	b=B0Cj3SDtsy/FAsphZmKHJsIkPnSyqbV1BWAHlE5/iYeDOshJpLzrJTudt2IYUsRbXYqZ
+	 SXlBp1zJ8hO/lc08OSg/9PrnxCY9WKIHB4orIZC2YPH+wbF+KYrCE1o/ANk6tvWF8pBOz
+	 JYLGQnEDLFFUQNkUU0h2Sct6eAuwl5zEt/IoNFp0bqmMB1FLFdfHbkXMnj3l4I8WL9pJY
+	 3f+xTjMh1FWH2U93KY159F0h5kCn9Itjd9810pkdeL9M2noXZQM0qGDSlTS68U8SlnsMY
+	 vzmmOdNX1zgojVDg0ANqf+Zt1Xhg1V1di4BJSmy1vsB5jdJNtFsWyZ68fDcqUhlckzQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797583609;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Subject:Date:
-	 Message-ID:To:Cc:Content-Type:Content-Transfer-Encoding:MIME-Version;
-	bh=bIkL3j1SUti+mxRknWXsGzjEHfZ++LfAOrCAj6OvBfk=;
-	b=vJc8aYKSP2tmJ3oQmDH7lQOY9YiES0jWMrMUWgeBeLTRLqzPWZEAPfDocd5qeZsA46Uk
-	 cJ1Vkjnc3Yuy7RITWwkm/Ri2HFPAANNGASTzwJL7TErsoQTnmf//0pZiiX2hYNUablp1o
-	 4XaXNXQcMiE+GnJV8P3EQw6O+/+re+jMZ6JgiunS67zPJquGEkwgm/HvG/EEqqr5Wcu7g
-	 YPKPepJoPqrkfo8RV0TrupWevLsriRTK5zY6d3+rvJLEXSDrb+tEmprCVbm9JOdtaGo9Y
-	 kj273knmNZZzwGVaUYGq2vRCTWKgpQ1alQlrUDCKTOBSrk0bEN+p4jPeG+wNprlYEEg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797584096;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=auL03EedVJJwA/zPc13bUaE3Op38a0hdiEQo6WYzSO0=;
+	b=EqyPXsF5X8XQ2rvlwXbw+/mf/d9NbzZrpjs3iUsq/7lChqOkJFg7gcnsNkpqNqE3llXG
+	 bgumvCdIXK5ZSgldcctqjWptg8c9UyCStFa4arIqR13K3NqtLvZiNNP9I9gfu3p+Wb3RS
+	 aTSdraxTgobebI2IEKYRT5roVFceS9fC6kTowudsy2RXj/YNMkC35rsI8IuU8MFggdKGg
+	 VZ/FZrsXTC9euyHSJOFJd3ukVm3DET0XRdX0qyfikFJ1jh7s25xHXQ9isbCRR2wdIrnSD
+	 Jts8NJ+Q8Y2z8TpXKmRAukKiT/IaIo2Oa1D7bcDQEr8WFpzEZQFR391lqC1tAS5YTGQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KIi22bSq;
-	arc=none smtp.remote-ip=74.125.82.171
-Received: from mail-dy1-f171.google.com (mail-dy1-f171.google.com [74.125.82.171])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=np0nYJtu;
+	arc=none smtp.remote-ip=117.135.210.3
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.3])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DD0E606A33F
-	for <linux-raid@vger.kernel.org>; Fri, 18 Dec 2026 08:46:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0DD0E606A33F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0B08606A32D;
+	Fri, 18 Dec 2026 08:54:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A0B08606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KIi22bSq
-Received: by mail-dy1-f171.google.com with SMTP id 5a478bee46e88-38a456f1491so4842576eec.1
-        for <linux-raid@vger.kernel.org>; Fri, 18 Dec 2026 00:46:48 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797583608; x=1798188408; darn=vger.kernel.org;
-        h=mime-version:content-transfer-encoding:content-type:cc:to
-         :message-id:date:subject:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=bIkL3j1SUti+mxRknWXsGzjEHfZ++LfAOrCAj6OvBfk=;
-        b=KIi22bSqmMg/iDLI81bWv8NP0w9FQxMsbXW8YK4pemH7IvC3Fas+Pw/CoQvlZYOFYt
-         2YBL0kdO8kBlEw8jtKJBG4+s1D3MiIMXT+MVlD/ksvDfcsZbuZiPb4D7muem9IaN5jai
-         Z0cXopGOwFvdrx3AUhzMXBdImkmiCjvwK1f10x1njmrH8HFUNmeoRyKeq5DPHu50sKlO
-         sbN89nNZDNu9Qu+YaGAbAXV3pwu94WZM0C73Jc82CTe6TppWoLlkg9DKDzPj8iNxeNe3
-         nMHSDydMqJrWEorv2vnAUSNhyoq4HMqj2O6pIZCYAguSEMIhYxxtGBqw5RjlCr008DBY
-         OCRQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797583608; x=1798188408;
-        h=mime-version:content-transfer-encoding:content-type:cc:to
-         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=bIkL3j1SUti+mxRknWXsGzjEHfZ++LfAOrCAj6OvBfk=;
-        b=w8QwA9yKxN+zQLfc35fuNSr8V618AMSwP3gp8sX1NPyDuC8PD+0fJoJyOj+mSh8PUI
-         bmdqCy3/fq4yJYZ0JcsxWP9UQ349OJfKcoTYBbik5kW9k62vONCVs8LNA9xoHFBcAMds
-         eDwajH0Fp0XSQ4JasJlNC6MyJCBVKkMhflYrFPU2vtQDmxYRhnSz4e3jMN2ITMEGQAGy
-         uYspuT6jqjaX4+c94SnQJ4MDaDHkYVQHMLwMn2zPYMK6wr2I/nM5XLmgnSvHQ2zW+yxI
-         23/8qR/3LPDInvURJDdDNdB8C575E3IdCxlS7pIKXCjffhYl78ho5a7kYIbS+DWA9tlA
-         nQ0A==
-X-Gm-Message-State: AB4q+uGdp6M9d36St5lrfg9MrOiRDWGfJqHqRaoD/2Qo/CsrhOGaRI9z
-	syxenOEoJNvMdML6eKBpn3ni2XoExstwTcw3PlZXoAFNV2BkWrylQs5x
-X-Gm-Gg: AZFdTZeGafN6+oQngSmBn0+n0FJVhfgyRXNrKs6ydBc4+srYqSlUrVENQHl5uxneEfC
-	XmS0zgzocD48Mssxh0TRplbw7O/LcHFreSlYLbLShfh/CHYXaUn8tJTvnma4rI6og08RVgu+bh3
-	Vn+iligW/0Uv/41JLq+0YSGCfYVeTbtvW6jd8o01Nt/EchNVMCk/MFPXNlI8PvJ6M/87NXxB40D
-	Y/Z2f6k/L/3wCRky32CV5IOmNdGbMYsCiycKIb7DMPC33PKnkSysv/yt3iBpMDCAJRDzQCAZFoo
-	TfvHmfSVi/ln2aqZbrawOXRacj4gd4aUUQvzPoEEkaGWNR2l0d67ZQbudHie0LoCFyw6w4W234q
-	UQRZ/Cc+mSvK8VS40S5EL9daQgZbPzZTQuyqcK+gJx+Swl3WXQobwqZW0s8Chd2Rg86VAUsiosU
-	eXGjTqHZnD36o7+yC4f4DIuacsMpBgK070+B5yUFGtvolj/IrrujUa4j34R0u9M5NX89jtVfrko
-	4IRFBUZHbi8HY/9WIYMrI4qHmZA+kETxDH0sUsrj+0qQIbc4ZQEJjgjaCyCLHdIGZknugQ3WMCh
-	sye/2fuWQH6Iw0KIOtDd+wnaFWii5wLHRyWUxpXm00XyjzdLLS4UOSkhiSH7Ry1D3ZZS+aV7CKF
-	cHnoddiU0+VseRwwvCIos/p6CobA9yoIUquHePYBMTkCcFjMSQwNdR6kewEztJVv0mmzZCFm8+8
-	+Dzh/GXWGfyz0wCD1FtPP0xU1lptpw5YLQytC2pt4ix1ldDorxxrOhTdCSZXvhMVnP/W+fePBS1
-	ZQEgNEgDkf5tvWS2m052mRno2Q=
-X-Received: by 2002:a05:7301:5f05:b0:387:6345:48b0 with SMTP id 5a478bee46e88-38a72669091mr6564268eec.31.1797583607987;
-        Fri, 18 Dec 2026 00:46:47 -0800 (PST)
-Received: from runnervmee2he.xjo3llo3dvgendvvg1x5jcg41a.yx.internal.cloudapp.net ([13.71.236.243])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a58a6dfcesm20782792eec.18.2026.12.18.00.46.47
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 00:46:47 -0800 (PST)
-From: Yang Luohan <ylh440104@gmail.com>
-Subject: subscribe
-Date: Fri, 18 Dec 2026 08:46:46 +0000
-Message-ID: <20261218084625.2002-1-ylh440104@gmail.com>
-To: netdev+subscribe@vger.kernel.org
-Cc: linux-raid@vger.kernel.org
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=np0nYJtu
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=au
+	L03EedVJJwA/zPc13bUaE3Op38a0hdiEQo6WYzSO0=; b=np0nYJtudUXVuEtwzs
+	qKLPHTIx7cSgWTJ5yIL+PtVGMYi1277nzrJ+PP4Zyk4BBtSdk+LFND1J8sQHNeJR
+	NQ9QWja/QxE/QVaID5vZTX+4TUUrRCzbYgbRuX69Epasgf6LPMqHcgzLwsJcA8R9
+	Xc2jTqTM7lyaYM44VrqaO2Xzk=
+Received: from localhost.localdomain (unknown [])
+	by gzsmtp4 (Coremail) with SMTP id PygvCgCX6G_E9CRrX3Q_Mg--.22941S8;
+	Fri, 18 Dec 2026 16:54:34 +0800 (CST)
+From: "Li Youhong" <dayou5941@163.com>
+To: song@kernel.org,
+	yukuai@fygo.io
+Cc: magiclinan@didiglobal.com,
+	xiao@kernel.org,
+	linux-raid@vger.kernel.org,
+	--cc=linux-kernel@vger.kernel.org,
+	Li Youhong <liyouhong@kylinos.cn>,
+	stable@vger.kernel.org
+Subject: [PATCH 6/6] md/raid10: fix lost write for write IO that waits for blocked rdev
+Date: Fri, 18 Dec 2026 16:54:25 +0800
+Message-Id: <20261218085425.1168894-7-dayou5941@163.com>
+X-Mailer: git-send-email 2.25.1
+In-Reply-To: <20261218085425.1168894-1-dayou5941@163.com>
+References: <20261218085425.1168894-1-dayou5941@163.com>
 X-Mailing-List: linux-raid@vger.kernel.org
 List-Id: <linux-raid.vger.kernel.org>
 List-Post: <mailto:linux-raid@vger.kernel.org>
@@ -96,5 +67,111 @@ List-Unsubscribe: <mailto:linux-raid+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-raid+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:PygvCgCX6G_E9CRrX3Q_Mg--.22941S8
+X-Coremail-Antispam: 1Uf129KBjvJXoWxGFW8CryxXw48GF48KF48WFg_yoW5Kw4fp3
+	9IgF43JFWqkr4aganrJF4DWa4Y934rtrW3Ary7Kw1aq3y3Jr92kF1vqrW5KryqvFZ3urs8
+	Xrs8ArW7CryqvFDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jzFALUUUUU=
+X-CM-SenderInfo: 5gd103ivzuiqqrwthudrp/xtbC+gtTAmsk9MuD9gAA3l
 
-subscribe
+From: Li Youhong <liyouhong@kylinos.cn>
+
+raid10_write_request() calculates the layout of the bio with
+raid10_find_phys() first, then calls wait_blocked_dev() to wait for the
+blocked rdev to be unblocked. The barrier is released while waiting, so
+a concurrent reshape can make progress and pass this bio.
+
+Once the rdev is unblocked, the write still uses the layout calculated
+before the wait: R10BIO_Previous is set, so that the write is submitted
+to data_offset, which is the old location that is already moved away by
+the reshape. The new location will never get this write, and the old
+data will be read back after the reshape is done. Note that the caller
+is not aware of this as the write is successful.
+
+This can be reproduced with a reshape that changes data offset:
+
+1) Pause the reshape before a specific sector.
+2) Set one member disk to blocked state, then write to the sector, the
+   write will wait for the blocked disk.
+3) Resume the reshape until it passes the sector, and pause again.
+4) Clear the blocked state of the member disk, the write goes to the
+   old location of the sector and is lost.
+
+Fix this problem by letting wait_blocked_dev() return whether the bio
+waited for a blocked rdev. If so, raid10_write_request() releases the
+barrier and retries from regular_request_wait(), so that the layout is
+recalculated.
+
+Fixes: 3ea7daa5d7fd ("md/raid10: add reshape support")
+Cc: stable@vger.kernel.org
+Signed-off-by: Li Youhong <liyouhong@kylinos.cn>
+---
+ drivers/md/raid10.c | 25 +++++++++++++++++++++++--
+ 1 file changed, 23 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/md/raid10.c b/drivers/md/raid10.c
+index 1d2abc6a0ecc..8926522488c8 100644
+--- a/drivers/md/raid10.c
++++ b/drivers/md/raid10.c
+@@ -1264,10 +1264,16 @@ static void raid10_write_one_disk(struct mddev *mddev, struct r10bio *r10_bio,
+ 	}
+ }
+ 
+-static void wait_blocked_dev(struct mddev *mddev, struct r10bio *r10_bio)
++/*
++ * Returns true if the bio had to wait for a blocked rdev to be unblocked.
++ * The barrier is released while waiting, so a reshape can make progress
++ * in the meantime, and the caller must recalculate the layout of the bio.
++ */
++static bool wait_blocked_dev(struct mddev *mddev, struct r10bio *r10_bio)
+ {
+ 	struct r10conf *conf = mddev->private;
+ 	struct md_rdev *blocked_rdev;
++	bool waited = false;
+ 	int i;
+ 
+ retry_wait:
+@@ -1316,8 +1322,11 @@ static void wait_blocked_dev(struct mddev *mddev, struct r10bio *r10_bio)
+ 			__func__, blocked_rdev->raid_disk);
+ 		md_wait_for_blocked_rdev(blocked_rdev, mddev);
+ 		wait_barrier(conf);
++		waited = true;
+ 		goto retry_wait;
+ 	}
++
++	return waited;
+ }
+ 
+ static bool raid10_write_request(struct mddev *mddev, struct bio *bio,
+@@ -1340,6 +1349,8 @@ static bool raid10_write_request(struct mddev *mddev, struct bio *bio,
+ 	}
+ 
+ 	sectors = r10_bio->sectors;
++
++retry:
+ 	regular_request_wait(mddev, conf, bio, sectors);
+ 
+ 	if (test_bit(MD_RECOVERY_RESHAPE, &mddev->recovery) &&
+@@ -1374,7 +1385,17 @@ static bool raid10_write_request(struct mddev *mddev, struct bio *bio,
+ 	r10_bio->read_slot = -1; /* make sure repl_bio gets freed */
+ 	raid10_find_phys(conf, r10_bio);
+ 
+-	wait_blocked_dev(mddev, r10_bio);
++	if (wait_blocked_dev(mddev, r10_bio)) {
++		/*
++		 * The layout was calculated before waiting for the blocked
++		 * rdev, a reshape might have passed this bio in the
++		 * meantime. If the write still goes to the old location, the
++		 * new location will never get this write, and the write will
++		 * be lost after the reshape is done.
++		 */
++		allow_barrier(conf);
++		goto retry;
++	}
+ 
+ 	max_sectors = r10_bio->sectors;
+ 
+-- 
+2.25.1
+
