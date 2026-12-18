@@ -1,68 +1,126 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.141
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797598383;
-	b=Wivjle0nUmd6kD08NY0hPWZVk/xPscAC6kQR8Uz5amjmCVcEuD5f0+H65SE5I3BwJhMi
-	 xV8F5HsesBNVBZAlbr2naDK9krNUJMaFlVc0Gt98H8ntcv5vLoZCAFuQT2RKz4qctsKjL
-	 pt1q3tz+KehP1hB4mL73sT6s2yWYs7mGNGaTt23PloKAHXcY7Q04QY9m+0q1XTdkNLUZv
-	 JOs676JjQiuK1tAtvUolxreMlIXNRoAykN1cDsWaPB1wtXzfwuOmizHowZRiDIU7nbB81
-	 k63UpOFvRTefhAtjV95zCopddFOgG2gaDP9q/epjzLZGJB6bwhvV3xaNJKlykao9kNA==
+	t=1797626701;
+	b=40CiwDbiSYkivRzKVuOQjLAEnquBrQ58jSuLYW4SwUos70yJKCH2zEjBjGWnyeY4pt0e
+	 VPNVRVgXJ+Vc4pU6zw5OlcwU2eCH+fYGNifg+iYwxsRyzwAMyJ89yxZOC2DnlLbIK63QQ
+	 TphPObMzRqj1rvfOVG4GXdlWzfk9cFZYx8zgJhZM7zGNYziVKsvFGNTy240CEk/4tAzrn
+	 TX8ra4uUy+QONPKiaQf4zjVFEYX/Xxa+FggiBk+tsJ4zSvZ6zOWV1rp3IlTyodH+9pGPh
+	 O8CvaZRtjpCt/3RDyvRvP67yQ/BL7gkgpSgYGker6yYAeI+/BfoHHa9bmd8F6FOb0tA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797598383;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=cGXHzgERXqm3sxnHMl4IEUXCXm45x9Dd2EFepBVWg+4=;
-	b=e6fqhCp+nF77qDnE7ye5DwmZsmTTZrQXBbRNM2zf5cMSk4n4G39Q4LYKkUKXSxUXcGQi
-	 CbGQYwA82iPxt/0juZ05LR1y7sTMYXL2198rhRWV0tbUnl4TNCJrlmUTOdflIe5V5r76v
-	 ZV3QJopQYEMLgT/LNvX878R/N1ycgRxpNruGqjz0ioISgbPRzyO7E0KrrUaV9D0kxMz2d
-	 fGv7mXjr7QL1IYL74ew4YmpQqOT5zArSYZoHBAvmmYcwrQyZEnQiCfRXPtfyaaseDeRtl
-	 wD7HRd+qNv6LMhN+uQgXJSJEcjdfPQqYCtDw4hptkg3dtQaQVLYk9gFLH2cRBlvN01A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797626701;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:From:To:Cc:Subject:Date:Message-ID:X-Change-ID:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=edLx7lGGe14qpXVuK5PEdCHX4uLR1UMG7uiWOf/YRqc=;
+	b=yuNostdS0vz7Jb3wABbfcfYPJso8B1SmYwhavmgWMlFqlXbTsi5KdfyIMn6ZBB64c5yN
+	 Jht2Gqh03pQDYOD3h47YzBrUn73jQhNziaUWwjVCVTcS2iieCu84J6DjSiK9oTZZgUG1h
+	 NUPTpg52B6hLD81BTELFjyWUXlS8mdKOpfYs7gQ2KEye0x77XN5oxBUy/miqJyudb1yZX
+	 IAR9zA9QYCwxbr8Tqrh3j8t7YjYfSgRIb0vAzdqOkNsI4BSaDiqmuW3IrSbRpT6vtp00n
+	 eBW5HQr9FWMhU6MJenJwjiy7JYQUekh5vx7EK7e9KjSYHbnEzaUfKAcVAYi73nPT3Ig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dPJTgVXl;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=bacik.io;
+	spf=pass smtp.mailfrom=bacik.io;
+	dkim=pass header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=ARigwOsB;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=CvaXOq+r;
+	arc=none smtp.remote-ip=103.168.172.141
+Received: from flow-a6-smtp.messagingengine.com (flow-a6-smtp.messagingengine.com [103.168.172.141])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3811606A334;
-	Fri, 18 Dec 2026 12:53:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 408F7606A6A0
+	for <linux-raid@vger.kernel.org>; Fri, 18 Dec 2026 20:45:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 408F7606A6A0
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=bacik.io
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bacik.io
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dPJTgVXl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DC4751F000D9;
-	Fri, 18 Dec 2026 12:53:01 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797598383;
-	bh=cGXHzgERXqm3sxnHMl4IEUXCXm45x9Dd2EFepBVWg+4=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=dPJTgVXlO3c2lB9h2C4o+3h6UR2j/Xi+7VAnKyEvQ9I3+7iuog37Nxa5s9MnJYO0C
-	 kTWk2dNEy7GW5ZQGGrbl4IzNZQ6reqJ3l7sFwvS3/NzTeGpNqCW/toa7yMKLmPF7+v
-	 XcvPxSu7WspU0Rt0J1M7B9EeZx2V4i/falwdrPhK1RF2N5ehVh8gDEKOPFJYG1hEF/
-	 oBhbbe5BXmv0CaeCDipvBt8yzMBt92inXlPqP3Yo2fr8lmgh6Sc1d9ouOQYKQ9VgYf
-	 PU/3dXMzTjOCCk+SkuPz0W2CEbgxahbFI72e1KEWC624VTiIYfK3RP5l5CiwyjpDJg
-	 +WiXMdEW2GRzg==
-From: Sasha Levin <sashal@kernel.org>
-To: stable@vger.kernel.org,
-	linux-raid@vger.kernel.org
-Cc: Sasha Levin <sashal@kernel.org>,
-	Song Liu <song@kernel.org>,
-	Yu Kuai <yukuai@fygo.io>,
-	Yu Kuai <yukuai@fnnas.com>,
-	Xiao Ni <xiao@kernel.org>,
-	Li Nan <magiclinan@didiglobal.com>,
-	Mikulas Patocka <mpatocka@redhat.com>,
-	Mike Snitzer <snitzer@kernel.org>,
-	Alasdair Kergon <agk@redhat.com>,
-	Benjamin Marzinski <bmarzins@redhat.com>,
-	joseph.qi@linux.alibaba.com,
-	Greg KH <gregkh@linuxfoundation.org>,
-	yunye.zhao@linux.alibaba.com,
-	dm-devel@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 6.6.y v2 00/19] md/dm-raid: fix reshape/suspend regressions
-Date: Fri, 18 Dec 2026 07:52:19 -0500
-Message-ID: <2026-12-17-1-daily-reply-0001@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <cover.1797408897.git.yunye.zhao@linux.alibaba.com>
-References: <cover.1797408897.git.yunye.zhao@linux.alibaba.com>
+	dkim=pass (2048-bit key, unprotected) header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=ARigwOsB;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=CvaXOq+r
+Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
+	by mailflow.phl.internal (Postfix) with ESMTP id 6270713808B9
+	for <linux-raid@vger.kernel.org>; Fri, 18 Dec 2026 15:44:59 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-04.internal (MEProxy); Fri, 18 Dec 2026 15:44:59 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bacik.io; h=cc
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:message-id:mime-version:reply-to
+	:subject:subject:to:to; s=fm1; t=1797626699; x=1797630299; bh=ed
+	Lx7lGGe14qpXVuK5PEdCHX4uLR1UMG7uiWOf/YRqc=; b=ARigwOsBvjtfT36RR9
+	yeSqGJAcg70tdBmLhhqepypLX3LbvdQSVUUUCJeQfDw3ailn1UGwUuyH6y9V0Kgm
+	CKpXtl97LiSblxAgf/UmKxGsg+UORTo8Kx9lrOqJDGRilyLHTaceUpmsd/5aoe6g
+	Gu6uqeFzPC4ll5WrL9LTLWgbX0VNMeU04s+t1g4YFUz9mqM/WqAhsA6DT5Dgx2pf
+	ZkWxTG+zqWzaWX6qLjUGCVgRlpWAf2yqXlaPR9T5beLK4XL41rmC07Gz/gxeIf9G
+	xfGUUPFjzbMmux9Ne1Q2/gW82TIgwsryoFKh5dSx8mADJGC7xABKu9JiYhQccSaC
+	p+kg==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:message-id:mime-version:reply-to:subject
+	:subject:to:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=
+	fm1; t=1797626699; x=1797630299; bh=edLx7lGGe14qpXVuK5PEdCHX4uLR
+	1UMG7uiWOf/YRqc=; b=CvaXOq+rf/4yO2hmULSSH0IN7XaACE3dDrSALpAiDkwU
+	A0q1nXw+RK6fnCyoZsyZwp+Fh3VORgLzVvsQXjCmiPUB+OUK6SO1AqPxAfyJEEww
+	dajy9Xmo+U6SNGIlphi/DgzBxv/4B4fBWVggyJ4GvrZPdy+7pvKA5YBeG1bqrOPR
+	p+G55TiOnx+6G2d0/YHp9Hy71GeGXLbdte3bno4vNSHIGubRB3CcsMtRs/O3dYkz
+	XF6JUC2hNdIdETUDrs3U8VXGEHEVbjind+zn8I4yqX9HwN3kXpAowuM30hmFDMPi
+	6EImCKaKp+ZSlwy4yaV1YLlSRP4iQ0J+eYCvo7sa1A==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=bacik.io a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797626699; d=bacik.io;
+	mf=PGpvc2VmQGJhY2lrLmlvPg==;
+	rt=PGxpbnV4LXJhaWRAdmdlci5rZXJuZWwub3JnPg==;
+	s=fm1:rsa-sha256:IsSRDRx2d6DZCs4NDt6KpElq3q3B31zQmrhuHyt8bIZvgxD
+	+jO7ioD4cEL8v67MxG3aPuAxcERioPJDhGZM4+guOU0tCJT8qwPB1coj3YigXIG3
+	pORE6//5nsC8eg+DMmjFCcUBN4HD9qfqq5tcVTaqHa9c1fCzsrr6zbSGnSzuedup
+	bdZrQCgy8J81eDnH4aJwM3s/JLSAATzGrcmU7YXw3/yA63TSPv7oJRRXTqSiDAvB
+	X7GEL0oaVCY8d7gqqg9HOKaS7Lq0UFx+uzz8pcwJeciCgBrjblOlHAB/5GvNwETY
+	e15/sg/qWywVZLnuMQgnuavKbpdGFOdveW+n58A==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=10;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,message-id,mime-version,subject,to;
+Message-Instance: m=1; h=sha256:XywpT55aVdp2rhl/CeC6+lDVkhde5RDKKwpy9KZz5sg=:T48FjPt7eq6sKQ71A9W7ssuLm4qLDDvNNnXJG5c/ZGM=;
+X-ME-Sender: <xms:Spsla6e-uAavOb7zrH02lB3Zc53BDnqN9WGXkZ--Hu3APT5_AjMnDA>
+    <xme:Spsla-4PjY71HAZ139wO0m409-P3nt8LfEKEuR8DB5Uc6dvtUdPltRlswCT1ZhXXT
+    AydeYBrgVXzdMZOleRKgk23VsoNz3oFTLxkjXfV89NKCrrVB8ajlyHO>
+X-ME-Received: <xmr:SpslayJPh467UMBtVQTo3t0KpkSw4vs32qyAtanVY9c7vl6j6qGkIL0ln2HabY_IgXy1gs2H>
+X-ME-Proxy-Cause: dmFkZTGPkjAYD8hjcO7VKh2CJnAtW2j2KTOCfmYwT0N9LCkzv+ZYwE/LY2TFsX32uZWSDh
+    OZ1tha+T6eDy1NOfHHIvVtZ49MWDd1+BWQXWhqSr2XwjzLtNxR5tM9pja2ozv7LC/p4HTe
+    rxjHJGaydGCztNlTMLH5+Qf4TiDpjJQH9fzyzzV1EJqBqBHlm4xrrGXMECf9Q8w9DSTUU2
+    6BCKXYm+Xc3/7TAXD8Vpv7jpqZy2LWlGZ6p+3JKavamr+ZX18bCahtr0jgzvIT4xf7Ta5A
+    Sb7RGinCsID7Y+fxxfhEpG8pZvUVO7L2bGUGhHYGlOMcoLXKq+ohj65KTkyCGFuHzxdflZ
+    PS8fIIYi20cKWSn4mRzHZTxJuDMiS2DdUs8WvY9IonRn0TfpxyI8e4xae4SI/jm+IcQ3LN
+    JqGrfXANYGhOyfag8qdXV++Dq88T4BF0HYJ6ijeuvPd8LeAsQAjJiDDK/2ahLTixmWxgRM
+    8uCjt8LGxyzHkRzAjri9XUzJtdmoxTCyggBsGbg8gxJhfYbLZUfxSoUoBoEHWNgdz40cxt
+    bZGclt20T9LkfPDQ6XwLY8VuYdNFVOoT7ZlpQJqJjHUMyRwP4TMxwa5VT4CsNZ9TJF/Fwg
+    vjx64XgytPsuImYsuI+tWh0RKmrTo1fxJJSGdWOO0nHac+CrUNI3WZOSNo5w
+X-ME-Proxy: <xmx:Spslay7ZNU1vDiurSuEhROq0wGPn25tYIyFv_6NfsmPF2dk6LjzOFw>
+    <xmx:SpslaxbsE6aRO63i9VIWIj7YfFjJoHEUD8wxpNfhYZ1hxFuOOrg7Yw>
+    <xmx:Spsla5zg-bY69RDDj_8wa_rSaawEIfFoVOIx_aiRpKPnrVquhOLgcQ>
+    <xmx:Spsla9OJt1vCDsbSKOX8ISrieoskIMccySIfLnRwOlpyYJGVTBx05A>
+    <xmx:S5sla30tLSu-U4QYfIBqhl0BOFPaeP7cp00xlUtziR2E2d9WfPA5L1WB>
+Feedback-ID: i236e4a9b:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Fri,
+ 18 Dec 2026 15:44:57 -0500 (EST)
+From: Josef Bacik <josef@bacik.io>
+To: Jens Axboe <axboe@kernel.dk>
+Cc: Christoph Hellwig <hch@lst.de>, Alasdair Kergon <agk@redhat.com>,
+ Mike Snitzer <snitzer@kernel.org>, Mikulas Patocka <mpatocka@redhat.com>,
+ Benjamin Marzinski <bmarzins@redhat.com>, linux-block@vger.kernel.org,
+ dm-devel@lists.linux.dev, linux-kernel@vger.kernel.org,
+ "Martin K. Petersen" <mkp@kernel.org>, target-devel@vger.kernel.org,
+ linux-scsi@vger.kernel.org, Song Liu <song@kernel.org>,
+ Yu Kuai <yukuai@fygo.io>, Li Nan <magiclinan@didiglobal.com>,
+ Ni Xiao <nixiao@fygo.io>, linux-raid@vger.kernel.org
+Subject: [PATCH 0/3] block: don't report FUA if a stacked disk doesn't support it
+Date: Fri, 18 Dec 2026 15:44:57 -0500
+Message-ID: <20261218-b4-block-fua-v1-0-32ee5a629b93@bacik.io>
+X-Change-ID: 20261218-b4-block-fua-3fd02455a1ec
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: linux-raid@vger.kernel.org
 List-Id: <linux-raid.vger.kernel.org>
 List-Post: <mailto:linux-raid@vger.kernel.org>
@@ -72,43 +130,53 @@ List-Unsubscribe: <mailto:linux-raid+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-raid+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-> v2, addressing Sasha's review:
+Hello,
 
-Thanks for the v2. It still can't go into 6.6 as is:
+If a dm device says that it supports FUA although one of its disks doesn't, the
+block layer flushes the cache of that disk after every FUA write.  The file
+system doesn't know about these flushes.  If one fails, the disk may have
+dropped everything in its cache, but only that one write gets the error, and the
+next flush from the file system succeeds.
 
-- 01/19 drops the raid456 suspend/reshape deadlock protection of
-  868bba54a3bc ("md/raid5: fix a deadlock in the case that reshape is
-  interrupted"). Upstream could drop it only because 4717c0287522 ("md:
-  remove old apis to suspend the array") removed every suspender that
-  holds reconfig_mutex. 6.6 doesn't have it and still has the legacy
-  mddev_suspend() callers (suspend_lo_store(), suspend_hi_store(),
-  level_store(), ...).
+I'm changing XFS so that it looks at the result of every flush before it writes
+to its log [1].  That only works if it sends all of the flushes itself, so it
+goes by bdev_fua(), and that has to be right.  Patch 3 does that for dm.  The
+downside is that an O_DSYNC direct write on such a device now flushes all of its
+disks, and not only the ones that it wrote to.
 
-- 06/19 makes md_start_sync() take reconfig_mutex, while 6.6's __md_stop()
-  still runs flush_workqueue(md_misc_wq) under reconfig_mutex on the
-  dm-raid raid_dtr() path: an AB-BA deadlock. Mainline fixed that with
-  db29d79b34d9 ("dm-raid: delay flushing event_work() after
-  reconfig_mutex is released"), which is neither on 6.6 nor in the series.
+The other two are for places where that would make things worse.  The iblock
+target drops the FUA bit if bdev_fua() is false.  That's a bug today too, on any
+disk with a volatile cache and no FUA, so you may want to take patch 1 by
+itself.  And md doesn't return an error if a flush fails, so patch 2 leaves it
+the way it is.
 
-- 14/19 makes raid5_make_request() return false (STRIPE_WAIT_RESHAPE) for
-  native md as well. On 6.6, md_submit_flush_data() calls make_request
-  directly and answers false with WARN_ON_ONCE() and bio_io_error(), so a
-  PREFLUSH write that crosses the reshape window gets EIO. Mainline
-  removed that path in b75197e86e6d ("md: Remove flush handling"), which
-  6.6 lacks.
+bcache always says that it supports FUA as well.  It sends its own flushes with
+the journal, so I left that alone.
 
-- 18/19 only narrows the md_write_start() false return that goes back to
-  dm during a flushing dm suspend; it doesn't remove it.
+I checked dm-linear, dm-striped, dm-raid and md on disks with and without a
+cache and FUA, in all combinations.
 
-- As asked on v1: an md or dm maintainer's ack on the 6.6 adaptations
-  (Yu Kuai, Xiao Ni or Benjamin Marzinski), and the 19/19 bi_status fix
-  in 6.18.y and 6.12.y before 6.6. I've asked for an md ack on your
-  6.18.y/6.12.y postings of it.
+This is against for-next.  Thanks,
 
-Could you send a v3?
+Josef
 
--- 
-Thanks,
-Sasha
+[1] https://lore.kernel.org/all/20261218-b4-xfs-flush-v1-0-3456d4e0e42e@bacik.io/
+
+---
+Josef Bacik (3):
+      scsi: target: iblock: always pass on the FUA bit
+      md: keep reporting FUA if a disk doesn't support it
+      block: don't report FUA if a stacked disk doesn't support it
+
+ block/blk-settings.c                | 14 ++++++++++++++
+ drivers/md/dm-raid.c                |  3 +++
+ drivers/md/dm-table.c               |  4 +++-
+ drivers/md/md.c                     | 19 +++++++++++++++----
+ drivers/md/md.h                     |  2 ++
+ drivers/md/raid5.c                  |  4 ++--
+ drivers/target/target_core_iblock.c | 10 ++++------
+ 7 files changed, 43 insertions(+), 13 deletions(-)
+---
+base-commit: c94765da19fccd60a0c823f59de15c9582b643cb
+change-id: 20261218-b4-block-fua-3fd02455a1ec
