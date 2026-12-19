@@ -1,58 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797627533;
-	b=pmIdB29wdNL/igf2OuLzWSWUf7RYYjQHdByyLkS/Mi+Or+mKX5Sp7Vjr1tH9mFXX27GJ
-	 4GIdb7q2hcEjpFMm6lMklMxuVqCKC0VmToeN3zuUhae7AC2jC/SBa6AW8wa2nw13lxAMx
-	 IY2V46mp5JRKy74o7wN7dxDLTys4yOBQxzvm8gPGxXTCI666WV5QM3Sx3SuHp4aryV03Q
-	 2Krrgi3HtATUbfZnnDTV1838Jry9Z7r2oM7vxfrs/y9hLGuQUr/noWDxTQeDnMTWUCZHI
-	 HjkvwaP96EBvNli+qH0zIw7DWdd1Yof7nHC0gqcsgYP5TmN+dDiFV65cEe/NY45YgTQ==
+	t=1797651026;
+	b=3k+JEFyDevsJnoThiX8qOgLhOOTCsZpUO++4y3NOETYRPttI/PZPS1FntdsRZ6SHDGkJ
+	 J3IeHgZy6NL+rAm0qUxdNgzAp2tTLOLbuTTjd3ISN9YVnB2ykhVNk6pcHaBEmudte9GkQ
+	 sr1MVelRIO4tzKS0geYMHSjgWvnZ1pIG70rss6HwmB6VvwSKXuiRWwLdBr8cBb8TSKvx9
+	 i2QAsxGS7Li6VzKfYExnt0ZgHqshlZRJ3YMD7890IyrqAO4H5UWwVfL/EGjg+eIxIA1f0
+	 ejZEz6zaEJldY0Fj1s9ZmUOW5xdrK9JWWd7DxiODy5/EFNA17v8xBWpJmwYcziGxUFw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797627533;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=iWmwXKp1O/xMKnkCY4SaVL9JLOAjMMuydQc1YxZHxJc=;
-	b=lcp+MA4bvyBeF66NZnwSBCjJEE0ubWA31Qweazv0WUQVNhMJI/Og9fX3MreFstwlhA4I
-	 jnKWvf6luQe7dPp84xF4oOT/h+JHSDQtO3EpjRAPdgXrEDM2HsMdpFeJB5f61Mt8SUb3b
-	 W0tT0ZZVfKeoYYvaLMiMDPdZqRwutwzDWgqrrj6uBCa0YSlUG0seBhAm9GUjv5UYF1Wh8
-	 ykBqrOMv3ad2fjnXkVtviS6ORC46LrCzUsGJAFyd98v6ADns2YTzmVXZrD7nDMVJoQhCc
-	 Iaq2mMxaaaXgmbrMiYc2RYLaxHqX7OWvEGfvgsF1V8hYaGGgLfnlEqYJnyO20OFT/VA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797651026;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Subject:Date:
+	 Message-ID:To:Cc:Content-Type:Content-Transfer-Encoding:MIME-Version;
+	bh=S0BYksvPKTTbZ827wENmMRnkgRi/aU9XU0obfOTc4l0=;
+	b=0cz8pyr/JV5ReQwwCTG/BTOUe/i/8+kZEHPwGEUzgogYYwlz3lZSr14miwRNHbVWr4jQ
+	 qUy5UFLuaOsUsDuLzbsfMJSgcPMP9dQ1qxnAgfwgIyavGuoc1XyhJJhFUBEPhH+uaFitZ
+	 gTGMxJJV4cgAetaiQ5DSWruxprQjc9IBQRPnjsuiEa6g//YvLCoiiMA6byJ7Ac868xDfs
+	 oOI3bjXLRDkvO+Q/eCbOKYQoPT3DFigGtYOrZkW+w0F2PWD5n0qg/rOQutcOIothNu03V
+	 xBvKo0bSjEuOyVpIiv+nWEWbEn7ZwQr8ELfpO2fUAmNTv1i9YCVsf2g4leZE/nR+qlw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=beHL1ClT;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aYjOEQPp;
+	arc=none smtp.remote-ip=209.85.160.177
+Received: from mail-qt1-f177.google.com (mail-qt1-f177.google.com [209.85.160.177])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE72E606A331;
-	Fri, 18 Dec 2026 20:58:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F72C606A32F
+	for <linux-raid@vger.kernel.org>; Sat, 19 Dec 2026 03:30:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2F72C606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=beHL1ClT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 09C501F000D9;
-	Fri, 18 Dec 2026 20:58:52 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797627533;
-	bh=iWmwXKp1O/xMKnkCY4SaVL9JLOAjMMuydQc1YxZHxJc=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=beHL1ClTRNA7tpuq32OC5CAVeKor48uykRjurFeG3yvmV3vXLqlBGMsgbEa3Ox7hV
-	 V0ayL3eCWOdczLOlGMk98ZQLJWyPji43AZwNq5Vd2HzUnMmIclN0h78zMUl0//js3j
-	 hqw/Zh164iS0iDhX1YqJ3DTH483EtdXZH4uQBmsQPW+zsegNqictgo7x/D4VqW0/uG
-	 7VXVBpeiMp3usc+x3nhTDis0NgM0QzcgAdFHdCydSGwyA5QnHLU5QeoCyT5AakELsZ
-	 jUuhRxZdfUqBFcy5hWEh28clN36Nu+oiJv0ed054yPwl3tvMut/49AkMbaqbUKn4rT
-	 4H+mW+wnL6V/w==
-Message-ID: <sashiko-outbox-278664@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/3] md: keep reporting FUA if a disk doesn't support it
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Josef Bacik" <josef@bacik.io>, "Jens Axboe" <axboe@kernel.dk>
-Cc: "Christoph Hellwig" <hch@lst.de>, "Alasdair Kergon" <agk@redhat.com>, "Mike
- Snitzer" <snitzer@kernel.org>, "Mikulas Patocka" <mpatocka@redhat.com>, "Benjamin
- Marzinski" <bmarzins@redhat.com>, dm-devel@lists.linux.dev, "Song Liu" <song@kernel.org>, "Yu
- Kuai" <yukuai@fygo.io>, "Li Nan" <magiclinan@didiglobal.com>, "Ni Xiao" <nixiao@fygo.io>, linux-raid@vger.kernel.org
-In-Reply-To: <20261218-b4-block-fua-v1-2-32ee5a629b93@bacik.io>
-References: <20261218-b4-block-fua-v1-0-32ee5a629b93@bacik.io>
- <20261218-b4-block-fua-v1-2-32ee5a629b93@bacik.io>
-Content-Type: text/plain; charset=utf-8
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aYjOEQPp
+Received: by mail-qt1-f177.google.com with SMTP id d75a77b69052e-53644ab1f7bso23736431cf.3
+        for <linux-raid@vger.kernel.org>; Fri, 18 Dec 2026 19:30:25 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797651025; x=1798255825; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:content-type:cc:to
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=S0BYksvPKTTbZ827wENmMRnkgRi/aU9XU0obfOTc4l0=;
+        b=aYjOEQPp0E9pBuaquhrBCaLRpBGE/k96p9bdgxhiiDXXsFHsKawsvSoJdHggZ0cr03
+         0VQTEXG/jc/TTQlvuRl/gppIEq331Jlsyz3SduAiIHJdSPZKbGieGcYO/0PDKp/uW9f5
+         0GFADmgZgJtlzvtUNsjb+pzfgpEatr2mg5chEJ9ZwHIdZpbgbkWH5cAmxDP5JJVHq924
+         xvkXsMKwv1weY/Bmc5rvnJkx7Zt37AExHU714R40jgGkmHkrqcFGyYcN4wxBDES9h2+z
+         UZtNw4aiXgv7MBBbSd/ogLKEfS7duXwEgTTf+Sds1OC9pxlDYnTJoQF7C6tEhR2mMXWS
+         FXFQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797651025; x=1798255825;
+        h=mime-version:content-transfer-encoding:content-type:cc:to
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=S0BYksvPKTTbZ827wENmMRnkgRi/aU9XU0obfOTc4l0=;
+        b=TpsT46NOQqjZyN+vq/bIyPOu8/4zJCpaPzFNbFTRq7FNUXHz0mG3b8h3/9byPV10iX
+         XjpQsJCmUP33NjRKierD3fl/E0TmSIPggfslyZ9+0e0luuseiQ6NcCnbLe4CNz6OOlr3
+         vS+FT67QJ8LSngmlphbX8DG6HXqbvLe5FjeiMbx9NGjeIMi0/KA3o92uuTA/GlSEhenf
+         +mAxS9oKgXxJDMjyYrveWLbcacSm0Pwt34uEoVzOmsJdUwrU4aNUf3ksGclQfsE0Meo0
+         2rmFWBCbzfsYPaSMPP5pyNlD4LJpTU5YDuorw/IfKw7XdTNI9weHmPQPN0TFu9Olbpnh
+         heRQ==
+X-Gm-Message-State: AB4q+uEL+giQUzcaDIEJXNgY2VyXp21U+wAsqCvhuFep9kg+kPlbQsxC
+	tzdX8LARdWmhQafr4goW+wH4nOuOiCqnBadNpXP0FkZIZp7HqLUDvzL7
+X-Gm-Gg: AZFdTZfAMQZittwBQMK4lwOSrYOmeKw2XHcZNrmJ7LMJ9c9hh+nzcyA2V/3SWD6IoyI
+	cq+8OfKK5AZJZ7qBibe7oGvOunad24VB4Mu1tijjl9SkfRlmIIAiF2vTk3EGzrUXGZvAkl63v6k
+	td6f3dyo0vyATOXXfvJb9ILw0FCeNJDYYK+tWsLwOlKe5yCUSFCA1XXFUpwm902EI3JFd6GMVUU
+	PDnv1r3QCea9NMui0wfEoXcbxVkoNmRO+j9rl6967ADKXgLsSBCWu+GqobW7tlfAgKf/M9Pn0wx
+	XRjOuV6OOAerFVTsczBMYQFeHGXcswHLK0glTD54CWE1JjMNJfnjpdhee9I10Uj7BFqWAHGTaQD
+	oen7RwjGOliu67tAqzqZ0hiKZXlxmOBZhiWRHmN44JCoQCvodyQw4Aa8TWiJiJsizW6SzQounQ0
+	tp3uNcWkVjMdM0xWRVqGfQo+zV3z/gt7TXMKyoPpsdJhjpN9nGdSKf4nlL7sA/KU14Dan2TPlzS
+	TCGgxa5okxBuNfyhAkrZBvrPxEis+Kj6OycERYLbWvd6opSlIx6o6J7IcuWTaR5y+BqsTmOhCLF
+	axnNaxhgWVSSCBcZ0LAHGkxyRbg4vHeSUDcta7Kpxpbn3EO6ezDkZ3EQyubYHVKmwNtxv3/rfOd
+	BlT65/Cqx14dcWkgBuNA8T050ngQ7TJrPyJpdLQUgg2N70Xm0b/QTf6/u9VDkjBHehIw6Pxahtx
+	BcAdy7xyBlauc2WFmxVYw06c58Yb6GEaT0fL7uEoPwzgJ2M+ju4lshqSNng/Ugfjue06s1j7M9I
+	5LYjcoevVOPWHw9pWm+GgKpPg==
+X-Received: by 2002:a05:622a:393:b0:560:21ec:18f4 with SMTP id d75a77b69052e-5606a62f6a3mr10282681cf.57.1797651024876;
+        Fri, 18 Dec 2026 19:30:24 -0800 (PST)
+Received: from runnervmee2he.ntzxwseytpkudfr5piyeebg5wg.cx.internal.cloudapp.net ([20.97.191.99])
+        by smtp.gmail.com with ESMTPSA id d75a77b69052e-5606a68591fsm5160051cf.27.2026.12.18.19.30.24
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 18 Dec 2026 19:30:24 -0800 (PST)
+From: Yang Luohan <ylh440104@gmail.com>
+Subject: [PATCH v3 0/4] md/raid0: backport device count and allocation fixes
+ to 6.18.y and 6.12.y
+Date: Sat, 19 Dec 2026 03:30:24 +0000
+Message-ID: <20261219-raid0-cover-v3@ylh440104.gmail.com>
+To: stable@vger.kernel.org
+Cc: linux-raid@vger.kernel.org, Song Liu <song@kernel.org>,
+ Yu Kuai <yukuai3@huawei.com>, Sasha Levin <sashal@kernel.org>,
+ Markus Elfring <Markus.Elfring@web.de>
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-raid@vger.kernel.org
 List-Id: <linux-raid.vger.kernel.org>
@@ -63,75 +99,24 @@ List-Unsubscribe: <mailto:linux-raid+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-raid+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 20:58:52 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [High] dm-raid: forcing BLK_FEAT_FUA collapses O_DSYNC write merging
-  on non-FUA disks
-- [Medium] dm-raid: raid_io_hints() fails to preserve FUA in
-  multi-target DM tables
---
+Both 6.18.y and 6.12.y carry the same two problems in create_strip_zones():
 
-commit a855d28d217cc63b764a70b259d770acd9b2c68e
-Author: Josef Bacik <josef@bacik.io>
+  - the strip_zone and devlist allocations use the kzalloc family, so a
+    large raid_disks can request an allocation order above MAX_PAGE_ORDER
+    and trip WARN_ON_ONCE_GFP() in __alloc_pages_noprof();
+  - the device count validation runs after those allocations, so an
+    invalid raid_disks reaches the allocator before it is rejected.
 
-md: keep reporting FUA if a disk doesn't support it
+Neither tree has these commits:
 
-This commit adds mddev_stack_bdev() so md keeps BLK_FEAT_FUA set after
-stacking member device limits, and sets BLK_FEAT_FUA in dm-raid's
-raid_io_hints() to match.
+  078d1d8e688d md/raid0: use kvzalloc/kvfree for strip_zone and devlist alloc=
+ations
+  cf5963d6781d md/raid0: validate device count before allocating devlist
 
-> diff --git a/drivers/md/dm-raid.c b/drivers/md/dm-raid.c
-> index aad6c8d28c5f9..c81c49aaa70c9 100644
-> --- a/drivers/md/dm-raid.c
-> +++ b/drivers/md/dm-raid.c
-> @@ -3827,6 +3827,9 @@ static void raid_io_hints(struct dm_target *ti, str=
-uct queue_limits *limits)
->  		limits->io_min =3D chunk_size_bytes;
->  		limits->io_opt =3D chunk_size_bytes * mddev_data_stripes(rs);
->  	}
-> +
-> +	/* Always report FUA like md does, see mddev_stack_bdev(). */
-> +	limits->features |=3D BLK_FEAT_FUA;
->  }
+This series backports both, first to 6.18.y and then to 6.12.y.  The
+6.18.y patches apply on v6.18.1, the 6.12.y patches on v6.12.118.
 
-[Severity: High]
-Can unconditionally setting BLK_FEAT_FUA in raid_io_hints() cause a severe
-O_DSYNC write regression on dm-raid arrays over non-FUA disks?
-
-Previously dm-raid did not advertise BLK_FEAT_FUA when its member disks had
-a volatile write cache without native FUA, so synchronous O_DSYNC direct
-writes sent mergeable writes followed by one flush.  With BLK_FEAT_FUA set,
-blkdev_dio_fua() tags every write bio with REQ_FUA.
-
-On RAID4/5/6, ops_run_io() then submits an individual 4 KiB REQ_FUA bio per
-stripe_head on each written data and parity disk.  Since REQ_FUA is in
-REQ_NOMERGE_FLAGS, this disables write merging and turns a 256 KiB
-full-stripe write on 4+1 RAID5 (64 KiB chunks) into 80 unmergeable 4 KiB
-requests, each taking fq->mq_flush_lock in blk_insert_flush() and
-triggering extra post-flushes.
-
-With a writeback journal (R5C_JOURNAL_MODE_WRITE_BACK), r5l_log_stripe()
-also sets io->has_fua and io->has_flush, serializing journal io_units in
-r5l_submit_current_io().
-
-[Severity: Medium]
-Does setting BLK_FEAT_FUA in raid_io_hints() hold up in a multi-target DM
-table?
-
-raid_target does not set DM_TARGET_SINGLETON, so dm-raid can share a table
-with another target such as dm-linear.  In dm_calculate_queue_limits(),
-io_hints() only modifies the per-target ti_limits before blk_stack_limits()
-merges all targets into the table-wide limits.
-
-With commit "block: don't report FUA if a stacked disk doesn't support it",
-a sibling target backed by a volatile-write-cache disk without FUA clears
-BLK_FEAT_FUA from the table limits regardless of target order, and
-dm_table_set_restrictions() does not restore it because dm-raid does not
-set flush_supported.  O_DSYNC direct writes to the dm-raid segment would
-then fall back to md_end_flush() and still lose flush errors.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218-b4-block-f=
-ua-v1-0-32ee5a629b93@bacik.io?part=3D2
+Changes since v2: moved the err =3D -ENOMEM assignment after the device
+count check so it is not overwritten immediately by the -EINVAL path,
+as suggested by Markus Elfring.
