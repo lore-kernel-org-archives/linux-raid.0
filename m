@@ -1,89 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797757473;
-	b=4RAOqWqVtpBd5fajbeZdr3fdG5rG0grLnK9Wkf3ax9tf8RZHpbxFp42kdfz9iT5LBRqv
-	 vi2ITel0GN3j6H0Tr1mK9HQGfpx3Qi4wTG1/rW08Adn6hRLpWXi5T8G+EGTSQgUSY7dTh
-	 N2Xr593PA8Qn//5Vx0PrKdrr5LrRV+JImDTxhC/XHeuX8LhGxfWd8pDNBod9f3RuEiFbi
-	 //CDcI16PW0q3XzlsSaz2IxBR+Sk2wSyQNAF38BPaJ9QnJi9kID9kZ90jZ/BA3/FxjaQZ
-	 BwP5fGbJbUDS2lHMCXuUNwAlaVu1Q9TV0P3QzVdhOjwF8w1kGPoHp3+CEytMSaWGn0A==
+	t=1797757481;
+	b=GbYHHNJ02EBu+suyTE/J9Jje4RVv1qcvi+F1OQS8RaTi/h+wH3IwjfMGyJuAJn72LQu2
+	 StZJ8yAFH1/ENojr6cj9GCmEg9k/0bDnE17jeaggXo+x3Rpj5rdRAlKOa9USZtdzWI4du
+	 ekj5e6yq8dXbX+/S7ZhvveKLt0PqEd4SmPU0WOzThOumov3sIvxBlKIQZot+1IXodc5sk
+	 MlumN1JCzVSbY7OUvr0+EgRAB0i34SdyZdMGOd7IEKDIUBJU7k8mlPGnQHO2mWACEchLc
+	 qgM5izvRK1Q3mLyPBXvRXU/P5pNctcnyiRpSar67Q1TrDmXUr0ufw5Xq86KR34gby4g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797757473;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797757481;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Subject:Date:
-	 Message-ID:To:Cc:Content-Type:Content-Transfer-Encoding:MIME-Version;
-	bh=NPlqDS23bpmBVck42Ls/2uP71xoJGpve92azWAlLLO4=;
-	b=B3v0c21AEEoTIrtlU3VT16vCLc3n9Qlzr4H/Z6VgN5yrZ8lH70V0KowqesdEy2vHIZr+
-	 ydLdTn0i5guKw4kSCBA1c6mtnYbyk/JRTKxyvB+9Snr+Ad8WK7iRUj244SSDY/CM4gfo5
-	 Odq2HQqPx+0dO8dYCITDVHL9hNf69O8S3LnHzXFYb+0IUzJPlrPsuhlHOyzSa3s02M29A
-	 kLva8kN5bvH9bfPqC4Jwa7DoilGFbmQSLSafXH4+bLuRaK+mSjsBhow068Zo14pfc+PNY
-	 f5uXLHXkxXxp4Jlb/NPahqtb49cifeNhR+GiydHehm8pHgU5STAibvgP+Ws4+3JCAOw==
+	 Message-ID:In-Reply-To:References:To:Cc:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=xrrvzw72H4p/cPxsHczZgY28aNEzOsQiCenpYuriqfQ=;
+	b=sX2lbJNeKUPnUvG6NUWm85MMxmDgbobu730nBV5EkO7gVCV7dw6yW1zPssVAtW4QJ+sx
+	 Uj6tjw0uu9d6O5WEgBS9TRDHTT+jqr6PCmBQLCpGWhlTsZUvWnijNnNaSChLkmOR9qfnk
+	 Iq9LLG2gH9SnEVmlPwFjT/4+zFKPXU3weJ8koVB3iP2+0X/+Y7524/fPM1s8VhGxwIucl
+	 EmwrD5yweJrghbkENrZndRx1mxa5DZ7dJuF6nUYkkHVU//v5oUy9JESYMUa6j38M7g3/+
+	 MzcyR2XYkkqR3kzMGkZctHIcEUUVpdrVHiDR+MU2Wc1xD4UnlGx2s5jcIpf9LOxeiWw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nzzi2XNU;
-	arc=none smtp.remote-ip=74.125.82.179
-Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com [74.125.82.179])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="FoNaee/Y";
+	arc=none smtp.remote-ip=209.85.210.54
+Received: from mail-ot1-f54.google.com (mail-ot1-f54.google.com [209.85.210.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DE05606A31A
-	for <linux-raid@vger.kernel.org>; Sun, 20 Dec 2026 09:04:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8DE05606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4552B606A334
+	for <linux-raid@vger.kernel.org>; Sun, 20 Dec 2026 09:04:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4552B606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nzzi2XNU
-Received: by mail-dy1-f179.google.com with SMTP id 5a478bee46e88-38ab585c86aso197055eec.0
-        for <linux-raid@vger.kernel.org>; Sun, 20 Dec 2026 01:04:33 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FoNaee/Y
+Received: by mail-ot1-f54.google.com with SMTP id 46e09a7af769-866259bd6eeso2208549a34.0
+        for <linux-raid@vger.kernel.org>; Sun, 20 Dec 2026 01:04:41 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797757473; x=1798362273; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797757480; x=1798362280; darn=vger.kernel.org;
         h=mime-version:content-transfer-encoding:content-type:cc:to
-         :message-id:date:subject:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=NPlqDS23bpmBVck42Ls/2uP71xoJGpve92azWAlLLO4=;
-        b=nzzi2XNUhlKfibUFD73ZADYU0tbZCC2WcAcDcltb4l04XOpfvCNCQIVShMrueJ2/ek
-         K0y/i1HDjuPEfawE0GPHJp91nKBd894jD7o8Wllj/y7spKe2UYJGJwdbIeOg613uK9q0
-         gNAdp2aS/2oa0WGX77dIWeGoLjj4gXswVFruc51T47847wyfRTu+8H2q6mRE3V1v79Yx
-         hGPfyyW43I7DoxWQc+1wS3dcN8yGMCg6HuKDN+oqUNJaMXYNnAS93myUouHsrJ2RgbQz
-         d0oMszEV+61Bw/WvpM63NIzsfj0tqsAG13fQtmb1dbHbcHGHLsaH6cEpN29rGgA+jRH3
-         UwYA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797757473; x=1798362273;
-        h=mime-version:content-transfer-encoding:content-type:cc:to
-         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :references:in-reply-to:message-id:date:subject:from:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=NPlqDS23bpmBVck42Ls/2uP71xoJGpve92azWAlLLO4=;
-        b=Eh60jBB0n77WF8dM91nqj0WqfnugZN4VbwkhEw4lVrZTLU+gHwLyT+asPEKEmWHZzM
-         Z01XXJzNDd1FIhzWIMPQ+h8UYXS76MSkUg7garQGd0VK43q8lr8xf6RV5WcUgutusu/o
-         /y8vCr6i+QY+M3F0ZM/Op7NOKyHYh9GzUXqtXf3ynguWqihnD2jqv2LQP28eSH3uTzp3
-         1nuc1/b8EKBDMTbTrbc9b9JRyUGeDOCCbti1x+vjWkVorZZHE/5/TLTjmXSIZ2tJtDGz
-         C/ql3U1Ev0Ru+jrrLciUhvQeA7v0wEjFfdBEHqejVlnh3MuGXhM9V8WbYarnmuyp7arb
-         4eqQ==
-X-Gm-Message-State: AB4q+uHhMcTldVHwe0YQDSO+RqOnG4DY+QTv4PKDoO/nkyPVeWr9auQs
-	rMtK8cBBT9X5JhiHp6y+ZCLuoSRZIu8QPWGxu67KeIA4TA+u63aKAE4D
-X-Gm-Gg: AZFdTZd/45e9OV1733paRtJYftTClU5OXb2CJw9pw1LvKovflBFBKeu2ml9iJ98naTd
-	aRqISr2C7FlLGgy59aGNAlRAz9R/W2IiESEZoSPldU+9C1UITN1LX5eegJ75Uct54kKbHhxLXPg
-	1b5eMvyXEvfo2+7aoGtAbtU2RXVgA+H4zzv2/HY9pBF/tdd+LmDnRsZnANKtDy/Z75lP3VyKLEu
-	BoEIn4pfuSQqjIuAWvFYFy6FAZLLOAMhlQjYtmpgCAQh24RA/UPP1wit0hCA7EI6gxfPaUGH5oy
-	byJCeUZifYX7GWiUwMLd8zDMQuK+oJ58dgJKZhQg5lygEiRve5mePgTH8j2zCc+P67nrGQjQ/8f
-	1cSHe6OTaPmjPYiJQPtXkfO7fKHbdO3wvsv3XSJUVwSXaT9+OCOUbqC/0u6SIp9tTwX4Pw9zdEC
-	ulKO1NbElWgCEYwPoYZG6aiB096DFSit+5HTg3NZpVx10+yW2LPzR4UbHMFDloKm91uHex4IT0F
-	UNC1CqkX7KYbYxlJqA1pHbJi8jYimNvPklIDMV7WAEmGG6cP++XJb9bTakPC9Us3ehPBm6zp3bo
-	VLP6J8j47rGRkr1IGTmOb7Z/2cgofbNQXBTpDV1efwXD2BXiaqRqTH+4dNr5XEyuc4wY9E7lL8T
-	ZHOXIK4IM750ZRan44X+VNzPbVY0OB264ZaGalGbUrKUbV9IZoo/iSnqDDHPfkA/NXyE4hs/WnQ
-	cuht9DyHe9owKU4HuUuZQzV98cWEuOQuSaWxRp9WbbD71JPpiRw9TeR1Kr0TgL7JNS69+/2LwnP
-	03v1+7v45eCLIwefzgeKqGLTuY=
-X-Received: by 2002:a05:7300:4315:b0:38a:7bc2:f802 with SMTP id 5a478bee46e88-38a9a38f356mr5729668eec.21.1797757472540;
-        Sun, 20 Dec 2026 01:04:32 -0800 (PST)
-Received: from runnervmee2he.wvulikr3bsmurkkkxzgwhjvena.yx.internal.cloudapp.net ([128.24.160.226])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a393391sm16980183eec.24.2026.12.20.01.04.31
+        bh=xrrvzw72H4p/cPxsHczZgY28aNEzOsQiCenpYuriqfQ=;
+        b=FoNaee/Y1IGPGLfLHD1Z3CWGRCMHox3dGr4OVi9krLlOO6vnH2245VrdrnkS7j0yvy
+         /SO/D3DGflaTuXI6YXo9enS97VDszcudkmnTkieQ6SU7G+ph2wVTFAHcqOMczRLzDqA1
+         XeyQmozM/C0xf6yIYKgqibmOl4C/3NKfp4ntvV7wIQKN0XQgTHwLZKEmXUhIHlPO3a1T
+         vMOOQJ34wpkhyH0uM1syp4La7DfZhnzQz2updmblsA/gqpxhqfINaCVizF3mnJoAP9hD
+         F7U2SBNNALI+QjBp/VG5ijY46iNh/nNNTbxSJfL0aDss/wTujiQUp/WF14rxRGxMQeLA
+         wPQQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797757480; x=1798362280;
+        h=mime-version:content-transfer-encoding:content-type:cc:to
+         :references:in-reply-to:message-id:date:subject:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=xrrvzw72H4p/cPxsHczZgY28aNEzOsQiCenpYuriqfQ=;
+        b=KFxWxDgRtsvsLiXqQ2nv0KjwiE3/l8nbDKEFg0BJWUTuN0CUNE99YXo4ATwAkV+9wB
+         zrZI96vR2mnaCT4RGQcGQLiD3BZgb+fWXNj4i6A/6Jk0r8H6NtiiO37QlOwrXrSM0tZ6
+         mmghz+YO+hMmh7yGSRUK/n+yjCvyPTkwiYmNM6xafJHHgFmwbau71BYmcc/7njQ5nFXb
+         NeFnuKc7VbSeR6LWtIRflj6BO06VHbAAaKu1DPstz+SRgg5MjkrLIZrjj0vuu5CEkqb6
+         BVwZCD2E4MNMqMA6bajhd5p5avPzhoP4SKxTYqeQ/oP4I72+eOf5XcWFauaM8W7ug0M5
+         i2Kg==
+X-Gm-Message-State: AB4q+uGoLqdPDo9O8yqcfFGC6UVNzNqqiX7RzTYWTdmXWDNiY8Lh46Ku
+	JWkhZbLi3hxb6UPz3QCEhHUzRDPG760EZh3iUo2FnBhIe/kdCUcOBweR
+X-Gm-Gg: AZFdTZf1C3lRBrCEFD5KZYar9X3hUbIChyGFoct8gdqgBbnY30nhrmG4tNp6JGw5sQG
+	rLl7n3Z8U9/wlV+0JyNWW0eqtraLSwPECN/UKW0Na0StDGUgfluwoT2E5OsR6YcMQFC5VMgSuXh
+	yrQKuc02tRdEC7n61JX9m99fK/ryMXbMIkeeKnhcY3Ywt9dZzQ54bpENtKFK9eWFKuHfvICMduy
+	x2G7dpBbaIt0SkCg/nP3uM2VLhnB/GT/aUX28gD6aqzfrzaUH/IE71x/jmjKynapBp05LLoQr+C
+	2dQ+kzMeNWKp+uLt6XKATtxTfjHPn3QQFw3j+KcC601wZI3EI7PG3B4qNZ0Fm74mtWjqNBZ505i
+	dEVEgJEBfIShl1Cep9SbRzw4deYWGMOGV3snNJHLYzQQGJSP+T5T9WN8zvJBReXwSQBOIIXQf0V
+	X2UjxlGD+s3rtoYJRZmxj0kqI1N7l4+d6hK82IMJzLQLaBrvGEFIxxtMFvOCwq8xOQ/Lxh1i3Ki
+	OydSwkPyUArVn+0kuoSHHA3TpDwbGrGadmdx76MtntwXbwyGrqs6whmew/jb1xkL9Gc/56d3bPG
+	Ki+F1R5xVyMa0et8gam14mQLp5nvmPvykG0XpJ9XiGEEjeSGvP4qM7A+16A3gZKGpE4FYnMcTzI
+	3CAHy87QeaFuz2rpj6Jr0i2o1YrudIgd2Jmh/hrpT16knujnBmYknyloN4/vUCYkctdFr4aU0H9
+	6mBI13qiR5ryBxpB5QUdLPuG3vgHfkOwrfdj7gyi9U6KTSsOYGhkMayJKh8pXn9p9GWtsYwnk6g
+	XpyTGELRy9BUM/VN1fmxNSL0Zwx
+X-Received: by 2002:a05:6830:2706:b0:862:b748:25c2 with SMTP id 46e09a7af769-8664baaaf48mr3140773a34.23.1797757480135;
+        Sun, 20 Dec 2026 01:04:40 -0800 (PST)
+Received: from runnervmee2he.gemx50zvngfulm1ygyswaumeqb.jx.internal.cloudapp.net ([52.183.222.145])
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8664d1ab7besm4493005a34.5.2026.12.20.01.04.39
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 20 Dec 2026 01:04:32 -0800 (PST)
+        Sun, 20 Dec 2026 01:04:39 -0800 (PST)
 From: Yang Luohan <ylh440104@gmail.com>
-Subject: [PATCH v4 0/4] md/raid0: backport device count and allocation fixes
- to 6.18.y and 6.12.y
-Date: Sun, 20 Dec 2026 09:04:31 +0000
-Message-ID: <20261220-raid0-cover-v4@ylh440104.gmail.com>
+Subject:
+ [PATCH v4 2/4] md/raid0: validate device count before allocating devlist
+Date: Sun, 20 Dec 2026 09:04:39 +0000
+Message-ID: <20261220-raid0-v4-2@ylh440104.gmail.com>
+In-Reply-To: <20261220-raid0-cover-v4@ylh440104.gmail.com>
+References: <20261220-raid0-cover-v4@ylh440104.gmail.com>
 To: stable@vger.kernel.org
 Cc: linux-raid@vger.kernel.org, Song Liu <song@kernel.org>,
  Yu Kuai <yukuai3@huawei.com>, Sasha Levin <sashal@kernel.org>,
@@ -100,25 +104,71 @@ List-Owner: <mailto:linux-raid+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-This series backports the following two upstream fixes to 6.18.y and 6.12.y:
+commit cf5963d6781ddee4c59a61debc459fcc7580f7b6 upstream.
 
- - 078d1d8e688d ("md/raid0: use kvzalloc/kvfree for strip_zone and devlist al=
-locations")
- - cf5963d6781d ("md/raid0: validate device count before allocating devlist")
+create_strip_zones() allocates conf->devlist based on mddev->raid_disks
+before verifying that the number of devices matches raid_disks. Move the
+existing device count validation before allocation to reject invalid
+configurations before attempting a potentially excessive allocation.
 
-The 6.18.y patches apply on v6.18.1 and the 6.12.y patches on v6.12.118.
+Fixes: 078d1d8e688d ("md/raid0: use kvzalloc/kvfree for strip_zone and devlis=
+t allocations")
+Reported-by: syzbot+a32ff75e417c0f49a8e9@syzkaller.appspotmail.com
+Closes: https://syzbot.org/bug?extid=3Da32ff75e417c0f49a8e9
+Signed-off-by: Chandradhar Kumar <chandradhar.2003@gmail.com>
+Link: https://patch.msgid.link/20260907132936.6677-1-chandradhar.2003@gmail.c=
+om
+Signed-off-by: Yu Kuai <yukuai@fygo.io>
+Signed-off-by: Yang Luohan <ylh440104@gmail.com>
+---
+ drivers/md/raid0.c | 16 +++++++++++-----
+ 1 file changed, 11 insertions(+), 5 deletions(-)
 
-Changes in v4:
- - 2/4 and 4/4: keep the upstream order, i.e. leave "err =3D -ENOMEM;" before
-   the device count check, as upstream cf5963d6781d has it
- - 1/4 and 3/4: add my Signed-off-by as these are adapted backports
-   (kvcalloc() vs upstream's kvzalloc_objs())
+diff --git a/drivers/md/raid0.c b/drivers/md/raid0.c
+index 343ab69..67a602a 100644
+--- a/drivers/md/raid0.c
++++ b/drivers/md/raid0.c
+@@ -73,7 +73,10 @@ static int create_strip_zones(struct mddev *mddev, struct =
+r0conf **private_conf)
+ 	*private_conf =3D ERR_PTR(-ENOMEM);
+ 	if (!conf)
+ 		return -ENOMEM;
++
++	cnt =3D 0;
+ 	rdev_for_each(rdev1, mddev) {
++		cnt++;
+ 		pr_debug("md/raid0:%s: looking at %pg\n",
+ 			 mdname(mddev),
+ 			 rdev1->bdev);
+@@ -137,6 +140,14 @@ static int create_strip_zones(struct mddev *mddev, struc=
+t r0conf **private_conf)
+ 	}
+=20
+ 	err =3D -ENOMEM;
++
++	if (cnt !=3D mddev->raid_disks) {
++		pr_warn("md/raid0:%s: too few disks (%d of %d) - aborting!\n",
++			mdname(mddev), cnt, mddev->raid_disks);
++		err =3D -EINVAL;
++		goto abort;
++	}
++
+ 	conf->strip_zone =3D kvcalloc(conf->nr_strip_zones,
+ 				   sizeof(struct strip_zone),
+ 				   GFP_KERNEL);
+@@ -195,11 +206,6 @@ static int create_strip_zones(struct mddev *mddev, struc=
+t r0conf **private_conf)
+ 			smallest =3D rdev1;
+ 		cnt++;
+ 	}
+-	if (cnt !=3D mddev->raid_disks) {
+-		pr_warn("md/raid0:%s: too few disks (%d of %d) - aborting!\n",
+-			mdname(mddev), cnt, mddev->raid_disks);
+-		goto abort;
+-	}
+ 	zone->nb_dev =3D cnt;
+ 	zone->zone_end =3D smallest->sectors * cnt;
+=20
+--=20
+2.43.0
 
-Changes in v3:
- - commit messages now carry the full upstream text with the Link: tags
-
-Changes in v2:
- - ...
-
-Thanks,
-Yang Luohan
