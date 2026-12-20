@@ -1,98 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797769614;
-	b=zjuR8mbLyusunL79XSbmp8dLfiKc78wBnAVhCzjQBDNHPWVnRjbS8RP8MJe1Lp+0yNky
-	 oJmJIvsEb8qxfs3q6MLzWlX2EEpZiUbpgYuccg0POA1dWdxWjql7drRrNf5DUFwrN8VOu
-	 AHslIWuPO8ESi9Okdh6/t8v3r6KdPP7gbyN62p66JvikyZ5moH4nCuRzlXUuYbHWn1zmP
-	 n3e3kuE+TjuDGUjj6dULRUMDkJraV6x5a+fDn6fQpaUys02A5EpkJUzqOy1TfsnArNKbH
-	 dkeke8p6CiHH0pao5pBAfRZCPQZCQFthLYyV+P/6+wFc27MM1qXbkQ3keOwcBeCNvYg==
+	t=1797769639;
+	b=eR+RigGNhGiS7uubw64Xcnzv70XBVqn3jDSI4QUFFuxwOw1Ba6PdZVYJUBlg7FqpCe9P
+	 AWxyM1b27xa2LIl+5J3cjWUWDRXrUBqj6Z9DoJQL8xuE2mTOEzPs+y4YF9ig1mFEPhw6E
+	 IvFlepfMhCkDhaRliV6fQnSfRHCyoMXJjLjrYfFO92cxM3TyTyOf35gHem/4XqECBOHT3
+	 EIkTvmoKiEgT4yryxoTT7XJrF0qGJZjca7ybk+xR/nCiw/4QbsCszDfZIPbR4iZUnE5mF
+	 F5FRiDiRWIM1ymGc+pPTVfs8FtTeGvx6QCvc5kvMFfpXNJXeK+TEuFOD95firAKC0wg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797769614;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797769639;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=CjmH27FUwNdy2v19t02RDUquYH9fidT+mNKd7RAO0KQ=;
-	b=JBJ6GISua66bfWJMlc+2+llTuGPiT1T9mnBDRfgGemV4/TaVMgLO8/dnUHr1vfhDcBv5
-	 455Cz7OEYTbXwTAzes9bGbWg/23SfHv2LNv5moz1VaKL6cdpfpTKr5tL6mAhgi/POure4
-	 Lbw4VXwZaqh3w5wWsAt9f/HVJ44Y5BD3qzJgH9qzbdNt+YUkDwWBty8HJ4A78qkvO5l+/
-	 lfcy18z7wSVcwl5OL07mlA2N4WpO0Wpd+N9BwKxD0S8ZL/2KUqypspVI1t1QI3NAsFYiW
-	 ooRRR+sVzHqxclpgYX1Uek7PJ1+Itaq7l1o2VE+KfUlLKuejJiDseGL1gLqKAQMOTow==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=8Wd1oHjreUy4ysXjYh7aK65UTCmkpoCwstKt13MGqHg=;
+	b=OeqkN9wuT43hndrwsp+GJeuYMh/wHG5KgSwKI6Tp3NP8SlU1hV+VTDzMq0JoQwB6VO5I
+	 L2jJ2AFjZ6+npDVm4ucU9yOMTCkch22QEhfeNfQoSLrPtK9JqRmAOPVZ6s+KveInAPKty
+	 pyZ91WWkZzzkwqT3qzp5Gq9qGRPwQzcAPJQLh60qw/TWYgDnjoCPvMePrUQVq66dSo3zs
+	 14tyh+nKoSCIuUSJnFiBbxhxEBYxp5emBUgXb95Dl7NTIi1IV6CNQoNqOPELqbWrowTAn
+	 eLrLR9KppNt4xhIMsZp05axJa/lxPXbY0bnZYZY2Tjlbl/hXqq40ieyQwg+JdwAQI+Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=meshstor.io;
 	spf=pass smtp.mailfrom=meshstor.io;
-	dkim=pass header.d=meshstor.io header.i=@meshstor.io header.a=rsa-sha256 header.s=google header.b=AwZU0cIK;
-	arc=none smtp.remote-ip=209.85.221.43
-Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com [209.85.221.43])
+	dkim=pass header.d=meshstor.io header.i=@meshstor.io header.a=rsa-sha256 header.s=google header.b=XjlkaNOC;
+	arc=none smtp.remote-ip=209.85.128.42
+Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A786606A325
-	for <linux-raid@vger.kernel.org>; Sun, 20 Dec 2026 12:26:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0A786606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33B92606A31A
+	for <linux-raid@vger.kernel.org>; Sun, 20 Dec 2026 12:27:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 33B92606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=meshstor.io
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meshstor.io
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=meshstor.io header.i=@meshstor.io header.a=rsa-sha256 header.s=google header.b=AwZU0cIK
-Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-4efc9afdbe8so89131f8f.1
-        for <linux-raid@vger.kernel.org>; Sun, 20 Dec 2026 04:26:53 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=meshstor.io header.i=@meshstor.io header.a=rsa-sha256 header.s=google header.b=XjlkaNOC
+Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bc287e4799so34430695e9.3
+        for <linux-raid@vger.kernel.org>; Sun, 20 Dec 2026 04:27:19 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=meshstor.io; s=google; t=1797769612; x=1798374412; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=CjmH27FUwNdy2v19t02RDUquYH9fidT+mNKd7RAO0KQ=;
-        b=AwZU0cIKgkwgZUv/7kqhXRYQaezIFBlDHVyyrFxFRY+CIeImYVb+IZXZ2hQ+mTf9Mo
-         GD2bxaZ65T/9CeskU85BrP8mquPhLDlqn0XlvWRqCh8TAChplIaKFEMhDtFvOhQm9Wks
-         AwBS0/CljeeDaJ5CTyHW7vnRgDORnhQk+1qbwo/kVwe4KTDUH9ZJO1Co1M8EMw1P3cAg
-         qHlhFgtnI4N8QwYFrXi/wxTos748vrRVWLtfee2aSwYeHVC6aySFjM8Fc2WvnRc6LgUt
-         5C7i9pdQ7E+ACNhU7Edp4oT4O4JGijANdaidLF5wtqLeJZlqVs0NKFp87+UK01WCz9Wx
-         Z8dg==
+        d=meshstor.io; s=google; t=1797769638; x=1798374438; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=8Wd1oHjreUy4ysXjYh7aK65UTCmkpoCwstKt13MGqHg=;
+        b=XjlkaNOCUVw1kPGoDEHRRB+kQklUCQG8es1CHEi1Aijaf8hzAevYfkucaOCDVuq+dQ
+         lHw3V/VTeGYycJsioXGP5jTab2ZohtOfeHPk7cHN4bM5dqxLgOhotjBnkukJs9eXPuYp
+         e4bs8OCJtvgBD8JJZ2i0Mn1upR6jfwCyr2B74qfNU1o5JoK7/WUX/BmLqTsqfmk+0F/J
+         1HmZfay9EMSYSkvHW1JEX+2jYNSh/G+U/8OkY/yIHmIH0gpchvletCrkeGd7iHzy+++F
+         kkBRdM/FY6omdYT35o8HakND82C6+qHRk90G/kymnPfjO/2lhXw5QeIJUePXuTRxBDhH
+         Gl1w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797769612; x=1798374412;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=CjmH27FUwNdy2v19t02RDUquYH9fidT+mNKd7RAO0KQ=;
-        b=v673y5SynaVZm423sdOASz/f69Cbxq4pDym1QwOwGulPpSy3mbcAUjtPI0LK7hiwyy
-         Cm+r/Wm3nD/5Wn6Mxvfq2rOrhfYM5zpPpfeO5YRj7o2u3ahHpDIEzJCttLvvDP6R0uxe
-         O8ruDGxN5R9qReyJTfd5W6fjud1cj0ZD7W+zpnwpe7+8Tln28bsBOzkVexCNneEHjFVg
-         /wk0ykbg2QcmwFNoJQP3MHKQOH+kjjikKUA1f+qYAO+BVGFxjt5PWw9IsmbtwddQOdmC
-         H9Fyv5z89KCq80yPajm9j3jZJ3CcOqPmllYE8dM4IhCV71468yQC1MFraX4mYxO8McEf
-         /Ubw==
-X-Forwarded-Encrypted: i=1; AL+hErHxXGmUoWubfAbHH3imv7Rx4aP5JJT4QZvVfcH5fWJnPzJ9Esor6dI+IU+2bKDQaFNXXRb0msnksWA9@vger.kernel.org
-X-Gm-Message-State: AB4q+uFSRhAhtadN37JbhBl4m+va1GMQlpJDV32p81qA7pHcz6/ghMVb
-	aAr/pewK1JZpxxHHUFuFwbmKiB31798YD0ttjW+7gPCVvz8/fpjtg3FCscCPzjIH5HMWsV9UH7b
-	28ME=
-X-Gm-Gg: AZFdTZcCRTNNDL8dI9N1B/7NYYNR9aIoSq1ltc3aWuW4/6ilPQ3NFEdJ5B0gZeXGq80
-	lFVRhva6xCQ67PfXOEoiYV33/VTZIypO/4t65we637RxUHAdDLSemy39+JP4KZcsdccd80vlNok
-	nvZP2U9Qa3NAS87ODLCIJaVLNhDpM79wWqpk82R8hZQXSEVTMOnpv3aAp8bmx8mMV8lguoNuFiG
-	XR3LCB7Kn6YjZYKUBFvOf7q/n+nehlYIHDdybycdPx/tz6mRyS3IbckppLvhZ5DdPgR7x4/QZER
-	2N+2SjjoG8dEBNPULaIlRefkw6+Lllny6nE0yxgeRglDLx4JvcqforhnpJiBh6AEmre7LMqrPLW
-	snEhKC8efoNJxE8A5dP2CH3GnxDUN0JkrnVFBPY/YOUUT0AZCAuRkXx+EZZyWoAwjzA8aD2QBA2
-	rqkvVxe1CfkmglbIHxsHaZL+PA9gSTfnyrtoy7EN7RGAZmm793jkhcELeHdA6T9/Pw37mpVNIhr
-	WW8MLH3HpPc8SwPQuFXnhQBqdmcc2OvtzoXF0eCSJWt8wrAdcpfEjWOUrNjVgISNylZo5Mjhoqh
-	M6Rs9Q3OOADnyKPey8ulQ/bAN35SnIqaCm9G444=
-X-Received: by 2002:a05:6000:4312:b0:4ee:6f64:b391 with SMTP id ffacd0b85a97d-4eef7b51876mr7231096f8f.53.1797769612206;
-        Sun, 20 Dec 2026 04:26:52 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797769638; x=1798374438;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=8Wd1oHjreUy4ysXjYh7aK65UTCmkpoCwstKt13MGqHg=;
+        b=fscT32o7z+j+JYWHJ1CbKOBPLCl2otDDs9dh1bWsn/YPncsQGvmsm0B5MQUrKJ94mo
+         X35+Bv/t4yI0bVxazQltX569FG0MvnoDbqOZil8OI323RhUFqH2CJTuEK9IZCIZJ+hvv
+         PfHqUQUhUCHH3KJMzYyhNw57ds4enT5ALkLlJ873oCrKIBiEEzC2yqZkKAQqChjbEGka
+         RTDCaW0tG7ST2ipSdp/MR69zPaq1vc2hqYwsK+4QO/5QhV6To31lnudmSzcvG5TeojbM
+         QTumVmZMCJLZG2kBk0x71aE/vvdYlvvW9r1g2qJeftI9MXF8aXFGoZKBrpiuZpKRbyO6
+         KimA==
+X-Forwarded-Encrypted: i=1; AL+hErHYJae31VqaFAj1SaumuONKPXLWefum8lymGyYK7ARwqgaDqrPxKHfP8Lod/vv6xvuH7DCi3M7jcDpR@vger.kernel.org
+X-Gm-Message-State: AB4q+uFiwAzFYpdGBODdPyuZnoAzr73dlLqCP2N7jgRxKBa/WoKOmrVN
+	Gzq6Mn9IhtONL1wd1dzQj1CR+Xzd/wWRSSYDqUB3OwO7+XZSbcDs/XE6m/oVGzkMPw==
+X-Gm-Gg: AZFdTZenAjAMhqW9h/eEsxn5agHNxYZDiW1Hg2cYUOPaatAT+LyFRYgt/VQR088zFqk
+	g8zcCTL3cN5qO86kfT3pQYlmtsLHpYaPNzEy6uJ55v84Gv9aH1TeAoOhFwI9lTAn5mIIZoWjkVp
+	5q6YDnF6tWihmJDdA5SjGlZtY41a5GRUhyq6nDI3QTBemG5BkJzYfHo9+8WiNL1A2haiEP5Jbgu
+	WE/BuOl3CXlfSRAOEKn6GOA/3EgaNpXFBGJf0lDbRHRLBE0YpqL7jv19fO6Ykzl2p4+IGsqCRfC
+	XjXMGdq4qXW14AjdlmoEplN2CVU+bD/P7xKCjp1U/OWco4wcDB5F2TvSKC63Q4mD0WkcnhRW7vB
+	vqBLvjw7pxqIzwixcljXTjC9RxcEb5NgVBu4FZgtK+yf3migGuqMYiL5SjPaUQ49J9f/7EPimNO
+	oRznxFN53qlOdEOF96nn2IPcV6o4nNoCb9hcEziaz2/wIQLeHVQo1LdgsjXhEqy987kY55MZLn2
+	G37SFizLO7PSNzm45ui6YqJwLFmRtSi+vu4rsXsBvFIZMH+DZJZInN3sn0qbI6cn72sVbpyxYXL
+	Ct57HWklHI7+S4hr6ORMSdTuRVCqet2AoE5Nf6D70rQ9k6P936lwKSt5CHd0
+X-Received: by 2002:a05:600c:83c8:b0:4bc:2d6b:66d2 with SMTP id 5b1f17b1804b1-4bdb28a92d4mr71956435e9.11.1797769637664;
+        Sun, 20 Dec 2026 04:27:17 -0800 (PST)
 Received: from ai-pc ([85.94.190.204])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eee1419c5dsm10775456f8f.26.2026.12.20.04.26.51
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae2f95dcsm139018455e9.7.2026.12.20.04.27.16
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 20 Dec 2026 04:26:51 -0800 (PST)
+        Sun, 20 Dec 2026 04:27:17 -0800 (PST)
 From: Mykola Marzhan <mykola@meshstor.io>
-To: Yu Kuai <yukuai@fygo.io>
-Cc: Song Liu <song@kernel.org>,
-	Li Nan <magiclinan@didiglobal.com>,
+To: Song Liu <song@kernel.org>,
+	Yu Kuai <yukuai@fygo.io>
+Cc: Li Nan <magiclinan@didiglobal.com>,
 	Ni Xiao <nixiao@fygo.io>,
+	Miroslav Cimerman <mc@raidlab.org>,
 	linux-raid@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] md/md-bitmap: merge the bitmap copies of all members on load
-Date: Sun, 20 Dec 2026 13:26:38 +0100
-Message-ID: <20261220122638.238303-1-mykola@meshstor.io>
+Subject: [PATCH v2 0/2] md/raid1,raid10: fix data mismatch after a bitmap write error
+Date: Sun, 20 Dec 2026 13:27:00 +0100
+Message-ID: <20261220122702.238346-1-mykola@meshstor.io>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <0e34eb48-efb0-46f4-8eb7-337e8ed72e3c@fygo.io>
-References: <20261213193139.515148-1-mykola@meshstor.io> <0e34eb48-efb0-46f4-8eb7-337e8ed72e3c@fygo.io>
 X-Mailing-List: linux-raid@vger.kernel.org
 List-Id: <linux-raid.vger.kernel.org>
 List-Post: <mailto:linux-raid@vger.kernel.org>
@@ -102,30 +98,36 @@ List-Unsubscribe: <mailto:linux-raid+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-raid+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On 2026/12/17 15:27, Yu Kuai wrote:
-> There should already be a Blocked state that all writes will be
-> blocked, I think it can be set together with faulty, and be cleared
-> after sb update.
+If the bitmap write fails on one rdev and the power is lost before the
+superblocks record that, the rdevs can differ after the restart without
+a resync. Patch 2 has the details.
 
-Blocked is already set together with Faulty, and new writes do wait for
-it. The problem is a write that has passed that check before A fails:
+v1 merged the bitmaps of all rdevs on load. v2 uses the Blocked state
+instead, as Yu Kuai suggested: the write waits until the superblocks are
+updated. This also fixes md-llbitmap, which v1 did not. Unlike v1, it
+does not help arrays whose bitmaps already differ on disk.
 
-  wait_blocked_rdev()               A is not blocked yet
-  flush_bio_list()
-    raid1_prepare_flush_writes()    bitmap write fails on A:
-                                    md_error() sets Blocked and Faulty
-    raid1_submit_write()            A: error, B: data is written
-  the write completes
-  power loss before the sb update
+4k random writes on null_blk and on an Optane drive show no measurable
+slowdown.
 
-So one write is enough, no new write is needed after the failure.
+The patches and the tests were prepared with the help of an LLM. The
+reproducer scripts are available on request.
 
-Your idea works if flush_bio_list() checks Blocked again after the
-bitmap flush. I'm sending v2 with that instead of merging the bitmaps.
-It also fixes md-llbitmap, which has the same problem.
+v1: https://lore.kernel.org/linux-raid/20261213193139.515148-1-mykola@meshstor.io/
 
-Thanks,
-Mykola
+Mykola Marzhan (2):
+  md/raid10: fix deadlock between resize and a failed write
+  md/raid1,raid10: check for blocked rdevs after the bitmap flush
+
+ drivers/md/raid1-10.c | 42 +++++++++++++++++++++++++++++++++++++-----
+ drivers/md/raid1.c    | 31 +++++++++++++++++++++----------
+ drivers/md/raid10.c   | 35 +++++++++++++++++++++++------------
+ 3 files changed, 81 insertions(+), 27 deletions(-)
+
+
+base-commit: e6a5c9f5756f762a884d847f8a38ca8dd7ed7ab4
+-- 
+2.53.0
+
