@@ -1,61 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.3
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797846627;
-	b=Exm0ctMi9wk2V38/Wx+d7pCEhhV8S3MOVzXisBJWD30wov5vUHPf1ejb60/y5TpORRik
-	 kRdEZ1X6UnMdXxcWYgo95A3BIWtj7QuwgwZMbL1HiKxCSupx6PlrKQJM1/ey2NGp8RarG
-	 +Qe5vEA56jkfCmNXBlVk07r3OqZggswkjdGueZFxQ3pbwF7JWllq8j+isolE6JCKlDAHc
-	 MON+l5QP5cLMHNBgE6EPbvMEVnnmzIYmeu+mLnK1pEZ86ZRrZwe0DPr8Il7JMk+ikff4v
-	 28Ochd0CSkkFWHxLcyZNRj6nkPG+lAyK4/4xQ8kkilJcIxqvDv0o+xFxWF69tuymnvg==
+	t=1797850424;
+	b=2dVyzeZGrZ/gxHH88uBIpjPcm6zuvFPOhIwOLNrHhKVCBHiQMWNCVvoklmrzmbX7xX9p
+	 Hnhs91njOfNgi4ZrfOIZmZ+guTOJLY+7SOqDkn+MC0v69LmZRRPWKVYJs0z5/sdXP+n16
+	 LpFF9Mle+HaHshD1woGqKWWsMPX5TeaIvUbL+RrDRXt4XWCKn50GwwK5R6mashF9Rdcga
+	 QIbOw8Svyws+5VwhkdzGvUU4nJiO9aV/MCNbMc4UoPoTEAt3Mz1If0hT/RxcdJtVMV8wb
+	 o+4gRruoJaUgEbqrrE3AqZBUzewN9ChP+xjstRSD5O0HyPm/XSUaMxiey56uOLsaJkQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797846627;
-	h=DMARC-Filter:DKIM-Signature:Date:From:To:Cc:Subject:X-Priority:
-	 X-Mailer:In-Reply-To:References:X-NTES-SC:Content-Transfer-Encoding:
-	 Content-Type:MIME-Version:Message-ID:X-Coremail-Locale:X-CM-TRANSID:
-	 X-CM-SenderInfo:X-Coremail-Antispam;
-	bh=fQj/lkOqrvnCmDBzJLzNhlTdy8E6rGdNiLed0Sqw9OU=;
-	b=vt2BoP4XxU9XIipqUeBs3ly9ITZGU0j/wfF8drACDGFIuAv90m4tYmgT7EQp/g5AoBCJ
-	 Cn6rhiDvRZaaDcoRUNEvFEqZ9vPnQSOrnV/sDUNI/yeaA9s/y9mJufliPzBw3BgXobA4q
-	 YIq1ynKG4G5xuxd3huikpgb9IafmClMLFVsMAWp6jP+fIIvwwsAL9mowGmlOvZw/8S9Uh
-	 nNTdAnAZN5B6IY4/DPCaqSL3pSfKr2NZX7WwrEs2e1MB5rN2knyDD1soN24QiRPAgXuOS
-	 lcSZeBnyP1UHQaPLVGUsFzerwU/ikySPHFMmeE+sfwqY4UaxWvOmNMQxY6oOTlJtFOA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797850424;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=AzLGRCZusIdkk8Tb0Mx7bAzywNGZ73ngbvm4xciYBXI=;
+	b=3Gvuu4md9v47+AvkZoigJQqTq1oRC9LQKLKe6lpQpNcNnbsa43Qqh2kHpM3ZwcNsv10g
+	 RPAeSXLqp6wfycEYE7QKgF4qyQVSSc9QqFfY+S5rKjQCxiX4SZ79FYO9umF5k8xdg6Qsh
+	 as7DPa3tCreHXR6P7TMFtu/jlBLpmkVI9SQRgAvGOxtq/gYR/xr4um9PmcHwpOHjJ2lgi
+	 BSIJJigo8FiA6z1D2jOaxRPDOp6GdKslmcy0eEMaMQkrZc1jjprkwrNPl85uPdYol/D4m
+	 3VisXJC1Y8jl9olPVjilOBWu2leFu9DinuNPH3OWO3HNjg7bErAG5gsdm2RvdbPP2fw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=qWw5OVOk;
-	arc=none smtp.remote-ip=220.197.31.4
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=fnY3Yys7;
+	arc=none smtp.remote-ip=220.197.31.3
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.3])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6903E606A31A
-	for <linux-raid@vger.kernel.org>; Mon, 21 Dec 2026 09:50:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6903E606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFA65606A31A;
+	Mon, 21 Dec 2026 10:53:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DFA65606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=qWw5OVOk
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=fnY3Yys7
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=Date:From:To:Subject:Content-Type:MIME-Version:
-	Message-ID; bh=fQj/lkOqrvnCmDBzJLzNhlTdy8E6rGdNiLed0Sqw9OU=; b=q
-	Ww5OVOkgSGPhrLaaPx2oPX8EDGQTEqkGS5XX6DGV7uKgSpjF/NfZ2CDpBx53eNd/
-	j6NNwBycAOs0r3IAzZ3WUKxNx/A6PXmI75/R/KnPFtL457ADKdDT2OjSj8AieIYh
-	XhIuTdsK6irmXnYwOHpV0yX0UI+W1KTqCpjQM8etMU=
-Date: Mon, 21 Dec 2026 17:50:03 +0800 (CST)
-From: =?GBK?B?wO7T07roIA==?= <dayou5941@163.com>
-To: sashiko-reviews@lists.linux.dev
-Cc: linux-raid@vger.kernel.org, yukuai@fygo.io
-Subject: Re:Re: [PATCH 3/6] md/raid10: fix wrong data offset for read error
- with reshape
-X-Priority: 3
-X-Mailer: Coremail Webmail Server Version 2023.4-cmXT build
- 20260511(2e539873) Copyright (c) 2002-2026 www.mailtech.cn 163com
-In-Reply-To: <sashiko-outbox-277121@kernel.org>
-References: <20261218085425.1168894-1-dayou5941@163.com>
- <20261218085425.1168894-4-dayou5941@163.com>
- <sashiko-outbox-277121@kernel.org>
-X-NTES-SC: AL_Qu2SBfSfuU4r5SCYYOkckk4Wjug8Wcexufwj34NTc+4GpCXuwDwBRWdIPXTK8sGWKQ2ItTyrQCVh8813U4h/mhaB7+b4DayN+8gG6/GxHQ==
-Content-Transfer-Encoding: base64
-Content-Type: text/plain; charset=GBK
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=Az
+	LGRCZusIdkk8Tb0Mx7bAzywNGZ73ngbvm4xciYBXI=; b=fnY3Yys7Q1NRIWfl2q
+	BxsPlfUZP872JE8iSwG+JkczTRGKQ/nBPtWhECRXjcOUPkVJknRQoGXZE5jF17BA
+	qtpK1arx6ZnDwCJOgUi+N1MaAK5FJDuQx5qtRlTJRt/r7lI5ZvvamWVY9M2Yqj3f
+	3ejRsubp+V2t/1QYfwF8JPsgw=
+Received: from localhost.localdomain (unknown [])
+	by gzga-smtp-mtada-g1-2 (Coremail) with SMTP id _____wD3f8kSBSlr6aJqQg--.55861S2;
+	Mon, 21 Dec 2026 18:53:22 +0800 (CST)
+From: Xiangpeng Wang <oscarw051207@163.com>
+To: Song Liu <song@kernel.org>,
+	Yu Kuai <yukuai@fygo.io>
+Cc: Li Nan <magiclinan@didiglobal.com>,
+	Ni Xiao <nixiao@fygo.io>,
+	linux-raid@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	baijiaju1990@gmail.com,
+	Gality369@gmail.com,
+	oos086914@gmail.com
+Subject: [PATCH] md/raid5: preserve R5_WriteError when breaking up a stripe batch
+Date: Mon, 21 Dec 2026 18:52:49 +0800
+Message-ID: <20261221105249.251990-1-oscarw051207@163.com>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-raid@vger.kernel.org
 List-Id: <linux-raid.vger.kernel.org>
 List-Post: <mailto:linux-raid@vger.kernel.org>
@@ -65,91 +65,80 @@ List-Unsubscribe: <mailto:linux-raid+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-raid+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-ID: <180e8175.8b8d.1a298021505.Coremail.dayou5941@163.com>
-X-Coremail-Locale: zh_CN
-X-CM-TRANSID:jygvCgDXv4lM9ihron08AA--.14269W
-X-CM-SenderInfo: 5gd103ivzuiqqrwthudrp/xtbC3Qy1ZGso9kwN1wAA3j
-X-Coremail-Antispam: 1U5529EdanIXcx71UUUUU7vcSsGvfC2KfnxnUU==
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wD3f8kSBSlr6aJqQg--.55861S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxZr45Cr4fuFy8Kr45ur48Zwb_yoW5GrW8pF
+	WYgasxtr4DKF17K39rXFyUZF1fC3yIgry5Aan5K34jva40gFW2yr4Iy345Crs8Jr1fX3yr
+	XrsFqryUZFn2qrDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jbWrAUUUUU=
+X-CM-SenderInfo: prvft2jzqvijiqx6il2tof0z/xtbCzgNudWspBSO3VwAA3S
 
-CgoKCgoKCgoKCgoKCgoKCgpBdCAyMDI2LTEyLTE4IDE3OjEzOjQ2LCBzYXNoaWtvLWJvdEBrZXJu
-ZWwub3JnIHdyb3RlOgo+VGhhbmsgeW91IGZvciB5b3VyIGNvbnRyaWJ1dGlvbiEgU2FzaGlrbyBB
-SSByZXZpZXcgZm91bmQgMSBwb3RlbnRpYWwKPmlzc3VlIHRvIGNvbnNpZGVyOgo+LSBbSGlnaF0g
-bWQvcmFpZDEwOiBmaXhfcmVhZF9lcnJvcigpIHVzZXMgd3JvbmcgZGF0YV9vZmZzZXQgdmlhCj4g
-IGNob29zZV9kYXRhX29mZnNldCgpCj4tLQo+Cj5jb21taXQgOGNjZDIzNWNjY2FjYmE4Yzg4YzBj
-M2RjMjZjYTMzYWVhYjYwYzVjYQo+QXV0aG9yOiBMaSBZb3Vob25nIDxsaXlvdWhvbmdAa3lsaW5v
-cy5jbj4KPgo+bWQvcmFpZDEwOiBmaXggd3JvbmcgZGF0YSBvZmZzZXQgZm9yIHJlYWQgZXJyb3Ig
-d2l0aCByZXNoYXBlCj4KPlRoaXMgY29tbWl0IGFkZHMgc3luY19wYWdlX2lvX2F0KCkgc28gY2Fs
-bGVycyBjYW4gcGFzcyBhbiBleHBsaWNpdCBkYXRhCj5vZmZzZXQsIGFuZCB1cGRhdGVzIHJhaWQx
-MCByZWFkLWVycm9yIGhhbmRsaW5nIHRvIHVzZSBpdCB3aXRoCj5jaG9vc2VfZGF0YV9vZmZzZXQo
-KSBpbnN0ZWFkIG9mIHN5bmNfcGFnZV9pbygpLgo+Cj4+IGRpZmYgLS1naXQgYS9kcml2ZXJzL21k
-L3JhaWQxMC5jIGIvZHJpdmVycy9tZC9yYWlkMTAuYwo+PiBpbmRleCA4YTNiZmQwNDIxZDM3Li43
-MGFlMzZkZGQ4OGNkIDEwMDY0NAo+PiAtLS0gYS9kcml2ZXJzL21kL3JhaWQxMC5jCj4+ICsrKyBi
-L2RyaXZlcnMvbWQvcmFpZDEwLmMKPgo+WyAuLi4gXQo+Cj4+IEBAIC0yNjE1LDEyICsyNjE5LDEz
-IEBAIHN0YXRpYyB2b2lkIGZpeF9yZWFkX2Vycm9yKHN0cnVjdCByMTBjb25mICpjb25mLCBzdHJ1
-Y3QgbWRkZXYgKm1kZGV2LCBzdHJ1Y3QgcjEwCj4+ICAJCQkJCSAgICAgIHIxMF9iaW8tPmRldnNb
-c2xdLmFkZHIgKyBzZWN0LAo+PiAgCQkJCQkgICAgICBzKSA9PSAwKSB7Cj4+ICAJCQkJYXRvbWlj
-X2luYygmcmRldi0+bnJfcGVuZGluZyk7Cj4+IC0JCQkJc3VjY2VzcyA9IHN5bmNfcGFnZV9pbyhy
-ZGV2LAo+PiAtCQkJCQkJICAgICAgIHIxMF9iaW8tPmRldnNbc2xdLmFkZHIgKwo+PiAtCQkJCQkJ
-ICAgICAgIHNlY3QsCj4+IC0JCQkJCQkgICAgICAgczw8OSwKPj4gLQkJCQkJCSAgICAgICBjb25m
-LT50bXBwYWdlLAo+PiAtCQkJCQkJICAgICAgIFJFUV9PUF9SRUFELCBmYWxzZSk7Cj4+ICsJCQkJ
-c3VjY2VzcyA9IHN5bmNfcGFnZV9pb19hdChyZGV2LAo+PiArCQkJCQkJCSAgcjEwX2Jpby0+ZGV2
-c1tzbF0uYWRkciArCj4+ICsJCQkJCQkJICBzZWN0LAo+PiArCQkJCQkJCSAgczw8OSwKPj4gKwkJ
-CQkJCQkgIGNvbmYtPnRtcHBhZ2UsCj4+ICsJCQkJCQkJICBSRVFfT1BfUkVBRCwKPj4gKwkJCQkJ
-CQkgIGNob29zZV9kYXRhX29mZnNldChyMTBfYmlvLCByZGV2KSk7Cj4+ICAJCQkJcmRldl9kZWNf
-cGVuZGluZyhyZGV2LCBtZGRldik7Cj4+ICAJCQkJaWYgKHN1Y2Nlc3MpCj4+ICAJCQkJCWJyZWFr
-Owo+PiBAQCAtMjY2Niw3ICsyNjcxLDggQEAgc3RhdGljIHZvaWQgZml4X3JlYWRfZXJyb3Ioc3Ry
-dWN0IHIxMGNvbmYgKmNvbmYsIHN0cnVjdCBtZGRldiAqbWRkZXYsIHN0cnVjdCByMTAKPj4gIAkJ
-CWlmIChyMTBfc3luY19wYWdlX2lvKHJkZXYsCj4+ICAJCQkJCSAgICAgcjEwX2Jpby0+ZGV2c1tz
-bF0uYWRkciArCj4+ICAJCQkJCSAgICAgc2VjdCwKPj4gLQkJCQkJICAgICBzLCBjb25mLT50bXBw
-YWdlLCBSRVFfT1BfV1JJVEUpCj4+ICsJCQkJCSAgICAgcywgY29uZi0+dG1wcGFnZSwgUkVRX09Q
-X1dSSVRFLAo+PiArCQkJCQkgICAgIGNob29zZV9kYXRhX29mZnNldChyMTBfYmlvLCByZGV2KSkK
-Pj4gIAkJCSAgICA9PSAwKSB7Cj4+ICAJCQkJLyogV2VsbCwgdGhpcyBkZXZpY2UgaXMgZGVhZCAq
-Lwo+PiAgCQkJCXByX25vdGljZSgibWQvcmFpZDEwOiVzOiByZWFkIGNvcnJlY3Rpb24gd3JpdGUg
-ZmFpbGVkICglZCBzZWN0b3JzIGF0ICVsbHUgb24gJXBnKVxuIiwKPj4gQEAgLTI2OTgsNyArMjcw
-NCw4IEBAIHN0YXRpYyB2b2lkIGZpeF9yZWFkX2Vycm9yKHN0cnVjdCByMTBjb25mICpjb25mLCBz
-dHJ1Y3QgbWRkZXYgKm1kZGV2LCBzdHJ1Y3QgcjEwCj4+ICAJCQlzd2l0Y2ggKHIxMF9zeW5jX3Bh
-Z2VfaW8ocmRldiwKPj4gIAkJCQkJICAgICByMTBfYmlvLT5kZXZzW3NsXS5hZGRyICsKPj4gIAkJ
-CQkJICAgICBzZWN0LAo+PiAtCQkJCQkgICAgIHMsIGNvbmYtPnRtcHBhZ2UsIFJFUV9PUF9SRUFE
-KSkgewo+PiArCQkJCQkgICAgIHMsIGNvbmYtPnRtcHBhZ2UsIFJFUV9PUF9SRUFELAo+PiArCQkJ
-CQkgICAgIGNob29zZV9kYXRhX29mZnNldChyMTBfYmlvLCByZGV2KSkpIHsKPj4gIAkJCWNhc2Ug
-MDoKPj4gIAkJCQkvKiBXZWxsLCB0aGlzIGRldmljZSBpcyBkZWFkICovCj4+ICAJCQkJcHJfbm90
-aWNlKCJtZC9yYWlkMTA6JXM6IHVuYWJsZSB0byByZWFkIGJhY2sgY29ycmVjdGVkIHNlY3RvcnMg
-KCVkIHNlY3RvcnMgYXQgJWxsdSBvbiAlcGcpXG4iLAo+Cj5bU2V2ZXJpdHk6IEhpZ2hdCj5DYW4g
-Zml4X3JlYWRfZXJyb3IoKSByZWFkIG9yIG92ZXJ3cml0ZSB0aGUgd3JvbmcgZGF0YSBvZmZzZXQg
-d2hlbiBhIHJlc2hhcGUKPmlzIGZyb3plbiwgaW50ZXJydXB0ZWQsIG9yIHJlc3RhcnRpbmc/Cj4K
-PmNob29zZV9kYXRhX29mZnNldCgpIGNoZWNrcyBNRF9SRUNPVkVSWV9SRVNIQVBFIHJhdGhlciB0
-aGFuCj5jb25mLT5yZXNoYXBlX3Byb2dyZXNzOgo+Cj5kcml2ZXJzL21kL3JhaWQxMC5jOmNob29z
-ZV9kYXRhX29mZnNldCgpIHsKPglpZiAoIXRlc3RfYml0KE1EX1JFQ09WRVJZX1JFU0hBUEUsICZy
-ZGV2LT5tZGRldi0+cmVjb3ZlcnkpIHx8Cj4JICAgIHRlc3RfYml0KFIxMEJJT19QcmV2aW91cywg
-JnIxMF9iaW8tPnN0YXRlKSkKPgkJcmV0dXJuIHJkZXYtPmRhdGFfb2Zmc2V0Owo+CWVsc2UKPgkJ
-cmV0dXJuIHJkZXYtPm5ld19kYXRhX29mZnNldDsKPn0KPgo+V2hlbiBhIHJlc2hhcGUgd2l0aCBu
-ZXdfZGF0YV9vZmZzZXQgIT0gZGF0YV9vZmZzZXQgaXMgZnJvemVuIHZpYSBzeXNmcyBvcgo+aW50
-ZXJydXB0ZWQsIG1kX3JlYXBfc3luY190aHJlYWQoKSBjbGVhcnMgTURfUkVDT1ZFUllfUkVTSEFQ
-RSB3aGlsZQo+Y29uZi0+cmVzaGFwZV9wcm9ncmVzcyBhbmQgbWRkZXYtPnJlc2hhcGVfcG9zaXRp
-b24gc3RheSBhY3RpdmUuICBGb3IgYW4KPmFscmVhZHktcmVzaGFwZWQgc2VjdG9yIChSMTBCSU9f
-UHJldmlvdXMgY2xlYXJlZCBieSByYWlkMTBfZmluZF9waHlzKCkpLAo+Y2hvb3NlX2RhdGFfb2Zm
-c2V0KCkgcmV0dXJucyByZGV2LT5kYXRhX29mZnNldCBpbnN0ZWFkIG9mCj5yZGV2LT5uZXdfZGF0
-YV9vZmZzZXQsIHJlZ3Jlc3NpbmcgYWdhaW5zdCBzeW5jX3BhZ2VfaW8oKSB3aGljaCBjaGVja2Vk
-Cj5tZGRldi0+cmVzaGFwZV9wb3NpdGlvbiAhPSBNYXhTZWN0b3IuCj4KPkluIGFkZGl0aW9uLCBm
-aXhfcmVhZF9lcnJvcigpIGV2YWx1YXRlcyBjaG9vc2VfZGF0YV9vZmZzZXQoKSBzZXBhcmF0ZWx5
-IGZvcgo+dGhlIHJlYWQsIHdyaXRlLWJhY2ssIGFuZCByZWFkLWJhY2sgd2l0aG91dCBleGNsdXNp
-b24gYWdhaW5zdAo+bWRfc3RhcnRfc3luYygpLCB3aGljaCBza2lwcyBtZGRldl9zdXNwZW5kKCkg
-d2hlbiByZXNoYXBlX3Bvc2l0aW9uICE9Cj5NYXhTZWN0b3I6Cj4KPkNQVTAgKHJhaWQxMGQpICAg
-ICAgICAgICAgICAgICAgICBDUFUxIChtZF9taXNjX3dxKQo+Zml4X3JlYWRfZXJyb3IoKQo+ICBj
-aG9vc2VfZGF0YV9vZmZzZXQoKSAtPiBkYXRhX29mZnNldAo+ICBzeW5jX3BhZ2VfaW9fYXQoLi4u
-LCBSRVFfT1BfUkVBRCkKPiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICBtZF9zdGFy
-dF9zeW5jKCkKPiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIG1kX2Nob29zZV9z
-eW5jX2FjdGlvbigpCj4gICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIHNldF9i
-aXQoTURfUkVDT1ZFUllfUkVTSEFQRSwgLi4uKQo+ICBjaG9vc2VfZGF0YV9vZmZzZXQoKSAtPiBu
-ZXdfZGF0YV9vZmZzZXQKPiAgcjEwX3N5bmNfcGFnZV9pbyguLi4sIFJFUV9PUF9XUklURSkKPiAg
-ICA8LS0gd3JpdGVzIHN0YWxlIGRhdGEgdG8gbmV3X2RhdGFfb2Zmc2V0Cj4KPlRoYXQgaW50ZXJs
-ZWF2aW5nIHNpbGVudGx5IGNvcnJ1cHRzIHRoZSBtaXJyb3Igd2l0aCBzdGFsZSBkYXRhIGZyb20K
-PnJkZXYtPmRhdGFfb2Zmc2V0LiAgQ2hlY2tpbmcgY29uZi0+cmVzaGFwZV9wcm9ncmVzcyA9PSBN
-YXhTZWN0b3IgaW4KPmNob29zZV9kYXRhX29mZnNldCgpIChhcyByYWlkNSBkb2VzIGluIHVzZV9u
-ZXdfb2Zmc2V0KCkpIGFuZCBjYWNoaW5nIHRoZQo+Y2hvc2VuIG9mZnNldCBhY3Jvc3MgdGhlIHJl
-YWQgYW5kIHdyaXRlLWJhY2sgaW4gZml4X3JlYWRfZXJyb3IoKSB3b3VsZCBhdm9pZAo+Ym90aCBp
-c3N1ZXMuCj4KCj4tLSAKCgpjaG9vc2VfZGF0YV9vZmZzZXQoKSBhbHJlYWR5IGhhcyB0aGlzIHBy
-b2JsZW0gYmVmb3JlIHRoaXMgc2VyaWVzLgpJIHdpbGwgZml4IGl0IHdpdGggYSBzZXBhcmF0ZSBw
-YXRjaC4KClRoYW5rcwpMaSBZb3Vob25nCgo+U2FzaGlrbyBBSSByZXZpZXcgoaQgaHR0cHM6Ly9z
-YXNoaWtvLmRldi8jL3BhdGNoc2V0LzIwMjYxMjE4MDg1NDI1LjExNjg4OTQtMS1kYXlvdTU5NDFA
-MTYzLmNvbT9wYXJ0PTMK
+From: Xiangpeng Wang <oos086914@gmail.com>
+
+During batched full-stripe writes, break_stripe_batch_list() can clear
+R5_WriteError on a failed member stripe, causing silent data
+corruption.
+
+[Root cause]
+
+When a batched write fails, raid5_end_write_request() sets
+R5_WriteError on the affected stripe and STRIPE_BATCH_ERR on the batch
+head. Later, when handle_stripe() sees STRIPE_BATCH_ERR, it calls
+break_stripe_batch_list() to split the batch for individual error
+handling:
+
+    sh->dev[i].flags = READ_ONCE(head_sh->dev[i].flags) &
+            (~((1 << R5_WriteError) | (1 << R5_Overlap))); 
+
+This direct assignment overwrites each member stripe's device flags
+with the head's flags (with R5_WriteError cleared). As a result, any
+R5_WriteError set on a member stripe is lost.
+
+Without R5_WriteError, md fails to record the bad blocks and completes
+the upper-layer writes without error, leaving stale data on the
+affected disk.
+
+
+[Fix]
+
+Use set_mask_bits() to preserve each member stripe's R5_WriteError. Exclude
+R5_Overlap from the copied mask because break_stripe_batch_list() already 
+clears it and wakes any waiters beforehand.
+
+
+Fixes: 72ac733015bb ("raid5: handle io error of batch list")
+Signed-off-by: Xiangpeng Wang <oos086914@gmail.com>
+---
+I reproduced this issue on linux next-20261215, 25e3826fd0e2.
+The reproducer can be accessed at:
+https://drive.google.com/drive/folders/1cr1FZ9uTfYsHeFGWQR7700x1fR8cuVi4 
+---
+ drivers/md/raid5.c | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/md/raid5.c b/drivers/md/raid5.c
+index d52adf81065a77403adf40a1898edf5c8603ae2a..77475f34a2a909a05398c902623a25fb4636bef3 100644
+--- a/drivers/md/raid5.c
++++ b/drivers/md/raid5.c
+@@ -4986,8 +4986,10 @@ static void break_stripe_batch_list(struct stripe_head *head_sh,
+ 		for (i = 0; i < sh->disks; i++) {
+ 			if (test_and_clear_bit(R5_Overlap, &sh->dev[i].flags))
+ 				wake_up_bit(&sh->dev[i].flags, R5_Overlap);
+-			sh->dev[i].flags = READ_ONCE(head_sh->dev[i].flags) &
+-				(~((1 << R5_WriteError) | (1 << R5_Overlap)));
++			set_mask_bits(&sh->dev[i].flags,
++				      ~(BIT(R5_WriteError) | BIT(R5_Overlap)),
++				      READ_ONCE(head_sh->dev[i].flags) &
++				      ~(BIT(R5_WriteError) | BIT(R5_Overlap)));
+ 		}
+ 		sh->batch_head = NULL;
+ 		spin_unlock_irq(&sh->stripe_lock);
+
+---
+base-commit: 25e3826fd0e2526f64bf8b664a2da5ea970c2ef0
+change-id: 20261216-fix-raid5-batch-write-error-f9de310967a4
+
+Best regards,
+-- 
+Xiangpeng Wang <oos086914@gmail.com>
+
