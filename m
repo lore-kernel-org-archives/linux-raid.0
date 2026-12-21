@@ -1,70 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797844781;
-	b=oH2XFDK77PAeO0jAU2vPGgDfSJzd1RkYtNrGYgMo+7Kr+2oxwGptPcWiNJ8biVpdZOiQ
-	 3toInd/szfyZO6/aSuqaVlRvhxNRmuTmm//76myAc31KtGcJCrGMJiASBmk9cadxy5dAq
-	 kPmzvWxyOd0Q+kJK8QSOVyCROLFoELDmmJnJjVFbDOsPqgN56X9sS+XhF6KDqJAWtb1Vh
-	 N6ZpIMVFktDHPImvjm8R71S3Y6AoBR0dbc1hFaMsbtldvhOPgXOUDpR38DOx9Et8fjx+2
-	 bR+jWvBiqvH0IX+nycGCl4u5MTBdJQeDRIkHxtXMfrOovXGX4ScPYf9RKAoQmd3PJZg==
+	t=1797846627;
+	b=Exm0ctMi9wk2V38/Wx+d7pCEhhV8S3MOVzXisBJWD30wov5vUHPf1ejb60/y5TpORRik
+	 kRdEZ1X6UnMdXxcWYgo95A3BIWtj7QuwgwZMbL1HiKxCSupx6PlrKQJM1/ey2NGp8RarG
+	 +Qe5vEA56jkfCmNXBlVk07r3OqZggswkjdGueZFxQ3pbwF7JWllq8j+isolE6JCKlDAHc
+	 MON+l5QP5cLMHNBgE6EPbvMEVnnmzIYmeu+mLnK1pEZ86ZRrZwe0DPr8Il7JMk+ikff4v
+	 28Ochd0CSkkFWHxLcyZNRj6nkPG+lAyK4/4xQ8kkilJcIxqvDv0o+xFxWF69tuymnvg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797844781;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
-	 Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=CBjavzBg8RknYbF6VjSoFknIgMzZWu0Ts2M9uWK/Mso=;
-	b=1KKY3lxubFqa48RvJ7H580IER0qgAosf1BlyHkU6/ASWAdMzzgd7HqwEkKV1GsrAwO2n
-	 WcIuI6YJMW2v/hvgi5E7shksMEPYT7iIWFveHYtF8Hz5rnQqVh2rM3D6ZfvVhCXfDAn1g
-	 3aAR9pqjALPD0OUxMD93pRDTqVIzy13VKp12JyL8qKGagiSQAdFMLn94S0qj3wXuBAV42
-	 1vnZQsQR4452zhcIiAwwfEVvsynFsMobs7zJC3sjP4FvJ0Q3BzKNACODtO/fg/5tOH3nf
-	 shRRcJIBXreIz80tZYqP4/ULeDSuAj28jVQvp5jkrc+Qqk0E4LFly/MAe3ZY6DbhXdg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797846627;
+	h=DMARC-Filter:DKIM-Signature:Date:From:To:Cc:Subject:X-Priority:
+	 X-Mailer:In-Reply-To:References:X-NTES-SC:Content-Transfer-Encoding:
+	 Content-Type:MIME-Version:Message-ID:X-Coremail-Locale:X-CM-TRANSID:
+	 X-CM-SenderInfo:X-Coremail-Antispam;
+	bh=fQj/lkOqrvnCmDBzJLzNhlTdy8E6rGdNiLed0Sqw9OU=;
+	b=vt2BoP4XxU9XIipqUeBs3ly9ITZGU0j/wfF8drACDGFIuAv90m4tYmgT7EQp/g5AoBCJ
+	 Cn6rhiDvRZaaDcoRUNEvFEqZ9vPnQSOrnV/sDUNI/yeaA9s/y9mJufliPzBw3BgXobA4q
+	 YIq1ynKG4G5xuxd3huikpgb9IafmClMLFVsMAWp6jP+fIIvwwsAL9mowGmlOvZw/8S9Uh
+	 nNTdAnAZN5B6IY4/DPCaqSL3pSfKr2NZX7WwrEs2e1MB5rN2knyDD1soN24QiRPAgXuOS
+	 lcSZeBnyP1UHQaPLVGUsFzerwU/ikySPHFMmeE+sfwqY4UaxWvOmNMQxY6oOTlJtFOA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.alibaba.com;
-	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=izz6Y3wv;
-	arc=none smtp.remote-ip=115.124.30.124
-Received: from out30-124.freemail.mail.aliyun.com (out30-124.freemail.mail.aliyun.com [115.124.30.124])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=qWw5OVOk;
+	arc=none smtp.remote-ip=220.197.31.4
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C38CA606A31A;
-	Mon, 21 Dec 2026 09:19:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C38CA606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6903E606A31A
+	for <linux-raid@vger.kernel.org>; Mon, 21 Dec 2026 09:50:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6903E606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=izz6Y3wv
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1797844772; h=From:To:Subject:Date:Message-Id:MIME-Version:Content-Type;
-	bh=CBjavzBg8RknYbF6VjSoFknIgMzZWu0Ts2M9uWK/Mso=;
-	b=izz6Y3wvmVc459+OZz9006lDc/OulAMVz+azWxeYF9vaoOcjKsoJyZl3pdJ06atw2cDrVU9jL+GUWts/jSfhsYzkbCDl7cdXuUC5tdrJ4NRvWkhy3hVwSmg6tbDEAHniJ6Sey39FCl1Eig9SyHuE1V0+g/RvgeSNni2rXtLcjp8=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R201e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033068157011;MF=yunye.zhao@linux.alibaba.com;NM=1;PH=DS;RN=16;SR=0;TI=SMTPD_---0XHqBg8R_1797844771;
-Received: from j66c13357.sqa.eu95.tbsite.net(mailfrom:yunye.zhao@linux.alibaba.com fp:SMTPD_---0XHqBg8R_1797844771 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Mon, 21 Dec 2026 17:19:31 +0800
-From: Yunye Zhao <yunye.zhao@linux.alibaba.com>
-To: Sasha Levin <sashal@kernel.org>
-Cc: Yunye Zhao <yunye.zhao@linux.alibaba.com>,
-	stable@vger.kernel.org,
-	linux-raid@vger.kernel.org,
-	Song Liu <song@kernel.org>,
-	Yu Kuai <yukuai@fygo.io>,
-	Xiao Ni <xiao@kernel.org>,
-	Li Nan <magiclinan@didiglobal.com>,
-	Mikulas Patocka <mpatocka@redhat.com>,
-	Mike Snitzer <snitzer@kernel.org>,
-	Alasdair Kergon <agk@redhat.com>,
-	Benjamin Marzinski <bmarzins@redhat.com>,
-	joseph.qi@linux.alibaba.com,
-	Greg KH <gregkh@linuxfoundation.org>,
-	dm-devel@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 6.6.y v2 00/19] md/dm-raid: fix reshape/suspend regressions
-Date: Mon, 21 Dec 2026 17:19:31 +0800
-Message-Id: <20261221091931.56135-1-yunye.zhao@linux.alibaba.com>
-X-Mailer: git-send-email 2.19.1.6.gb485710b
-In-Reply-To: <2026-12-17-1-daily-reply-0001@kernel.org>
-References: <cover.1797408897.git.yunye.zhao@linux.alibaba.com> <2026-12-17-1-daily-reply-0001@kernel.org>
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=qWw5OVOk
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=Date:From:To:Subject:Content-Type:MIME-Version:
+	Message-ID; bh=fQj/lkOqrvnCmDBzJLzNhlTdy8E6rGdNiLed0Sqw9OU=; b=q
+	Ww5OVOkgSGPhrLaaPx2oPX8EDGQTEqkGS5XX6DGV7uKgSpjF/NfZ2CDpBx53eNd/
+	j6NNwBycAOs0r3IAzZ3WUKxNx/A6PXmI75/R/KnPFtL457ADKdDT2OjSj8AieIYh
+	XhIuTdsK6irmXnYwOHpV0yX0UI+W1KTqCpjQM8etMU=
+Date: Mon, 21 Dec 2026 17:50:03 +0800 (CST)
+From: =?GBK?B?wO7T07roIA==?= <dayou5941@163.com>
+To: sashiko-reviews@lists.linux.dev
+Cc: linux-raid@vger.kernel.org, yukuai@fygo.io
+Subject: Re:Re: [PATCH 3/6] md/raid10: fix wrong data offset for read error
+ with reshape
+X-Priority: 3
+X-Mailer: Coremail Webmail Server Version 2023.4-cmXT build
+ 20260511(2e539873) Copyright (c) 2002-2026 www.mailtech.cn 163com
+In-Reply-To: <sashiko-outbox-277121@kernel.org>
+References: <20261218085425.1168894-1-dayou5941@163.com>
+ <20261218085425.1168894-4-dayou5941@163.com>
+ <sashiko-outbox-277121@kernel.org>
+X-NTES-SC: AL_Qu2SBfSfuU4r5SCYYOkckk4Wjug8Wcexufwj34NTc+4GpCXuwDwBRWdIPXTK8sGWKQ2ItTyrQCVh8813U4h/mhaB7+b4DayN+8gG6/GxHQ==
+Content-Transfer-Encoding: base64
+Content-Type: text/plain; charset=GBK
 X-Mailing-List: linux-raid@vger.kernel.org
 List-Id: <linux-raid.vger.kernel.org>
 List-Post: <mailto:linux-raid@vger.kernel.org>
@@ -74,70 +65,91 @@ List-Unsubscribe: <mailto:linux-raid+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-raid+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Message-ID: <180e8175.8b8d.1a298021505.Coremail.dayou5941@163.com>
+X-Coremail-Locale: zh_CN
+X-CM-TRANSID:jygvCgDXv4lM9ihron08AA--.14269W
+X-CM-SenderInfo: 5gd103ivzuiqqrwthudrp/xtbC3Qy1ZGso9kwN1wAA3j
+X-Coremail-Antispam: 1U5529EdanIXcx71UUUUU7vcSsGvfC2KfnxnUU==
 
-Hi Sasha,
-
-Thanks for the review. Replies below; the only point that needs a
-decision is 01/19.
-
-> - 01/19 drops the raid456 suspend/reshape deadlock protection of
->   868bba54a3bc ... Upstream could drop it only because 4717c0287522
->   ("md: remove old apis to suspend the array") removed every suspender
->   that holds reconfig_mutex. 6.6 doesn't have it and still has the
->   legacy mddev_suspend() callers ...
-
-Right, I missed that dependency -- the RUNNING-before-sync_thread window
-deadlocks against those lock-holding suspenders. Two ways to close it:
-
-A) Backport the suspend conversion through 4717c0287522 so suspend no
-   longer holds reconfig_mutex, like upstream. That pulls in the whole
-   "use new apis to suspend array" conversion (~18 commits) v2 lacked;
-   with the fixes below and their follow-ups, 54 patches -- 52 faithful
-   backports (33 clean cherry-picks, 19 small context adaptations) and 2
-   stable-only partial backports (bi_status from 661102bb87e4,
-   resize_chunks() noio from bace2010dd7a).
-
-B) Keep the 6.6 locking and add a 6.6-only reshape_interrupted() check:
-   while sync_thread isn't registered yet the bio drops active_io and
-   retries, so suspend can finish. 26 patches, but it adds a stable-only
-   patch with no upstream equivalent, and the void md_write_start()
-   relies on MD_ALLOW_SB_UPDATE clearing MD_SB_CHANGE_PENDING without
-   the lock.
-
-> - 06/19 makes md_start_sync() take reconfig_mutex, while 6.6's
->   __md_stop() still runs flush_workqueue(md_misc_wq) under
->   reconfig_mutex ... an AB-BA deadlock. Mainline fixed that with
->   db29d79b34d9 ...
-
-I'll add db29d79b34d9, plus 46af2c975958 ("dm-raid: fix use-after-free
-in raid_dtr()") for the UAF it introduces.
-
-> - 14/19 makes raid5_make_request() return false ... so a PREFLUSH write
->   that crosses the reshape window gets EIO. Mainline removed that path
->   in b75197e86e6d ("md: Remove flush handling") ...
-
-I'll take b75197e86e6d + 62ce0782bbac so the reshape retry no longer
-goes through md_submit_flush_data().
-
-> - 18/19 only narrows the md_write_start() false return that goes back
->   to dm during a flushing dm suspend; it doesn't remove it.
-
-I'll make md_write_start() void (03e792eaf18e) instead of narrowing it.
-
-> - As asked on v1: an md or dm maintainer's ack on the 6.6 adaptations
->   (Yu Kuai, Xiao Ni or Benjamin Marzinski), and the 19/19 bi_status fix
->   in 6.18.y and 6.12.y before 6.6 ...
-
-The bi_status fix is already posted for 6.12/6.18; I'll wait for it to
-land there before 6.6, and ask Yu Kuai / Xiao Ni / Benjamin for an ack
-on the adaptations.
-
-> Could you send a v3?
-
-For 01/19, would you take A (closer to upstream, but 50+ patches) or B
-(adds one stable-only patch)? I'll send v3 once we pick.
-
-Thanks,
-Yunye
+CgoKCgoKCgoKCgoKCgoKCgpBdCAyMDI2LTEyLTE4IDE3OjEzOjQ2LCBzYXNoaWtvLWJvdEBrZXJu
+ZWwub3JnIHdyb3RlOgo+VGhhbmsgeW91IGZvciB5b3VyIGNvbnRyaWJ1dGlvbiEgU2FzaGlrbyBB
+SSByZXZpZXcgZm91bmQgMSBwb3RlbnRpYWwKPmlzc3VlIHRvIGNvbnNpZGVyOgo+LSBbSGlnaF0g
+bWQvcmFpZDEwOiBmaXhfcmVhZF9lcnJvcigpIHVzZXMgd3JvbmcgZGF0YV9vZmZzZXQgdmlhCj4g
+IGNob29zZV9kYXRhX29mZnNldCgpCj4tLQo+Cj5jb21taXQgOGNjZDIzNWNjY2FjYmE4Yzg4YzBj
+M2RjMjZjYTMzYWVhYjYwYzVjYQo+QXV0aG9yOiBMaSBZb3Vob25nIDxsaXlvdWhvbmdAa3lsaW5v
+cy5jbj4KPgo+bWQvcmFpZDEwOiBmaXggd3JvbmcgZGF0YSBvZmZzZXQgZm9yIHJlYWQgZXJyb3Ig
+d2l0aCByZXNoYXBlCj4KPlRoaXMgY29tbWl0IGFkZHMgc3luY19wYWdlX2lvX2F0KCkgc28gY2Fs
+bGVycyBjYW4gcGFzcyBhbiBleHBsaWNpdCBkYXRhCj5vZmZzZXQsIGFuZCB1cGRhdGVzIHJhaWQx
+MCByZWFkLWVycm9yIGhhbmRsaW5nIHRvIHVzZSBpdCB3aXRoCj5jaG9vc2VfZGF0YV9vZmZzZXQo
+KSBpbnN0ZWFkIG9mIHN5bmNfcGFnZV9pbygpLgo+Cj4+IGRpZmYgLS1naXQgYS9kcml2ZXJzL21k
+L3JhaWQxMC5jIGIvZHJpdmVycy9tZC9yYWlkMTAuYwo+PiBpbmRleCA4YTNiZmQwNDIxZDM3Li43
+MGFlMzZkZGQ4OGNkIDEwMDY0NAo+PiAtLS0gYS9kcml2ZXJzL21kL3JhaWQxMC5jCj4+ICsrKyBi
+L2RyaXZlcnMvbWQvcmFpZDEwLmMKPgo+WyAuLi4gXQo+Cj4+IEBAIC0yNjE1LDEyICsyNjE5LDEz
+IEBAIHN0YXRpYyB2b2lkIGZpeF9yZWFkX2Vycm9yKHN0cnVjdCByMTBjb25mICpjb25mLCBzdHJ1
+Y3QgbWRkZXYgKm1kZGV2LCBzdHJ1Y3QgcjEwCj4+ICAJCQkJCSAgICAgIHIxMF9iaW8tPmRldnNb
+c2xdLmFkZHIgKyBzZWN0LAo+PiAgCQkJCQkgICAgICBzKSA9PSAwKSB7Cj4+ICAJCQkJYXRvbWlj
+X2luYygmcmRldi0+bnJfcGVuZGluZyk7Cj4+IC0JCQkJc3VjY2VzcyA9IHN5bmNfcGFnZV9pbyhy
+ZGV2LAo+PiAtCQkJCQkJICAgICAgIHIxMF9iaW8tPmRldnNbc2xdLmFkZHIgKwo+PiAtCQkJCQkJ
+ICAgICAgIHNlY3QsCj4+IC0JCQkJCQkgICAgICAgczw8OSwKPj4gLQkJCQkJCSAgICAgICBjb25m
+LT50bXBwYWdlLAo+PiAtCQkJCQkJICAgICAgIFJFUV9PUF9SRUFELCBmYWxzZSk7Cj4+ICsJCQkJ
+c3VjY2VzcyA9IHN5bmNfcGFnZV9pb19hdChyZGV2LAo+PiArCQkJCQkJCSAgcjEwX2Jpby0+ZGV2
+c1tzbF0uYWRkciArCj4+ICsJCQkJCQkJICBzZWN0LAo+PiArCQkJCQkJCSAgczw8OSwKPj4gKwkJ
+CQkJCQkgIGNvbmYtPnRtcHBhZ2UsCj4+ICsJCQkJCQkJICBSRVFfT1BfUkVBRCwKPj4gKwkJCQkJ
+CQkgIGNob29zZV9kYXRhX29mZnNldChyMTBfYmlvLCByZGV2KSk7Cj4+ICAJCQkJcmRldl9kZWNf
+cGVuZGluZyhyZGV2LCBtZGRldik7Cj4+ICAJCQkJaWYgKHN1Y2Nlc3MpCj4+ICAJCQkJCWJyZWFr
+Owo+PiBAQCAtMjY2Niw3ICsyNjcxLDggQEAgc3RhdGljIHZvaWQgZml4X3JlYWRfZXJyb3Ioc3Ry
+dWN0IHIxMGNvbmYgKmNvbmYsIHN0cnVjdCBtZGRldiAqbWRkZXYsIHN0cnVjdCByMTAKPj4gIAkJ
+CWlmIChyMTBfc3luY19wYWdlX2lvKHJkZXYsCj4+ICAJCQkJCSAgICAgcjEwX2Jpby0+ZGV2c1tz
+bF0uYWRkciArCj4+ICAJCQkJCSAgICAgc2VjdCwKPj4gLQkJCQkJICAgICBzLCBjb25mLT50bXBw
+YWdlLCBSRVFfT1BfV1JJVEUpCj4+ICsJCQkJCSAgICAgcywgY29uZi0+dG1wcGFnZSwgUkVRX09Q
+X1dSSVRFLAo+PiArCQkJCQkgICAgIGNob29zZV9kYXRhX29mZnNldChyMTBfYmlvLCByZGV2KSkK
+Pj4gIAkJCSAgICA9PSAwKSB7Cj4+ICAJCQkJLyogV2VsbCwgdGhpcyBkZXZpY2UgaXMgZGVhZCAq
+Lwo+PiAgCQkJCXByX25vdGljZSgibWQvcmFpZDEwOiVzOiByZWFkIGNvcnJlY3Rpb24gd3JpdGUg
+ZmFpbGVkICglZCBzZWN0b3JzIGF0ICVsbHUgb24gJXBnKVxuIiwKPj4gQEAgLTI2OTgsNyArMjcw
+NCw4IEBAIHN0YXRpYyB2b2lkIGZpeF9yZWFkX2Vycm9yKHN0cnVjdCByMTBjb25mICpjb25mLCBz
+dHJ1Y3QgbWRkZXYgKm1kZGV2LCBzdHJ1Y3QgcjEwCj4+ICAJCQlzd2l0Y2ggKHIxMF9zeW5jX3Bh
+Z2VfaW8ocmRldiwKPj4gIAkJCQkJICAgICByMTBfYmlvLT5kZXZzW3NsXS5hZGRyICsKPj4gIAkJ
+CQkJICAgICBzZWN0LAo+PiAtCQkJCQkgICAgIHMsIGNvbmYtPnRtcHBhZ2UsIFJFUV9PUF9SRUFE
+KSkgewo+PiArCQkJCQkgICAgIHMsIGNvbmYtPnRtcHBhZ2UsIFJFUV9PUF9SRUFELAo+PiArCQkJ
+CQkgICAgIGNob29zZV9kYXRhX29mZnNldChyMTBfYmlvLCByZGV2KSkpIHsKPj4gIAkJCWNhc2Ug
+MDoKPj4gIAkJCQkvKiBXZWxsLCB0aGlzIGRldmljZSBpcyBkZWFkICovCj4+ICAJCQkJcHJfbm90
+aWNlKCJtZC9yYWlkMTA6JXM6IHVuYWJsZSB0byByZWFkIGJhY2sgY29ycmVjdGVkIHNlY3RvcnMg
+KCVkIHNlY3RvcnMgYXQgJWxsdSBvbiAlcGcpXG4iLAo+Cj5bU2V2ZXJpdHk6IEhpZ2hdCj5DYW4g
+Zml4X3JlYWRfZXJyb3IoKSByZWFkIG9yIG92ZXJ3cml0ZSB0aGUgd3JvbmcgZGF0YSBvZmZzZXQg
+d2hlbiBhIHJlc2hhcGUKPmlzIGZyb3plbiwgaW50ZXJydXB0ZWQsIG9yIHJlc3RhcnRpbmc/Cj4K
+PmNob29zZV9kYXRhX29mZnNldCgpIGNoZWNrcyBNRF9SRUNPVkVSWV9SRVNIQVBFIHJhdGhlciB0
+aGFuCj5jb25mLT5yZXNoYXBlX3Byb2dyZXNzOgo+Cj5kcml2ZXJzL21kL3JhaWQxMC5jOmNob29z
+ZV9kYXRhX29mZnNldCgpIHsKPglpZiAoIXRlc3RfYml0KE1EX1JFQ09WRVJZX1JFU0hBUEUsICZy
+ZGV2LT5tZGRldi0+cmVjb3ZlcnkpIHx8Cj4JICAgIHRlc3RfYml0KFIxMEJJT19QcmV2aW91cywg
+JnIxMF9iaW8tPnN0YXRlKSkKPgkJcmV0dXJuIHJkZXYtPmRhdGFfb2Zmc2V0Owo+CWVsc2UKPgkJ
+cmV0dXJuIHJkZXYtPm5ld19kYXRhX29mZnNldDsKPn0KPgo+V2hlbiBhIHJlc2hhcGUgd2l0aCBu
+ZXdfZGF0YV9vZmZzZXQgIT0gZGF0YV9vZmZzZXQgaXMgZnJvemVuIHZpYSBzeXNmcyBvcgo+aW50
+ZXJydXB0ZWQsIG1kX3JlYXBfc3luY190aHJlYWQoKSBjbGVhcnMgTURfUkVDT1ZFUllfUkVTSEFQ
+RSB3aGlsZQo+Y29uZi0+cmVzaGFwZV9wcm9ncmVzcyBhbmQgbWRkZXYtPnJlc2hhcGVfcG9zaXRp
+b24gc3RheSBhY3RpdmUuICBGb3IgYW4KPmFscmVhZHktcmVzaGFwZWQgc2VjdG9yIChSMTBCSU9f
+UHJldmlvdXMgY2xlYXJlZCBieSByYWlkMTBfZmluZF9waHlzKCkpLAo+Y2hvb3NlX2RhdGFfb2Zm
+c2V0KCkgcmV0dXJucyByZGV2LT5kYXRhX29mZnNldCBpbnN0ZWFkIG9mCj5yZGV2LT5uZXdfZGF0
+YV9vZmZzZXQsIHJlZ3Jlc3NpbmcgYWdhaW5zdCBzeW5jX3BhZ2VfaW8oKSB3aGljaCBjaGVja2Vk
+Cj5tZGRldi0+cmVzaGFwZV9wb3NpdGlvbiAhPSBNYXhTZWN0b3IuCj4KPkluIGFkZGl0aW9uLCBm
+aXhfcmVhZF9lcnJvcigpIGV2YWx1YXRlcyBjaG9vc2VfZGF0YV9vZmZzZXQoKSBzZXBhcmF0ZWx5
+IGZvcgo+dGhlIHJlYWQsIHdyaXRlLWJhY2ssIGFuZCByZWFkLWJhY2sgd2l0aG91dCBleGNsdXNp
+b24gYWdhaW5zdAo+bWRfc3RhcnRfc3luYygpLCB3aGljaCBza2lwcyBtZGRldl9zdXNwZW5kKCkg
+d2hlbiByZXNoYXBlX3Bvc2l0aW9uICE9Cj5NYXhTZWN0b3I6Cj4KPkNQVTAgKHJhaWQxMGQpICAg
+ICAgICAgICAgICAgICAgICBDUFUxIChtZF9taXNjX3dxKQo+Zml4X3JlYWRfZXJyb3IoKQo+ICBj
+aG9vc2VfZGF0YV9vZmZzZXQoKSAtPiBkYXRhX29mZnNldAo+ICBzeW5jX3BhZ2VfaW9fYXQoLi4u
+LCBSRVFfT1BfUkVBRCkKPiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICBtZF9zdGFy
+dF9zeW5jKCkKPiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIG1kX2Nob29zZV9z
+eW5jX2FjdGlvbigpCj4gICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIHNldF9i
+aXQoTURfUkVDT1ZFUllfUkVTSEFQRSwgLi4uKQo+ICBjaG9vc2VfZGF0YV9vZmZzZXQoKSAtPiBu
+ZXdfZGF0YV9vZmZzZXQKPiAgcjEwX3N5bmNfcGFnZV9pbyguLi4sIFJFUV9PUF9XUklURSkKPiAg
+ICA8LS0gd3JpdGVzIHN0YWxlIGRhdGEgdG8gbmV3X2RhdGFfb2Zmc2V0Cj4KPlRoYXQgaW50ZXJs
+ZWF2aW5nIHNpbGVudGx5IGNvcnJ1cHRzIHRoZSBtaXJyb3Igd2l0aCBzdGFsZSBkYXRhIGZyb20K
+PnJkZXYtPmRhdGFfb2Zmc2V0LiAgQ2hlY2tpbmcgY29uZi0+cmVzaGFwZV9wcm9ncmVzcyA9PSBN
+YXhTZWN0b3IgaW4KPmNob29zZV9kYXRhX29mZnNldCgpIChhcyByYWlkNSBkb2VzIGluIHVzZV9u
+ZXdfb2Zmc2V0KCkpIGFuZCBjYWNoaW5nIHRoZQo+Y2hvc2VuIG9mZnNldCBhY3Jvc3MgdGhlIHJl
+YWQgYW5kIHdyaXRlLWJhY2sgaW4gZml4X3JlYWRfZXJyb3IoKSB3b3VsZCBhdm9pZAo+Ym90aCBp
+c3N1ZXMuCj4KCj4tLSAKCgpjaG9vc2VfZGF0YV9vZmZzZXQoKSBhbHJlYWR5IGhhcyB0aGlzIHBy
+b2JsZW0gYmVmb3JlIHRoaXMgc2VyaWVzLgpJIHdpbGwgZml4IGl0IHdpdGggYSBzZXBhcmF0ZSBw
+YXRjaC4KClRoYW5rcwpMaSBZb3Vob25nCgo+U2FzaGlrbyBBSSByZXZpZXcgoaQgaHR0cHM6Ly9z
+YXNoaWtvLmRldi8jL3BhdGNoc2V0LzIwMjYxMjE4MDg1NDI1LjExNjg4OTQtMS1kYXlvdTU5NDFA
+MTYzLmNvbT9wYXJ0PTMK
