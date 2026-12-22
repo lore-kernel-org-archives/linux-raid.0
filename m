@@ -1,56 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797922628;
-	b=Su7dffWnCBITn1ls9aQo1jEpp7bKow2OOfSB9J/IYRwYMj8YgQV+yh1YK4JJf/v5/woR
-	 PI3rItyk/ogsv4ZfUKP+KbpCrFP+zE+Bqj83hSgAz3RUwhH1QpQ8pozUdPxgH/5EgC6ba
-	 Uwj9CNo+uMNFu9XlWM2IyLhFR+x8W9lQJYgxqsU7T8n6vRxLmzxbKYRx65xvpaZFyHY61
-	 0JR9+0O7MgvscggT9bBuqmu96sdtu8s2o5hLBvxOArZGj62bI7zoiLcl/GLhRgkck9yZN
-	 nb47Y9eSSn+BcASgUM7jhWIN64KqO2zYibjikWQFJhiWPdRbXs4L2UFBAc/DyZZ1LzQ==
+	t=1797962401;
+	b=ao0/DvryAFyYmtvdgy0FPvw8L9+XLoUGWqhXRs/VQa66dXxt5PLxE1nFAxft2jZaOmxN
+	 TqvymdYlFpjjt9k4353fhh1RnT1ugkkv3OD05I2Ad1EsnBcmHV9Z5IK8YyTLHH1kWs2qM
+	 PEHT1S5/TAVpnDNfXmEB6bDiBl69GKcHDGLlmTix+wJAs/6Vj3c30aiJ4ratgWk14Hbfy
+	 4527SdXe9bsEdf8aEtTYlpMfJiecSU2f/LqHlqCv9eDRMCcMpLawZcLCv8b+yoClkFvqY
+	 e4+b32UWdWvuBpnlKEuXkcqkfwsEwZw0OWRu5HRya6zkh/Mzau0ImRiYdNNKycWabEw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797922628;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=Xnio75zLVc/QDmqexNXSmqY5zVqaiEgHon5meMM/4UU=;
-	b=PLaoq4PSnizAadoGjG5FCuUVYR6oPOkdgYwTkJyifkY+NV31nrXzjbeBlxXPkdnQQTu/
-	 EwIips/5vd9mL9uEc+EEMl7lURSSMdNHGI8t2kxJyBx7APAS4jWa8LYv10A0/ETc6LtJQ
-	 J0YYC86i1k8CXQDqxETKNUvoeSAM4PN8U5mLczK0lv9Sxr+XjItpAURcpq+AsutARvjZq
-	 M57PwHUEsyebbPpnO0KUFI6o9e2/TfgLY/6XQDE5JVq9JMARuCroOJrHJ8/phGenYnKfc
-	 JKXzNo3KV++yP3I4vSWR7EczkonU2yNsVnNCiBHk6/YewnWP3jQvn8fvNMWGDaTCQ5A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797962401;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=gEoFq4kGHHz/EPd95MNowJRPfVX1Q0jZdr5UK2FTGw0=;
+	b=0lVGmrKhwTlhpJkzxkCC95SV5CaOsYayI44/WzPdOshiu+KmXz5mb99/RKJ3ilebdWf7
+	 eP3LHmEbO9BDFi+ZNUS+HiL3v9Ptvzd97hlx7/feBix+42XS4RVsWqafH7FiHisdidc0z
+	 b3QYfnJxHuAUGtGb4D/DYdPPHRH4ijpCBkEJL0Fnm5njstMLQF6kFZOCeHTDbrgPDrSg4
+	 piBsh8dSp+9FhUV2NSzHXd7+jA7OvYGFeoWbVwBOGvYVjIa54NBoi07T6buL2VNKL+5HQ
+	 nMtCxUqs+W4tW9DqgoUGEiFPfGEFtVS4Sjr/rVExTAfe7BkQcr41hGHEpS1B+6K59mg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lzlyX5Jr;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EQuwJ6ho;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19649606A33B
-	for <linux-raid@vger.kernel.org>; Tue, 22 Dec 2026 06:57:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1112A606A334;
+	Tue, 22 Dec 2026 18:00:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lzlyX5Jr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7EC151F000D9;
-	Tue, 22 Dec 2026 06:57:07 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EQuwJ6ho
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B9E851F000DC;
+	Tue, 22 Dec 2026 17:59:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797922627;
-	bh=Xnio75zLVc/QDmqexNXSmqY5zVqaiEgHon5meMM/4UU=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=lzlyX5JrBDjXyKnbnWZ6E06lX74UOd+IwmVuAiwGyT3kVKs55qSS4CpF4qrv2Q7Cj
-	 3mHtIAkSInpFlATEuj50AEm4znQlopgFkl9s5+HKwUDVD6pL6WVm4xTnxylPFxxF32
-	 OWRdJZL7fT2Mt6cNfulNl0ZxgMWhgq1sqAuxpu6wlVyBbQU6zan5L4DVefWw05iEjW
-	 jBBH3aUQ5aS1FpOLQFZaAJYiuSCG4SXbfVMbNTH6kNfeaY2hOZBpcw9AQqjqkBs8YT
-	 Liwwim+7Pd7+dQXwbjUHxabVIe9VZBxLnbuEZ+ggCncJ6ylWe6wxt0xumSYQZnIXv6
-	 /siNDehqHWRXQ==
-Message-ID: <sashiko-outbox-283900@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] md/raid5: fix native md soft lockup on interrupted
- reshape
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Yunye Zhao" <yunye.zhao@linux.alibaba.com>, linux-raid@vger.kernel.org
-Cc: yukuai@fygo.io
-In-Reply-To: <20261222064513.10427-1-yunye.zhao@linux.alibaba.com>
-References: <20261222064513.10427-1-yunye.zhao@linux.alibaba.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797962400;
+	bh=gEoFq4kGHHz/EPd95MNowJRPfVX1Q0jZdr5UK2FTGw0=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=EQuwJ6ho6CY6s0llHndqJy2h+NJtZ2zREbV4gA/QY8BCWvWbYYw0gqvZ+/hE/z+zt
+	 BtErdYNOYZCw/GAtiBXaC7iy8Ti+PyUbMeYbgazFz8fR0efIMws7q1t/1wGIosaLed
+	 Yn0DOoTssnED2PSFQaCjgKTrp9RqPZUR3v7OqmXqP0xYw4R9zmpgsFwZ62R/hoeWhK
+	 k4iXK1n5AKmKivA5MqR3ScgYaRXzpM4Sf5veKr4eOZXCsKjTaguwF6XfAgH8EA9++d
+	 lurroP9AhRE3xaYM0FrI2MXUc/XLKJfTk5s2pX8F9jZFKGjMDyJqSBd0KTBjjDqc9f
+	 Q/FzYIznSMxFg==
+From: Sasha Levin <sashal@kernel.org>
+To: Yang Luohan <ylh440104@gmail.com>,
+	stable@vger.kernel.org
+Cc: Sasha Levin <sashal@kernel.org>,
+	linux-raid@vger.kernel.org,
+	Song Liu <song@kernel.org>,
+	Yu Kuai <yukuai3@huawei.com>,
+	Markus Elfring <Markus.Elfring@web.de>
+Subject: Re: [PATCH v4 0/4] md/raid0: backport device count and allocation fixes to 6.18.y and 6.12.y
+Date: Tue, 22 Dec 2026 12:59:45 -0500
+Message-ID: <2026-12-22-1-daily-reply-0008@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261220-raid0-cover-v4@ylh440104.gmail.com>
+References: <20261220-raid0-cover-v4@ylh440104.gmail.com>
 X-Mailing-List: linux-raid@vger.kernel.org
 List-Id: <linux-raid.vger.kernel.org>
 List-Post: <mailto:linux-raid@vger.kernel.org>
@@ -60,50 +62,21 @@ List-Unsubscribe: <mailto:linux-raid+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-raid+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 22 Dec 2026 06:57:07 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] md/raid5: duplicate is_md_suspended() and access
-  mddev->active_io directly
---
+On Sun, Dec 20, 2026 at 09:04:31AM +0000, Yang Luohan wrote:
+> Changes in v4:
+>  - 2/4 and 4/4: keep the upstream order, i.e. leave "err = -ENOMEM;" before
+>    the device count check, as upstream cf5963d6781d has it
+>  - 1/4 and 3/4: add my Signed-off-by as these are adapted backports
+>    (kvcalloc() vs upstream's kvzalloc_objs())
 
-commit 6e7c3a0fe470d8f55f105d654868bf82f433e75e
-Author: Yunye Zhao <yunye.zhao@linux.alibaba.com>
+Queued for 6.18 and 6.12, thanks.
 
-md/raid5: fix native md soft lockup on interrupted reshape
+v4 lost the in-body From: lines that v3 had, so I put them back: Gregory
+Price stays the author of 1/4 and 3/4, and Chandradhar Kumar of 2/4 and
+4/4, as upstream.
 
-This commit gates the STRIPE_WAIT_RESHAPE return in make_stripe_request()
-for native md arrays on percpu_ref_is_dying(&mddev->active_io), so I/O
-sleeps on conf->wait_for_reshape instead of requeuing in a tight loop
-when reshape is interrupted on a non-suspended array.
-
-> diff --git a/drivers/md/raid5.c b/drivers/md/raid5.c
-> index 29d4f57e4b545..dabfa7a5055a9 100644
-> --- a/drivers/md/raid5.c
-> +++ b/drivers/md/raid5.c
-> @@ -6252,8 +6252,9 @@ static enum stripe_result make_stripe_request(struc=
-t mddev *mddev,
->  	raid5_release_stripe(sh);
->  out:
->  	if (ret =3D=3D STRIPE_SCHEDULE_AND_RETRY && reshape_interrupted(mddev))=
- {
-> -		if (!mddev_is_dm(mddev) ||
-> -		    test_bit(MD_DM_SUSPENDING, &mddev->flags)) {
-> +		if (mddev_is_dm(mddev) ?
-> +		    test_bit(MD_DM_SUSPENDING, &mddev->flags) :
-> +		    percpu_ref_is_dying(&mddev->active_io)) {
-
-[Severity: Low]
-Could make_stripe_request() reuse is_md_suspended() instead of reaching
-directly into mddev->active_io?
-
-drivers/md/md.c already defines is_md_suspended() with this exact
-percpu_ref_is_dying(&mddev->active_io) check, and mddev->active_io is
-otherwise private to md.c.  Moving is_md_suspended() to drivers/md/md.h
-as a static inline helper alongside mddev_is_dm() and
-reshape_interrupted() would keep the suspend predicate in one place.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222064513.1042=
-7-1-yunye.zhao@linux.alibaba.com?part=3D1
+-- 
+Thanks,
+Sasha
