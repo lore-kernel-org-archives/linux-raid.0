@@ -1,58 +1,67 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797962401;
-	b=ao0/DvryAFyYmtvdgy0FPvw8L9+XLoUGWqhXRs/VQa66dXxt5PLxE1nFAxft2jZaOmxN
-	 TqvymdYlFpjjt9k4353fhh1RnT1ugkkv3OD05I2Ad1EsnBcmHV9Z5IK8YyTLHH1kWs2qM
-	 PEHT1S5/TAVpnDNfXmEB6bDiBl69GKcHDGLlmTix+wJAs/6Vj3c30aiJ4ratgWk14Hbfy
-	 4527SdXe9bsEdf8aEtTYlpMfJiecSU2f/LqHlqCv9eDRMCcMpLawZcLCv8b+yoClkFvqY
-	 e4+b32UWdWvuBpnlKEuXkcqkfwsEwZw0OWRu5HRya6zkh/Mzau0ImRiYdNNKycWabEw==
+	t=1797962410;
+	b=Z6PLkw8edOza/UeH2zHHGRuqs5HszlPiMf48wSQSU0J7HjpcTuWHw6z06CVPr8BLVkeo
+	 Y8a5pkXu5z/em19ai2SM/2nzxeQKRb6OYY3RXr7C2eUN9d56aIy93hdDACrN70RLwzHOs
+	 tboJhCHqULSYZ/Hv0xieapmpfdbtx+q7CmwIQKPX42jSV3PTQRBvDn/tSbeUAW+7TKpzC
+	 8RRToQ6BkYKnGmYH4d9HmSXNXG2xb/HlLk605rE1JuCp+wDA5fdFCrjBfo19TwJM6ALs1
+	 c+ElXhb2PG2NMGYLvqfHDLRlTjQ3+MXGeosQ+WNGD1mkerkMUQB4YvbxyqE2nzW8DcQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797962401;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797962410;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=gEoFq4kGHHz/EPd95MNowJRPfVX1Q0jZdr5UK2FTGw0=;
-	b=0lVGmrKhwTlhpJkzxkCC95SV5CaOsYayI44/WzPdOshiu+KmXz5mb99/RKJ3ilebdWf7
-	 eP3LHmEbO9BDFi+ZNUS+HiL3v9Ptvzd97hlx7/feBix+42XS4RVsWqafH7FiHisdidc0z
-	 b3QYfnJxHuAUGtGb4D/DYdPPHRH4ijpCBkEJL0Fnm5njstMLQF6kFZOCeHTDbrgPDrSg4
-	 piBsh8dSp+9FhUV2NSzHXd7+jA7OvYGFeoWbVwBOGvYVjIa54NBoi07T6buL2VNKL+5HQ
-	 nMtCxUqs+W4tW9DqgoUGEiFPfGEFtVS4Sjr/rVExTAfe7BkQcr41hGHEpS1B+6K59mg==
+	bh=Uu4l1c6ZqPbFJPvNnOdExTsSASDN75+YB4s3pIqasz8=;
+	b=toQNETPd1VGcnmE7+lJbNIi6FPaxRJqsToNmqtjVgGcgQsytY8EgtNmYU9o7lNKatVJd
+	 VplH4wtx5i0Y0oRwENHbM8dBJx9y8ty4YPiv1KJrMpoIIGKdG+gA41uHCXg9gbHmwNt3i
+	 TWefHLxQ/um571FsXQUlAu6DoinTOJSDUSIAdRw98R00mN8QGzwZb1htEawlSO/Dr+q2s
+	 ZgCGXf7yCESbvMTJBfdvmZAwkN7wFC7sh7T7OpC0jmgxFLAq957bdfReDqaakGcCe0f1f
+	 XNiJybYkgnV9SlLsX5BJ1YP3YgiUn1dHE6CAnDWxKiEFIIxhGMbEA+/B2gzFsysp/GA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EQuwJ6ho;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T2MDXRaw;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1112A606A334;
-	Tue, 22 Dec 2026 18:00:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A2A2606A68C;
+	Tue, 22 Dec 2026 18:00:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EQuwJ6ho
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B9E851F000DC;
-	Tue, 22 Dec 2026 17:59:59 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T2MDXRaw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 81D7A1F000E4;
+	Tue, 22 Dec 2026 18:00:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797962400;
-	bh=gEoFq4kGHHz/EPd95MNowJRPfVX1Q0jZdr5UK2FTGw0=;
+	s=k20260515; t=1797962410;
+	bh=Uu4l1c6ZqPbFJPvNnOdExTsSASDN75+YB4s3pIqasz8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=EQuwJ6ho6CY6s0llHndqJy2h+NJtZ2zREbV4gA/QY8BCWvWbYYw0gqvZ+/hE/z+zt
-	 BtErdYNOYZCw/GAtiBXaC7iy8Ti+PyUbMeYbgazFz8fR0efIMws7q1t/1wGIosaLed
-	 Yn0DOoTssnED2PSFQaCjgKTrp9RqPZUR3v7OqmXqP0xYw4R9zmpgsFwZ62R/hoeWhK
-	 k4iXK1n5AKmKivA5MqR3ScgYaRXzpM4Sf5veKr4eOZXCsKjTaguwF6XfAgH8EA9++d
-	 lurroP9AhRE3xaYM0FrI2MXUc/XLKJfTk5s2pX8F9jZFKGjMDyJqSBd0KTBjjDqc9f
-	 Q/FzYIznSMxFg==
+	b=T2MDXRawKbOOAM1RnQG1sFKr9APpzTRTHfrczs0nH4GTv7FXoav8610jV59DQ0fG/
+	 O1hMJKRL4xBcsl+fOD0LxrGW1XNrGLHIfLe34Ikm0R/HnygHC8ltnvrAVubaIkbbmY
+	 mzAE/vf09fLh4SpS0prE6rfhD4OZ3LUN4l/etMZk5f3Xws4DTc3edufLJa/zTlE2eF
+	 Fpt2CBtn2jrwuy1zwaAZDyn57zGoiAl7hc6SKI6pObnX0wrnWAdl//AKanAKnTsDTW
+	 GQRriuQNsycZhlG+7YRD7xwCxCNxq1i+hmx6BL66zSh+4hbGCr5llocWZ4VnNl8Ncb
+	 4wQ0bogtMR9FQ==
 From: Sasha Levin <sashal@kernel.org>
-To: Yang Luohan <ylh440104@gmail.com>,
-	stable@vger.kernel.org
+To: Yunye Zhao <yunye.zhao@linux.alibaba.com>
 Cc: Sasha Levin <sashal@kernel.org>,
+	stable@vger.kernel.org,
 	linux-raid@vger.kernel.org,
 	Song Liu <song@kernel.org>,
-	Yu Kuai <yukuai3@huawei.com>,
-	Markus Elfring <Markus.Elfring@web.de>
-Subject: Re: [PATCH v4 0/4] md/raid0: backport device count and allocation fixes to 6.18.y and 6.12.y
-Date: Tue, 22 Dec 2026 12:59:45 -0500
-Message-ID: <2026-12-22-1-daily-reply-0008@kernel.org>
+	Yu Kuai <yukuai@fygo.io>,
+	Xiao Ni <xiao@kernel.org>,
+	Li Nan <magiclinan@didiglobal.com>,
+	Mikulas Patocka <mpatocka@redhat.com>,
+	Mike Snitzer <snitzer@kernel.org>,
+	Alasdair Kergon <agk@redhat.com>,
+	Benjamin Marzinski <bmarzins@redhat.com>,
+	joseph.qi@linux.alibaba.com,
+	Greg KH <gregkh@linuxfoundation.org>,
+	dm-devel@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 6.6.y v2 00/19] md/dm-raid: fix reshape/suspend regressions
+Date: Tue, 22 Dec 2026 12:59:51 -0500
+Message-ID: <2026-12-22-1-daily-reply-0014@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261220-raid0-cover-v4@ylh440104.gmail.com>
-References: <20261220-raid0-cover-v4@ylh440104.gmail.com>
+In-Reply-To: <20261221091931.56135-1-yunye.zhao@linux.alibaba.com>
+References: <20261221091931.56135-1-yunye.zhao@linux.alibaba.com>
 X-Mailing-List: linux-raid@vger.kernel.org
 List-Id: <linux-raid.vger.kernel.org>
 List-Post: <mailto:linux-raid@vger.kernel.org>
@@ -64,18 +73,14 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On Sun, Dec 20, 2026 at 09:04:31AM +0000, Yang Luohan wrote:
-> Changes in v4:
->  - 2/4 and 4/4: keep the upstream order, i.e. leave "err = -ENOMEM;" before
->    the device count check, as upstream cf5963d6781d has it
->  - 1/4 and 3/4: add my Signed-off-by as these are adapted backports
->    (kvcalloc() vs upstream's kvzalloc_objs())
+On Mon, Dec 21, 2026 at 09:19:31AM +0000, Yunye Zhao wrote:
+> For 01/19, would you take A (closer to upstream, but 50+ patches) or B
+> (adds one stable-only patch)? I'll send v3 once we pick.
 
-Queued for 6.18 and 6.12, thanks.
-
-v4 lost the in-body From: lines that v3 had, so I put them back: Gregory
-Price stays the author of 1/4 and 3/4, and Chandradhar Kumar of 2/4 and
-4/4, as upstream.
+I don't have a preference between the two. Either way the 6.6 series
+needs an ack from an md maintainer (Yu Kuai or Xiao Ni), so the approach
+they are willing to ack is the one to take. Could you get their view
+before you build v3?
 
 -- 
 Thanks,
