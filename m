@@ -1,61 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797921923;
-	b=drxnSOdnO6C/m4+6mm99an7cCSnGVtzAHY7ss7BO7ot0RlUKKkDbHdQHx5ytyNeBLG+D
-	 h0XE1h25C9acxHXYtE4z/gJFV4k3/W7ARWx2bQD8AUi6efrVxcrmvgUpUNMz70KyeMcub
-	 mokJD9dZrDzzG+uyNQFLyxId/lBvLVGPS1RAToUJwVb2VV1UjAProLDc7MoYJZvauYbNn
-	 VXBgHLWGCjMwt20XMOrDXeYNCQUFglDrqTZV4p3dea/S6+LlqCtvbQQ2rKYTJmwQA+1AG
-	 x4UKtI4niCygIOMSvZ1X/ZPo8w3cj2B/9jNJKaQZfoIQ/GHlB5uGz92xgEUHgIwuEvw==
+	t=1797922628;
+	b=Su7dffWnCBITn1ls9aQo1jEpp7bKow2OOfSB9J/IYRwYMj8YgQV+yh1YK4JJf/v5/woR
+	 PI3rItyk/ogsv4ZfUKP+KbpCrFP+zE+Bqj83hSgAz3RUwhH1QpQ8pozUdPxgH/5EgC6ba
+	 Uwj9CNo+uMNFu9XlWM2IyLhFR+x8W9lQJYgxqsU7T8n6vRxLmzxbKYRx65xvpaZFyHY61
+	 0JR9+0O7MgvscggT9bBuqmu96sdtu8s2o5hLBvxOArZGj62bI7zoiLcl/GLhRgkck9yZN
+	 nb47Y9eSSn+BcASgUM7jhWIN64KqO2zYibjikWQFJhiWPdRbXs4L2UFBAc/DyZZ1LzQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797921923;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
-	 Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=8KUyE9S26U+KfWfOTGmhvXmWBQq/fbb6wU1Zaly3w58=;
-	b=AmwhFWWsRjbAkhYU8B5JfFwrGbkMtn9NtG3YpGoBhSLWavv1Lu6bXD0EXZ5Nkg7tAz22
-	 S/6Cm6j/8myvc8ppG+VUy4O1ZlvQT2fETwPB5BkqEqvYWRcrv1M0H+R8YDZJonNSdkZT2
-	 rt9RnxTq/YuXNorvaEpKJSteDbMzM0Bypsj34Z7MBzPoqhzGp8wZpNhGRVaPfj8U+rlyc
-	 Yl47gjx29POiW31uJP5jtPyH063JaF4eS3jmcAiKCTwTuCx8HQ9VwnTY26h032+7AyYuu
-	 3UsVD+tXG52BbnMp9/awCA+eloAnq7i3A15axrPJpMWY/PekG3BUTIOfGlv1o6kovsg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797922628;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=Xnio75zLVc/QDmqexNXSmqY5zVqaiEgHon5meMM/4UU=;
+	b=PLaoq4PSnizAadoGjG5FCuUVYR6oPOkdgYwTkJyifkY+NV31nrXzjbeBlxXPkdnQQTu/
+	 EwIips/5vd9mL9uEc+EEMl7lURSSMdNHGI8t2kxJyBx7APAS4jWa8LYv10A0/ETc6LtJQ
+	 J0YYC86i1k8CXQDqxETKNUvoeSAM4PN8U5mLczK0lv9Sxr+XjItpAURcpq+AsutARvjZq
+	 M57PwHUEsyebbPpnO0KUFI6o9e2/TfgLY/6XQDE5JVq9JMARuCroOJrHJ8/phGenYnKfc
+	 JKXzNo3KV++yP3I4vSWR7EczkonU2yNsVnNCiBHk6/YewnWP3jQvn8fvNMWGDaTCQ5A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.alibaba.com;
-	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=aOz9B3Ni;
-	arc=none smtp.remote-ip=115.124.30.131
-Received: from out30-131.freemail.mail.aliyun.com (out30-131.freemail.mail.aliyun.com [115.124.30.131])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lzlyX5Jr;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 443F8606A334
-	for <linux-raid@vger.kernel.org>; Tue, 22 Dec 2026 06:45:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 443F8606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19649606A33B
+	for <linux-raid@vger.kernel.org>; Tue, 22 Dec 2026 06:57:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=aOz9B3Ni
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1797921914; h=From:To:Subject:Date:Message-Id:MIME-Version;
-	bh=8KUyE9S26U+KfWfOTGmhvXmWBQq/fbb6wU1Zaly3w58=;
-	b=aOz9B3NiI9w3IbUjg+iymlBPB0Xt2fBiDC1OGeAFnhB884JB4zPK5ykDzAfVUorSS2RZ+tnONEC81IG8b1Jofud802qngjh2VaA3ckchepfalKRyul8WJYrZh5NO9MZiLDgS+t69EzDHJYRMudX2gLupHwhIYNDBeBv+JVsiVNs=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R961e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037038125;MF=yunye.zhao@linux.alibaba.com;NM=1;PH=DS;RN=9;SR=0;TI=SMTPD_---0XI2sl3a_1797921913;
-Received: from j66c13357.sqa.eu95.tbsite.net(mailfrom:yunye.zhao@linux.alibaba.com fp:SMTPD_---0XI2sl3a_1797921913 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Tue, 22 Dec 2026 14:45:13 +0800
-From: Yunye Zhao <yunye.zhao@linux.alibaba.com>
-To: Song Liu <song@kernel.org>,
-	Yu Kuai <yukuai@fygo.io>,
-	linux-raid@vger.kernel.org
-Cc: Li Nan <magiclinan@didiglobal.com>,
-	Xiao Ni <xiao@kernel.org>,
-	Mike Snitzer <snitzer@kernel.org>,
-	Benjamin Marzinski <bmarzins@redhat.com>,
-	Joseph Qi <joseph.qi@linux.alibaba.com>,
-	Yunye Zhao <yunye.zhao@linux.alibaba.com>
-Subject: [PATCH] md/raid5: fix native md soft lockup on interrupted reshape
-Date: Tue, 22 Dec 2026 14:45:13 +0800
-Message-Id: <20261222064513.10427-1-yunye.zhao@linux.alibaba.com>
-X-Mailer: git-send-email 2.19.1.6.gb485710b
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lzlyX5Jr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7EC151F000D9;
+	Tue, 22 Dec 2026 06:57:07 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797922627;
+	bh=Xnio75zLVc/QDmqexNXSmqY5zVqaiEgHon5meMM/4UU=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=lzlyX5JrBDjXyKnbnWZ6E06lX74UOd+IwmVuAiwGyT3kVKs55qSS4CpF4qrv2Q7Cj
+	 3mHtIAkSInpFlATEuj50AEm4znQlopgFkl9s5+HKwUDVD6pL6WVm4xTnxylPFxxF32
+	 OWRdJZL7fT2Mt6cNfulNl0ZxgMWhgq1sqAuxpu6wlVyBbQU6zan5L4DVefWw05iEjW
+	 jBBH3aUQ5aS1FpOLQFZaAJYiuSCG4SXbfVMbNTH6kNfeaY2hOZBpcw9AQqjqkBs8YT
+	 Liwwim+7Pd7+dQXwbjUHxabVIe9VZBxLnbuEZ+ggCncJ6ylWe6wxt0xumSYQZnIXv6
+	 /siNDehqHWRXQ==
+Message-ID: <sashiko-outbox-283900@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] md/raid5: fix native md soft lockup on interrupted
+ reshape
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Yunye Zhao" <yunye.zhao@linux.alibaba.com>, linux-raid@vger.kernel.org
+Cc: yukuai@fygo.io
+In-Reply-To: <20261222064513.10427-1-yunye.zhao@linux.alibaba.com>
+References: <20261222064513.10427-1-yunye.zhao@linux.alibaba.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-raid@vger.kernel.org
 List-Id: <linux-raid.vger.kernel.org>
 List-Post: <mailto:linux-raid@vger.kernel.org>
@@ -65,55 +60,50 @@ List-Unsubscribe: <mailto:linux-raid+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-raid+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Tue, 22 Dec 2026 06:57:07 +0000
 
-Since commit 41425f96d7aa ("dm-raid456, md/raid456: fix a deadlock for
-dm-raid456 while io concurrent with reshape"), interrupted reshape (e.g.
-sync_action=frozen) makes make_stripe_request() return STRIPE_WAIT_RESHAPE
-for native md too, so raid5_make_request() returns false and
-md_handle_request() requeues via check_suspended. On a frozen,
-non-suspended array is_suspended() is false and the clone was never
-issued: bio_endio() completes the on-stack completion synchronously,
-wait_for_completion() is a no-op, and the IO requeues in a tight loop with
-no scheduling point. Each waiter pegs a CPU until a soft lockup fires;
-each retry also floods the log via pr_err_ratelimited.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] md/raid5: duplicate is_md_suspended() and access
+  mddev->active_io directly
+--
 
-Gate native md on percpu_ref_is_dying(&mddev->active_io)
-(= is_md_suspended()), as dm already is on MD_DM_SUSPENDING (commit
-1d24d4c1ea1d ("dm-raid: only requeue bios when dm is suspending")). Only
-then does md_handle_request() sleep on sb_wait after a false return;
-otherwise keep STRIPE_SCHEDULE_AND_RETRY and sleep on
-conf->wait_for_reshape, so waiters are scheduled out rather than spinning.
-mddev_suspend() kills active_io before waking waiters, so retried IO
-aborts, drops its reference and suspend still drains.
+commit 6e7c3a0fe470d8f55f105d654868bf82f433e75e
+Author: Yunye Zhao <yunye.zhao@linux.alibaba.com>
 
-Tested on v7.4-rc7 (QEMU/KVM, mdadm v4.3, loop RAID5 grown 3->4 disks,
-frozen reshape, direct IO near cursor): before, state R, 404 ticks/4s,
-6.45M suppressed logs/5s; after, D in wait_woken(), 0 ticks, no soft
-lockup over a 30s freeze, suspend completes, all IO succeeds on resume.
+md/raid5: fix native md soft lockup on interrupted reshape
 
-Fixes: 41425f96d7aa ("dm-raid456, md/raid456: fix a deadlock for dm-raid456 while io concurrent with reshape")
-Signed-off-by: Yunye Zhao <yunye.zhao@linux.alibaba.com>
----
- drivers/md/raid5.c | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+This commit gates the STRIPE_WAIT_RESHAPE return in make_stripe_request()
+for native md arrays on percpu_ref_is_dying(&mddev->active_io), so I/O
+sleeps on conf->wait_for_reshape instead of requeuing in a tight loop
+when reshape is interrupted on a non-suspended array.
 
-diff --git a/drivers/md/raid5.c b/drivers/md/raid5.c
-index d52adf81065a..1e26780482aa 100644
---- a/drivers/md/raid5.c
-+++ b/drivers/md/raid5.c
-@@ -6200,8 +6200,9 @@ static enum stripe_result make_stripe_request(struct mddev *mddev,
- 	raid5_release_stripe(sh);
- out:
- 	if (ret == STRIPE_SCHEDULE_AND_RETRY && reshape_interrupted(mddev)) {
--		if (!mddev_is_dm(mddev) ||
--		    test_bit(MD_DM_SUSPENDING, &mddev->flags)) {
-+		if (mddev_is_dm(mddev) ?
-+		    test_bit(MD_DM_SUSPENDING, &mddev->flags) :
-+		    percpu_ref_is_dying(&mddev->active_io)) {
- 			bi->bi_status = BLK_STS_RESOURCE;
- 			ret = STRIPE_WAIT_RESHAPE;
- 		}
--- 
-2.19.1.6.gb485710b
+> diff --git a/drivers/md/raid5.c b/drivers/md/raid5.c
+> index 29d4f57e4b545..dabfa7a5055a9 100644
+> --- a/drivers/md/raid5.c
+> +++ b/drivers/md/raid5.c
+> @@ -6252,8 +6252,9 @@ static enum stripe_result make_stripe_request(struc=
+t mddev *mddev,
+>  	raid5_release_stripe(sh);
+>  out:
+>  	if (ret =3D=3D STRIPE_SCHEDULE_AND_RETRY && reshape_interrupted(mddev))=
+ {
+> -		if (!mddev_is_dm(mddev) ||
+> -		    test_bit(MD_DM_SUSPENDING, &mddev->flags)) {
+> +		if (mddev_is_dm(mddev) ?
+> +		    test_bit(MD_DM_SUSPENDING, &mddev->flags) :
+> +		    percpu_ref_is_dying(&mddev->active_io)) {
 
+[Severity: Low]
+Could make_stripe_request() reuse is_md_suspended() instead of reaching
+directly into mddev->active_io?
+
+drivers/md/md.c already defines is_md_suspended() with this exact
+percpu_ref_is_dying(&mddev->active_io) check, and mddev->active_io is
+otherwise private to md.c.  Moving is_md_suspended() to drivers/md/md.h
+as a static inline helper alongside mddev_is_dm() and
+reshape_interrupted() would keep the suspend predicate in one place.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222064513.1042=
+7-1-yunye.zhao@linux.alibaba.com?part=3D1
