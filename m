@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798020696;
-	b=P+y3PaspmUK8Kwm24Mv5cB5Z7HNwgSk0p8fJnGUcW2IzUneU3ee9DWAU5yD4sEE9SVSb
-	 Z9IGmDjh+n0Iz58wzo8rY0GYAlv10R2cxN8wSvwPPlwViBBWFUgdijg4B54zAz2HjkKsd
-	 lg3Pv7fkY3ru5uX9+hrH5nMNIKx16AylJi9sBukp2PmO13kJBRrpMzJ/dFNdUIwVHAgdu
-	 Bd2vpXCLLt/gPK6UWwLUKa0GOAb/3dZ28HYzBZG5G7tgTrepZEhg5mUKo2ZqRp6c1ZH87
-	 S0vxnAIXl3BdfbzNNTbOmUahjIgVUS7IgcSDXGSB5h8GUUeSQfKFL7WAYk8Yu+M+1mg==
+	t=1798020701;
+	b=uVyRVazujgp0BD6DGMPVx7sPFweiPZtlMEmIge6xABdbBg2PrJnG+WHODOiU6kvTxfp1
+	 QsaRrjismWLtqShD0TM8pigqlkko9+Pcfiee/7nGS5x0Ih7HKMeHhP+gtid4QgpDflNRG
+	 cZ54/vl1lCyHU/YQgWIn6QiQoSbnSg29RST+oDlTgqKl8aUet+wP8nmAbxmSTB5wq9/6a
+	 maoCZVHZNJKr9Cbn4jtpCZcySR0a5ZZ9YiirR3ikixuPl9a7Ttwdzsq97Y9pPxyLZ52eX
+	 DFNUKdBHM9R2snnvfhbnWGpS2r7ElT9tWEkMJAZ3QpRKVZLszMDMEwQByKJz6VLwfng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798020696;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798020701;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=ej1WAoqdElfYd590zVpUtN2/i3or9dK3D1Eqp40eNts=;
-	b=XXFyo6NxKPL/qUWxKL3bVWsfBFAAjMQTTcRJMo8XaMSKubeDNrQ+TmrvphFxdg2QmmTX
-	 w82agm0X0Zr7K86KYZdiZBWGYCqPel36TtJ6XnEceE92/xoFjJxdzeefUI6wVKbYsg7Lj
-	 3OD9VOhCMhewI58tx2L9E8kEw+xZCwHSv5SE9MPaxwEVS32OjQNAch5aTpf3bZVSf+dVC
-	 khoms6q35HgjzpfIoSOw05yvifK1tjc3yES5TF4Nx0seQW5kSMJTpeOWvGU6pAbDxqY43
-	 jTXXH5jiiwpHu7FXQ6P5ClSGGDkxILW4PK6PIyC8oWqmwfpAQvFohzb6/6FC1o0exSg==
+	bh=2BSzzHoX5jQfBvKQI909ZqTXRopW+faa/8nnEUQGwrs=;
+	b=R4WqbkIGDSrwSCE1lNbAA2vVDpwrB7Z5PYk4jJsuqdk5nCoTz945Tkkl9eGtFxDNx0c/
+	 8xK2kqBEWGbj3HaZLcoVdK2ouyiv9pgL9Vm2Lh+vu5jcz/5XF7VSaH/Ss9tAKubskyH2p
+	 U90DC0cMOn7OTW/7N3EyK7PgGKgomnTnbBYMHb2YeT4sCdqnhnMqg4QxuRbIDrY8xt297
+	 6ioF8rvP6+LCjl0VP9v+M6RJFivrpN5ZIQj1bH1skU4FHFoRBaa8w+aO4AiTaHN1wNRfw
+	 ge0kLvIbNuFpJ+f0868ZGlhQ/PZDeXjILNrm8uWP2Xa/Us6O/J+Wn9RATMf2OCMbU5g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cLRZtDju;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y5VFh93d;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2AD50606A31A
-	for <linux-raid@vger.kernel.org>; Wed, 23 Dec 2026 10:11:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B04DF606A333
+	for <linux-raid@vger.kernel.org>; Wed, 23 Dec 2026 10:11:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cLRZtDju
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D47861F000D9;
-	Wed, 23 Dec 2026 10:11:35 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y5VFh93d
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 70F3A1F000DA;
+	Wed, 23 Dec 2026 10:11:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798020696;
-	bh=ej1WAoqdElfYd590zVpUtN2/i3or9dK3D1Eqp40eNts=;
+	s=k20260515; t=1798020701;
+	bh=2BSzzHoX5jQfBvKQI909ZqTXRopW+faa/8nnEUQGwrs=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=cLRZtDjubvlBEY9I/t1t9k90BVMaFkkl7g4GnPlbKC2E9dzQhX/lQPue5cN/L4xXI
-	 RkilzU7P8D8UJqnTKqjTJTN4nQPWPleKIA7QJlR69rHX2R13heFSr9MeP2GieGnVLj
-	 cKC7mSAx+hWCF8KA+KO6SsAxp3cmoF+UmUjAhxGd6fQigMP2aRksjRPwYl5h/3CedK
-	 8C4tS6CNcsNDsJJX7K18cuJEJe7jJl9/ws3EtU3XjwUmPatJuMjOEZfKbbBUbbbF5B
-	 jhwwuSiNiIg90PU66vJUGfZNGC1jKaRy6A9AvU3a+aVau9HnrWuC9KSK4wY+cphvPC
-	 Zsz/RgAEeBttA==
-Message-ID: <sashiko-outbox-285898@kernel.org>
+	b=Y5VFh93dniQA0NNZNFiiFV51af7wZvcg2Cj/ORPFd5ANKO7eMpg4pcU5uxCho3zWB
+	 0tL0PxUj/BpuFop/UThIcuEZC0lt6HAz8zg0vbDROcyPSfaE9Y8Ms4DyKrJ7YDyi3a
+	 d6eP52bOqcn0IV72ZmJhcMi+tuH6Nc04boT86s4w6XayBJHLNbn51LanjhNbVjwSzQ
+	 gOa8jk1YnERxABtVxmdX8i+ixVgHr24Wun+n1RMYXCntCJW31eTzTAUf4Mr1d/HRgI
+	 INpn9fLrZd53FTQ8FkTpOS4HCts222FZL1aY4MtImILCPc53iJijmLCaKFRkWfIC3o
+	 VtOfcuBUjt2SQ==
+Message-ID: <sashiko-outbox-285899@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 4/9] md/raid10: reject discard when reshape is frozen
+Subject: Re: [PATCH v2 5/9] md/raid10: fix wrong data offset for frozen
+ reshape
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Li Youhong" <dayou5941@163.com>
 Cc: linux-raid@vger.kernel.org, yukuai@fygo.io
-In-Reply-To: <20261223095654.847848-5-dayou5941@163.com>
+In-Reply-To: <20261223095654.847848-6-dayou5941@163.com>
 References: <20261223095654.847848-1-dayou5941@163.com>
- <20261223095654.847848-5-dayou5941@163.com>
+ <20261223095654.847848-6-dayou5941@163.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-raid@vger.kernel.org
@@ -60,97 +61,114 @@ List-Unsubscribe: <mailto:linux-raid+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-raid+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 23 Dec 2026 10:11:35 +0000
+Date: Wed, 23 Dec 2026 10:11:41 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [High] md/raid10: raid10_handle_discard() races with end_reshape() on
-  chunk_sectors
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [High] md/raid10: stale data_offset during clustered md_reload_sb()
+  reshape finish
+- [Medium] md/raid10: missing smp_rmb() and READ_ONCE() in
+  choose_data_offset()
 --
 
-commit 1665018481fb527aeceaee557200b710048b1050
+commit f839bee94a95299acd4c8954d09c00b46788576a
 Author: Li Youhong <liyouhong@kylinos.cn>
 
-md/raid10: reject discard when reshape is frozen
+md/raid10: fix wrong data offset for frozen reshape
 
-This commit replaces the MD_RECOVERY_RESHAPE checks in
-raid10_handle_discard() with conf->reshape_progress !=3D MaxSector so that
-discards are still rejected when a reshape is frozen.
+This commit changes choose_data_offset() to check whether
+conf->reshape_progress equals MaxSector instead of testing
+MD_RECOVERY_RESHAPE, so that I/O during a frozen reshape continues to use
+new_data_offset for already-moved blocks.
 
 > diff --git a/drivers/md/raid10.c b/drivers/md/raid10.c
-> index 107fe84ac86b2..5c7dedf7a54dd 100644
+> index 5c7dedf7a54dd..88f94ba52c2e1 100644
 > --- a/drivers/md/raid10.c
 > +++ b/drivers/md/raid10.c
-> @@ -1590,16 +1590,24 @@ static int raid10_handle_discard(struct mddev *md=
-dev, struct bio *bio)
->  	unsigned int end_disk_index;
->  	unsigned int remainder;
-> =20
-> -	if (test_bit(MD_RECOVERY_RESHAPE, &mddev->recovery))
+> @@ -1067,7 +1067,16 @@ static void unfreeze_array(struct r10conf *conf)
+>  static sector_t choose_data_offset(struct r10bio *r10_bio,
+>  				   struct md_rdev *rdev)
+>  {
+> -	if (!test_bit(MD_RECOVERY_RESHAPE, &rdev->mddev->recovery) ||
+> +	struct r10conf *conf =3D rdev->mddev->private;
+> +
 > +	/*
-> +	 * Discard is mapped with the new geometry and does not set
-> +	 * R10BIO_Previous, so it is unsafe while a reshape is incomplete.
-> +	 * Check conf->reshape_progress instead of MD_RECOVERY_RESHAPE,
-> +	 * since the latter is cleared once the sync thread is stopped,
-> +	 * for example by writing 'frozen' to sync_action, while the
-> +	 * reshape is not finished yet.
+> +	 * R10BIO_Previous is set by raid10_find_phys() if the data of the
+> +	 * bio is not moved by reshape yet. Check conf->reshape_progress
+> +	 * instead of MD_RECOVERY_RESHAPE, since the latter is cleared once
+> +	 * the sync thread is stopped, while the reshape is not finished yet,
+> +	 * for example by writing 'frozen' to sync_action.
 > +	 */
-> +	if (conf->reshape_progress !=3D MaxSector)
->  		return -EAGAIN;
-> =20
->  	wait_barrier(conf);
-> =20
->  	/*
-> -	 * Check reshape again to avoid reshape happens after checking
-> -	 * MD_RECOVERY_RESHAPE and before wait_barrier
-> +	 * Check reshape again to avoid reshape starting after the first
-> +	 * check and before wait_barrier.
->  	 */
-> -	if (test_bit(MD_RECOVERY_RESHAPE, &mddev->recovery))
-> +	if (conf->reshape_progress !=3D MaxSector)
->  		goto out;
-> =20
->  	if (geo->near_copies)
+> +	if (conf->reshape_progress =3D=3D MaxSector ||
+>  	    test_bit(R10BIO_Previous, &r10_bio->state))
+>  		return rdev->data_offset;
+>  	else
 
 [Severity: High]
-Can this regression cause raid10_handle_discard() to race with
-end_reshape() on mddev->chunk_sectors?
+Can this direct concurrent local I/O on a clustered RAID10 array to a stale
+rdev->data_offset while md_reload_sb() is finishing a reshape?
 
-Previously, MD_RECOVERY_RESHAPE stayed set until md_reap_sync_thread()
-cleared it after raid10_finish_reshape() updated mddev->chunk_sectors.
-Now end_reshape() resets conf->reshape_progress to MaxSector before
-sleeping calls such as mddev_update_io_opt() and close_sync().
+When a data-offset-changing reshape finishes, a remote cluster node runs
+process_metadata_update() -> md_reload_sb() without suspending local I/O.
+md_reload_sb() reloads only disk nr before calling check_sb_changes(), which
+sets conf->reshape_progress to MaxSector before reloading the other disks:
 
-CPU0                                CPU1
-end_reshape()
-  conf->reshape_progress =3D MaxSector
-                                    raid10_handle_discard()
-                                      conf->reshape_progress =3D=3D MaxSect=
-or
-                                      wait_barrier(conf)
-                                      uses geo->chunk_shift (new)
-                                      uses mddev->chunk_sectors (old)
-                                        <-- wrong offset / underflow
-...
-md_reap_sync_thread()
-  raid10_finish_reshape()
-    mddev->chunk_sectors =3D ...
-  clear_bit(MD_RECOVERY_RESHAPE, ...)
+CPU0 (md_reload_sb)                  CPU1 (local I/O)
+read_rdev(mddev, rdev_nr)
+check_sb_changes()
+  raid10_update_reshape_pos()
+    conf->reshape_progress =3D
+      MaxSector
+                                     choose_data_offset(..., rdev_other)
+                                       conf->reshape_progress =3D=3D MaxSec=
+tor
+                                       return rdev_other->data_offset
+                                       <-- stale pre-reshape offset
+rdev_for_each_rcu(rdev, mddev)
+  read_rdev(mddev, rdev)
 
-During a reshape that changes chunk size, raid10_handle_discard() uses
-the new geo->chunk_shift for stripe indices and boundary offsets, but
-uses the stale mddev->chunk_sectors for dev_start and dev_end on other
-disks.
+Previously, MD_RECOVERY_RESHAPE stayed set until resync_lockres was
+released, so choose_data_offset() kept returning rdev->new_data_offset.
+With this regression, I/O to all other disks uses the stale pre-reshape
+rdev->data_offset during the read_rdev() loop, corrupting data.
 
-That discards the wrong physical offsets on member disks, and when the
-chunk size grows on an odd-disk array, dev_start can exceed dev_end and
-underflow dev_end - dev_start passed to md_submit_discard_bio().
+Similarly, on remote reshape start, check_sb_changes() ->
+raid10_update_reshape_pos() moves conf->reshape_progress away from MaxSector
+before rdev->new_data_offset is reloaded on the other disks.
 
-Checking both conf->reshape_progress !=3D MaxSector and
-test_bit(MD_RECOVERY_RESHAPE, &mddev->recovery), or using
-1 << geo->chunk_shift instead of mddev->chunk_sectors, would close this
-window.
+[Severity: Medium]
+Does choose_data_offset() need READ_ONCE() and a pairing smp_rmb() when
+checking conf->reshape_progress?
+
+end_reshape() runs concurrently with normal I/O from raid10_sync_request()
+without freezing or suspending the array.  It calls md_finish_reshape() to
+update rdev->data_offset, executes smp_wmb(), and then sets
+conf->reshape_progress to MaxSector:
+
+CPU0 (end_reshape)                CPU1 (normal I/O)
+md_finish_reshape()
+  rdev->data_offset =3D
+    rdev->new_data_offset
+smp_wmb()
+conf->reshape_progress =3D
+  MaxSector
+                                  choose_data_offset()
+                                    load rdev->data_offset (stale)
+                                    load conf->reshape_progress (MaxSector)
+                                    return stale rdev->data_offset
+                                    <-- wrong data offset
+
+Without a read barrier, a weakly ordered CPU (or compiler hoisting of
+rdev->data_offset) can observe conf->reshape_progress =3D=3D MaxSector with=
+ the
+stale pre-reshape rdev->data_offset, causing silent data corruption.  On
+32-bit platforms with 64-bit sector_t, plain loads can also tear.
+
+RAID5's use_new_offset() in drivers/md/raid5.c reads conf->reshape_progress
+and executes smp_rmb() before returning so the updated rdev->data_offset is
+visible.  Reading conf->reshape_progress with READ_ONCE() followed by
+smp_rmb() would close this race.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261223095654.8478=
-48-1-dayou5941@163.com?part=3D4
+48-1-dayou5941@163.com?part=3D5
