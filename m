@@ -1,48 +1,48 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.2
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798019846;
-	b=jrap86zFYzhtioxSKDn9o66tQSxbqa4LET86XW/Hti95zhuzzwU51l6gv+djjl2z4C/U
-	 7BiOId029ruBBMxS1GeMqgsjboNM609GbfjNVcMjxcWLfIK2nAeo070hcT3tCaxMg173H
-	 9J6TIrTLeDlSGjNUTGZQ8+45gnPSNJ4G+h5UFFn9wurh5AAEOOeTeH4s7uMdEN4WU+995
-	 EE1svGcd7fCeIFmpVRLHUu7xVVB36UPjg6MCT3jQbIbwEz+QWkbAAH054tbkaHNoFxfUq
-	 rKHLhb/1whSkff4R8jFav44DzFlslp/mQ7ZMAY70QX5g2QDwq+SIncEhNB2zpT/IvmA==
+	t=1798019843;
+	b=L5Db9TGKp0EWwKGbHBg5lMq9E+ZZYObp0oRatKSseqH1DL8Zbzv2ktskYTAVKXQfWXLP
+	 59INBruTEJKK/M4NMQosGyOqIVY20M4KahJzD8V5S/t7Bc0s9T+BigQe6dU7xrFYysDFG
+	 u/ikYqN0mK2HoSuOlosHDBYFElFcNHXDCEW9BLM1ZzDIHZuL4+ZcOAlv9l/4/pWiwehHX
+	 paLPVpnDNliA9O/8SScarQfTQRgU+d9v2WyYv6cbxQSCUlBRk5me4vhbQfM0bAfpzRA3v
+	 /KxGSrinCy3LzVdEn6r/BcX1KzIdKqKpXv4I7kvNs163B79zIjCUCsui3+Ohm7dunGg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798019846;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798019843;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
 	 X-CM-SenderInfo;
-	bh=Ay/5a1bixqG/Bf4TODuy9CfaNYuaLX0wGEdz7QL1hbI=;
-	b=ytOAQPUYoH3mYCTaEQZG0KQUunHPmfxUQpNKxgsFO0EA6/bZpM9YXqmln5dzicNYaEWq
-	 JUN6x/LluHazuxi9BvOlq2/CWP1dArUh3AN8ngKe3oWvyZdEPz+61CEgRjNsd2B7ScCn8
-	 gAWN+H20c65Ic9sVEIrN16oKLfgX/9Xbb+I+T2v9x0wzS972pMRs2RK5d4NtD/Cgn73rM
-	 iGgeKTfbQS5VuDEDqwPsRvwJGP7iAqv2POZnOGCMtNFWs7YhbjLhgAsCEveFIAQcuk1tp
-	 U8grfwU7KcQVJV/N06h2//Lr4Ke6U3k3sISygZ3Zp/IfFXZuYm5oZM24PRPxy7tNctQ==
+	bh=qK0QF/uxtyp+jjS1LcWoATZC3R2Sy9Bka/QEshwDU9M=;
+	b=GEJUv9GtzzK8T0eP0wl+ZdJhsTukvjUOawyNuUHgiBcv1nO3cylIq7gohd9lfJCdRtYA
+	 i8LrswSUvB+1ZTUtL58cIzI73+1QcAg1/paLzopZquvJfOyfiMWd6nNX0yZ37nbHQJSxr
+	 F1ZEKsbNm+KHCtzWWDwVXhCr8vS4Zjm1RrRsG22QXJTeREg1oUOiPYy0BJBQh1xUb0aoo
+	 2knndI2OD6hEXQtW6u1Vg7A4XWhJwY6MReQOv/LM+Owmht/w9y2XHmUtpefpHWPKY+pBd
+	 ZaT1z92X5//TSLwJ3D/fDotXWERhPsNu/EU415YK3ZbFQa15FK0uOjaJ9OIZi8skSYg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=DrQIZQhk;
-	arc=none smtp.remote-ip=220.197.31.5
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.5])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b="Qn/Q5a0B";
+	arc=none smtp.remote-ip=117.135.210.2
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79ECA606A68E;
-	Wed, 23 Dec 2026 09:57:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 79ECA606A68E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 528C7606A31A;
+	Wed, 23 Dec 2026 09:57:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 528C7606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=DrQIZQhk
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Qn/Q5a0B
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=Ay
-	/5a1bixqG/Bf4TODuy9CfaNYuaLX0wGEdz7QL1hbI=; b=DrQIZQhka44R+fhG4u
-	//6kfHzGoKVcc9seNxGbyT4mhoDlLSm7+DR9cOlsmynajT8Z+3ROpERlkhPm59Km
-	Kvxcd+1iY2c28sHM487TJrZxsRToChscVQhPqkMMFKSvafOxzhGT+ia/+ne21Wql
-	cdreL39Ul6kJECP5+lHdloVcg=
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=qK
+	0QF/uxtyp+jjS1LcWoATZC3R2Sy9Bka/QEshwDU9M=; b=Qn/Q5a0BCvFUrHVSkm
+	LykW0d/UNiLZk0nkrh7L0vVQZkPF61cpYKcRfbI4WyBlK7GffwK0HWLJKWZsNoeO
+	eER2oo15Y3Jdel5/GJ0k3xkcrgycamShLrq/ljz99nSuS+AvqpCpuFa+q3ROSz5b
+	KZVW4GboXf82NeEWLVnEVmjac=
 Received: from localhost.localdomain (unknown [])
-	by gzga-smtp-mtada-g1-4 (Coremail) with SMTP id _____wCXXMzpmitrfaD0QQ--.15788S11;
-	Wed, 23 Dec 2026 17:57:10 +0800 (CST)
+	by gzga-smtp-mtada-g1-4 (Coremail) with SMTP id _____wCXXMzpmitrfaD0QQ--.15788S4;
+	Wed, 23 Dec 2026 17:57:03 +0800 (CST)
 From: "Li Youhong" <dayou5941@163.com>
 To: song@kernel.org,
 	yukuai@fygo.io
@@ -51,9 +51,9 @@ Cc: magiclinan@didiglobal.com,
 	linux-raid@vger.kernel.org,
 	Li Youhong <liyouhong@kylinos.cn>,
 	stable@vger.kernel.org
-Subject: [PATCH v2 9/9] md/raid10: fix lost write for write IO that waits for blocked rdev
-Date: Wed, 23 Dec 2026 17:56:54 +0800
-Message-Id: <20261223095654.847848-10-dayou5941@163.com>
+Subject: [PATCH v2 2/9] md/llbitmap: wake up IOs waiting for the page if suspend timed out
+Date: Wed, 23 Dec 2026 17:56:47 +0800
+Message-Id: <20261223095654.847848-3-dayou5941@163.com>
 X-Mailer: git-send-email 2.25.1
 In-Reply-To: <20261223095654.847848-1-dayou5941@163.com>
 References: <20261223095654.847848-1-dayou5941@163.com>
@@ -67,124 +67,57 @@ List-Owner: <mailto:linux-raid+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wCXXMzpmitrfaD0QQ--.15788S11
-X-Coremail-Antispam: 1Uf129KBjvJXoWxGFW8CryxXw48GF48Kw1kuFg_yoWrZr1Up3
-	9IgF4rJFWDKa1SqanrJF1UWw1Y9w1rJrW3ArW3K343t3yfJrn7KFn5XrWYkryjvrZ3Wrs8
-	Xrs0vrWUCFyqvFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07j2RRiUUUUU=
-X-CM-SenderInfo: 5gd103ivzuiqqrwthudrp/xtbC+RaJOGsrmvYB0QAA3i
+X-CM-TRANSID:_____wCXXMzpmitrfaD0QQ--.15788S4
+X-Coremail-Antispam: 1Uf129KBjvJXoW7KFy5Gr4kuw4xGFyfKw1kuFg_yoW8AFWfpr
+	WfKr4FkFs5JF42ga1UAwsrZF1Yvan7trZ3Cry8Aas5Za15KFZ5tw48GFW0q3Z7Crn5JFy5
+	Jw45Wa93Ga4UCrJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jqeHDUUUUU=
+X-CM-SenderInfo: 5gd103ivzuiqqrwthudrp/xtbC+g+HNmsrmu8RbwAA3P
 
 From: Li Youhong <liyouhong@kylinos.cn>
 
-raid10_write_request() calculates the layout of the bio with
-raid10_find_phys() first, then calls wait_blocked_dev() to wait for the
-blocked rdev to be unblocked. The barrier is released while waiting, so
-a concurrent reshape can make progress and pass this bio.
+llbitmap_suspend_timeout() kills the percpu reference of a page and
+waits for in-flight writes to be done, so that daemon can clear dirty
+bits for the page. If it times out, the percpu reference is resurrected
+and the page is skipped.
 
-Once the rdev is unblocked, wait_blocked_dev() only retries the blocked
-check. The write still uses the layout calculated before the wait:
-R10BIO_Previous is set, so that the write is submitted to data_offset,
-which is the old location that is already moved away by the reshape.
-The new location will never get this write, and the old data will be
-read back after the reshape is done. Note that the caller is not aware
-of this as the write is successful.
+However, IOs that hit the page while the reference was dying are waiting
+in llbitmap_raise_barrier():
 
-This can be reproduced with a reshape that changes data offset:
+	wait_event(pctl->wait, !percpu_ref_is_dying(&pctl->active));
 
-1) Pause the reshape before a specific sector.
-2) Set one member disk to blocked state, then write to the sector, the
-   write will wait for the blocked disk.
-3) Resume the reshape until it passes the sector, and pause again.
-4) Clear the blocked state of the member disk, the write goes to the
-   old location of the sector and is lost.
+percpu_ref_resurrect() doesn't wake them up, and if no other page is
+dirty but not expired, the daemon timer will not be armed again, in
+this case, the IOs will hang forever. And since those IOs hold the
+reference of mddev->active_io, mddev_suspend() will hang as well.
 
-Fix this problem by letting wait_blocked_dev() return to the caller
-right after the bio waited for a blocked rdev, instead of retrying the
-blocked check with the layout calculated before the wait.
-raid10_write_request() then releases the barrier and retries from the
-beginning, so that the layout is calculated again, and the bio is
-checked against the range that other nodes of the cluster are
-resyncing again, since a remote node might start resyncing the range
-of the bio while waiting. wait_blocked_dev() is also called for
-discards, which don't have a layout in r10_bio, and are still retried
-there.
+Fix this problem by waking up the waiting IOs after the reference is
+resurrected.
 
-Fixes: 3ea7daa5d7fd ("md/raid10: add reshape support")
+Fixes: d119bd2e1643 ("md/md-llbitmap: fix percpu_ref not resurrected on suspend timeout")
 Cc: stable@vger.kernel.org
 Signed-off-by: Li Youhong <liyouhong@kylinos.cn>
 ---
- drivers/md/raid10.c | 33 +++++++++++++++++++++++++++++++--
- 1 file changed, 31 insertions(+), 2 deletions(-)
+ drivers/md/md-llbitmap.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/drivers/md/raid10.c b/drivers/md/raid10.c
-index 5637d3910510..4e7df6ecfa77 100644
---- a/drivers/md/raid10.c
-+++ b/drivers/md/raid10.c
-@@ -1273,10 +1273,16 @@ static void raid10_write_one_disk(struct mddev *mddev, struct r10bio *r10_bio,
- 	}
- }
+diff --git a/drivers/md/md-llbitmap.c b/drivers/md/md-llbitmap.c
+index 1c9fcc746ec6..8af29a06e5c9 100644
+--- a/drivers/md/md-llbitmap.c
++++ b/drivers/md/md-llbitmap.c
+@@ -1112,7 +1112,13 @@ static int llbitmap_suspend_timeout(struct llbitmap *llbitmap, int page_idx)
  
--static void wait_blocked_dev(struct mddev *mddev, struct r10bio *r10_bio)
-+/*
-+ * Returns true if the bio waited for a blocked rdev. The barrier is
-+ * released while waiting, so reshape can pass this bio and the caller
-+ * must calculate the layout again.
-+ */
-+static bool wait_blocked_dev(struct mddev *mddev, struct r10bio *r10_bio)
- {
- 	struct r10conf *conf = mddev->private;
- 	struct md_rdev *blocked_rdev;
-+	bool waited = false;
- 	int i;
- 
- retry_wait:
-@@ -1325,8 +1331,19 @@ static void wait_blocked_dev(struct mddev *mddev, struct r10bio *r10_bio)
- 			__func__, blocked_rdev->raid_disk);
- 		md_wait_for_blocked_rdev(blocked_rdev, mddev);
- 		wait_barrier(conf);
-+		waited = true;
+ 	if (!wait_event_timeout(pctl->wait, percpu_ref_is_zero(&pctl->active),
+ 			llbitmap->mddev->bitmap_info.daemon_sleep * HZ)) {
 +		/*
-+		 * The layout of the bio can be changed by a reshape while
-+		 * waiting, go back to the caller to recalculate the layout,
-+		 * instead of retrying with a stale layout. Discards don't
-+		 * have a layout, and the caller doesn't recalculate it.
++		 * IOs that hit this page while the reference was dying are
++		 * waiting on pctl->wait, wake them up after the reference is
++		 * resurrected, otherwise they will never be woken up.
 +		 */
-+		if (r10_bio->sectors)
-+			return true;
- 		goto retry_wait;
+ 		percpu_ref_resurrect(&pctl->active);
++		wake_up(&pctl->wait);
+ 		return -ETIMEDOUT;
  	}
-+
-+	return waited;
- }
- 
- static bool raid10_write_request(struct mddev *mddev, struct bio *bio,
-@@ -1338,6 +1355,7 @@ static bool raid10_write_request(struct mddev *mddev, struct bio *bio,
- 	int max_sectors;
- 	bool atomic = bio->bi_opf & REQ_ATOMIC;
- 
-+retry:
- 	if ((mddev_is_clustered(mddev) &&
- 	     mddev->cluster_ops->area_resyncing(mddev, WRITE,
- 						bio->bi_iter.bi_sector,
-@@ -1391,7 +1409,18 @@ static bool raid10_write_request(struct mddev *mddev, struct bio *bio,
- 	r10_bio->read_slot = -1; /* make sure repl_bio gets freed */
- 	raid10_find_phys(conf, r10_bio);
- 
--	wait_blocked_dev(mddev, r10_bio);
-+	if (wait_blocked_dev(mddev, r10_bio)) {
-+		/*
-+		 * The barrier was released while waiting for the blocked
-+		 * rdev, reshape can pass this bio, and another node of the
-+		 * cluster might start resyncing the range of this bio.
-+		 * Retry from the beginning, so that the layout is
-+		 * calculated again, and the resyncing range is checked
-+		 * again.
-+		 */
-+		allow_barrier(conf);
-+		goto retry;
-+	}
- 
- 	max_sectors = r10_bio->sectors;
  
 -- 
 2.25.1
