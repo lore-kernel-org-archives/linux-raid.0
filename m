@@ -1,70 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.119
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=182.48.54.220
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797996222;
-	b=PIVqCe/nNKn7Q80wurO2+ql4JvO5chofIa6MX7dJy//0bCPDdwCuI1xmrUeAaFSbCzg3
-	 jNzFBhnriMqN/iAT6TrDMB0KvgdDAqZpMAdsFJfScw3u2xQGCoUkBnQT155+pnQjoWZsV
-	 sR3DvUG6KY8oBU9UXFOKlycF4ezZwG2zk8wOPhNfYIGpLQfDmB4n8x8mEwZDCcS4LiCvJ
-	 taUVHleFcvfzkhPkH9toeKH26L2Uw9TLkoOlBvRCFU4IbkNMDumexgz5sEQRGLJR2n7iy
-	 8JQ3ucXlXHjgXD7dA0ZRYW/Frp8CpsUAJX16tOVbqw77Ljo2Hx0tWKWtGDtUnzHeQHA==
+	t=1798012418;
+	b=uzfiGM1cUGHV6kJwnV7RHwkzGYpsz6nWGwgib6gWTXkllxKbAQjdDjsBlDzpVe9mwJkL
+	 L6N+aZ7cJRN+EwuoxpG2uUyRnM5MYn2ireUiSXSIfZAcFwi6Fi+bu4vHAlmDRab8FkZ7u
+	 xbdTJFYoonaSZivSR1SIAHEDzMwIewPR4dDvBm3ViqbZGou6iz0TBVjuOQfdsRbvbiGw9
+	 6lGIicbXjOtjYtjl5zvGnZksFYJToZMrTicrSHf1CYZBqDzh6wuyVxqklkDWfl7eA1hkK
+	 VyD6VWyiVXrLnrnos79X1X9fnY+GQAKsRE2d4j1QsWMMLXTOdaSGzfLAbm4Duei0f8Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797996222;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
-	 Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=m0GPUQk8Ha/6A8vOATQ5ObvG3dDPlNMb6j+MOdsAyu0=;
-	b=V3ORBAB1OgyYF/JuzASwrSwerXvvsXa7EOwaaHElCUjLam5MAorEn3VBGNVBJN3er04T
-	 XZ6jCKg50wjCnXuYt0OZAAUtKPQe60vh0WXBqBLxd8kfweX1Qw0qlIwma4JaShB/jsdpD
-	 eVsiopyOTjhJ2gR2cN0UxxBKjhoQuZUgr35R9ftzCusJ/Lcou9BFI216x6o0PtVugnskJ
-	 L+gX5UesuZLzR1qokxC832G9lLFwKLPLO89D8bDKoeE3AR+BeqZGl6Gmo6QvK8JeIWAEM
-	 IeGbmBGYpkLBUxJZpxgqZMSl9jtl9DaES/aYnv7Vec5vUGbE/P/O34ZilYY6zFOmQyA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798012418;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=6mCOvCsi2SBLWpNlWnD5KMdCbLMXLa/VA9Phux4Lf8A=;
+	b=OHqjCqzaA5u4AUdnWl2wPJunWx4Qvgx7AFjekKuHLXybqMR9W0cegILUA9Va3Y05Khh5
+	 oTMeukXfQQrtUvQ0CHRAE+G7QubFt1CFy6qod/X/ikDEEXE55iDT7Lre7KqKT10EATxk/
+	 +xPJf32lsHdj886V/uagk6ce8e5zDMyFi/gmqHT+2Oc8S/gBzSrfXKCPv+6vQOEcFJAVR
+	 ZEoRBmMTb5i7S+kpGB0iqbmZr1DmjIIIzD9rVsl2bs70hsFwA4Di48GoYYYz97vibqq0x
+	 OueSrG5LERduV92hbZpCfxYZndtAQwMzHXwJxpIPfT08E8S+fVsOU9dgvx//Tbb6Nqg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.alibaba.com;
-	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b="jFxvM/t6";
-	arc=none smtp.remote-ip=115.124.30.119
-Received: from out30-119.freemail.mail.aliyun.com (out30-119.freemail.mail.aliyun.com [115.124.30.119])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 229EA606A334;
-	Wed, 23 Dec 2026 03:23:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 229EA606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
+	dmarc=none header.from=snowrabbit.org;
+	spf=pass smtp.mailfrom=snowrabbit.org;
+	dkim=pass header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=1VuzGPMk;
+	arc=none smtp.remote-ip=182.48.54.220
+Received: from bambi.snowrabbit.org (bambi.snowrabbit.org [182.48.54.220])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9C8C2606A31A;
+	Wed, 23 Dec 2026 07:53:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9C8C2606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=snowrabbit.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=snowrabbit.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=jFxvM/t6
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1797996219; h=From:To:Subject:Date:Message-Id:MIME-Version:Content-Type;
-	bh=m0GPUQk8Ha/6A8vOATQ5ObvG3dDPlNMb6j+MOdsAyu0=;
-	b=jFxvM/t6BEFX+3K4xj+TX0CRtCsVUyOh4Aa3hw6aRA2s34a/LPbSLk7zEJ6DruKx8ve+LartZbZgIVpJ9N1R9nb2a+N7FU9N7xQaF0h2D4bCBHiWNw9TCCb9MD/+v+bWCIAp62xSZsjNUSR9+PRq+F50iPiPcryOUn3NdpMGcHg=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R691e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033032031034;MF=yunye.zhao@linux.alibaba.com;NM=1;PH=DS;RN=16;SR=0;TI=SMTPD_---0XICNm5Q_1797996217;
-Received: from j66c13357.sqa.eu95.tbsite.net(mailfrom:yunye.zhao@linux.alibaba.com fp:SMTPD_---0XICNm5Q_1797996217 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Wed, 23 Dec 2026 11:23:38 +0800
-From: Yunye Zhao <yunye.zhao@linux.alibaba.com>
-To: Yu Kuai <yukuai@fygo.io>,
-	Ni Xiao <nixiao@fygo.io>
-Cc: Yunye Zhao <yunye.zhao@linux.alibaba.com>,
-	Song Liu <song@kernel.org>,
-	Sasha Levin <sashal@kernel.org>,
-	stable@vger.kernel.org,
+	dkim=pass (2048-bit key, unprotected) header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=1VuzGPMk
+Received: by bambi.snowrabbit.org (Postfix, from userid 3001)
+	id 210C0C92F3; Wed, 23 Dec 2026 16:53:36 +0900 (JST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=snowrabbit.org;
+	s=bambi; t=1798012416;
+	bh=ppq4JCJeMWw6kych2XBhRJZmkB7M7aEAPEpsNvnv6Zw=;
+	h=From:To:Cc:Subject:Date:From;
+	b=1VuzGPMkRO9QAOoHKsw2Gs94Rz2EOtj2Nw979l9PFhAoZ3SA0vyA97/TIjwk/u6Gb
+	 T9jYUbz5rMGFaYfhSqTuYIDTplN5hBRSAIyn5j/zRVgWr42zePn7G1KRqlVjhFM/ZP
+	 eyOcdfudntDevD4XvN+MdqNeXXL6rN/ishEbqU7gLKOkVcXEEFLQUZDv8GNPw2FWVB
+	 Qloxcy+BTwdUi21jf6W6C3TXyLuXOKK92lW5HgdbCaCedY3N2e7VXf/5kcIufDbaSI
+	 4i7CHEd1ly6oEZFuGHtfiKg97S2wIqPcAwVaPdyww+gTQxa2k5Nxi17eDC85YEHUAO
+	 uzl8wLDbej9oQ==
+From: Showta Ishizaki <zakinko@snowrabbit.org>
+To: Song Liu <song@kernel.org>,
+	Yu Kuai <yukuai@fygo.io>
+Cc: Li Nan <magiclinan@didiglobal.com>,
+	Ni Xiao <nixiao@fygo.io>,
+	NeilBrown <neil@brown.name>,
 	linux-raid@vger.kernel.org,
-	Li Nan <magiclinan@didiglobal.com>,
-	Mikulas Patocka <mpatocka@redhat.com>,
-	Mike Snitzer <snitzer@kernel.org>,
-	Alasdair Kergon <agk@redhat.com>,
-	Benjamin Marzinski <bmarzins@redhat.com>,
-	joseph.qi@linux.alibaba.com,
-	Greg KH <gregkh@linuxfoundation.org>,
-	dm-devel@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 6.6.y v2 00/19] md/dm-raid: fix reshape/suspend regressions
-Date: Wed, 23 Dec 2026 11:23:37 +0800
-Message-Id: <20261223032337.51506-1-yunye.zhao@linux.alibaba.com>
-X-Mailer: git-send-email 2.19.1.6.gb485710b
-In-Reply-To: <cover.1797408897.git.yunye.zhao@linux.alibaba.com>
-References: <cover.1797408897.git.yunye.zhao@linux.alibaba.com>
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org,
+	Showta Ishizaki <zakinko@snowrabbit.org>
+Subject: [PATCH] md: fix NULL pointer dereference in md_check_no_bitmap()
+Date: Wed, 23 Dec 2026 16:53:25 +0900
+Message-ID: <20261223165325.md-no-bitmap-1@snowrabbit.org>
 X-Mailing-List: linux-raid@vger.kernel.org
 List-Id: <linux-raid.vger.kernel.org>
 List-Post: <mailto:linux-raid@vger.kernel.org>
@@ -74,43 +63,66 @@ List-Unsubscribe: <mailto:linux-raid+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-raid+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-Hi Kuai, Ni Xiao,
+Assembling a raid0 or linear array whose superblock says that it has a
+bitmap crashes, where it should be refused:
 
-Gentle ping on this series. v2 was tested on 6.6.165:
-shell/lvconvert-raid-reshape.sh hangs on the baseline and passes with the
-series.
+ BUG: kernel NULL pointer dereference, address: 0000000000000008
+ RIP: 0010:md_check_no_bitmap+0x12/0x60
+ Call Trace:
+  raid0_run+0x36/0x120
+  md_run+0x4b9/0xa10
+  do_md_run+0x19/0x140
+  array_state_store+0x4c0/0x5e0
+  md_attr_store+0x8e/0x160
 
-01/19 ("md: cleanup pers->prepare_suspend()") is the only point from
-Sasha's review still open; the other three have commits picked already.
-The patch drops the 868bba54a3bc suspend/reshape protection. Upstream
-could drop it only because 4717c0287522 had already moved every suspender
-off reconfig_mutex. 6.6 still has the legacy mddev_suspend() callers, so a
-suspender holding reconfig_mutex can deadlock in the window where
-MD_RECOVERY_RUNNING is set but sync_thread is not registered yet.
+md_check_no_bitmap() prints the name of the personality and takes it from
+mddev->pers. It is called from ->run(), and md_run() sets mddev->pers only
+after ->run() has succeeded.
 
-Before I send v3, which direction do you prefer? Sasha needs an md ack on
-the 6.6 adaptations, and the 19/19 bi_status fix has to land in 6.18.y and
-6.12.y first.
+Take the name from mddev->clevel. md_run() copies it there from the
+personality before it calls ->run(), and so does level_store().
 
- A) also backport the suspend conversion through 4717c0287522: 54 patches
-    (52 faithful backports, 2 stable-only partial backports). Locking then
-    matches upstream; the cost is the ~18 extra commits v2 did not need.
+Fixes: 36d091f4759d ("md: protect ->pers changes with mddev->lock")
+Cc: stable@vger.kernel.org
+Signed-off-by: Showta Ishizaki <zakinko@snowrabbit.org>
+---
+I ran into this while writing down the on-disk format from what the kernel
+does with it. One of the tests set MD_FEATURE_BITMAP_OFFSET and a
+bitmap_offset of 8 by hand in the superblocks of a raid0, fixed the
+checksums and assembled the array. I have not seen an array get into this
+state by itself.
 
- B) keep the 6.6 locking and add a 6.6-only reshape_interrupted() check:
-    26 patches, much smaller, but one of them has no upstream equivalent
-    and the void md_write_start() then relies on MD_ALLOW_SB_UPDATE
-    clearing MD_SB_CHANGE_PENDING without reconfig_mutex.
+The trace is from md-7.5 at e6a5c9f5756f. raid0 and linear both crash there
+in QEMU, with v1.2 and with v0.90 superblocks (MD_SB_BITMAP_PRESENT). With
+the patch all four are refused with -EINVAL:
 
-Happy to post the full A and B patch lists, or to run any test you would
-like to see first.
+  md0: bitmaps are not supported for raid0
+  md: pers->run() failed ...
 
-01/19: https://lore.kernel.org/all/e2d3dbac7359878caf187380f47220c5e2cae947.1797408897.git.yunye.zhao@linux.alibaba.com/
-v2: https://lore.kernel.org/all/cover.1797408897.git.yunye.zhao@linux.alibaba.com/
-Sasha's review: https://lore.kernel.org/all/2026-12-17-1-daily-reply-0001@kernel.org/
-6.18.y: https://lore.kernel.org/all/20261216130454.61083-1-yunye.zhao@linux.alibaba.com/
+and the array assembles again, with its data intact, once the old
+superblocks are put back. Ordinary raid0 and linear arrays still assemble.
+Changing a raid1 with a bitmap to raid0 is still refused in
+raid0_takeover(), and works once the bitmap is removed.
 
-Thanks,
-Yunye
+It applies to 6.18.y as it is. 6.12.y and older have mddev->pers->name in
+that line.
+
+ drivers/md/md.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/drivers/md/md.c b/drivers/md/md.c
+index 05d0890fc1f4..8f782603dc50 100644
+--- a/drivers/md/md.c
++++ b/drivers/md/md.c
+@@ -1364,7 +1364,7 @@ int md_check_no_bitmap(struct mddev *mddev)
+ 	if (!mddev->bitmap_info.file && !mddev->bitmap_info.offset)
+ 		return 0;
+ 	pr_warn("%s: bitmaps are not supported for %s\n",
+-		mdname(mddev), mddev->pers->head.name);
++		mdname(mddev), mddev->clevel);
+ 	return 1;
+ }
+ EXPORT_SYMBOL(md_check_no_bitmap);
