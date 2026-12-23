@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.3
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798019854;
-	b=XxZz6YF+STeaoCBv1OO39qesderehWA2BZ3Iz/ME/B1tsXeeLl5mH2cePuRMPFbjjjit
-	 ash5gZFGPrh/X0aCThETFg6YGBcgEPRavtZ7uA9XkapebFcZtSbxQgJ8nXVz4COJbTTkv
-	 R4Gj+mpWexdnSXyQbBPg3reNuvziNHFUy8VUEfPOsddNU0fFTofZMWzfLSXEaQsjRdXi/
-	 uwYxI84mNIcg8rCprAPpy7/K8TkoouYkN7+FcRwXFW3JILiAuxa8q3CnZzU5hP5szc/nm
-	 wDXbQ8Q+0T7rI9VNgIXqSz9jzodD/8A3WnwoQG8G88yPtJfOPfOCtZsH2pREckN0SJA==
+	t=1798019851;
+	b=l54qve7Eqkfp5fxP15mLEFpT1kopZ9Wk6RWw6N+OPwQaXXtK6k7ybiO7tOIopvdRxRqv
+	 fy1BjLD0oidddCm5be4qWMU24m1teBiPMW2g3uybwNsz0Y03XsBNm2ZKNCMh3h0WWRkeV
+	 gK539Wzbph70g9rrMWq4wX4Hl+luNUdLvthkRy3M/Xoyefe54b6GPMvDT2cpyrHPSd0/F
+	 67zjNc4ng0lM+BYF+1Eiq4SJBm44+U/vxglbBLzTj/Sh571znzSp9dmg2ZsUHGKtxBNVl
+	 9d9khdULyCS/1Nn8Qq7Fy9i33GZ2dUsJCVo/qin2tr212gC08F2BCEAer9JfAvjo2ug==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798019854;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798019851;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
 	 X-CM-SenderInfo;
-	bh=221GMcYKlPCtEgKVktXg9JUaZ29Qng5unSq+s76EnPo=;
-	b=0fkQ2lGW/pXlEJWS5MQuu7/YIbpXWYojDff6CzCaVvyAd09Y7djLh7ts28vKMqyut2IO
-	 7SJtxNEfy0BhY6SE1vU1a/nGdUCaEKIopZA22rRjOQkIENXWxUsaYPwNDMDxL/hjbZfoU
-	 X7QBm/j6jQl0wCiCownFhmv7xFohYRUtkXdlcc1ForeWXMBz5NI9edSo1KUYW1GivsG4r
-	 M2WiKiOTwxXpLgiaHRnMyEhZr8AWJ5U2NE5l5+KioC6ze/uOt1oLWg5hSmb/6onGz0AiP
-	 Wl1DC371bMMJOlkbQqF07sY66YKQGF2Hhu1h8lnxDfo0xQ/3BHWF1s83BiO+uASB7tg==
+	bh=ul17WI3R+UjJGfcaZ4+QEyP/oKu7whB6QvROdIrbDeI=;
+	b=HGa1RfhvJDQvikPoWf1O2r4WJ0eEgXSwNqMvCxp7W1fqy3+E1n7BRFn7JY2vDveVbj8m
+	 xtPkP81qPCf3XWpnk+tQ9gYoHxaQtcPF+7WSe+gkNhCFc6SMPNkpUaMP36cD6qe0JYGTj
+	 +r4zG/Efxd7O1uwXnxgrD4yeP4a0f2WcE0gNggUzgxhF92LnIhPme6UqeqMHdTiGIJeji
+	 FnYUV3l2/Bulbk4OjH0jnlK8cpEX2Rwv6/xGCsoZnnmcb/yM+01xXvJxHxCbC3EeHZCgg
+	 9If5NJeZAYQlXC1aJeo0IrHmeHMwGM99a1zm/SKx/pk8LMjWwKpN9Vk/UvkPBcWYxjg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Kg1+VsZa;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=gqVF5e04;
 	arc=none smtp.remote-ip=117.135.210.3
 Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.3])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A7E9606A33A;
-	Wed, 23 Dec 2026 09:57:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0A7E9606A33A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2BA6606A31A;
+	Wed, 23 Dec 2026 09:57:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C2BA6606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Kg1+VsZa
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=gqVF5e04
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=22
-	1GMcYKlPCtEgKVktXg9JUaZ29Qng5unSq+s76EnPo=; b=Kg1+VsZag66FxOygbM
-	TMwxOZQJ5/w6xc8LvH7xl8SEiWcnayrs76Y+q6YQjCWCtew7bvoGdu8TUMbh4hvl
-	2ZPvG6k7kGXa+gs2scGKXnFdm5oX9VJhMTvrPOc/YFoSyugTHeIUOidA3FdSNENw
-	vjZwxDmAThnrlh95QQSrLOMfY=
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=ul
+	17WI3R+UjJGfcaZ4+QEyP/oKu7whB6QvROdIrbDeI=; b=gqVF5e04cSbA4eAA1e
+	vUsZvU7IsBABHJ9J0aR+MunM86BVuEplAAhXNB7X+V8G2fg6YJcPqarplvlp6jMm
+	OBQJqz6MmmkQQxHqg6orpdxulW/mGkwmkid8tLww6iBbsShP7P2xhTTfp6m/p8zD
+	Fm/erU/97iOEeiK/y0uid5wz4=
 Received: from localhost.localdomain (unknown [])
-	by gzga-smtp-mtada-g1-4 (Coremail) with SMTP id _____wCXXMzpmitrfaD0QQ--.15788S10;
-	Wed, 23 Dec 2026 17:57:09 +0800 (CST)
+	by gzga-smtp-mtada-g1-4 (Coremail) with SMTP id _____wCXXMzpmitrfaD0QQ--.15788S8;
+	Wed, 23 Dec 2026 17:57:07 +0800 (CST)
 From: "Li Youhong" <dayou5941@163.com>
 To: song@kernel.org,
 	yukuai@fygo.io
@@ -51,9 +51,9 @@ Cc: magiclinan@didiglobal.com,
 	linux-raid@vger.kernel.org,
 	Li Youhong <liyouhong@kylinos.cn>,
 	stable@vger.kernel.org
-Subject: [PATCH v2 8/9] md/raid1: fix deadlock between write IO and raid1d
-Date: Wed, 23 Dec 2026 17:56:53 +0800
-Message-Id: <20261223095654.847848-9-dayou5941@163.com>
+Subject: [PATCH v2 6/9] md/raid10: fix wrong data offset for read error with reshape
+Date: Wed, 23 Dec 2026 17:56:51 +0800
+Message-Id: <20261223095654.847848-7-dayou5941@163.com>
 X-Mailer: git-send-email 2.25.1
 In-Reply-To: <20261223095654.847848-1-dayou5941@163.com>
 References: <20261223095654.847848-1-dayou5941@163.com>
@@ -67,134 +67,260 @@ List-Owner: <mailto:linux-raid+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wCXXMzpmitrfaD0QQ--.15788S10
-X-Coremail-Antispam: 1Uf129KBjvJXoWxZw45Ww1rGw1xGr1kKF47CFg_yoWrCFy5pw
-	40gF15JFWDGrWYqa1DAFWDCr1Fyw4xtrW2yrW7WwnFvan3KF97Ka1rXryYgrnYkayfJFs8
-	Z3WDArW3C3WjkF7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jIrWOUUUUU=
-X-CM-SenderInfo: 5gd103ivzuiqqrwthudrp/xtbC3hWJOGsrmvU9DwAA3n
+X-CM-TRANSID:_____wCXXMzpmitrfaD0QQ--.15788S8
+X-Coremail-Antispam: 1Uf129KBjvJXoWxtr4ruF1Uury3ury8Ww4UJwb_yoWfGw15p3
+	98tasay398Ja43Xw17JF97CFyFg34S9rW8t3srG34S9w1fKryqyFyUJFW0gFykJF98Cr42
+	q3yYqrW3uwn7G3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jcb1bUUUUU=
+X-CM-SenderInfo: 5gd103ivzuiqqrwthudrp/xtbC+ROIN2srmvMBngAA3j
 
 From: Li Youhong <liyouhong@kylinos.cn>
 
-Commit 88ed59c4cc6c ("md/raid1: factor out helper to handle blocked rdev
-from raid1_write_request()") factors out wait_blocked_rdev() from
-raid1_write_request(), however, allow_barrier() and wait_barrier() are
-dropped while waiting for the blocked rdev.
+sync_page_io() chooses the data offset by comparing the sector with
+mddev->reshape_position:
 
-Hence, write IO will hold the reference of conf->nr_pending while
-waiting for the blocked rdev to be unblocked:
+	else if (rdev->mddev->reshape_position != MaxSector &&
+		 (rdev->mddev->reshape_backwards ==
+		  (sector >= rdev->mddev->reshape_position)))
+		bio.bi_iter.bi_sector = sector + rdev->new_data_offset;
 
-	wait_barrier(conf, sector);
-	wait_blocked_rdev(mddev, bio);
+mddev->reshape_position is an array sector. However, raid10 passes
+device sector to sync_page_io() from fix_read_error(),
+fix_recovery_read_error(), r10_sync_page_io() and
+handle_reshape_read_error(), and device sector doesn't equal to array
+sector if copies is less than raid_disks.
 
-On the other hand, the blocked rdev is unblocked after kernel metadata
-records the fault or bad blocks. If raid1d is handling a read error at
-the same time, freeze_array() will wait for the count of
-conf->nr_pending to drop, and deadlock will be triggered:
+Take a 4 disks raid10 n2 array as an example, device sector is roughly
+half of array sector. For a block that array sector is in the range
+[reshape_position, 2 * reshape_position), data is not moved yet and
+should be read from data_offset. However, the device sector is less
+than reshape_position, hence new_data_offset is used instead. Then the
+stale data can be written to all copies by fix_read_error() or
+reshape.
 
-1) Write IO is waiting for the rdev to be unblocked, holding the
-   reference of conf->nr_pending;
-2) raid1d is waiting in freeze_array(), and can't update the
-   metadata.
+Fix this problem by adding a new helper sync_page_io_at(), which
+accepts the data offset from caller, and use this helper for raid10, so
+that the data offset is always consistent with choose_data_offset().
 
-Fix this problem by adding back allow_barrier() and wait_barrier()
-while waiting for the blocked rdev, so that raid1d can freeze the
-array and update the metadata to unblock the rdev.
+Note that handle_reshape_read_error() reads the data from the old
+layout before it is moved, and the temporary r10bio in it doesn't have
+R10BIO_Previous set, so rdev->data_offset is used directly.
 
-As the barrier is released while waiting for the blocked rdev, also
-handle the following two cases:
+Note that this issue only exists if new_data_offset doesn't match
+data_offset.
 
-- Read conf->raid_disks again on each retry, since conf->mirrors[] can
-  be reallocated by a concurrent reshape of a clustered array while
-  waiting.
-
-- For a clustered array, the bio goes back to the area_resyncing()
-  check once the rdev is unblocked, since another node might start
-  resyncing the range of the bio while waiting.
-
-Fixes: 88ed59c4cc6c ("md/raid1: factor out helper to handle blocked rdev from raid1_write_request()")
+Fixes: 1fdd6fc92f33 ("md: teach sync_page_io about new_data_offset.")
 Cc: stable@vger.kernel.org
 Signed-off-by: Li Youhong <liyouhong@kylinos.cn>
 ---
- drivers/md/raid1.c | 36 ++++++++++++++++++++++++++++++++----
- 1 file changed, 32 insertions(+), 4 deletions(-)
+ drivers/md/md.c     | 54 +++++++++++++++++++++++++++++++++--------
+ drivers/md/md.h     |  3 +++
+ drivers/md/raid10.c | 58 ++++++++++++++++++++++++++-------------------
+ 3 files changed, 80 insertions(+), 35 deletions(-)
 
-diff --git a/drivers/md/raid1.c b/drivers/md/raid1.c
-index 894efb50c6d5..b48fe4919cdc 100644
---- a/drivers/md/raid1.c
-+++ b/drivers/md/raid1.c
-@@ -1405,13 +1405,20 @@ static void raid1_read_request(struct mddev *mddev, struct bio *bio,
- 	raid_end_bio_io(r1_bio);
+diff --git a/drivers/md/md.c b/drivers/md/md.c
+index fab22eaa267b..b68f6e1903a9 100644
+--- a/drivers/md/md.c
++++ b/drivers/md/md.c
+@@ -1187,8 +1187,9 @@ int md_super_wait(struct mddev *mddev)
+ 	return 0;
  }
  
--static void wait_blocked_rdev(struct mddev *mddev, struct bio *bio)
-+static bool wait_blocked_rdev(struct mddev *mddev, struct bio *bio,
-+			      sector_t sector)
+-int sync_page_io(struct md_rdev *rdev, sector_t sector, int size,
+-		 struct page *page, blk_opf_t opf, bool metadata_op)
++static int __sync_page_io(struct md_rdev *rdev, sector_t sector, int size,
++			  struct page *page, blk_opf_t opf, bool metadata_op,
++			  sector_t data_offset)
  {
- 	struct r1conf *conf = mddev->private;
--	int disks = conf->raid_disks * 2;
--	int i;
-+	bool waited = false;
-+	int disks, i;
+ 	struct bio bio;
+ 	struct bio_vec bvec;
+@@ -1198,20 +1199,53 @@ int sync_page_io(struct md_rdev *rdev, sector_t sector, int size,
+ 	else
+ 		bio_init(&bio, rdev->bdev, &bvec, 1, opf);
  
- retry:
-+	/*
-+	 * The barrier is released while waiting for a blocked rdev, and
-+	 * conf->mirrors[] can be reallocated by a concurrent reshape of a
-+	 * clustered array, read conf->raid_disks again for each retry.
-+	 */
-+	disks = conf->raid_disks * 2;
- 	for (i = 0; i < disks; i++) {
- 		struct md_rdev *rdev = conf->mirrors[i].rdev;
+-	if (metadata_op)
+-		bio.bi_iter.bi_sector = sector + rdev->sb_start;
+-	else if (rdev->mddev->reshape_position != MaxSector &&
+-		 (rdev->mddev->reshape_backwards ==
+-		  (sector >= rdev->mddev->reshape_position)))
+-		bio.bi_iter.bi_sector = sector + rdev->new_data_offset;
+-	else
+-		bio.bi_iter.bi_sector = sector + rdev->data_offset;
++	bio.bi_iter.bi_sector = sector + data_offset;
+ 	__bio_add_page(&bio, page, size, 0);
  
-@@ -1428,10 +1435,20 @@ static void wait_blocked_rdev(struct mddev *mddev, struct bio *bio)
- 			mddev_add_trace_msg(rdev->mddev, "raid1 wait rdev %d blocked",
- 					    rdev->raid_disk);
- 			atomic_inc(&rdev->nr_pending);
-+			/*
-+			 * Release the barrier while waiting for the rdev to
-+			 * be unblocked, so that raid1d can freeze the array,
-+			 * then update the superblock to unblock the rdev.
-+			 */
-+			allow_barrier(conf, sector);
- 			md_wait_for_blocked_rdev(rdev, rdev->mddev);
-+			wait_barrier(conf, sector);
-+			waited = true;
- 			goto retry;
- 		}
- 	}
+ 	submit_bio_wait(&bio);
+ 
+ 	return !bio.bi_status;
+ }
 +
-+	return waited;
++/**
++ * sync_page_io_at - synchronously submit a page of IO to a device with
++ *		     the given data offset.
++ * @rdev:		device to write/read
++ * @sector:		sector to write/read (in 512-byte sectors), relative
++ *			to @data_offset
++ * @size:		size of the page, bytes
++ * @page:		page to write/read
++ * @opf:		operation flags (e.g. REQ_OP_READ)
++ * @data_offset:	data offset of @sector in @rdev
++ *
++ * Same as sync_page_io(), except that the data offset is provided by the
++ * caller. This must be used if @sector is not an array sector, because
++ * sync_page_io() chooses the data offset by comparing @sector with
++ * mddev->reshape_position, which is an array sector.
++ */
++int sync_page_io_at(struct md_rdev *rdev, sector_t sector, int size,
++		    struct page *page, blk_opf_t opf, sector_t data_offset)
++{
++	return __sync_page_io(rdev, sector, size, page, opf, false,
++			      data_offset);
++}
++EXPORT_SYMBOL_GPL(sync_page_io_at);
++
++int sync_page_io(struct md_rdev *rdev, sector_t sector, int size,
++		 struct page *page, blk_opf_t opf, bool metadata_op)
++{
++	sector_t data_offset = rdev->data_offset;
++
++	if (metadata_op)
++		data_offset = rdev->sb_start;
++	else if (rdev->mddev->reshape_position != MaxSector &&
++		 (rdev->mddev->reshape_backwards ==
++		  (sector >= rdev->mddev->reshape_position)))
++		data_offset = rdev->new_data_offset;
++
++	return __sync_page_io(rdev, sector, size, page, opf, metadata_op,
++			      data_offset);
++}
+ EXPORT_SYMBOL_GPL(sync_page_io);
+ 
+ static int read_disk_sb(struct md_rdev *rdev, int size)
+diff --git a/drivers/md/md.h b/drivers/md/md.h
+index 6440da292105..a42d1ae60031 100644
+--- a/drivers/md/md.h
++++ b/drivers/md/md.h
+@@ -937,6 +937,9 @@ void md_write_metadata(struct mddev *mddev, struct md_rdev *rdev,
+ extern int md_super_wait(struct mddev *mddev);
+ extern int sync_page_io(struct md_rdev *rdev, sector_t sector, int size,
+ 		struct page *page, blk_opf_t opf, bool metadata_op);
++extern int sync_page_io_at(struct md_rdev *rdev, sector_t sector, int size,
++			   struct page *page, blk_opf_t opf,
++			   sector_t data_offset);
+ extern void md_do_sync(struct md_thread *thread);
+ extern void md_new_event(void);
+ extern void md_allow_write(struct mddev *mddev);
+diff --git a/drivers/md/raid10.c b/drivers/md/raid10.c
+index 5fb348d2624f..bb54a538c743 100644
+--- a/drivers/md/raid10.c
++++ b/drivers/md/raid10.c
+@@ -2472,19 +2472,21 @@ static void fix_recovery_read_error(struct r10bio *r10_bio)
+ 
+ 		rdev = conf->mirrors[dr].rdev;
+ 		addr = r10_bio->devs[0].addr + sect;
+-		ok = sync_page_io(rdev,
+-				  addr,
+-				  s << 9,
+-				  pages[idx],
+-				  REQ_OP_READ, false);
++		ok = sync_page_io_at(rdev,
++				     addr,
++				     s << 9,
++				     pages[idx],
++				     REQ_OP_READ,
++				     choose_data_offset(r10_bio, rdev));
+ 		if (ok) {
+ 			rdev = conf->mirrors[dw].rdev;
+ 			addr = r10_bio->devs[1].addr + sect;
+-			ok = sync_page_io(rdev,
+-					  addr,
+-					  s << 9,
+-					  pages[idx],
+-					  REQ_OP_WRITE, false);
++			ok = sync_page_io_at(rdev,
++					     addr,
++					     s << 9,
++					     pages[idx],
++					     REQ_OP_WRITE,
++					     choose_data_offset(r10_bio, rdev));
+ 			if (!ok) {
+ 				rdev_record_write_error(rdev);
+ 			}
+@@ -2558,12 +2560,14 @@ static void recovery_request_write(struct mddev *mddev, struct r10bio *r10_bio)
  }
  
- static void raid1_start_write_behind(struct mddev *mddev, struct r1bio *r1_bio,
-@@ -1471,6 +1488,7 @@ static bool raid1_write_request(struct mddev *mddev, struct bio *bio,
- 	bool is_discard = op_is_discard(bio->bi_opf);
- 	sector_t sector = bio->bi_iter.bi_sector;
+ static int r10_sync_page_io(struct md_rdev *rdev, sector_t sector,
+-			    int sectors, struct page *page, enum req_op op)
++			    int sectors, struct page *page, enum req_op op,
++			    sector_t data_offset)
+ {
+ 	if (rdev_has_badblock(rdev, sector, sectors) &&
+ 	    (op == REQ_OP_READ || test_bit(WriteErrorSeen, &rdev->flags)))
+ 		return -1;
+-	if (sync_page_io(rdev, sector, sectors << 9, page, op, false))
++	if (sync_page_io_at(rdev, sector, sectors << 9, page, op,
++			    data_offset))
+ 		/* success */
+ 		return 1;
+ 	if (op == REQ_OP_WRITE) {
+@@ -2623,12 +2627,13 @@ static void fix_read_error(struct r10conf *conf, struct mddev *mddev, struct r10
+ 					      r10_bio->devs[sl].addr + sect,
+ 					      s) == 0) {
+ 				atomic_inc(&rdev->nr_pending);
+-				success = sync_page_io(rdev,
+-						       r10_bio->devs[sl].addr +
+-						       sect,
+-						       s<<9,
+-						       conf->tmppage,
+-						       REQ_OP_READ, false);
++				success = sync_page_io_at(rdev,
++							  r10_bio->devs[sl].addr +
++							  sect,
++							  s<<9,
++							  conf->tmppage,
++							  REQ_OP_READ,
++							  choose_data_offset(r10_bio, rdev));
+ 				rdev_dec_pending(rdev, mddev);
+ 				if (success)
+ 					break;
+@@ -2674,7 +2679,8 @@ static void fix_read_error(struct r10conf *conf, struct mddev *mddev, struct r10
+ 			if (r10_sync_page_io(rdev,
+ 					     r10_bio->devs[sl].addr +
+ 					     sect,
+-					     s, conf->tmppage, REQ_OP_WRITE)
++					     s, conf->tmppage, REQ_OP_WRITE,
++					     choose_data_offset(r10_bio, rdev))
+ 			    == 0) {
+ 				/* Well, this device is dead */
+ 				pr_notice("md/raid10:%s: read correction write failed (%d sectors at %llu on %pg)\n",
+@@ -2706,7 +2712,8 @@ static void fix_read_error(struct r10conf *conf, struct mddev *mddev, struct r10
+ 			switch (r10_sync_page_io(rdev,
+ 					     r10_bio->devs[sl].addr +
+ 					     sect,
+-					     s, conf->tmppage, REQ_OP_READ)) {
++					     s, conf->tmppage, REQ_OP_READ,
++					     choose_data_offset(r10_bio, rdev))) {
+ 			case 0:
+ 				/* Well, this device is dead */
+ 				pr_notice("md/raid10:%s: unable to read back corrected sectors (%d sectors at %llu on %pg)\n",
+@@ -4954,11 +4961,12 @@ static int handle_reshape_read_error(struct mddev *mddev,
  
-+retry:
- 	if (mddev_is_clustered(mddev) &&
- 	    mddev->cluster_ops->area_resyncing(mddev, WRITE, sector,
- 					       bio_end_sector(bio))) {
-@@ -1487,7 +1505,17 @@ static bool raid1_write_request(struct mddev *mddev, struct bio *bio,
- 	 */
- 	wait_barrier(conf, sector);
- 
--	wait_blocked_rdev(mddev, bio);
-+	if (wait_blocked_rdev(mddev, bio, sector)) {
-+		/*
-+		 * The barrier was released while waiting for the blocked
-+		 * rdev, a remote node might start resyncing the range of
-+		 * this bio in the meantime. Retry from the beginning, so
-+		 * that the bio is checked against the resyncing area
-+		 * again.
-+		 */
-+		allow_barrier(conf, sector);
-+		goto retry;
-+	}
- 
- 	r1_bio = alloc_r1bio(mddev, bio);
- 	r1_bio->sectors = max_sectors;
+ 			addr = r10b->devs[slot].addr + idx * PAGE_SIZE;
+ 			atomic_inc(&rdev->nr_pending);
+-			success = sync_page_io(rdev,
+-					       addr,
+-					       s << 9,
+-					       pages[idx],
+-					       REQ_OP_READ, false);
++			success = sync_page_io_at(rdev,
++						  addr,
++						  s << 9,
++						  pages[idx],
++						  REQ_OP_READ,
++						  rdev->data_offset);
+ 			rdev_dec_pending(rdev, mddev);
+ 			if (success)
+ 				break;
 -- 
 2.25.1
 
