@@ -1,56 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798090701;
-	b=271wlmSU0eyQAGs4UFRg1JJDAW5fmeux5KxVf7nFo9u8eHuitE0GNlIEKyL9gYJeggQO
-	 VoFYYMVBMksOtrPkd2gwHXwkB9IcL2ZYbFNe8AmveY7IfFtCDUZ6rOQE0FUVgv4RqtYWP
-	 gUCEzXbggUCzDizCWnWQmexutYl7FFNjWcJkvH2ZHppL6VH2Pw4Cs4r4njvQxVMLR1a1J
-	 AYqYspoaVJDtdiMaKT2kSVi1vNo9nRu4juZKzi2aFh4/MhFx7gBcNwu4Lh9ZX341gDh/m
-	 dB+qMQA9VZh5fBwdAdNQSr5ndkhRPG7UnvGvmuAiTqdLRe5pwZvgE8/kcLnXmeewtGw==
+	t=1798101229;
+	b=jG/5bvKi3ulBX/GoQ24MgtmrEaOLTsb5xeYXK+LC6mKw9ng+sOaqXgCTji6ozd1Y2t9W
+	 R5bav/d6mRGILnp52IMHkzLr+8sYrQHfV41983aTR4xT/YZ7rhFU6vQ0y/RAJQrYaVkLu
+	 RRhkNLMlj0EHpRnuwQlNl3YNJodvxsFVBfwlctMdMZKtTetu1ESPPpriqHLqxETrodI5E
+	 B7jws0fvA3vXoy9Ch/saVPdGvMK4Py9KClP+k960AL9qgb49UCmecc4Bsp+QTnDWKqerp
+	 UU23RulZKWiYnGYYlb90YB5vChM3Gm9FaRpK/PdjbSokTZFZRrYxf3XsZhEvMOwVlUQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798090701;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=BtP/InDD8Rp5fb7ClYWCc5ecGcmzdmLgljWRS7EBzfA=;
-	b=YFQkdqVy7w0rHQRn0c/eEQZZ5/PxarmBDztsEUnqEgXdvuYyIgQlEDCCWlxVcJX/Vj7I
-	 p4xSiBCxjSEHwCirDLpyX5XqCOzqT/BG338eeF6vQYZxXJmz5zr/AZRTyZOFRPqw/1pB5
-	 BNIgdHAOB9JbhHeMDNB6ofyU9ovCC4/kO9YwvpXWcV1yByalY9RM5SkOmDFfYXFlfITsh
-	 q0hlNSq+F93QEDLrov1EmjLNoab0Y1gZjoVzlDNtacRNfrmOmLAXu2AOBk4AJN2dLq6sr
-	 DYjVZQs34pb/rHDMDRuaHcpwBeuD/vPsAxJJfDiC41DDd38THUvTxHxGEelzfim0/pA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798101229;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Subject:From:To:Cc:
+	 Date:Message-ID;
+	bh=HibXX0Ie7LdG466KMKL9L0Ds7YzOUTnWDcGL8h+gaBc=;
+	b=f6WaCK2vFxNvdkrDx5vkh0bHnTolmuYDKCkUPMW7FvMWA8fuhEMpm0pNRfF9UQ/yNU4Y
+	 NoWQNqpyUdFdUnyVbcB2OBnwNiXAHWOmN/PQD+/1mj6n5k/2b8N68t5Wtk77hzlhfFP8t
+	 na1xDZ5f5alr1oKDJsdtOCbbi1yZVypWnHHpJevpRQyQN5b7J5eApEMx/Srb0c5GzhL2N
+	 y/h7V6LUyPDr2usc1ZEwuPeoa9igBqptEM4Fvq9sccwCJi4LGK51IEMgSoRaBtASSkKVC
+	 xLro/8eznmZBAynP482UxZHsKFBJOlJscP77mPDk7cGYJjZWSYZ9I+eFDeS8i/Wp0wA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EsYoM8cX;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="e9/trfiS";
+	arc=none smtp.remote-ip=209.85.216.44
+Received: from mail-pj1-f44.google.com (mail-pj1-f44.google.com [209.85.216.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D651F606A31F
-	for <linux-raid@vger.kernel.org>; Thu, 24 Dec 2026 05:38:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70137606A31F
+	for <linux-raid@vger.kernel.org>; Thu, 24 Dec 2026 08:33:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 70137606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EsYoM8cX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 481771F000D9;
-	Thu, 24 Dec 2026 05:38:21 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798090701;
-	bh=BtP/InDD8Rp5fb7ClYWCc5ecGcmzdmLgljWRS7EBzfA=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=EsYoM8cXCqI5TIH0Z9Kzry95h7v1XRBJnaJaKBFQMm4s6DBcHLo6uMcrHItnzbt74
-	 PVOWsShxSuhm2hYLvTaRO0TvtCRD7IIZloRCeCqP0yvgtQeq0LJtiUzKtYJTBdL8yu
-	 tVwW5JJuofvmBNMmF7ROfr2nrNtfiDqE7Yho3Dhx/CFAt6aN0UbPLBkXywDLkCtVnL
-	 fE5CTxH4O05brTQHwJZZWBTdctPImVzwlUXhGlg06HTl1ZPWSqKvCAjTAE3yE3LmWl
-	 Lq5yglHKt6yuARPFn2VZp9A2cBzymV539XryCTddVcaaYPSewCbngLu9ZInuXnH57l
-	 JbqyI/fFjX+hA==
-Message-ID: <sashiko-outbox-286899@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2] md/raid1: keep config alive through endio cleanup
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Haoli Zhang" <26031212468@stu.xidian.edu.cn>
-Cc: linux-raid@vger.kernel.org, yukuai@fygo.io
-In-Reply-To: <20261224051359.169491-1-26031212468@stu.xidian.edu.cn>
-References: <20261224035514.154938-1-26031212468@stu.xidian.edu.cn>
- <20261224051359.169491-1-26031212468@stu.xidian.edu.cn>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=e9/trfiS
+Received: by mail-pj1-f44.google.com with SMTP id 98e67ed59e1d1-3b931543721so1558400a91.3
+        for <linux-raid@vger.kernel.org>; Thu, 24 Dec 2026 00:33:49 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798101229; x=1798706029; darn=vger.kernel.org;
+        h=message-id:date:cc:to:from:subject:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=HibXX0Ie7LdG466KMKL9L0Ds7YzOUTnWDcGL8h+gaBc=;
+        b=e9/trfiSBFnMVah2sIz1cvFvd5zWxrhWNfDTEX6xNtaRd8Sr4lG7NMJDTlWBzEJIZh
+         ZF6/I/bwSdFcFeytmZfJeKpbGNFNRFiaME3jjAVW2zUze7iIYDBeIeEWQ5/RC30lszu1
+         aF/Lhc5hyfHnZFLiB4sIi9JEyQXmCPTBhjuBZRUnpxlCGz3H2/WEYPMGEVvXLzyr3CYK
+         wQAjc6mzYaDhQvMa40Bux+89JKS95aaeApFZSs9IyOH5t0w+BQtzPflZBf328n6QQ9LB
+         GSH1s6809pV2Fbi8r5ERjjNvTDq8Q08319y2tgIne9wMan01E2zd+kHiS62dhQm8qR28
+         fRlQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798101229; x=1798706029;
+        h=message-id:date:cc:to:from:subject:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=HibXX0Ie7LdG466KMKL9L0Ds7YzOUTnWDcGL8h+gaBc=;
+        b=H4YrYhzkmF70dZL2OCT5kxoASnO2k02hHAr7nOEslwfrUH0wJ2c20qQqdD6uCN7UNO
+         DeBDoNEF7zbRaR6dVy5Vw1OyYQMCPLgPrycxswFDrMHpfEF0nir47/a+4FoMRI6oRTNC
+         ROBrdkzTlcac/LTmknl4+/GKI/29GpYwDNqa3lgj39cM/5Fr3ozv3taZfqnvgqe4OCmV
+         VYuplIeLxurvIlhIjDqs/+Fdqjhei98/MrhKZTIz3qn1wHg/3D2nKeijnxkzMbcDbXf0
+         lH98JHfwBWm5Jn+AUwgGwknm7zQ0YvIpJX7jQUV07yV3Q/SyLjISITMgf/AI49+nqchW
+         VL9g==
+X-Gm-Message-State: AB4q+uELrR0/Zpwl69cc+i6ShjZX0U8pxGh+usmJxNWHbaGYlMgwOzY0
+	Z918VJrtwo9bukTGCW0DuD5CpKQsce+JF01JOw1hVsCtC+BIGnwOv26i
+X-Gm-Gg: AZFdTZdAPawZanif8/b353eZjwGDufTubHcT3EMUh80apBEQ4hEqTkk+F6avIoOcuI5
+	2sotFmjxzevVDSUVHx5/FyY+ohwbCO2A8B0WzPBIB/WenyKejn/+LD36HWeKuLIXtHRa4Jr4aNm
+	9WnJTVcG4XJMNbREtMMaLEse3pH6uAz/8QQLhWeDnKcEJusRO9CZ7JzWQYtaQwQeevnf1TaxQi4
+	Ens4k3m44HxKY4ofLgA2Z87zxZWiJzi/lS/ucUfZJOqDFEBqCkYcWf5294YY7IU7/uL98yV2Zan
+	4xtNhE5mvZqd/DHNmo2uYdU9RomFHaI1RsXPLxfMEExX5HiEtinWYhglLvoyOy3NXzTjTFL/8N+
+	NknFlXsMeSI0zWZhs3qXkVG/7nKKhe4asSCB7KyAvnpQPQ4kwpBgNd+tPM7sbQ6+ooFwxDY0TWN
+	ZzWwxVPugYnXW+3QrJsVIGzBeH9JS3OfogHDKu8ulEPhthjFUK6Z+joGkhlpArMG54TcwrBPTwp
+	UGL3hdNcgDqh7y4bOu8NZVutg0gwd9pZLRoxFk/tZi6duohjkIV1+dXUSTcTaqqjzzeRGY9Ks5f
+	ZU0BX1NWqUJGW1mln0QdgvT47j9UeNJTXH92MLMQiF+2stARfgCFC59hPnB1XA==
+X-Received: by 2002:a17:90b:52d0:b0:3bb:72b1:2445 with SMTP id 98e67ed59e1d1-3bbbb7d61demr7422390a91.46.1798101228412;
+        Thu, 24 Dec 2026 00:33:48 -0800 (PST)
+Received: from [127.0.1.1] ([2a01:4ff:2f0:3b85::1])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb7aa48546sm12013528a91.0.2026.12.24.00.33.46
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 24 Dec 2026 00:33:48 -0800 (PST)
+Subject: [PATCH] md/raid10: Lower the barriers when reshape finds no readable
+ copy
+From: Alex Guo <alexguo1023@gmail.com>
+To: Song Liu <song@kernel.org>, Yu Kuai <yukuai@fygo.io>,
+ Li Nan <magiclinan@didiglobal.com>, Xiao Ni <xiao@kernel.org>
+Cc: linux-raid@vger.kernel.org, linux-kernel@vger.kernel.org
+Date: Thu, 24 Dec 2026 08:33:42 +0000
+Message-ID: <179810122258.3849884.1373853974229660794@gmail.com>
 X-Mailing-List: linux-raid@vger.kernel.org
 List-Id: <linux-raid.vger.kernel.org>
 List-Post: <mailto:linux-raid@vger.kernel.org>
@@ -59,132 +90,64 @@ List-Subscribe: <mailto:linux-raid+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-raid+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-raid+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Date: Thu, 24 Dec 2026 05:38:20 +0000
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [High] md/raid1: hot-path global atomic RMW on conf->ref in
-  raid_end_bio_io()
-- [Medium] md/raid1: raid_end_bio_io() drops active_io early and adds
-  redundant conf->ref
-- [Medium] md/raid1: cacheline false sharing between conf->ref and
-  read-mostly fields
---
+reshape_request() raises the barrier twice before reading a chunk:
+raise_barrier(conf, 0) for the whole section and raise_barrier(conf, 1)
+for the r10bio. On the normal path the r10bio's barrier is lowered by
+put_buf() when the read completes, and the section barrier by the
+lower_barrier() at the end of the function.
 
-commit 51a345acd8d19ef81df2c97ac977ba10af235cba
-Author: Haoli Zhang <26031212468@stu.xidian.edu.cn>
+If read_balance() returns NULL (no readable in-sync copy, for example after
+device failures or bad blocks during the reshape), the function frees the
+r10bio with mempool_free(), which skips the barrier release, and returns
+early without the final lower_barrier(). conf->barrier stays raised by 2,
+all regular I/O blocks in wait_barrier(), and the sync thread hangs in
+close_sync() instead of just aborting the reshape.
 
-md/raid1: keep config alive through endio cleanup
+Free the r10bio with put_buf() and lower the section barrier before
+returning.
 
-This commit adds a reference count and completion to struct r1conf so
-raid1_free() waits for in-flight raid_end_bio_io() cleanup, and takes an
-extra mddev->active_io reference for write-behind I/Os until r1bio cleanup.
+Fixes: 3ea7daa5d7fd ("md/raid10: add reshape support")
+Signed-off-by: Alex Guo <alexguo1023@gmail.com>
+---
 
-> diff --git a/drivers/md/raid1.c b/drivers/md/raid1.c
-> index 95f2d78e434ec..60b3c7aad9fd1 100644
-> --- a/drivers/md/raid1.c
-> +++ b/drivers/md/raid1.c
-> @@ -318,38 +317,55 @@ static void reschedule_retry(struct r1bio *r1_bio)
+    Evidence that the bug can trigger:
+      md_do_sync() -> raid10_sync_request (drivers/md/raid10.c:3193) ->
+      reshape_request (:4689/:4694) -> read_balance() == NULL (:4703-4711) when every
+      copy of the range is Faulty/missing or has bad blocks. The barrier stays at +2;
+      close_sync() (:2022-2028) then calls wait_barrier() and hangs.
+    
+    Similar fixes:
+      393d687131d8 md/raid10: fix writes_pending and barrier reference leaks on
+        discard failures
+      The other reshape exit (MD_RECOVERY_INTR after the metadata wait, :4679-4682)
+      releases its barrier; the normal path releases both (put_buf and :4806).
+    
+    Build: Compile-tested with x86_64 allmodconfig: drivers/md/raid10.c.
+    
+    How it was found: by an LLM-based static analysis tool that starts from
+    existing bug fixes and looks for other code with a similar bug pattern,
+    then confirmed by reading the code. It has not been reproduced at
+    runtime. Compile-tested only (x86_64 allmodconfig); not tested on real
+    hardware.
 
-[ ... ]
+ drivers/md/raid10.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-> -static void raid_end_bio_io(struct r1bio *r1_bio)
-> +static void raid_end_bio_io(struct r1bio *r1_bio, struct md_rdev *rdev)
->  {
-> +	struct mddev *mddev =3D r1_bio->mddev;
->  	struct bio *bio =3D r1_bio->master_bio;
-> -	struct r1conf *conf =3D r1_bio->mddev->private;
-> +	struct r1conf *conf =3D mddev->private;
->  	sector_t sector =3D r1_bio->sector;
-> +	bool behind =3D test_bit(R1BIO_BehindIO, &r1_bio->state);
-> +	bool uptodate =3D test_bit(R1BIO_Uptodate, &r1_bio->state);
-> +	bool returned;
-> +
-> +	/* Keep conf alive if completing the master bio lets the array stop. */
-> +	refcount_inc(&conf->ref);
+diff --git a/drivers/md/raid10.c b/drivers/md/raid10.c
+index 066c43154497..c6ae13374e74 100644
+--- a/drivers/md/raid10.c
++++ b/drivers/md/raid10.c
+@@ -4705,7 +4705,8 @@ static sector_t reshape_request(struct mddev *mddev, sector_t sector_nr,
+ 		 * on all the target devices.
+ 		 */
+ 		// FIXME
+-		mempool_free(r10_bio, &conf->r10buf_pool);
++		put_buf(r10_bio);
++		lower_barrier(conf);
+ 		set_bit(MD_RECOVERY_INTR, &mddev->recovery);
+ 		return sectors_done;
+ 	}
+-- 
+2.43.0
 
-[Severity: High]
-Will the global atomic updates to conf->ref regress multi-core I/O
-scalability?
-
-raid_end_bio_io() runs on every read and write completion (via
-raid1_end_read_request() and r1_bio_write_done()), adding two array-wide
-atomic RMWs per I/O.  On multi-queue workloads with completions across CPUs,
-this bounces conf->ref's cacheline and serializes completions.
-
-Extending mddev->active_io across endio cleanup (or using a percpu_ref)
-avoids global atomic contention on the hot path.
-
-[ ... ]
-
-> +	/*
-> +	 * End the bitmap accounting before allow_barrier() wakes quiesce
-> +	 * callers. The conf reference above protects the cleanup below if
-> +	 * completing the master bio lets a suspend path free mddev->private.
-> +	 */
-> +	if (!returned)
-> +		call_bio_endio(bio, uptodate);
-> =20
-> -	free_r1bio(r1_bio);
-> +	free_r1bio(conf, r1_bio);
-> +	if (behind)
-> +		percpu_ref_put(&mddev->active_io);
->  	/*
->  	 * Wake up any possible resync thread that waits for the device
->  	 * to go idle.  All I/Os, even write-behind writes, are done.
->  	 */
->  	allow_barrier(conf, sector);
-> +	r1conf_put(conf);
->  }
-
-[Severity: Medium]
-Does dropping mddev->active_io before free_r1bio() and allow_barrier() break
-mddev_suspend()'s contract?
-
-mddev_suspend() waits only for percpu_ref_is_zero(&mddev->active_io) to
-ensure all requests are finished.  Here call_bio_endio() drops active_io via
-md_end_clone_io() before free_r1bio() and allow_barrier(), and write-behind
-drops its extra reference before allow_barrier().
-
-Because only raid1_free() waits on conf->ref_done, other mddev_suspend()
-callers such as serialize_policy_store() can proceed while free_r1bio() is
-still freeing bios into mddev->bio_set and conf->nr_pending is non-zero.
-
-Keeping mddev->active_io held until after allow_barrier() (including across
-handle_read_error()) would preserve bitmap completion before allow_barrier(=
-),
-satisfy mddev_suspend() for all callers, and eliminate conf->ref and
-conf->ref_done.
-
-[ ... ]
-
-> diff --git a/drivers/md/raid1.h b/drivers/md/raid1.h
-> index c98d43a7ae993..13f422471eb09 100644
-> --- a/drivers/md/raid1.h
-> +++ b/drivers/md/raid1.h
-> @@ -50,6 +53,8 @@ struct raid1_info {
->  };
-> =20
->  struct r1conf {
-> +	refcount_t		ref;
-> +	struct completion	ref_done;
->  	struct mddev		*mddev;
->  	struct raid1_info	*mirrors;	/* twice 'raid_disks' to
->  						 * allow for replacements.
-
-[Severity: Medium]
-Does prepending ref and ref_done to struct r1conf introduce cacheline false
-sharing with the read-mostly fields that follow?
-
-On 64-bit SMP, ref and ref_done put conf->ref in the same 64-byte cacheline
-as mddev, mirrors, raid_disks, and nonrot_disks, which are read-mostly on
-normal I/O.  Every completion now dirties that cacheline twice, invalidating
-those fields on CPUs running choose_best_rdev() and raid1_write_request().
-
-If conf->ref is kept, placing it in a separate cacheline from the
-read-mostly fields avoids this false sharing.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224051359.1694=
-91-1-26031212468@stu.xidian.edu.cn?part=3D1
