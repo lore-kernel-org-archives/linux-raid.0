@@ -1,56 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798116063;
-	b=Db3ekOrdBmwUUwaOYa/OLild/cXfvEIAH3nBSP6lbDG4GZAGQZawa3Labwbm0wDrRJtY
-	 6Cjtrb/F0TJxTzJCCANZvRcdOqkHSkBdiRdNk+rmmRAJfK8M6N/+HmfYv2dy2GX8MkQe1
-	 pm69MedqliADu+9d0DMH5WyjAy16eoxEIIYb+BGt66eLjF19g4gYFQBuhdb9diw00D+x1
-	 toIJGyB96bqDZKlQxPM++eobUFLe05cQNsS8qR3W7jhD9HSft/v7I4WMjSxP00bz6+ZoB
-	 5hfYf+jrQtu9PUkJ24MonQcQOkL2kQaETMwimqj7WcATQ0SSkmR+Qwx+G/CvkZ0CyJA==
+	t=1798142078;
+	b=0zAzQYHIf50x/WpZpqj8U6eIruewdOVfgRzLPKO0GnVKNL/75/TCBu5KKRMG5k1+6MsL
+	 ViOUMyVhR+SQxmSAXyNUiKVGEg2Ctb/E3J0kXvaqc/enAVQOYIHHOvVHYoPlUz21RW9Dk
+	 XA5DG7BZi+HLug1Bk6FMl/Y3Uk1+LlGMpnfXk4UicaTtVECpJPlO+pQkV/Kv5JWjgp4Cn
+	 Uj0S6m9Sv4YxbesHjh6/S2yb68tr64EPf6oHuGz2h2Zz/BmmxlyQfhRNYwcSdn1hybevY
+	 dHvALx+fopd3mt681aObHefD8Xfv+9cadfX+DVDb3HhQxNVimpH+jTl7ID1zt3BH5vw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798116063;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=Ikkv0Wl3mH95Vv3I50eDNL/v7Cg724T6+PJBx9Y6+Js=;
-	b=TAwJxvCHXZ/nbHEtqxSREI/6/TA0/5pu4cW/Xs3Vna7GIzOWJFfq2Q3mtemr/VIWJ3UP
-	 x09VH/kw34WZ0vD8SrSjrC0KYLcatdTxz8GpN5xp2zA3TBz+pkNMj9C7VFf+Mnrlu8Onw
-	 jSKjwtz+gjqaBIbUZATghAWGpdCK/9hkSsQaRDrdJEtcFs0fUmTor3sC5VvcXjuovZ+5p
-	 VBttj2CC+sJ5fC6Rtjlwrh1bw+PaOmGWemLENIFXQXi4bjsjVlPKe/Gd53Ioei+h4nvOQ
-	 V3iGxrn9JeNAz2pmq28l0IregE74qnpsPVBiIYFu44S2J4qQ50wiS3iwFdymGQk/f4A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798142078;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=MZkhTLIQZMq8Q4l1GkztkqErJ6/QWh0n7RAYil05Mgw=;
+	b=VG1Pvyj4OBPBm9YFGw3sMtyGVZXj3s1FSAwQm6cniqYjhhB1bWaLvFZIA7RrN10l7NsD
+	 z+bk0NoZjlvh2vCAGYfV8LN/+NTsFbzYZpqeqF29o+e82uKJWpNX+zfG0zqoeoHr9R+KY
+	 RXue1Dn1/zZ0umkId9lSVhUuVWgIz9l8JmINE28nWimk7dsHqoIVelvSZlgTxxN6KepxN
+	 eoiepzrA8DVTC420hh+LTyNzbu6zER6mI47QQtSewDO5ceycuSX05cuvSlaj7kX+/gzmE
+	 twEf+5J7LgLXt2YIHY4Gz1cg/rLf9PDVkvXrmmXsoTILQu1BSAJfLVpbKEzuxXIWaNg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gMA1DPQW;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LR9pnmyN;
+	arc=none smtp.remote-ip=209.85.128.54
+Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4C79606A31A
-	for <linux-raid@vger.kernel.org>; Thu, 24 Dec 2026 12:41:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6CDBE606A31A
+	for <linux-raid@vger.kernel.org>; Thu, 24 Dec 2026 19:54:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6CDBE606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gMA1DPQW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 417021F000D9;
-	Thu, 24 Dec 2026 12:41:03 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798116063;
-	bh=Ikkv0Wl3mH95Vv3I50eDNL/v7Cg724T6+PJBx9Y6+Js=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=gMA1DPQWNNsWE/wemeWgH4hF219MaffKbvAsChrcomQ4MAlUu+db6OU2rJJqxxFPD
-	 vZST/gyw4skdglrMJQIHs4khnxLTgrw6dogsIKIM6jUL7KZsRHyEMWcqu/bg79+Qpq
-	 LB+cDQY3tHwbcBDjtzgJHul2PNKyKj0W4HaT774aQIv4dS5sn+O0NWO2hgfCCepq/W
-	 KrMgFcM9JacpKkx3lACUSk14DtVKtycDOO1KZfevBs95VIKcLVk53/j7dZ16eHGFK0
-	 4f5UYMTIKPgbYlCAiMMzlDx8+NYC7gUsNwNpgW32js+295waQvGaNslM5FCxurZAQR
-	 z9mmqPC730WkQ==
-Message-ID: <sashiko-outbox-287322@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] md: don't take a member as in sync when its own
- superblock says spare
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Showta Ishizaki" <zakinko@snowrabbit.org>
-Cc: linux-raid@vger.kernel.org, yukuai@fygo.io
-In-Reply-To: <20261224-md-spare-in-sync-1@snowrabbit.org>
-References: <20261224-md-spare-in-sync-1@snowrabbit.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LR9pnmyN
+Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4a2000d5fb1so16343845e9.1
+        for <linux-raid@vger.kernel.org>; Thu, 24 Dec 2026 11:54:38 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798142077; x=1798746877; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=MZkhTLIQZMq8Q4l1GkztkqErJ6/QWh0n7RAYil05Mgw=;
+        b=LR9pnmyN8zaB/amm6r8r6LTbFpXcBORjmAMPsfgzMVeJtswEL3KHOfD8YuhgfW08oh
+         mtp6LCN+5+wtx6z0nSGSvf1w7+YhVgo3oGGX2/WTvqWQVzoQOds3zQkjbhz7K8ZvxC+8
+         AubcCCcgfz8EUguulXtJyASp3hJsUbS0vI02vLw/QhIGSE+y+1zu/fWjnbym1lNdNOhb
+         FLvnzhFWuwc3e3EGdGT+8fRmq22SkTxyJezInTYuLVP4S2laBnyL8jzqH7cSIEwEf5UO
+         ZKSAn7pvLdf59yn3ZTng+GwNo5W3D+3EhD0LJRDUGvuNxZRnwp8ap0RjLZuXIJI+N5iR
+         It0g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798142077; x=1798746877;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=MZkhTLIQZMq8Q4l1GkztkqErJ6/QWh0n7RAYil05Mgw=;
+        b=mOybF0txlZMChCW1tWQrClB3GfzMns9Tf3EUxddSg5LuOdtaf+4deBgya4B3Tu+ld7
+         LjKAs6wFadE2PbAVAeEfl+hXKUHhp2vK87WgROcV5yAx0izltOOH2RSZesP/DNQoeKJy
+         lfTQRVIl7K0qd2maoGRTWtivy3k5YcubOmlwdAif5ts3HsMtbVMrV/5oqVHHtdrqLBa9
+         T4FJH021dxxHaq7LS49YBlPint+0QPYxF53HYaW178MdHhe2sAI9sPlrNN/yJzWn/Nv0
+         eufx/252j6ByxJXQixx++zmBozmzl9y4PyRGS6yaPRF7Gc2gBmqhxFGJM5wn194t52xF
+         rZKw==
+X-Forwarded-Encrypted: i=1; AL+hErEIkB3Q1aqTvjpHFRJlijrTStdM4GfdPLWeR0z7DnfSmibV3riIi60ir8L92jDZeD0CzX0EIu2H90VD@vger.kernel.org
+X-Gm-Message-State: AB4q+uHUWXVPIHJflVrp2nlbjBnG25ueTu1wv83lSz7MXipcu6p0KtYb
+	ocTSPLUMVq+GZwzRJUD+haIN+8qvpMUIeWeSop5Q49olnJ0p1qPCFJ+u
+X-Gm-Gg: AZFdTZc5sFIH/4PVhz9jFCIZu5j77HQVXjo0VWMWAnR8emeFfdquI5ZYBxvfpKV5NBC
+	VyM0XPJenAYZRF6E7cBsyKcapw03xQ0MNRURrTWMjAABQSoP6G9VoOXlXz4RVkyO/VEXbuajdem
+	GR44QgcPqz4G+pYFeJ6t5Tj0k6w+A+WlU0bkP1pjDmPrbn/48c6X5YXXwAy6WxdVJqh4dI5G0Tv
+	vfz5hIKQP+s4YSYzk6tPlNPf7QRgrGvRQtqKg3GZDZYjKKX9kt2sYkcW2PU7kWSowdLmq1Kegam
+	PlvXvHcoTdi7xZ8ruPlCvDQJrkfmZnxy/scC5qGRKh+DONyQL2z+oToK+LN+Iz9OKBWTuvJANcq
+	xIIIl/6bYQrUhL/0kVF3F+KPPE4HERbKT56Hc6RXzyrzv3WTLSPo6L7pvNuX0XkH7/9Uaa6pzyE
+	PtxKMoDSmztQlKsgH+9IlJEiZOhx/lLFNQaIx0xEesOKu+vJYATBfz2f0aXYY8+aNTNlh3uvLGb
+	VGBs2Yme0SP7HCRcytqq122PCJD5jhv3q8hVhHztV29OzKP/H8LzJQdD4zCd7xqg9ljNSKr0Pow
+	PC20sxVHvxfe2WSpJ8jyveTdD/AuYJ9m5zeewfJuvDwZKMZBuw==
+X-Received: by 2002:a05:600c:474c:b0:4bd:9564:39cc with SMTP id 5b1f17b1804b1-4bdcf8b197emr157228695e9.20.1798142076745;
+        Thu, 24 Dec 2026 11:54:36 -0800 (PST)
+Received: from metepc ([46.197.185.164])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eff6109d84sm22291942f8f.48.2026.12.24.11.54.34
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 24 Dec 2026 11:54:36 -0800 (PST)
+From: =?UTF-8?q?=C3=96mer=20Mete=20Kaya?= <omermetekaya0@gmail.com>
+To: Song Liu <song@kernel.org>,
+	Yu Kuai <yukuai@fygo.io>,
+	Li Nan <magiclinan@didiglobal.com>,
+	Ni Xiao <nixiao@fygo.io>,
+	Xiao Ni <xni@redhat.com>
+Cc: =?UTF-8?q?=C3=96mer=20Mete=20Kaya?= <omermetekaya0@gmail.com>,
+	Yu Kuai <yukuai3@huawei.com>,
+	linux-raid@vger.kernel.org
+Subject: [PATCH] md/raid10: fix use-after-free of conf when ending IO
+Date: Thu, 24 Dec 2026 22:53:48 +0300
+Message-ID: <20261224195409.1859651-1-omermetekaya0@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-raid@vger.kernel.org
 List-Id: <linux-raid.vger.kernel.org>
 List-Post: <mailto:linux-raid@vger.kernel.org>
@@ -60,119 +100,100 @@ List-Unsubscribe: <mailto:linux-raid+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-raid+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 24 Dec 2026 12:41:02 +0000
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [Medium] md: super_1_validate() reshape exemption marks unrecovered
-  spares In_sync
-- [Medium] md: reshape exemption in super_1_validate() keeps stale
-  spares active
-- [Low] md: super_1_validate() forces MD_DISK_ROLE_SPARE when own sb
-  says Faulty
-- [Low] md: signed int overflow in super_1_validate() raid_disks -
-  delta_disks
---
+Ending the master bio drops its active_io reference. mddev_suspend() can
+then return and the array can be stopped, while raid_end_bio_io() still has
+to call allow_barrier() and the completion handlers still use conf and rdev
+in rdev_dec_pending().
 
-commit 544498e1bba2df02589bc4a70ddeb8e41c7fa3fa
-Author: Showta Ishizaki <zakinko@snowrabbit.org>
+Hold active_io until allow_barrier() is done. The master bio is still ended
+first, because quiesce() callers rely on nr_pending covering its bitmap
+accounting. Drop the rdev reference before completing the r10_bio.
 
-md: don't take a member as in sync when its own superblock says spare
+Fixes: 820455238366 ("md/raid10: switch to use md_account_bio() for io accounting")
+Signed-off-by: Ömer Mete Kaya <omermetekaya0@gmail.com>
+---
+This is the raid10 counterpart of the raid1 fix by Haoli Zhang:
+https://lore.kernel.org/all/20261224035514.154938-1-26031212468@stu.xidian.edu.cn/
 
-When super_1_validate() consults the freshest superblock for a behind membe=
-r,
-this commit demotes the device to MD_DISK_ROLE_SPARE if its own superblock
-has no active slot, except for slots added by an active reshape.
+ drivers/md/raid10.c | 19 +++++++++++++------
+ 1 file changed, 13 insertions(+), 6 deletions(-)
 
-> diff --git a/drivers/md/md.c b/drivers/md/md.c
-> index 73fe58cf261b8..245171ebc40a5 100644
-> --- a/drivers/md/md.c
-> +++ b/drivers/md/md.c
-> @@ -2233,6 +2233,21 @@ static int super_1_validate(struct mddev *mddev, s=
-truct md_rdev *freshest, struc
->  		role =3D le16_to_cpu(freshest_sb->dev_roles[rdev->desc_nr]);
->  		pr_debug("md: %s: rdev[%pg]: role=3D%d(0x%x) according to freshest %pg=
-\n",
->  			 mdname(mddev), rdev->bdev, role, role, freshest->bdev);
-> +
-> +		/*
-> +		 * The other way around, the freshest superblock can give a slot
-> +		 * to a device whose own superblock has none yet, because the
-> +		 * update that gave it the slot did not reach it. Then nothing on
-> +		 * this device says that it was never recovered, and we must not
-> +		 * set In_sync. Leave it as a spare, so that it is recovered from
-> +		 * the start. Slots that a reshape adds are fine, they hold no
-> +		 * data when the reshape starts.
-> +		 */
-> +		if (role < MD_DISK_ROLE_MAX &&
-> +		    le16_to_cpu(sb->dev_roles[rdev->desc_nr]) >=3D MD_DISK_ROLE_MAX &&
-> +		    (mddev->reshape_position =3D=3D MaxSector ||
-> +		     role < mddev->raid_disks - mddev->delta_disks))
-> +			role =3D MD_DISK_ROLE_SPARE;
+diff --git a/drivers/md/raid10.c b/drivers/md/raid10.c
+index 8a3bfd0421d3..b4cc9fea01ef 100644
+--- a/drivers/md/raid10.c
++++ b/drivers/md/raid10.c
+@@ -330,7 +330,8 @@ static void reschedule_retry(struct r10bio *r10_bio)
+ static void raid_end_bio_io(struct r10bio *r10_bio)
+ {
+ 	struct bio *bio = r10_bio->master_bio;
+-	struct r10conf *conf = r10_bio->mddev->private;
++	struct mddev *mddev = r10_bio->mddev;
++	struct r10conf *conf = mddev->private;
+ 	bool returned = true;
+ 
+ 	if (!test_and_set_bit(R10BIO_Returned, &r10_bio->state)) {
+@@ -341,14 +342,19 @@ static void raid_end_bio_io(struct r10bio *r10_bio)
+ 
+ 	free_r10bio(r10_bio);
+ 
+-	if (!returned)
++	if (!returned) {
++		percpu_ref_get(&mddev->active_io);
+ 		bio_endio(bio);
++	}
+ 
+ 	/*
+ 	 * Wake up any possible resync thread that waits for the device
+ 	 * to go idle.
+ 	 */
+ 	allow_barrier(conf);
++
++	if (!returned)
++		percpu_ref_put(&mddev->active_io);
+ }
+ 
+ /*
+@@ -428,8 +434,8 @@ static void raid10_end_read_request(struct bio *bio)
+ 			uptodate = 1;
+ 	}
+ 	if (uptodate) {
+-		raid_end_bio_io(r10_bio);
+ 		rdev_dec_pending(rdev, conf->mddev);
++		raid_end_bio_io(r10_bio);
+ 	} else {
+ 		/*
+ 		 * oops, read error - keep the refcount on the rdev
+@@ -552,14 +558,15 @@ static void raid10_end_write_request(struct bio *bio)
+ 		}
+ 	}
+ 
++	if (dec_rdev)
++		rdev_dec_pending(rdev, conf->mddev);
++
+ 	/*
+ 	 *
+ 	 * Let's see if all mirrored write operations have finished
+ 	 * already.
+ 	 */
+ 	one_write_done(r10_bio);
+-	if (dec_rdev)
+-		rdev_dec_pending(rdev, conf->mddev);
+ 	if (to_put)
+ 		bio_put(to_put);
+ }
+@@ -1551,8 +1558,8 @@ static void raid10_end_discard_request(struct bio *bio)
+ 	rdev = repl ? conf->mirrors[dev].replacement :
+ 		      conf->mirrors[dev].rdev;
+ 
+-	raid_end_discard_bio(r10_bio);
+ 	rdev_dec_pending(rdev, conf->mddev);
++	raid_end_discard_bio(r10_bio);
+ }
+ 
+ /*
+-- 
+2.56.1
 
-[Severity: Medium]
-Can this reshape exemption still mark an unrecovered spare In_sync once a
-growing reshape has passed sector 0?
-
-Growing reshapes (delta_disks > 0) start at reshape_position =3D=3D 0, so o=
-nce
-reshape_position > 0, stripes below it already hold data for the added slot=
-s.
-
-Because super_1_validate() skips the ev1 + 1 < mddev->events check when a
-device's own superblock says MD_DISK_ROLE_SPARE, a stale spare whose desc_nr
-was reused by bind_rdev_to_array() for a reshape-added disk adopts the acti=
-ve
-role, lacks MD_FEATURE_RECOVERY_OFFSET, and is marked In_sync.
-
-That serves stale data and corrupts parity or mirrors.  Checking
-mddev->reshape_position !=3D 0 || ev1 + 1 < mddev->events avoids this.
-
-[Severity: Medium]
-Does keeping a stale reshape-added spare active even at reshape_position =
-=3D=3D 0
-break data-offset-shifting reshapes?
-
-super_1_sync() only writes MD_FEATURE_RESHAPE_ACTIVE and
-MD_FEATURE_NEW_OFFSET once reshape_position !=3D MaxSector.  If power is lo=
-st
-during the initial md_update_sb() before the write reaches the added disk,
-super_1_load() leaves rdev->new_data_offset equal to rdev->data_offset.
-
-With raid_disk >=3D 0, raid10_run() and raid5_run() include the stale disk =
-when
-computing min_offset_diff, collapsing it to 0 and aborting assembly (-EIO in
-raid10_run(), -EINVAL in raid5_run()).  Demoting it to spare instead lets t=
-he
-array assemble degraded and recover the spare afterward.
-
-Removing the reshape exemption also avoids a mid-reshape case where a spare
-assigned via slot_store() after reshape_position > 0 misses the superblock
-write and is marked In_sync with unrecovered data and a wrong new_data_offs=
-et.
-
-[Severity: Low]
-Should this preserve the device's own role instead of forcing
-MD_DISK_ROLE_SPARE?
-
-The >=3D MD_DISK_ROLE_MAX test also matches MD_DISK_ROLE_FAULTY and
-MD_DISK_ROLE_JOURNAL.  Because super_1_validate() clears Faulty on entry, a
-device whose own superblock records MD_DISK_ROLE_FAULTY would have Faulty
-cleared and be promoted to an active spare instead of staying faulty.
-
-[Severity: Low]
-Could mddev->raid_disks - mddev->delta_disks overflow signed 32-bit int
-arithmetic?
-
-super_1_load() only rejects raid_disks =3D=3D 0 and leaves raid_disks and
-delta_disks unbounded when reshape_position !=3D MaxSector.  A crafted or
-corrupted superblock (e.g. raid_disks =3D 2, delta_disks =3D INT_MIN) trigg=
-ers
-a signed integer overflow under CONFIG_UBSAN_SIGNED_WRAP.
-
-Widening the subtraction to s64 or bounding both in super_1_load() avoids i=
-t.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224-md-spare-i=
-n-sync-1@snowrabbit.org?part=3D1
