@@ -1,84 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=104.30.16.91
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798105859;
-	b=3qnJucRhsFdU4tpWy3Fdrvow3E7Ie5w6rLl6+5Y/ARTfQTZSku5HaEqSnEOhKrREfV20
-	 2Y9LJCZ7xIsN662ug9TwbXCWePj7WoY+9wsgLi8+FiHsmbbkmqVVuCoRTSsVO06ls1OmQ
-	 ohD7A1ZORvLwDVZaNOtL30RaX9rM2YN6WRmqWz+zlanElLEv//0TGgsx5Hhh2cNt02NoZ
-	 TG8rwPwWK/oPr5N5GgGAhL3eqFeQQSVhvjTolSoo7fyoVH8PjB77m1MWLfPgT/uqUGRsn
-	 75dGR4X9sxVlqA8xk3SUAtmPhGT55hvojDK76BjHFFW2ZesWuoB7ySIFpi8AiKCPH7w==
+	t=1798106331;
+	b=ZmMMJL90fY7IVk6juPFlBowRtkrEZd6JFDL6Jpr1AOyWN/9Q+uJVC3MCgvjNgUEcIfT0
+	 w0Vd2NpTBqE5nqSJ5LsFNpgnSapu53tiDE2dk1UWcTDqrgNfCm57kovdG9HIypWva72og
+	 FYy3xYGVyCdncgdqiPFhufcQjBK/uFBxG2pe77PorVOWNDwRN2TonAfJ6tPLwlF8BAJUm
+	 0kW/JkzQDnTFycjSBqZCyBOaMgJHVYopiy4jgUIX3VURUO0lu7Pd02DHpimslKFtfCAJ2
+	 zzxJqPW2iCr+vy2Z/EIElphyyP+OO22apKtf6DWw4vrd/MKqVlDNYNfiJOMnKdrogng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798105859;
-	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
-	 DKIM-Signature:Feedback-ID:From:Message-ID:Date:Subject:To:Cc:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=8B0cmy3pnscissXBOrTLEToJY6bxoQyJDfgZnAnIvBA=;
-	b=dMGSjg0YDZK2Ta+afcOSkIXx3sP+8KIzese2bJ3PkEgGZv+kJ3lDop5tlbAq5OainhNr
-	 usAYuxruMVbxl4n5fferGxP/MT+Ecw/kRn15VttTq3VR7IrQF/8XRKhIfsPiWk2m/hcAI
-	 WQNONmkjvRlM4yr5wviOJXhz/GJdSWVFc5cF6BImCH1rErMgmw5a0CqQC3bAgFN5WbpQf
-	 8ePorh+QQJqNYk7TsLwpSGN1x11ThA494Nm5UYkIxjPTREy4igIbDWvWEnhEJ8s1WlZsL
-	 HDyf55lxRa9FuErfy07DV7PRwSkVpCT+IRN3LEadFetRW7dAfHGm64zgwT+oTBNmcxQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798106331;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=OQA9w4EDSz9eEqpN9GfwU6gG3QeScUZSmtvlVx5VzzE=;
+	b=WkHpWGCJ+bGj5He23ryMyTUmr75slsGEocACjBwMM0lwX3XiSNyx5+q//vgiAEB0QTaH
+	 YXPXvZF/lz9hYC+ZoaB/eyGLy4K9hAGdOmh3PP0SsF7dZUxsBO1vWtFO1aZ+cripWh/LG
+	 XHZi4Z1mzI7Vbd0GNdOG90/iUmLqrqEWD4DGGSvooWywoE3aI2SCpCVKKkEJvusjeOTkm
+	 2NXWSKFGIFBxYa9+MQMxo+DSLr340HTKQ1bv9UtwIA+5p+GEodwCwytgMrnhfkO92Gw7M
+	 hulHb/BGMWiXP3jR3SBsdI18y9B8yQmQDCKu0MCVbjx8UwiDAYmErdonz4PSGYxsE9g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=exposition.systems;
-	spf=pass smtp.mailfrom=cf-bounce.exposition.systems;
-	dkim=pass header.d=exposition.systems header.i=@exposition.systems header.a=rsa-sha256 header.s=cf-bounce header.b=JVXzXCKe;
-	dkim=pass header.d=cloudflare-smtp.net header.i=@cloudflare-smtp.net header.a=rsa-sha256 header.s=cf2024-1 header.b=KMlRPx6k;
-	arc=none smtp.remote-ip=104.30.16.91
-Received: from bg-jb.cloudflare-smtp.net (bg-jb.cloudflare-smtp.net [104.30.16.91])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RJuw3zBP;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CF35606A69B
-	for <linux-raid@vger.kernel.org>; Thu, 24 Dec 2026 09:50:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8CF35606A69B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=exposition.systems
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cf-bounce.exposition.systems
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D49B606A31A
+	for <linux-raid@vger.kernel.org>; Thu, 24 Dec 2026 09:58:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=exposition.systems header.i=@exposition.systems header.a=rsa-sha256 header.s=cf-bounce header.b=JVXzXCKe;
-	dkim=pass (2048-bit key) header.d=cloudflare-smtp.net header.i=@cloudflare-smtp.net header.a=rsa-sha256 header.s=cf2024-1 header.b=KMlRPx6k
-DKIM2-Signature: i=1; m=1; t=1798105858; d=exposition.systems; mf=PGIxYXVr
-	bHp3NWE2M2g3bmZpa2FleHFvbmt6Y21nZGVtbTVqcTZqa2prNXpwYXJsenNwNXFAY2YtYm91
-	bmNlLmV4cG9zaXRpb24uc3lzdGVtcz4=; rt=PGxpbnV4LXJhaWRAdmdlci5rZXJuZWwub3Jn
-	Pg==; s=cf-bounce:rsa-sha256:bHb0aIvCvTIK6SZv8lc0ScPzF5yYySBIsBxv2uQOOfc3
-	YC1tAHjK0Qq6JzHoywO3kZVnlUENKhkGFwcpBW4XGrS8lxmnGpyzWo/6TuvOAYzvKOyzvewZ
-	oNNDysWtBlVBblpORNFjCLp8NgqEsia8CxHPd76AJ90fYvm4fZyLfpirMsx5EwPRsrrt9dAV
-	hIE+MSRDFMiLUttLz5N7fR2ZoYVxDIDEzxEUh3vNzxsS+SgEeyhFpERz6j/OwMtohZflmVAO
-	wBbgIB+NrmHuORxQAw9Vo66ydnale+CMSlZobsPrOHfW0xrjK9NEtFiqdmb8kcnQ56KDNVjQ
-	ycM+Yst6wA==;
-Message-Instance: m=1; h=sha256:ItR+MM0iep5gMghnE1O8eSM462HJU8S+cn9Q7/tn
-	RIc=:eMI6+Aq8zL9lfP0K3fJybQPmp0j6RgvX0h/3jXGo36g=;
-DKIM-Signature: v=1; a=rsa-sha256; s=cf-bounce; d=exposition.systems; c=relaxed/relaxed;
-	h=References:In-Reply-To:Cc:To:Subject:Date:From:Feedback-ID:from:reply-to
-	:resent-date:resent-from:resent-to:resent-cc:list-id:list-help
-	:list-unsubscribe:list-unsubscribe-post:list-subscribe:list-post
-	:list-owner:list-archive:otp-token:otp-token; t=1798105858; x=1798710658; bh=
-	8B0cmy3pnscissXBOrTLEToJY6bxoQyJDfgZnAnIvBA=; b=JVXzXCKeCPdZhFDHkE3k37JSlMg
-	TiDVweJOCExvB7pUe7xkuik5wVriRVCil5oGmgN6saR2IbedoSXNIIF2GIlWudH0mIGqWlghToJ
-	URvp9JQOTr7Enwtmu4qP4YxtSh2kkEUZ5Agtafvf9CqFgpm/mrep4AD/sbIJWWlF4z/c2yjnSD2
-	uyfBYK6ZHDQgyZtuVPlmm9H38Go/Uqljx61ErABIgx/zhpgtBdlAoDVaOQWBxoT3KJ4V8gE/CML
-	rgZwU6sY+FdxKiUg878EfwKtN02knSQgMTCr35ZSei/6wgEj7HGM1jIf/M5igioMqJgVtinOcWP
-	GjqX2V0lFm/cjRw==;
-DKIM-Signature: v=1; a=rsa-sha256; s=cf2024-1; d=cloudflare-smtp.net; c=relaxed/relaxed;
-	h=References:In-Reply-To:Cc:To:Subject:Date:From:Feedback-ID:from:reply-to
-	:resent-date:resent-from:resent-to:resent-cc:list-id:list-help
-	:list-unsubscribe:list-unsubscribe-post:list-subscribe:list-post
-	:list-owner:list-archive:otp-token:otp-token; t=1798105858; x=1798710658; bh=
-	8B0cmy3pnscissXBOrTLEToJY6bxoQyJDfgZnAnIvBA=; b=KMlRPx6kPuyXALAZeoDw/le+jhx
-	524TMDPqZZtuDEHI+sld2rsqWbjkPAGkl6XUVU9L4VtCJ0BDcK9ZjgtQTllpaPugolm1cXP/Ozq
-	yHFFaWmvdbRnaUO9MDyW50u1a4xiRDSOYyPihFHgBgG0f/Qf0JFE115ojxa8Mxy0S2UnG33QhIV
-	JP9wdmztIpzIl4GFP7p3Ln544qW8yCwAoXdpFAsxnOittBgqIxRf6u8AU8jqrYdGPb83NTdLqkq
-	Fl5t5SY4remMW2io9eqq4ODJETCyJ+mqJ4mVR3XjpVTR0hHgaF6j6iyQY7NCehNpdOa6paNRmWU
-	wtz7A9uoemU3gKA==;
-Feedback-ID: exposition.systems:5:5:Cloudflare
-From: "Scott Moeller" <disclosure@exposition.systems>
-Message-ID: <zSxzljnPcVdnzkWJ7ZAitNKafG8h0vTa0Cro@exposition.systems>
-Date: Thu, 24 Dec 2026 09:50:49 +0000
-Subject: [PATCH 2/3] md/raid5-ppl: don't start the array if the old PPLs
- can't be cleared
-To: song@kernel.org, yukuai@fygo.io
-Cc: magiclinan@didiglobal.com, nixiao@fygo.io, linux-raid@vger.kernel.org, linux-kernel@vger.kernel.org
-In-Reply-To: <PVGPbcZciVcvvw7C07TG8NvsEab6emF1M37W@exposition.systems>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RJuw3zBP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ED36F1F000D9;
+	Thu, 24 Dec 2026 09:58:50 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798106331;
+	bh=OQA9w4EDSz9eEqpN9GfwU6gG3QeScUZSmtvlVx5VzzE=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=RJuw3zBPRpdFQlVc1Y065VZjHcDg5k7D0UZnId7sFo9iZp0PHWIwQG9TQHG9vYoWg
+	 BXU7yEUsdaBNwUVvauW4VPkQOhsl0vTP8f0iBE81ymsdjovjmyJF8/3sLJtQqrUy5F
+	 lOuTXQc9yBGI9S2GTympHTYedGa6ZxM6QA4TIfVhKAPd4sJTfmC1cAAKipC0kmV2Ed
+	 0e2UUuqkCix3WcfkOsU+kF+PBjPGcESChxlhGee0W5nQWhvGqOuOtuW1NVO6YAT7fZ
+	 kzgK4Ues2swW+/tTEqR+ggZB1IfPaMK/5P2L1cV0VTj8f44rrobZzD/O+0kY2jYWQd
+	 VpY/SFXQErm2g==
+Message-ID: <sashiko-outbox-287169@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 3/3] md/raid5-ppl: check entries_count when loading a
+ PPL header
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Scott Moeller" <disclosure@exposition.systems>
+Cc: linux-raid@vger.kernel.org, yukuai@fygo.io
+In-Reply-To: <1qwEloS3Rx5wjpZcMUa4EVw8u0vcrlzyf34p@exposition.systems>
 References: <PVGPbcZciVcvvw7C07TG8NvsEab6emF1M37W@exposition.systems>
+ <1qwEloS3Rx5wjpZcMUa4EVw8u0vcrlzyf34p@exposition.systems>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-raid@vger.kernel.org
 List-Id: <linux-raid.vger.kernel.org>
 List-Post: <mailto:linux-raid@vger.kernel.org>
@@ -88,63 +61,59 @@ List-Unsubscribe: <mailto:linux-raid+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-raid+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Date: Thu, 24 Dec 2026 09:58:50 +0000
 
-ppl_write_empty_header() zeroes the log so that old PPLs can't be
-mistaken for new ones, but it ignores errors from
-blkdev_issue_zeroout().
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] md/raid5-ppl: ppl_conf->signature clobbered before
+  entries_count check
+--
 
-Generation numbers restart with the array. If old headers are left behind
-the first one, the next recovery can take an old PPL for the newest and
-apply its partial parity to a stripe that has been written since. The
-parity is then wrong, the array is marked clean, and a disk failure loses
-an acknowledged write.
+commit f4d17c87d25395fa713afc542086f84ba48a9ddd
+Author: Scott Moeller <disclosure@exposition.systems>
 
-Handle the error like a failed write of the empty header.
+md/raid5-ppl: check entries_count when loading a PPL header
 
-Fixes: 675dc2ccc27c ("raid5-ppl: Recovery support for multiple partial pari=
-ty logs")
-Signed-off-by: Scott Moeller <disclosure@exposition.systems>
----
-Reproduced on md-7.5 in QEMU with injected errors: dm-flakey fails writes
-to the log, except its first 4K, while a dirty array is started. After
-one more write and a reset, recovery used an old PPL, a check found a
-parity mismatch, and the write was lost once a data disk was failed. With
-this patch the array does not start while the errors last. Once they are
-gone, it starts and resyncs.
+This commit validates pplhdr->entries_count against PPL_HDR_MAX_ENTRIES in
+ppl_load_distributed(), rolling back to prev_pplhdr when the count is out of
+range.
 
-Prepared with help from an LLM.
-
- drivers/md/raid5-ppl.c | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/md/raid5-ppl.c b/drivers/md/raid5-ppl.c
-index c9bd1e1c9..9dc3e5ee8 100644
---- a/drivers/md/raid5-ppl.c
-+++ b/drivers/md/raid5-ppl.c
-@@ -1040,8 +1040,12 @@ static int ppl_write_empty_header(struct ppl_log *lo=
+> diff --git a/drivers/md/raid5-ppl.c b/drivers/md/raid5-ppl.c
+> index 9dc3e5ee80309..4638141a54b65 100644
+> --- a/drivers/md/raid5-ppl.c
+> +++ b/drivers/md/raid5-ppl.c
+> @@ -1131,6 +1131,15 @@ static int ppl_load_distributed(struct ppl_log *lo=
 g)
-=20
- 	pplhdr =3D page_address(page);
- 	/* zero out PPL space to avoid collision with old PPLs */
--	blkdev_issue_zeroout(rdev->bdev, rdev->ppl.sector,
--			    log->rdev->ppl.size, GFP_NOIO, 0);
-+	ret =3D blkdev_issue_zeroout(rdev->bdev, rdev->ppl.sector,
-+				   log->rdev->ppl.size, GFP_NOIO, 0);
-+	if (ret) {
-+		md_error(rdev->mddev, rdev);
-+		goto out;
-+	}
- 	memset(pplhdr->reserved, 0xff, PPL_HDR_RESERVED);
- 	pplhdr->signature =3D cpu_to_le32(log->ppl_conf->signature);
- 	pplhdr->checksum =3D cpu_to_le32(~crc32c(~0, pplhdr, PAGE_SIZE));
-@@ -1053,6 +1057,7 @@ static int ppl_write_empty_header(struct ppl_log *log)
- 		ret =3D -EIO;
- 	}
-=20
-+out:
- 	__free_page(page);
- 	return ret;
- }
+>  			break;
+>  		}
+> =20
+> +		if (le32_to_cpu(pplhdr->entries_count) > PPL_HDR_MAX_ENTRIES) {
+> +			pr_debug("%s: invalid ppl entries_count: %u (offset: %llu)\n",
+> +				 __func__, le32_to_cpu(pplhdr->entries_count),
+> +				 (unsigned long long)pplhdr_offset);
+> +			pplhdr =3D prev_pplhdr;
+> +			pplhdr_offset =3D prev_pplhdr_offset;
+> +			break;
+> +		}
 
+[Severity: Medium]
+For external metadata arrays, can a rejected header still overwrite
+ppl_conf->signature before this check runs?
+
+Right above this hunk, the mddev->external branch assigns
+ppl_conf->signature =3D signature from the candidate header.  If a header h=
+as a
+valid checksum, a different signature, and an out-of-range entries_count,
+rolling back to prev_pplhdr leaves ppl_conf->signature clobbered.
+
+ppl_write_empty_header() then writes the rejected signature to disk, and
+ppl_load() fails with -EINVAL on the signature mismatch across member drives
+instead of ignoring the header like a bad checksum.
+
+Moving the entries_count check right after the checksum check, before stori=
+ng
+ppl_conf->signature, would match the bad-checksum path.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/PVGPbcZciVcvvw7C07T=
+G8NvsEab6emF1M37W@exposition.systems?part=3D3
