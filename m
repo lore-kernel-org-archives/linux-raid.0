@@ -1,67 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.112
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798206510;
-	b=pLuYyN5lSScIMlF+SMpXFjLSeuYQBJ/NUBe88xOotw1qpo1lYH9Q2rDvyqm9+i/+5IW2
-	 Wm81h07Rhr0gzX+XLKVIKBFgElAfTSVvL5fJYG9zk+ahdKf4g2lM1Y8DdUEyra3e5rxht
-	 Ym8wRFgHRfVUClaMFpa/5j8d9nnHevgUZL0qapRhJDmtqCcQIr9pJtPKNAYLxDObkDEyK
-	 EXjqHH3UquG9vcZ0w/qmFpvcyiWsLTnLbdG8kzt9uBEPA+c7ZA7R5RjAx80a3AdFUBlFW
-	 wY9ET8qNytQOWaYUmsObXRgGJSnLGd5nSqtRFIjCPc6WaowX97CzFkyk7U+6HxajTXw==
+	t=1798207470;
+	b=BW9z3tHfxXdjlekHwlPCIlA1izPp7sMO4toip4IyvTm157n6ZlTN1ImcRJdOT/Adon6O
+	 mBxoTsyLtW2avYVfsq0uUFMwvhNHhTc011yhthq4b4g4PBgGZvz098dC2cnzbNpDI/0xf
+	 Yl3m4uMsl4ZCxWoDCSnoPxbi1EBQjPcmZkGtnJb6lpf2sv6XSks0MEBl2yRN0p843j93t
+	 OOS97hsZgRiUCe96fEY3LNgq/w1Txl+PeVkRyVZlxVC5Vj8N9/axESRQm3MnzXbHn4tHa
+	 2rxB5ZeDLjMSl23YgH2a56qo73OYCerIMJvsk4+1mLJRt2y6Amp5wTzpv9PkriWyNPQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798206510;
-	h=DMARC-Filter:DKIM-Signature:X-Pm-Submission-Id:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=S5m103kZVtSy0HZ1JFjGn47OgywMq2gGuaOQ+TnXt54=;
-	b=cDfnByIm1tx+SGaWYwOYdsU1Uxr8bv4J0aaNCvwz/FLmkpJh+nPC9x1+7Z2nNqcaiSz/
-	 O7twi4vWB9yBzG1g30T6OT1Fv0Z0jfGyvUH9L1nMlHfCrw68MLuZrbCnXolqieAp9vVK+
-	 HgGAygx7EA3m0AZQE1QbJ+8UP3mmmBp9/QCfSZv7HdzFkRQM8iGfzYBoG2VXigUc8iWkc
-	 hqIe0RnMMI8CdNlFqJW71iBkD/jRk56oCGDr1HCcLf7y8QKRJZXxYkG+G1nr5lSTS5OH/
-	 c2PzG7IxZ73Si4zCuBx6eA8vI8DXMzrSvzc+04uWpqTiwIcur7pja9Tmzlpi/uHNY7w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798207470;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=LB42yNkCRHM5/dacmxi3uLFeTDRkkelyg3hAe52cmBQ=;
+	b=uBTrrMH+V+bJDm5hx8X3GNcbFElqIA0wrua0nFPYo+N8GwWifmMCJSK5SpXiYSljy3eL
+	 lIcyfAPiR2f82UV1b1arbdxzc25b9c20VdgY/twZhjocr0pHP1/Ae8UZI/GICcz/QRSH9
+	 9K0LPwWv+A7NZO8iEEwBiUZ3L35SQF1f4twshTDW9r8LdcFS5NEegH8lS9p+/cB9BrCAt
+	 Nv1mTUKM/NIfHPNRCMz+K4/nYgXuRPmldkrKzQdVS7m8eFHLIR0f7XYCNIAX4xa01OEZ5
+	 +We2OPlgkoor4Se8EEs8UEeqKR1lJkRFkrqo0qv+ekq6qu09bVtSzl8uZ2UX5IiICdA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=raidlab.org;
-	spf=pass smtp.mailfrom=raidlab.org;
-	dkim=pass header.d=raidlab.org header.i=@raidlab.org header.a=rsa-sha256 header.s=protonmail header.b="HuS4iDR/";
-	arc=none smtp.remote-ip=79.135.106.112
-Received: from mail-106112.protonmail.ch (mail-106112.protonmail.ch [79.135.106.112])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nf03C3Og;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF61C606A31A
-	for <linux-raid@vger.kernel.org>; Fri, 25 Dec 2026 13:48:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AF61C606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=raidlab.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=raidlab.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8F2A606A31A
+	for <linux-raid@vger.kernel.org>; Fri, 25 Dec 2026 14:04:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=raidlab.org header.i=@raidlab.org header.a=rsa-sha256 header.s=protonmail header.b=HuS4iDR/
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=raidlab.org;
-	s=protonmail; t=1798206506; x=1798465706;
-	bh=S5m103kZVtSy0HZ1JFjGn47OgywMq2gGuaOQ+TnXt54=;
-	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:From:To:
-	 Cc:Date:Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=HuS4iDR/nPwNjDweiRAyVZCPz7VfHuoX0//lx5uyNM7i1RJTsEX7bJ4G7OoPqvj3f
-	 GoYALEZEDmcpkaUyKxqrEXRZHDOihzA87qVBAX4OJhU2GVVFEKG2jlH+8MUpDZ124t
-	 rh3uxe1QM6h+fpP5tsZCV55hPfNJR7W4fwGct0utFrzm6Tf26WcpmUV72GxnrbYTYY
-	 fFod2XXFxTJu8IVDCDkkPteqdolz3m8PZDasIwkAImMet1cYPkH/xjYYih7BIElHVP
-	 e0B+wRzlbJSsXfW9Gh7dZiDgl9W8ogmLtgtpnzrSqFf5if9feoajr05kjOgtXDXLuw
-	 amS0x4pJze6Tw==
-X-Pm-Submission-Id: 4jwnBG2J8jz1DFnq
-From: Miroslav Cimerman <mc@raidlab.org>
-To: Song Liu <song@kernel.org>,
-	Yu Kuai <yukuai@fygo.io>
-Cc: Li Nan <magiclinan@didiglobal.com>,
-	Ni Xiao <nixiao@fygo.io>,
-	Goldwyn Rodrigues <rgoldwyn@suse.com>,
-	NeilBrown <neil@brown.name>,
-	Mykola Marzhan <mykola@meshstor.io>,
-	Yoshinori Sato <yoshinori.sato@nifty.com>,
-	Nigel Croxon <ncroxon@redhat.com>,
-	linux-raid@vger.kernel.org
-Subject: [PATCH 3/3] md/md-bitmap: flush all members before clearing bits
-Date: Fri, 25 Dec 2026 13:48:11 +0000
-Message-ID: <20261225134811.333219-4-mc@raidlab.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261225134811.333219-1-mc@raidlab.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nf03C3Og
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 685EC1F000D9;
+	Fri, 25 Dec 2026 14:04:29 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798207469;
+	bh=LB42yNkCRHM5/dacmxi3uLFeTDRkkelyg3hAe52cmBQ=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=nf03C3Og8ADQ672THu28iBdx6AaO81Ip0soV8Qi0/6zFeD9FoHqAKXz2FBgw0qT9L
+	 P+MiIqJYM8sHq3sp2i2ztlBPKuwxy5g9ql8+hWtzS+Z+/fMganEzI+ngY5WzJSRZYK
+	 kWx8rChTA5SqCveW1QuuhMrpZnFqmhABrTKclEdaDotkuQ42iNN8q2oRXLQSomkCtD
+	 UNK8Yobrd19mnoSfqCxk14/WjCNiFUdD+QzxG1TdCnEx1+qlZ+E8tekPKvUbyF7O5I
+	 xQpVFGwOYGBfXnLCifJy4/IyEIClO/fUyvpXoawhyXoX1zKogboQzXpJyDm39yFdPO
+	 i+vQKMI1VVq7g==
+Message-ID: <sashiko-outbox-288294@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 3/3] md/md-bitmap: flush all members before clearing
+ bits
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Miroslav Cimerman" <mc@raidlab.org>
+Cc: linux-raid@vger.kernel.org, yukuai@fygo.io
+In-Reply-To: <20261225134811.333219-4-mc@raidlab.org>
 References: <20261225134811.333219-1-mc@raidlab.org>
+ <20261225134811.333219-4-mc@raidlab.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-raid@vger.kernel.org
 List-Id: <linux-raid.vger.kernel.org>
 List-Post: <mailto:linux-raid@vger.kernel.org>
@@ -71,237 +61,249 @@ List-Unsubscribe: <mailto:linux-raid+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-raid+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Fri, 25 Dec 2026 14:04:29 +0000
 
-The daemon clears the bit of a chunk 5 to 16 seconds after the last
-write to it, but the data can still be in the volatile cache of a
-member. The bitmap page is written with a preflush, but this only
-flushes the member that the page goes to.
+Thank you for your contribution! Sashiko AI review found 7 potential
+issues to consider:
+- [Medium] md/md-bitmap: bitmap_flush() omits wait after third
+  daemon_work pass
+- [Medium] md/md-bitmap: bitmap_daemon_work() flushes members when bits
+  cannot clear
+- [Medium] md: __md_stop_writes() skips bitmap_flush() when BITMAP_STALE
+  is set
+- [Medium] md/md-bitmap: UAF of mddev->sb_wait in end_member_flush() on
+  teardown
+- [Medium] md/md-bitmap: bitmap_flush() races with mddev->thread outside
+  bitmap_info.mutex
+- [Medium] md/md-bitmap: back-to-back uncoalesced member flushes in
+  bitmap_daemon_work()
+- [Low] md/md-bitmap: bitmap_destroy() waits for flushes under
+  bitmap_info.mutex
+--
 
-If the power fails when one member has the new page and another one is
-still flushing, the second one loses the data. The bitmap of the first
-one is clean, so nothing is resynced. The members differ and the array
-is reported as clean.
+commit 268e8b432209ac8c9da21db6efad77ae195a0bf5
+Author: Miroslav Cimerman <mc@raidlab.org>
 
-Flush all members after the daemon has set counters to 1. The next run
-clears these counters only if all flushes have succeeded. If a flush is
-still running, the daemon does nothing until its next run, so a slow
-flush doesn't block the array.
+md/md-bitmap: flush all members before clearing bits
 
-A member that fails its flush is marked as failed, like after a failed
-superblock write.
+This commit flushes all active array members after bitmap_daemon_work()
+sets chunk counters to 1, and only clears those counters on a later run
+once every member flush has succeeded.
 
-While there are bits to clear, each member with a volatile cache gets a
-flush every 5 seconds. Stopping an array waits for these flushes.
+> diff --git a/drivers/md/md-bitmap.c b/drivers/md/md-bitmap.c
+> index 6a06206f88e52..a78ce7ac84df6 100644
+> --- a/drivers/md/md-bitmap.c
+> +++ b/drivers/md/md-bitmap.c
 
-Fixes: 32a7627cf3a3 ("[PATCH] md: optimised resync using Bitmap based intent logging")
-Cc: stable@vger.kernel.org
-Signed-off-by: Miroslav Cimerman <mc@raidlab.org>
----
-Reproducer, mismatch_cnt is 128 without the series and 0 with it:
+[ ... ]
 
-  modprobe null_blk nr_devices=0
-  cd /sys/kernel/config/nullb
-  for d in n0 n1; do
-    mkdir $d; echo 128 > $d/size; echo 1 > $d/memory_backed
-    echo 32 > $d/cache_size; echo 1 > $d/power
-  done
-  # n1 needs 3 s for a flush
-  dmsetup create slow --table "0 $(blockdev --getsz /dev/n1) \
-    delay /dev/n1 0 0 /dev/n1 0 0 /dev/n1 0 3000"
-  mdadm -CR /dev/md0 -l1 -n2 --assume-clean -b internal \
-    --bitmap-chunk=64K /dev/n0 /dev/mapper/slow
+> @@ -501,6 +505,64 @@ static void write_sb_page(struct bitmap *bitmap, uns=
+igned long pg_index,
+>  	} while (wait && md_super_wait(mddev) < 0);
+>  }
+> =20
+> +static void end_member_flush(struct bio *bio)
+> +{
+> +	struct md_rdev *rdev =3D bio->bi_private;
+> +	struct mddev *mddev =3D rdev->mddev;
+> +	struct bitmap *bitmap =3D mddev->bitmap;
+> +
+> +	if (bio->bi_status) {
+> +		pr_err("%s: flush of %pg failed, error %d\n", mdname(mddev),
+> +		       rdev->bdev, blk_status_to_errno(bio->bi_status));
+> +		/* two members can fail at the same time */
+> +		WRITE_ONCE(bitmap->members_flushed, false);
+> +		md_error(mddev, rdev);
+> +	}
+> +
+> +	bio_put(bio);
+> +	rdev_dec_pending(rdev, mddev);
+> +	if (atomic_dec_and_test(&bitmap->pending_flushes))
+> +		wake_up(&mddev->sb_wait);
+> +}
 
-  # keep the array busy with one other block
-  while dd if=/dev/zero of=/dev/md0 bs=4k count=1 seek=9999 \
-    oflag=direct status=none; do sleep 0.05; done 2>/dev/null &
-  sleep 22
-  dd if=/dev/urandom of=/dev/md0 bs=4k count=1 oflag=direct
+[Severity: Medium]
+Can wake_up(&mddev->sb_wait) cause a use-after-free on struct mddev
+during teardown?
 
-  # wait until n0 has the page with the cleared bit
-  dirty() { mdadm -X /dev/n0 | sed -n 's/.* \([0-9]*\) dirty.*/\1/p'; }
-  sleep 1; n=$(dirty)
-  for i in $(seq 200); do [ "$(dirty)" -lt $n ] && break; sleep 0.1; done
+Once atomic_dec_and_test(&bitmap->pending_flushes) drops to 0,
+bitmap_wait_flushes() can return immediately on the wait_event() fast
+path without taking mddev->sb_wait.lock.  Nothing pins struct mddev
+after that, so a tearing-down dm-raid target can free it before
+wake_up() runs:
 
-  # power failure
-  echo 0 > n0/power; echo 0 > n1/power
-  kill %1; wait
-  until mdadm --stop /dev/md0; do sleep 1; done
-  dmsetup remove slow
+CPU0                                  CPU1
+end_member_flush()
+  atomic_dec_and_test(
+      &bitmap->pending_flushes)
+                                      raid_dtr()
+                                        md_stop()
+                                          bitmap_destroy()
+                                            bitmap_wait_flushes()
+                                        raid_set_free(rs)
+                                          kfree(rs)
+  wake_up(&mddev->sb_wait)
+    <-- use-after-free
 
-  echo 1 > n0/power; echo 1 > n1/power
-  mdadm --assemble /dev/md0 /dev/n0 /dev/n1
-  mdadm --wait /dev/md0
-  echo check > /sys/block/md0/md/sync_action
-  mdadm --wait /dev/md0
-  cat /sys/block/md0/md/mismatch_cnt
+Using wake_up_var() with wait_var_event(), or synchronizing completion
+under a lock or struct completion, avoids accessing mddev->sb_wait after
+the last flush reference is dropped.
 
- drivers/md/md-bitmap.c | 88 +++++++++++++++++++++++++++++++++++++++++-
- 1 file changed, 87 insertions(+), 1 deletion(-)
+[ ... ]
 
-diff --git a/drivers/md/md-bitmap.c b/drivers/md/md-bitmap.c
-index 6a06206f88e5..a78ce7ac84df 100644
---- a/drivers/md/md-bitmap.c
-+++ b/drivers/md/md-bitmap.c
-@@ -208,6 +208,10 @@ struct bitmap {
- 
- 	/* pending writes to the bitmap file */
- 	atomic_t pending_writes;
-+	/* flushes in flight to the members */
-+	atomic_t pending_flushes;
-+	/* false if one of them failed, read it when none is in flight */
-+	bool members_flushed;
- 	wait_queue_head_t write_wait;
- 	wait_queue_head_t overflow_wait;
- 	wait_queue_head_t behind_wait;
-@@ -501,6 +505,64 @@ static void write_sb_page(struct bitmap *bitmap, unsigned long pg_index,
- 	} while (wait && md_super_wait(mddev) < 0);
- }
- 
-+static void end_member_flush(struct bio *bio)
-+{
-+	struct md_rdev *rdev = bio->bi_private;
-+	struct mddev *mddev = rdev->mddev;
-+	struct bitmap *bitmap = mddev->bitmap;
-+
-+	if (bio->bi_status) {
-+		pr_err("%s: flush of %pg failed, error %d\n", mdname(mddev),
-+		       rdev->bdev, blk_status_to_errno(bio->bi_status));
-+		/* two members can fail at the same time */
-+		WRITE_ONCE(bitmap->members_flushed, false);
-+		md_error(mddev, rdev);
-+	}
-+
-+	bio_put(bio);
-+	rdev_dec_pending(rdev, mddev);
-+	if (atomic_dec_and_test(&bitmap->pending_flushes))
-+		wake_up(&mddev->sb_wait);
-+}
-+
-+/*
-+ * Send a flush to every member. Once all of them have succeeded, the data of
-+ * every chunk whose counter is 1 now is on non-volatile storage.
-+ */
-+static void bitmap_flush_members(struct bitmap *bitmap)
-+{
-+	struct mddev *mddev = bitmap->mddev;
-+	struct md_rdev *rdev = NULL;
-+
-+	bitmap->members_flushed = true;
-+	atomic_set(&bitmap->pending_flushes, 1);
-+
-+	while ((rdev = next_active_rdev(rdev, mddev)) != NULL) {
-+		struct bio *bio = bio_alloc_bioset(rdev->bdev, 0,
-+						   REQ_OP_WRITE | REQ_PREFLUSH,
-+						   GFP_NOIO, &mddev->sync_set);
-+
-+		atomic_inc(&rdev->nr_pending);
-+		atomic_inc(&bitmap->pending_flushes);
-+		bio->bi_private = rdev;
-+		bio->bi_end_io = end_member_flush;
-+		submit_bio(bio);
-+	}
-+
-+	if (atomic_dec_and_test(&bitmap->pending_flushes))
-+		wake_up(&mddev->sb_wait);
-+}
-+
-+/*
-+ * The acquire pairs with atomic_dec_and_test() in end_member_flush(), which no
-+ * longer uses the bitmap after it. The caller may free the bitmap.
-+ */
-+static void bitmap_wait_flushes(struct bitmap *bitmap)
-+{
-+	wait_event(bitmap->mddev->sb_wait,
-+		   atomic_read_acquire(&bitmap->pending_flushes) == 0);
-+}
-+
- static void md_bitmap_file_kick(struct bitmap *bitmap);
- 
- #ifdef CONFIG_MD_BITMAP_FILE
-@@ -1523,6 +1585,7 @@ static void bitmap_daemon_work(struct mddev *mddev)
- 	unsigned long nextpage;
- 	sector_t blocks;
- 	struct bitmap_counts *counts;
-+	bool flushed, need_flush = false;
- 
- 	/* Use a mutex to guard daemon_work against
- 	 * bitmap_destroy.
-@@ -1542,6 +1605,18 @@ static void bitmap_daemon_work(struct mddev *mddev)
- 		mddev_set_timeout(mddev, MAX_SCHEDULE_TIMEOUT, true);
- 		goto done;
- 	}
-+
-+	/*
-+	 * If a member is still flushing, leave everything as it is: a counter
-+	 * set to 1 now would be taken as covered by that flush in the next run.
-+	 *
-+	 * The acquire pairs with atomic_dec_and_test() in end_member_flush():
-+	 * members_flushed is final once no flush is in flight.
-+	 */
-+	if (atomic_read_acquire(&bitmap->pending_flushes))
-+		goto done;
-+	flushed = bitmap->members_flushed;
-+	bitmap->members_flushed = false;
- 	bitmap->allclean = 1;
- 
- 	mddev_add_trace_msg(bitmap->mddev, "md bitmap_daemon_work");
-@@ -1595,7 +1670,7 @@ static void bitmap_daemon_work(struct mddev *mddev)
- 			j |= PAGE_COUNTER_MASK;
- 			continue;
- 		}
--		if (*bmc == 1 && !bitmap->need_sync &&
-+		if (*bmc == 1 && !bitmap->need_sync && flushed &&
- 		    !bitmap_keep_recent(bitmap)) {
- 			/* We can clear the bit */
- 			*bmc = 0;
-@@ -1605,10 +1680,16 @@ static void bitmap_daemon_work(struct mddev *mddev)
- 			*bmc = 1;
- 			md_bitmap_set_pending(counts, block);
- 			bitmap->allclean = 0;
-+			need_flush = true;
- 		}
- 	}
- 	spin_unlock_irq(&counts->lock);
- 
-+	/* no flush if the counters are kept anyway, or if it can only fail */
-+	if (need_flush && !bitmap_keep_recent(bitmap) &&
-+	    !test_bit(MD_BROKEN, &mddev->flags))
-+		bitmap_flush_members(bitmap);
-+
- 	md_bitmap_wait_writes(bitmap);
- 	/* Now start writeout on any page in NEEDWRITE that isn't DIRTY.
- 	 * DIRTY pages need to be written by bitmap_unplug so it can wait
-@@ -2024,10 +2105,13 @@ static void bitmap_flush(struct mddev *mddev)
- 	 * that can be
- 	 */
- 	sleep = mddev->bitmap_info.daemon_sleep * 2;
-+	bitmap_wait_flushes(bitmap);
- 	bitmap->daemon_lastrun -= sleep;
- 	bitmap_daemon_work(mddev);
-+	bitmap_wait_flushes(bitmap);
- 	bitmap->daemon_lastrun -= sleep;
- 	bitmap_daemon_work(mddev);
-+	bitmap_wait_flushes(bitmap);
- 	bitmap->daemon_lastrun -= sleep;
- 	bitmap_daemon_work(mddev);
- 	if (mddev->bitmap_info.external)
-@@ -2122,6 +2206,7 @@ static void bitmap_destroy(struct mddev *mddev)
- 		mddev_destroy_serial_pool(mddev, NULL);
- 
- 	mutex_lock(&mddev->bitmap_info.mutex);
-+	bitmap_wait_flushes(bitmap);
- 	spin_lock(&mddev->lock);
- 	mddev->bitmap = NULL; /* disconnect from the md device */
- 	spin_unlock(&mddev->lock);
-@@ -2160,6 +2245,7 @@ static struct bitmap *__bitmap_create(struct mddev *mddev, int slot)
- 
- 	spin_lock_init(&bitmap->counts.lock);
- 	atomic_set(&bitmap->pending_writes, 0);
-+	atomic_set(&bitmap->pending_flushes, 0);
- 	init_waitqueue_head(&bitmap->write_wait);
- 	init_waitqueue_head(&bitmap->overflow_wait);
- 	init_waitqueue_head(&bitmap->behind_wait);
--- 
-2.53.0
+> @@ -1595,7 +1670,7 @@ static void bitmap_daemon_work(struct mddev *mddev)
+>  			j |=3D PAGE_COUNTER_MASK;
+>  			continue;
+>  		}
+> -		if (*bmc =3D=3D 1 && !bitmap->need_sync &&
+> +		if (*bmc =3D=3D 1 && !bitmap->need_sync && flushed &&
+>  		    !bitmap_keep_recent(bitmap)) {
+>  			/* We can clear the bit */
+>  			*bmc =3D 0;
+> @@ -1605,10 +1680,16 @@ static void bitmap_daemon_work(struct mddev *mdde=
+v)
+>  			*bmc =3D 1;
+>  			md_bitmap_set_pending(counts, block);
+>  			bitmap->allclean =3D 0;
+> +			need_flush =3D true;
+>  		}
+>  	}
+>  	spin_unlock_irq(&counts->lock);
+> =20
+> +	/* no flush if the counters are kept anyway, or if it can only fail */
+> +	if (need_flush && !bitmap_keep_recent(bitmap) &&
+> +	    !test_bit(MD_BROKEN, &mddev->flags))
+> +		bitmap_flush_members(bitmap);
+> +
+>  	md_bitmap_wait_writes(bitmap);
 
+[Severity: Medium]
+Should this also check !bitmap->need_sync and
+bitmap_enabled(bitmap, true) before calling bitmap_flush_members()?
+
+On external-metadata arrays, bitmap_daemon_work() does not clear
+bitmap->need_sync, so *bmc =3D=3D 1 counters cannot be cleared and fall
+through to set need_flush =3D true and bitmap->allclean =3D 0.  That flushes
+every member on every daemon_sleep tick even on an idle array, and on
+all three passes of bitmap_flush().  The same unnecessary flushes happen
+when BITMAP_STALE is set or storage.filemap is NULL, since cleared bits
+are never written to disk.
+
+[Severity: Medium]
+Can member flushes started here be left unawaited by __md_stop_writes()
+when BITMAP_STALE is set or storage.filemap is NULL?
+
+md_check_recovery() runs bitmap_daemon_work() under
+md_bitmap_enabled(mddev, false), which ignores BITMAP_STALE and
+storage.filemap.  __md_stop_writes() gates bitmap_ops->flush() on
+md_bitmap_enabled(mddev, true), which returns false in those cases (or
+if a concurrent bitmap write error sets BITMAP_STALE while a flush is in
+flight).
+
+Callers that do not immediately destroy the bitmap, such as dm-raid's
+raid_postsuspend() and md_set_readonly(), then return while flush bios
+remain in flight on member devices.
+
+[Severity: Medium]
+Does this issue two back-to-back, uncoalesced hardware flushes per
+member on every steady-state daemon tick?
+
+On internal bitmaps, bitmap_flush_members() submits a
+REQ_OP_WRITE | REQ_PREFLUSH bio to each active rdev->bdev, and right
+afterward in the same pass filemap_write_page() -> md_write_metadata()
+submits a REQ_PREFLUSH | REQ_FUA write to the same rdev->bdev.  Because
+the first flush is already running in blk_kick_flush(), the block flush
+state machine cannot coalesce them and dispatches a second sequential
+cache flush once the first completes.
+
+This doubles periodic flush-induced latency spikes on steady-state write
+workloads and contradicts the commit message's statement that each
+member gets one flush every 5 seconds.
+
+[ ... ]
+
+> @@ -2024,10 +2105,13 @@ static void bitmap_flush(struct mddev *mddev)
+>  	 * that can be
+>  	 */
+>  	sleep =3D mddev->bitmap_info.daemon_sleep * 2;
+> +	bitmap_wait_flushes(bitmap);
+>  	bitmap->daemon_lastrun -=3D sleep;
+>  	bitmap_daemon_work(mddev);
+> +	bitmap_wait_flushes(bitmap);
+>  	bitmap->daemon_lastrun -=3D sleep;
+>  	bitmap_daemon_work(mddev);
+> +	bitmap_wait_flushes(bitmap);
+>  	bitmap->daemon_lastrun -=3D sleep;
+>  	bitmap_daemon_work(mddev);
+>  	if (mddev->bitmap_info.external)
+
+[Severity: Medium]
+Can bitmap_flush() race with mddev->thread because bitmap_wait_flushes()
+and daemon_lastrun updates run outside mddev->bitmap_info.mutex?
+
+All callers of __md_stop_writes() invoke bitmap_flush() while
+mddev->thread is still running md_check_recovery() ->
+bitmap_daemon_work().  If mddev->thread starts a flush after
+bitmap_flush() observes pending_flushes =3D=3D 0, pass 1 bails out early:
+
+CPU0 (mddev->thread)                  CPU1 (__md_stop_writes)
+bitmap_daemon_work()
+  mutex_lock(&bitmap_info.mutex)
+  sweep chunk A (2 -> 1)
+  spin_unlock_irq(&counts->lock)
+                                      bitmap_flush()
+                                        bitmap_wait_flushes() // sees 0
+                                        bitmap->daemon_lastrun -=3D sleep
+                                        bitmap_daemon_work()
+                                          mutex_lock(&bitmap_info.mutex)
+  bitmap_flush_members()
+  mutex_unlock(&bitmap_info.mutex)
+                                          if (pending_flushes)
+                                            goto done; <-- skips pass 1
+
+A chunk dirtied just before quiesce() is then only moved 2 -> 1 on pass
+2 and cleared to BITMAP_PAGE_PENDING on pass 3, leaving its bitmap page
+unwritten and causing unnecessary resync on the next assembly.  Holding
+bitmap_info.mutex across the flush loop would close the race and also
+protect the daemon_lastrun updates.
+
+[Severity: Medium]
+Should bitmap_wait_flushes(bitmap) also be called after the third
+bitmap_daemon_work(mddev) pass?
+
+Pass 3 can still invoke bitmap_flush_members(), for example on an
+external-metadata array with bitmap->need_sync set or after a non-fatal
+member flush failure on pass 2, and neither md_super_wait() nor
+bitmap_update_sb() waits on bitmap->pending_flushes.
+
+As a result, __md_stop_writes() can write a clean superblock and callers
+such as dm-raid's raid_postsuspend() and md_set_readonly() can return
+while member flush bios are still in flight.
+
+[ ... ]
+
+> @@ -2122,6 +2206,7 @@ static void bitmap_destroy(struct mddev *mddev)
+>  		mddev_destroy_serial_pool(mddev, NULL);
+> =20
+>  	mutex_lock(&mddev->bitmap_info.mutex);
+> +	bitmap_wait_flushes(bitmap);
+>  	spin_lock(&mddev->lock);
+>  	mddev->bitmap =3D NULL; /* disconnect from the md device */
+>  	spin_unlock(&mddev->lock);
+
+[Severity: Low]
+Does waiting for member flushes inside mddev->bitmap_info.mutex stall
+/proc/mdstat readers across the system?
+
+md_seq_show() iterates all_mddevs and acquires bitmap_info.mutex on
+every array.  During online bitmap removal (such as location_store(),
+which calls bitmap_destroy() without bitmap_flush()), a slow or hanging
+member flush blocks all /proc/mdstat readers uninterruptibly until it
+completes.
+
+Passing bitmap directly to end_member_flush() would let bitmap_destroy()
+disconnect mddev->bitmap and release bitmap_info.mutex before waiting.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261225134811.3332=
+19-1-mc@raidlab.org?part=3D3
