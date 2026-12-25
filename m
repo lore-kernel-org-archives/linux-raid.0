@@ -1,49 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798206502;
-	b=eEmMXDISMrR2HA2e+DWjv8CcP10F1CelKZUQyBQCE+MPbynMqGSJfFfcAjiJTj3qZL0L
-	 qqoq9t+5/7EQc77Wr95Hmzf8iQ+k4LJCyi2CzSUXCzE9SMrj8pFKR7TysLszjzL6H77in
-	 vfiQ+vhZAn/vNskuUAEiMoUs4PEGMgXAjJ6f0QGcqb0VlKmih5htR6AbaZFI7UjM3L2aV
-	 2t7mrfVZzDii4eLaZcVz770oTCRIrukW2sUM8aFl8gIz7W0O2buGg+/P9kG6KgFfTgJaR
-	 CRDaWOV5M0MCGdo2wkcR+lxGoskQwrg4XAZHjluN27hSLjWbe8/Ih0z9VTNiab1ZlFg==
+	t=1798206503;
+	b=RJg10vC0vHTtJk0tJmre7rx2cLVIrynfFjGGAnc+6yKvx9gpGUIKelXzdyNJRhKc+anD
+	 it9vmto8UDzpecKk7s44jN8W1w1tm1DZWkM1th/qdDhorBOBUZHJQNZrLWOjCwRXQm0PT
+	 ByigjdLAG7uGvzUl9WYaCeHGx5l39tSK+SuJ2aXZxZFuqRedeUfqebRwXLng53G2KOjFf
+	 d+UOO+mEdtgDrW78BxPCkV0HOBLkJ30Bp8Pgp8/tuL2ob56FZ5557ZrZJcldwxfC0O53d
+	 JWafY4DvB7uITfKoeOm6uizAMHWmpEvrlX18Ac55mmBzm/hK1AEBkkMWn3rpGGw+pUA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798206502;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798206503;
 	h=DMARC-Filter:DKIM-Signature:X-Pm-Submission-Id:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=dNCpeOY4SPmugIMWk4xs7pVMIzWZZJFoxnUdepq0CC8=;
-	b=l+EyUDgw9Czc6lfto4gdqbNrVOtcmSFhwLFBEXN8CoGrYlbRU+HxUP/qv71MOODUWaN7
-	 hWS3Ralpn7tICIiQC4fWVyg8MzfY4+LH42GJbwJfCOVqEBibL7Z7aVwaNav07Vw/GduZ8
-	 7iml4dznIC5X097fWghNj8tmfCAVcgzkxxI1gs3iJzWLz+4GzaLCYBAQqFtu7SEOgPYwY
-	 O59xUZrZrB1xyP/9Lru9P0pItAbos9iEWmVxlAY4318r8TxsuFAOMDfxVNo9IF2D7lNYX
-	 8X/KuOWIGxLgJhYMUt43CC+3mlolmDwfPALkm1EI/ZAnmS+MfOQqETn4U1dn+iFsaiQ==
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=zod+o0fZzytgDhP2xXkfFACvhbJhqIYqc7SRFTqeUBo=;
+	b=ds/8N5th/3ISb7TmjoaWBr4CabM+VpXvOlGqrNWcEn4BbekOpuCRkKL4g64cKJ27aHnK
+	 11sP1BVYHma2DP4rJHRcQp5/Lp7xPqgPpsHnXqayzvN+XY4+uNicjCsg6L2mvT40wj8ZL
+	 kJ6W3gPON5gdupEsHiPihZDvAc2Wb2PJIfrL1lzH5efu75Ex+p4xAGxPcdtt+trAgm63r
+	 D05luWzmbOxtrjE3LDBxFHzcsdVnVEwR7DhA6FwVVEWg4r+eFIz9Ii7LYPEeu2qrvDvGG
+	 U6vNhq6iNeO6t4rnG2o9o2IarlZsxvxK5L82J6KMYV/W/ChNSj4lPMnQl9IaPwuz09Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=raidlab.org;
 	spf=pass smtp.mailfrom=raidlab.org;
-	dkim=pass header.d=raidlab.org header.i=@raidlab.org header.a=rsa-sha256 header.s=protonmail header.b=bfj5OpFx;
+	dkim=pass header.d=raidlab.org header.i=@raidlab.org header.a=rsa-sha256 header.s=protonmail header.b=ZvS52HZj;
 	arc=none smtp.remote-ip=185.70.43.172
 Received: from mail-43172.protonmail.ch (mail-43172.protonmail.ch [185.70.43.172])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4CD1C606A31A
-	for <linux-raid@vger.kernel.org>; Fri, 25 Dec 2026 13:48:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4CD1C606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC266606A320
+	for <linux-raid@vger.kernel.org>; Fri, 25 Dec 2026 13:48:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CC266606A320
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=raidlab.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=raidlab.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=raidlab.org header.i=@raidlab.org header.a=rsa-sha256 header.s=protonmail header.b=bfj5OpFx
+	dkim=pass (2048-bit key, unprotected) header.d=raidlab.org header.i=@raidlab.org header.a=rsa-sha256 header.s=protonmail header.b=ZvS52HZj
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=raidlab.org;
-	s=protonmail; t=1798206499; x=1798465699;
-	bh=dNCpeOY4SPmugIMWk4xs7pVMIzWZZJFoxnUdepq0CC8=;
-	h=From:To:Cc:Subject:Date:Message-ID:From:To:Cc:Date:Subject:
-	 Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=bfj5OpFxMyhfylP9MjMy9ugKZK0r1K7p46h0+UZs68U5jqy2jWlvwJVsG/m6UOi1k
-	 dEbe319qEr5DjFcPChuk36tbOgG2pCY8OtRbGvwvhzFwR00+OXiQQIHIRqN2h88axr
-	 a3A1fPxkH/f3dkP2Ar46vYnTPA0Y7AdKvpZX/Q+LMzo/MWyVULrjcJOP7ANZfLI2al
-	 L1ZPgbk8BDTOleakIABYtunN8R+u5Cje18APsnqRXrnd9QH8+FimB8hsA3V//xGQZX
-	 aTwIYtdSAplfEzH60VqprlzQoCmdGeRyZy6JkIYhgH1EcM6XUt5tE0de2GnHUeourF
-	 4op5sk8wIRZhA==
-X-Pm-Submission-Id: 4jwnB911vyz1DFHS
+	s=protonmail; t=1798206501; x=1798465701;
+	bh=zod+o0fZzytgDhP2xXkfFACvhbJhqIYqc7SRFTqeUBo=;
+	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:From:To:
+	 Cc:Date:Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
+	b=ZvS52HZjO94A/YIHqO61RHdMessPGwCnad3KP19jUMEcIg94kwZfKFafYiNv+3xpp
+	 wYTyT2JcjEnNf2M+LlFtwke+90Q5Vd1a2dVqNjf0bNPiENojaNEV3RgtRrhBb/sfYf
+	 PgmSsbUvLHOWquXEpyngpCP1M6jVYkqvkr2DZlsML0s8KAbNpHFW817FfHiRpBFZIZ
+	 wdeh1FPgW3ZdZBdDXTWgy7H+jcfwQwCyaJVRLxXQ85P2orXL2aBGXEGN6aUJkNOjZu
+	 E3DIPujHGY5hnne1AxnYXG7iWFO9i7GDGwqK9zRVyOp1/Hpe7MU7GgfPBZ/CVpog8r
+	 jl2Qa77vRv0SA==
+X-Pm-Submission-Id: 4jwnBB40rhz1DFns
 From: Miroslav Cimerman <mc@raidlab.org>
 To: Song Liu <song@kernel.org>,
 	Yu Kuai <yukuai@fygo.io>
@@ -55,10 +56,12 @@ Cc: Li Nan <magiclinan@didiglobal.com>,
 	Yoshinori Sato <yoshinori.sato@nifty.com>,
 	Nigel Croxon <ncroxon@redhat.com>,
 	linux-raid@vger.kernel.org
-Subject: [PATCH 0/3] md/md-bitmap: don't trust a member's volatile write cache
-Date: Fri, 25 Dec 2026 13:48:08 +0000
-Message-ID: <20261225134811.333219-1-mc@raidlab.org>
+Subject: [PATCH 1/3] md/md-bitmap: raise a counter of 1 in md_bitmap_set_memory_bits()
+Date: Fri, 25 Dec 2026 13:48:09 +0000
+Message-ID: <20261225134811.333219-2-mc@raidlab.org>
 X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261225134811.333219-1-mc@raidlab.org>
+References: <20261225134811.333219-1-mc@raidlab.org>
 X-Mailing-List: linux-raid@vger.kernel.org
 List-Id: <linux-raid.vger.kernel.org>
 List-Post: <mailto:linux-raid@vger.kernel.org>
@@ -70,51 +73,56 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-md clears the bit of a chunk 5 to 16 seconds after the last write to it,
-even if the data is still in the volatile cache of a member. If this
-member loses its cache, the members differ while the bitmap is clean.
-Reads can then return old data without an error.
+A bitmap counter is 2 plus the number of writes in flight.
+bitmap_start_write() raises a counter of 0 or 1 to 2 before it adds one.
+It doesn't do this if NEEDED or RESYNC is set, because the counter is
+expected to be at least 2 then.
 
-Patch 1 fixes a miscount that makes writes hang. Patch 2 would make it
-easier to hit.
-Patch 2 is for a member that loses power alone and is re-added.
-Patch 3 is for a power cut of the whole machine.
+But md_bitmap_set_memory_bits() also sets NEEDED on a counter of 1,
+which is a chunk that was written a few seconds before. The next write
+is then counted one too low. After the resync, two runs of
+bitmap_daemon_work() take the counter to 0 and clear the bit, even if
+the write is still in flight. The end of this write can then make the
+counter wrap, and the next write to the chunk waits in
+bitmap_start_write() forever.
 
-The reproducers in patches 2 and 3 leave the members different without
-the series, and identical with it. mdadm's own tests for RAID1, RAID5,
-RAID10 and bitmaps give the same results with and without it. This was
-tested in VMs.
+This can happen after a write to md/bitmap_set_bits.
 
-Not covered:
-- an array that is started degraded, see Mykola Marzhan's
-  "md/md-bitmap: keep dirty bits when starting a degraded array".
-- write-behind, see Nigel Croxon's "md/raid1: keep write-intent bitmap
-  dirty until write-behind, copy completes".
-- a size change. It clears the bits of all chunks that aren't marked
-  NEEDED, also of the recently written ones.
-- the lockless bitmap. From reading the code, llbitmap has the problem
-  of patch 3 too: its daemon clears bits without flushing all members.
+Raise 1 to 2 here as well.
 
-Mykola's patch and Yoshinori Sato's "md/bitmap: keep dirty bits of a
-degraded non-persistent array" change the same test in bitmap_load() as
-patch 2. To resolve the conflict, take their test and keep the body from
-patch 2.
+Fixes: 11dd35daaab8 ("Copy set bits from another slot")
+Cc: stable@vger.kernel.org
+Signed-off-by: Miroslav Cimerman <mc@raidlab.org>
+---
+ drivers/md/md-bitmap.c | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
-Found while analyzing findings of FuzzyRAID, my fault injection tester
-for RAID.
-
-I used an LLM to help with this series.
-
-Miroslav Cimerman (3):
-  md/md-bitmap: raise a counter of 1 in md_bitmap_set_memory_bits()
-  md/md-bitmap: copy recently written chunks to a re-added member
-  md/md-bitmap: flush all members before clearing bits
-
- drivers/md/md-bitmap.c | 127 +++++++++++++++++++++++++++++++++++++++--
- 1 file changed, 121 insertions(+), 6 deletions(-)
-
-
-base-commit: e6a5c9f5756f762a884d847f8a38ca8dd7ed7ab4
+diff --git a/drivers/md/md-bitmap.c b/drivers/md/md-bitmap.c
+index 4ba934de186c..4eb56bf7ef85 100644
+--- a/drivers/md/md-bitmap.c
++++ b/drivers/md/md-bitmap.c
+@@ -1938,8 +1938,10 @@ static void bitmap_sync_with_cluster(struct mddev *mddev,
+ static void md_bitmap_set_memory_bits(struct bitmap *bitmap, sector_t offset, int needed)
+ {
+ 	/* For each chunk covered by any of these sectors, set the
+-	 * counter to 2 and possibly set resync_needed.  They should all
+-	 * be 0 at this point
++	 * counter to 2 and possibly set resync_needed. It can be 1 if
++	 * the chunk was written shortly before. It must not stay 1 with
++	 * NEEDED set: bitmap_start_write() raises only a plain 0 or 1 to
++	 * 2, and the count of writes would be one short.
+ 	 */
+ 
+ 	sector_t secs;
+@@ -1955,6 +1957,8 @@ static void md_bitmap_set_memory_bits(struct bitmap *bitmap, sector_t offset, in
+ 		md_bitmap_count_page(&bitmap->counts, offset, 1);
+ 		md_bitmap_set_pending(&bitmap->counts, offset);
+ 		bitmap->allclean = 0;
++	} else if (*bmc == 1) {
++		*bmc = 2;
+ 	}
+ 	if (needed)
+ 		*bmc |= NEEDED_MASK;
 -- 
 2.53.0
 
