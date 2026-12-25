@@ -1,54 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=106.153.227.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798181157;
-	b=YVSXIp0Im/lHdjrYQ0l+x7JrydfN+n2pz4I9cc66FdO0UDijctfBkOAkGUBUkghlumXl
-	 rK3FdxHlxEgGImhp0yUZcvyzlexWDhrWD3Hpcy25YP6mSQ5YcundBVlgFVTQJVzRSkw5+
-	 ijvOfxatQZnyfv1FQu1kxZOU8nm4GN8z1uyoGtgMbT93h1MSixl7K8owZwMKjRcXQaD5C
-	 gBcCeMy74WeRYZsfWDZ0risI6jApfn2AqhYts5ZPA9wsFnX0EDSaP6khlfsXLayrp1P8W
-	 LFUfrbFXmqfxEGJkVs+b1ycIEfgXBsaL7C1RAliBBsGSgD8tFT09zS8i472Gk4dnn4Q==
+	t=1798194032;
+	b=Oj8KjYSQZR3Kfl92PElqjkjnWLmoAGdl0ExshCSaLLiWRi9xchc3LEf4TFdVCJacaBhm
+	 zv+BnKndgMcvUt4kpPm6OVjrViGJjCGFWldhzerMpScSSa2dVp0tOLMTGO76u/lb2dvZE
+	 mscOCAQtBD18NMya5jsYSAVY4FVawbDOCvJWfbfJcoQ3Er/af+2/nFkM4ynzxQ1cpxGGV
+	 SHdC4wQ2dXo+mvGLpJGzqqHzM9K0A0+i3VaKsOb3cC3hNOdUQN3kejtNYfejbXLpXBqjh
+	 x3WWaov+E6jMKTuPdmjuryGTYuistLdwW3BZsIxgkx2V+PZ7igcTGJFQd5ZhvzokIEQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798181157;
-	h=DMARC-Filter:Received:Received:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding:DKIM-Signature;
-	bh=bwVH95Revd5XPbQbuVMFyLtz91q7Zerf+6dmlTkFwX0=;
-	b=c1+DIjFm8w4mvGucJ1evCtlj1/yrxsbqzTk9eBKSf3ZrUofPLNU2pULtrkZnIS6LIMJu
-	 cJF6C6llXamIIDRNCW2cu3lHy0PI0DnDiA7D4Vg/AcOJn0076ZzQt2Ckm0z6rwx2dyHOL
-	 XTnZsA/5Dysne/itvk+oqq3iAkb4LD03akOwilQ4kRli2mcKQ7anGwyyUUkLyMPQ1SqZu
-	 t8ZifWlxekrQI5l/xs9SJ6t9lFjUyeXja1pBoCqc9/OlAf0X417nLBki1UaKwMv7SE+/k
-	 Xq/qtaory/sOyXfD26cs/Ki5q6JfjhnB0msal8+kJSXK/Vpgq3xxsx7XTmIihcHetJQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798194032;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=6LyTmuOGwQUaNzugFsJn9V0FXiyzh424OS9v3svxek0=;
+	b=3MV+8J4Qqv1oEcmulnLUYjP6cOwy08VKS3zcrXLeO9mVieKbC+CVNkBWHTbpGUc7RT7F
+	 GBmXhr2Xji+HSQtqIKC6OkXb7TFt05OiJqeQKFzFoC+YLoMJ67SXswr8U1r9Ib5xjdBjf
+	 7/SUP1rhe9JEKSBKcnFg28IEGuk+x8NBAYneeocm/8BVmpg+XC9b2JBcMBcakqLjaDMBL
+	 mLBSmmBD+/uSFcLk7H5/okD0p3MLMUcVNFC/Sk+LIeEl0DmLe92y+RD2S5BVxJOpdcXzi
+	 Oyate6q/zEn9ngqQNIFABLjCq3MsTdI5/d9KJ0W/hokjUnoLktyQrqYjnTWmeBaT04g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nifty.com;
-	spf=pass smtp.mailfrom=nifty.com;
-	dkim=pass header.d=nifty.com header.i=@nifty.com header.a=rsa-sha256 header.s=default-1th84yt82rvi header.b=XYZEbUP6;
-	arc=none smtp.remote-ip=106.153.227.42
-Received: from mta-snd-w10.mail.nifty.com (mta-snd-w10.mail.nifty.com [106.153.227.42])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=XCoFtbJK;
+	arc=none smtp.remote-ip=117.135.210.5
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 176E8606A31A
-	for <linux-raid@vger.kernel.org>; Fri, 25 Dec 2026 06:45:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 176E8606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=nifty.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nifty.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 811F4606A31F;
+	Fri, 25 Dec 2026 10:20:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 811F4606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=nifty.com header.i=@nifty.com header.a=rsa-sha256 header.s=default-1th84yt82rvi header.b=XYZEbUP6
-Received: from sakura.ysato.name by mta-snd-w10.mail.nifty.com with ESMTP
-          id <20261225064547219.KWCA.44671.sakura.ysato.name@nifty.com>;
-          Fri, 25 Dec 2026 15:45:47 +0900
-Received: from SIOS1075.constellations.internal (ZM005235.ppp.dion.ne.jp [222.8.5.235])
-	by sakura.ysato.name (Postfix) with ESMTPSA id 9FE8B1C022E;
-	Fri, 25 Dec 2026 15:45:46 +0900 (JST)
-From: Yoshinori Sato <yoshinori.sato@nifty.com>
-To: linux-raid@vger.kernel.org
-Cc: yo-satoh@sios.com,
-	Yoshinori Sato <yoshinori.sato@nifty.com>,
-	song@kernel.org,
-	yukuai@fygo.io,
-	xiao@kernel.org
-Subject: [PATCH] md/bitmap: keep dirty bits of a degraded non-persistent array
-Date: Fri, 25 Dec 2026 15:45:40 +0900
-Message-ID: <20261225064542.13296-1-yoshinori.sato@nifty.com>
-X-Mailer: git-send-email 2.47.3
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=XCoFtbJK
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=6L
+	yTmuOGwQUaNzugFsJn9V0FXiyzh424OS9v3svxek0=; b=XCoFtbJKSE4BfW1ner
+	fwnOW2V67hnOA80pLDaVVfVOhqzih/k1h0b+m8ODg+LlCUtze84Hszir77Px/cq8
+	VT6ZRWH8xOdvg1021TulY0M9pPawS4VwuhCyXGwzs/DGL+oSt0frhgn+X76k6DDW
+	dJd1vOMPOwYglg5vgTAHb39iI=
+Received: from localhost.localdomain (unknown [])
+	by gzga-smtp-mtada-g1-3 (Coremail) with SMTP id _____wD3fwNSQy5rdYG_Qw--.51177S7;
+	Fri, 25 Dec 2026 18:20:11 +0800 (CST)
+From: "Li Youhong" <dayou5941@163.com>
+To: song@kernel.org,
+	yukuai@fygo.io
+Cc: magiclinan@didiglobal.com,
+	xiao@kernel.org,
+	linux-raid@vger.kernel.org,
+	Li Youhong <liyouhong@kylinos.cn>,
+	stable@vger.kernel.org
+Subject: [PATCH v3 5/14] md/raid10: fix wrong data offset for frozen reshape
+Date: Fri, 25 Dec 2026 18:19:51 +0800
+Message-Id: <20261225102000.793218-6-dayou5941@163.com>
+X-Mailer: git-send-email 2.25.1
+In-Reply-To: <20261225102000.793218-1-dayou5941@163.com>
+References: <20261225102000.793218-1-dayou5941@163.com>
 X-Mailing-List: linux-raid@vger.kernel.org
 List-Id: <linux-raid.vger.kernel.org>
 List-Post: <mailto:linux-raid@vger.kernel.org>
@@ -59,53 +67,69 @@ List-Owner: <mailto:linux-raid+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nifty.com; s=default-1th84yt82rvi; t=1798181147;
- bh=bwVH95Revd5XPbQbuVMFyLtz91q7Zerf+6dmlTkFwX0=;
- h=From:To:Cc:Subject:Date;
- b=XYZEbUP6qMfBJAFNvXJy+g2Pdr711PE5knJ4S+wlcVW8+lZYLfr5cY6lWoKvzYvCillilcl9
- /HiPNoIjsi8PYVuHOXL32UhHuStfHyIacILntYouD2ApQ62naGkNhQCk0q7Wc7PwfABpe9bjkc
- yQkOqyjaNdjkD4IiArd6wEDWQlMclVssZw7WyqTyr5kSycC84yBmTX4kooNhC6aLjdOgHknAIS
- oKuXpPnj3KFez69m4xPJeoZwYYNsqOScH2g48ze3EgY6+XhGLzhdqQ7aVpv0d8lTxFvRNImmY4
- 9nQOjU14VVPYMV2BccCENHeXcAnuY6yQUk/yuVG5L8dFU9MQ==
+X-CM-TRANSID:_____wD3fwNSQy5rdYG_Qw--.51177S7
+X-Coremail-Antispam: 1Uf129KBjvJXoWxXw17ur1kur1rZF1DZryfXrb_yoW5Gryxpa
+	y8tFy5Wr48Cr98XrWqvw12g34Y9w1DGrWYkasrC34DA3s8tayfJFW8C3yUKa4qyrs8Zr12
+	qayYgrW7ZF4q9a7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jcb1bUUUUU=
+X-CM-SenderInfo: 5gd103ivzuiqqrwthudrp/xtbC3RtN+2suQ1swqgAA33
 
-When an array has no persistent metadata (e.g. one created with mdadm
---build), mddev->events restarts from 0 on every start, so comparing it
-with bitmap->events_cleared saved by the previous run is meaningless.
-bitmap_load() uses that comparison to decide that no dirty bits need to
-be kept when a degraded array is started, and as a result the dirty bits
-are dropped.  A device that is re-added later is then "recovered"
-without copying anything, although it missed the writes made while it
-was absent.
+From: Li Youhong <liyouhong@kylinos.cn>
 
-Seen on 6.8 with mdadm --build and a bitmap file: the bitmap file had
-1024 dirty chunks after the array was stopped, but after it was started
-degraded again, --re-add completed the recovery within about a
-millisecond and the region written in between differed on the two
-members.
+For a reshape that changes the data offset, the data of a block that is
+already moved lives at new_data_offset, and the data of a block that is
+not moved yet lives at data_offset.
 
-Only compare the counters when the array has persistent metadata.
+raid10_find_phys() tells the two cases apart with
+conf->reshape_progress, however choose_data_offset() checks
+MD_RECOVERY_RESHAPE instead:
 
-Fixes: 6a07997fc34a ("[PATCH] md: improve handling of bitmap initialisation.")
-Signed-off-by: Yoshinori Sato <yoshinori.sato@nifty.com>
+	if (!test_bit(MD_RECOVERY_RESHAPE, &rdev->mddev->recovery) ||
+	    test_bit(R10BIO_Previous, &r10_bio->state))
+		return rdev->data_offset;
+
+MD_RECOVERY_RESHAPE means a reshape is running by the sync thread, and
+it's cleared once the sync thread is stopped, for example by writing
+'frozen' to sync_action. The reshape is not finished in this case,
+conf->reshape_progress is still valid and normal IO can continue, then
+IOs to the blocks that are already moved go to data_offset, which is
+the old location, and the wrong data will be read or written.
+
+Fix this problem by using new_data_offset unless the reshape is fully
+finished. The reshape is fully finished only when both
+conf->reshape_progress is MaxSector and MD_RECOVERY_RESHAPE is clear.
+
+Checking reshape_progress covers the frozen case, because the flag is
+already clear while the reshape is incomplete. Checking
+MD_RECOVERY_RESHAPE covers the window after end_reshape(), and the
+window on a clustered array where check_sb_changes() sets
+reshape_progress to MaxSector before the other rdevs are reloaded. In
+those windows the flag is still set, and new_data_offset is still the
+location of the moved data.
+
+Fixes: f8c9e74ff083 ("md/raid10: Introduce 'prev' geometry to support reshape.")
+Cc: stable@vger.kernel.org
+Signed-off-by: Li Youhong <liyouhong@kylinos.cn>
 ---
- drivers/md/md-bitmap.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ drivers/md/raid10.c | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/md/md-bitmap.c b/drivers/md/md-bitmap.c
-index 8adf6ddca3d6..dd26108b4878 100644
---- a/drivers/md/md-bitmap.c
-+++ b/drivers/md/md-bitmap.c
-@@ -2237,8 +2237,8 @@ static int bitmap_load(struct mddev *mddev)
- 	}
- 	bitmap_close_sync(mddev);
- 
--	if (mddev->degraded == 0
--	    || bitmap->events_cleared == mddev->events)
-+	if (mddev->degraded == 0 ||
-+	    (mddev->persistent && bitmap->events_cleared == mddev->events))
- 		/* no need to keep dirty bits to optimise a
- 		 * re-add of a missing device */
- 		start = mddev->resync_offset;
--- 
-2.47.3
+diff --git a/drivers/md/raid10.c b/drivers/md/raid10.c
+index ff65f3bc8f5b..6dcc653bc3de 100644
+--- a/drivers/md/raid10.c
++++ b/drivers/md/raid10.c
+@@ -1067,8 +1067,11 @@ static void unfreeze_array(struct r10conf *conf)
+ static sector_t choose_data_offset(struct r10bio *r10_bio,
+ 				   struct md_rdev *rdev)
+ {
+-	if (!test_bit(MD_RECOVERY_RESHAPE, &rdev->mddev->recovery) ||
+-	    test_bit(R10BIO_Previous, &r10_bio->state))
++	struct r10conf *conf = rdev->mddev->private;
++
++	if (test_bit(R10BIO_Previous, &r10_bio->state) ||
++	    (conf->reshape_progress == MaxSector &&
++	     !test_bit(MD_RECOVERY_RESHAPE, &rdev->mddev->recovery)))
+ 		return rdev->data_offset;
+ 	else
+ 		return rdev->new_data_offset;
 
