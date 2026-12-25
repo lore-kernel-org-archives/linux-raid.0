@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798207470;
-	b=BW9z3tHfxXdjlekHwlPCIlA1izPp7sMO4toip4IyvTm157n6ZlTN1ImcRJdOT/Adon6O
-	 mBxoTsyLtW2avYVfsq0uUFMwvhNHhTc011yhthq4b4g4PBgGZvz098dC2cnzbNpDI/0xf
-	 Yl3m4uMsl4ZCxWoDCSnoPxbi1EBQjPcmZkGtnJb6lpf2sv6XSks0MEBl2yRN0p843j93t
-	 OOS97hsZgRiUCe96fEY3LNgq/w1Txl+PeVkRyVZlxVC5Vj8N9/axESRQm3MnzXbHn4tHa
-	 2rxB5ZeDLjMSl23YgH2a56qo73OYCerIMJvsk4+1mLJRt2y6Amp5wTzpv9PkriWyNPQ==
+	t=1798207612;
+	b=d+/dCHx1gV06LgKQNbkOYrhXObqrqa63R4QnI0dmWvU9wsIVDX1Ftu75CmU/TDNGuS2o
+	 O4yeQ9jrcRwD9WpDTtlgEAojSs7+h7Rvkr0+HPcOh7BXVsHVzmcwJwjmkHen0BGFLaBl8
+	 0IEgqCM/aWUatnYL2RuD//XAtirkR1/sThO+mV7AinGuonSTIGlFEmIc+AJeKN+cYSot2
+	 rxbHPVJ4pSL9KJIi7ddsojOD1kz96ieidjBCot9mFEo6VPtkmxkXbi9dhokQg1HHCnLFO
+	 6vsxIou/gL/O3/l1XYatJ/S2JQd5eehNCi7zqS5R2WAXR6lkaZSwhgN/0L+OC17c3tg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798207470;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798207612;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=LB42yNkCRHM5/dacmxi3uLFeTDRkkelyg3hAe52cmBQ=;
-	b=uBTrrMH+V+bJDm5hx8X3GNcbFElqIA0wrua0nFPYo+N8GwWifmMCJSK5SpXiYSljy3eL
-	 lIcyfAPiR2f82UV1b1arbdxzc25b9c20VdgY/twZhjocr0pHP1/Ae8UZI/GICcz/QRSH9
-	 9K0LPwWv+A7NZO8iEEwBiUZ3L35SQF1f4twshTDW9r8LdcFS5NEegH8lS9p+/cB9BrCAt
-	 Nv1mTUKM/NIfHPNRCMz+K4/nYgXuRPmldkrKzQdVS7m8eFHLIR0f7XYCNIAX4xa01OEZ5
-	 +We2OPlgkoor4Se8EEs8UEeqKR1lJkRFkrqo0qv+ekq6qu09bVtSzl8uZ2UX5IiICdA==
+	bh=H+I+qwpc7W1tlQAJnABsW5aZWwGq25AwpJo4BURUvbs=;
+	b=rOyua6/vWeigzyrdZQp3DrN8OeogShfCMgHPDNZG6AYYNIq6xD1Qfkh8fdNFROpf2ZT5
+	 qBDGcWWkzS6wqjFxcnqvyT3VX06v/lDDFICa8lsAJrwTBjuTqZTQOwr/nGlrOBugT3dED
+	 InZFwJWlruR1Np5DbEuBD9/qHXPNIbqW11FuNTd3mDhpsNJDE7Hvg6bj0sj6JtgM6FzlM
+	 ozJ+V0XHL4ppf5s/oM3T6tgowvhP2HmrZJYq3mVydpv+loRfcMqlJN9DdkcF2p6FiA9A3
+	 yfmWWFfu2Dexg6qOTa/qidPYZPNHzJO9DTT+U0SQxzi3nkzhul1XQBd0yJBRlw/zlng==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nf03C3Og;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FZ4pm3Mn;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8F2A606A31A
-	for <linux-raid@vger.kernel.org>; Fri, 25 Dec 2026 14:04:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43AA9606A31A
+	for <linux-raid@vger.kernel.org>; Fri, 25 Dec 2026 14:06:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nf03C3Og
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 685EC1F000D9;
-	Fri, 25 Dec 2026 14:04:29 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FZ4pm3Mn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B58661F000D9;
+	Fri, 25 Dec 2026 14:06:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798207469;
-	bh=LB42yNkCRHM5/dacmxi3uLFeTDRkkelyg3hAe52cmBQ=;
+	s=k20260515; t=1798207611;
+	bh=H+I+qwpc7W1tlQAJnABsW5aZWwGq25AwpJo4BURUvbs=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=nf03C3Og8ADQ672THu28iBdx6AaO81Ip0soV8Qi0/6zFeD9FoHqAKXz2FBgw0qT9L
-	 P+MiIqJYM8sHq3sp2i2ztlBPKuwxy5g9ql8+hWtzS+Z+/fMganEzI+ngY5WzJSRZYK
-	 kWx8rChTA5SqCveW1QuuhMrpZnFqmhABrTKclEdaDotkuQ42iNN8q2oRXLQSomkCtD
-	 UNK8Yobrd19mnoSfqCxk14/WjCNiFUdD+QzxG1TdCnEx1+qlZ+E8tekPKvUbyF7O5I
-	 xQpVFGwOYGBfXnLCifJy4/IyEIClO/fUyvpXoawhyXoX1zKogboQzXpJyDm39yFdPO
-	 i+vQKMI1VVq7g==
-Message-ID: <sashiko-outbox-288294@kernel.org>
+	b=FZ4pm3MnXeEonxQv2sAN8/ZeP+KoW2qsXDlx/14BbWPKcy9xbpIEcnUrbrR6/ts4l
+	 BS0+G6wRuFK5/yzHZKwoRTysbbzTDN1ICWkYi51pa4+y2HpdBYPwGFCddYUDpwPlTY
+	 mR1Ne50Yp/fhMCYYAVXBP6PdVnjrWKZZYv8j8G9v8dli6nZuO2mg53ZJEUU4M0jsCk
+	 UyVW4pQ43eWBnzNItqZjcxn4P4TpLuaKS5IgXuwLIZEVKMNFnwBaJQTKbNlxF2Vy97
+	 yQc1+ScRya+ziQdk5vJxBy9KaZfleW5UAZwKDWCVNozrGMcvwcxVA1yU8V4oKQcw1R
+	 JPAe2aUiOg98g==
+Message-ID: <sashiko-outbox-288295@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 3/3] md/md-bitmap: flush all members before clearing
- bits
+Subject: Re: [PATCH 2/3] md/md-bitmap: copy recently written chunks to a
+ re-added member
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Miroslav Cimerman" <mc@raidlab.org>
 Cc: linux-raid@vger.kernel.org, yukuai@fygo.io
-In-Reply-To: <20261225134811.333219-4-mc@raidlab.org>
+In-Reply-To: <20261225134811.333219-3-mc@raidlab.org>
 References: <20261225134811.333219-1-mc@raidlab.org>
- <20261225134811.333219-4-mc@raidlab.org>
+ <20261225134811.333219-3-mc@raidlab.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-raid@vger.kernel.org
@@ -61,249 +61,259 @@ List-Unsubscribe: <mailto:linux-raid+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-raid+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 25 Dec 2026 14:04:29 +0000
+Date: Fri, 25 Dec 2026 14:06:51 +0000
 
-Thank you for your contribution! Sashiko AI review found 7 potential
+Thank you for your contribution! Sashiko AI review found 10 potential
 issues to consider:
-- [Medium] md/md-bitmap: bitmap_flush() omits wait after third
-  daemon_work pass
-- [Medium] md/md-bitmap: bitmap_daemon_work() flushes members when bits
-  cannot clear
-- [Medium] md: __md_stop_writes() skips bitmap_flush() when BITMAP_STALE
-  is set
-- [Medium] md/md-bitmap: UAF of mddev->sb_wait in end_member_flush() on
-  teardown
-- [Medium] md/md-bitmap: bitmap_flush() races with mddev->thread outside
-  bitmap_info.mutex
-- [Medium] md/md-bitmap: back-to-back uncoalesced member flushes in
-  bitmap_daemon_work()
-- [Low] md/md-bitmap: bitmap_destroy() waits for flushes under
-  bitmap_info.mutex
+- [High] md/md-bitmap: bitmap_load() misclassifies dirty bitmaps as
+  fresh
+- [High] md/md-bitmap: daemon re-arms pending on retained chunks,
+  scanning O(N) irq-off
+- [High] md/md-bitmap: retained chunks prevent page free, 2048x
+  cond_end_sync() locking
+- [Medium] md/md-bitmap: fresh stays true when degraded drops to 0
+  without close_sync()
+- [Medium] md/md-bitmap: fresh stays true during first recovery,
+  clearing copied chunks
+- [Medium] md/md-bitmap: bitmap_close_sync() clears fresh before initial
+  counters clear
+- [Medium] md/md-bitmap: __bitmap_resize() drops retained non-NEEDED
+  counters
+- [Medium] md/md-bitmap: data race on bitmap->fresh across close_sync,
+  load, and daemon
+- [Medium] md/md-bitmap: TOCTOU and data race on mddev->degraded in load
+  and daemon
+- [Medium] md/md-bitmap: bitmap_close_sync() clears fresh flag while
+  still degraded
 --
 
-commit 268e8b432209ac8c9da21db6efad77ae195a0bf5
+commit 0bec428bd1246a4f2f4e41e2f1852f8d6e94649b
 Author: Miroslav Cimerman <mc@raidlab.org>
 
-md/md-bitmap: flush all members before clearing bits
+md/md-bitmap: copy recently written chunks to a re-added member
 
-This commit flushes all active array members after bitmap_daemon_work()
-sets chunk counters to 1, and only clears those counters on a later run
-once every member flush has succeeded.
+This commit keeps non-NEEDED bitmap counters from being cleared while an
+array is degraded and copies those chunks during recovery, while using a
+new bitmap->fresh flag to allow initially populated bitmap counters to
+clear as before.
 
 > diff --git a/drivers/md/md-bitmap.c b/drivers/md/md-bitmap.c
-> index 6a06206f88e52..a78ce7ac84df6 100644
+> index 4eb56bf7ef856..6a06206f88e52 100644
 > --- a/drivers/md/md-bitmap.c
 > +++ b/drivers/md/md-bitmap.c
-
 [ ... ]
-
-> @@ -501,6 +505,64 @@ static void write_sb_page(struct bitmap *bitmap, uns=
-igned long pg_index,
->  	} while (wait && md_super_wait(mddev) < 0);
+> @@ -1499,6 +1501,17 @@ static void mddev_set_timeout(struct mddev *mddev,=
+ unsigned long timeout,
+>  	rcu_read_unlock();
 >  }
 > =20
-> +static void end_member_flush(struct bio *bio)
+> +/*
+> + * A chunk that was written or copied shortly before a member failed is =
+still
+> + * counted, but not NEEDED. The member may have lost the data with its w=
+rite
+> + * cache, so a degraded array keeps the counters, and a recovery copies =
+the
+> + * chunks. The counters of a fresh bitmap are all set and are cleared as=
+ usual.
+> + */
+> +static bool bitmap_keep_recent(struct bitmap *bitmap)
 > +{
-> +	struct md_rdev *rdev =3D bio->bi_private;
-> +	struct mddev *mddev =3D rdev->mddev;
-> +	struct bitmap *bitmap =3D mddev->bitmap;
-> +
-> +	if (bio->bi_status) {
-> +		pr_err("%s: flush of %pg failed, error %d\n", mdname(mddev),
-> +		       rdev->bdev, blk_status_to_errno(bio->bi_status));
-> +		/* two members can fail at the same time */
-> +		WRITE_ONCE(bitmap->members_flushed, false);
-> +		md_error(mddev, rdev);
-> +	}
-> +
-> +	bio_put(bio);
-> +	rdev_dec_pending(rdev, mddev);
-> +	if (atomic_dec_and_test(&bitmap->pending_flushes))
-> +		wake_up(&mddev->sb_wait);
+> +	return bitmap->mddev->degraded && !bitmap->fresh;
 > +}
 
 [Severity: Medium]
-Can wake_up(&mddev->sb_wait) cause a use-after-free on struct mddev
-during teardown?
+Should __bitmap_resize() also preserve plain non-zero counters when
+bitmap_keep_recent() is true?
 
-Once atomic_dec_and_test(&bitmap->pending_flushes) drops to 0,
-bitmap_wait_flushes() can return immediately on the wait_event() fast
-path without taking mddev->sb_wait.lock.  Nothing pins struct mddev
-after that, so a tearing-down dm-raid target can free it before
-wake_up() runs:
+Live resize paths such as raid1_resize() invoke mddev->bitmap_ops->resize()
+without requiring mddev->degraded =3D=3D 0, and __bitmap_resize() only migr=
+ates
+chunks matching NEEDED(*bmc_old):
 
-CPU0                                  CPU1
-end_member_flush()
-  atomic_dec_and_test(
-      &bitmap->pending_flushes)
-                                      raid_dtr()
-                                        md_stop()
-                                          bitmap_destroy()
-                                            bitmap_wait_flushes()
-                                        raid_set_free(rs)
-                                          kfree(rs)
-  wake_up(&mddev->sb_wait)
-    <-- use-after-free
+drivers/md/md-bitmap.c:__bitmap_resize() {
+	...
+	bmc_old =3D md_bitmap_get_counter(&old_counts, block, &old_blocks, 0);
+	set =3D bmc_old && NEEDED(*bmc_old);
+	...
+}
 
-Using wake_up_var() with wait_var_event(), or synchronizing completion
-under a lock or struct completion, avoids accessing mddev->sb_wait after
-the last flush reference is dropped.
+Resizing a degraded array before re-adding a failed member drops the
+retained recent-write counters and their on-disk bits, so the subsequent
+recovery skips those chunks.
 
 [ ... ]
-
-> @@ -1595,7 +1670,7 @@ static void bitmap_daemon_work(struct mddev *mddev)
+> @@ -1582,7 +1595,8 @@ static void bitmap_daemon_work(struct mddev *mddev)
 >  			j |=3D PAGE_COUNTER_MASK;
 >  			continue;
 >  		}
-> -		if (*bmc =3D=3D 1 && !bitmap->need_sync &&
-> +		if (*bmc =3D=3D 1 && !bitmap->need_sync && flushed &&
->  		    !bitmap_keep_recent(bitmap)) {
+> -		if (*bmc =3D=3D 1 && !bitmap->need_sync) {
+> +		if (*bmc =3D=3D 1 && !bitmap->need_sync &&
+> +		    !bitmap_keep_recent(bitmap)) {
 >  			/* We can clear the bit */
 >  			*bmc =3D 0;
-> @@ -1605,10 +1680,16 @@ static void bitmap_daemon_work(struct mddev *mdde=
-v)
->  			*bmc =3D 1;
->  			md_bitmap_set_pending(counts, block);
->  			bitmap->allclean =3D 0;
-> +			need_flush =3D true;
->  		}
+>  			md_bitmap_count_page(counts, block, -1);
+
+[Severity: High]
+Does skipping the clear branch here cause bitmap_daemon_work() to fall
+through into the else-if branch on every tick for every retained chunk?
+
+When *bmc =3D=3D 1 and bitmap_keep_recent(bitmap) is true, execution enters
+else if (*bmc && *bmc <=3D 2), which re-marks bp[page].pending =3D 1 via
+md_bitmap_set_pending() and sets bitmap->allclean =3D 0.  That defeats
+page-level pending skipping so every daemon_sleep tick scans all retained
+chunks under a single spin_lock_irq(&counts->lock) hold, stalling local
+IRQs and concurrent write I/Os for as long as the array stays degraded or
+is recovering.
+
+[Severity: High]
+Keeping *bmc =3D=3D 1 throughout recovery also prevents md_bitmap_count_pag=
+e()
+from decrementing bp[page].count to zero and freeing counter pages via
+md_bitmap_checkfree().  Does this defeat whole-page skipping in
+bitmap_cond_end_sync()?
+
+md_bitmap_get_counter() only skips a full page (2048 chunks) when
+bp[page].map =3D=3D NULL.  While mddev->degraded remains non-zero until
+md_reap_sync_thread() calls spare_active(), every recovered page stays
+allocated, multiplying counts->lock acquisitions in bitmap_cond_end_sync()
+(and bitmap_close_sync()) by 2048x on every daemon_sleep tick and pinning
+all recovered counter pages in memory.
+
+[Severity: Medium]
+Can bitmap_daemon_work() clear chunks copied during the first recovery
+before they are safely persisted, because bitmap->fresh stays true until
+bitmap_close_sync() runs?
+
+During recovery, __bitmap_start_sync() clears NEEDED_MASK and sets
+RESYNC_MASK, and bitmap_cond_end_sync() periodically clears RESYNC_MASK
+leaving plain *bmc =3D=3D 2.  Because bitmap->fresh is still true until
+md_do_sync() drains recovery_active and calls bitmap_close_sync(),
+bitmap_keep_recent() returns false and the daemon clears those copied
+chunks 2 -> 1 -> 0 on disk, so an interrupted recovery leaves them uncopied
+on a later re-add.
+
+[ ... ]
+> @@ -1882,6 +1904,7 @@ static void bitmap_close_sync(struct mddev *mddev)
+>  		__bitmap_end_sync(bitmap, sector, &blocks, false);
+>  		sector +=3D blocks;
 >  	}
->  	spin_unlock_irq(&counts->lock);
-> =20
-> +	/* no flush if the counters are kept anyway, or if it can only fail */
-> +	if (need_flush && !bitmap_keep_recent(bitmap) &&
-> +	    !test_bit(MD_BROKEN, &mddev->flags))
-> +		bitmap_flush_members(bitmap);
-> +
->  	md_bitmap_wait_writes(bitmap);
+> +	bitmap->fresh =3D false;
+>  }
 
 [Severity: Medium]
-Should this also check !bitmap->need_sync and
-bitmap_enabled(bitmap, true) before calling bitmap_flush_members()?
+Can bitmap->fresh remain stuck at true permanently if mddev->degraded drops
+to zero without calling bitmap_close_sync()?
 
-On external-metadata arrays, bitmap_daemon_work() does not clear
-bitmap->need_sync, so *bmc =3D=3D 1 counters cannot be cleared and fall
-through to set need_flush =3D true and bitmap->allclean =3D 0.  That flushes
-every member on every daemon_sleep tick even on an idle array, and on
-all three passes of bitmap_flush().  The same unnecessary flushes happen
-when BITMAP_STALE is set or storage.filemap is NULL, since cleared bits
-are never written to disk.
-
-[Severity: Medium]
-Can member flushes started here be left unawaited by __md_stop_writes()
-when BITMAP_STALE is set or storage.filemap is NULL?
-
-md_check_recovery() runs bitmap_daemon_work() under
-md_bitmap_enabled(mddev, false), which ignores BITMAP_STALE and
-storage.filemap.  __md_stop_writes() gates bitmap_ops->flush() on
-md_bitmap_enabled(mddev, true), which returns false in those cases (or
-if a concurrent bitmap write error sets BITMAP_STALE while a flush is in
-flight).
-
-Callers that do not immediately destroy the bitmap, such as dm-raid's
-raid_postsuspend() and md_set_readonly(), then return while flush bios
-remain in flight on member devices.
+For example, raid1_reshape() shrinks a degraded RAID1 and lowers
+mddev->degraded to 0 without launching a sync thread when no spares exist
+(and clustered peer recovery via read_rdev() -> spare_active() does the
+same).  With bitmap->fresh permanently true, bitmap_keep_recent() returns
+false on all future member failures, reintroducing the lost write-cache
+data corruption.
 
 [Severity: Medium]
-Does this issue two back-to-back, uncoalesced hardware flushes per
-member on every steady-state daemon tick?
+Does bitmap_close_sync() clear bitmap->fresh too early when a sync finishes
+before bitmap_daemon_work() has had two daemon_sleep passes to clear the
+initial counters from bitmap_load()?
 
-On internal bitmaps, bitmap_flush_members() submits a
-REQ_OP_WRITE | REQ_PREFLUSH bio to each active rdev->bdev, and right
-afterward in the same pass filemap_write_page() -> md_write_metadata()
-submits a REQ_PREFLUSH | REQ_FUA write to the same rdev->bdev.  Because
-the first flush is already running in blk_kick_flush(), the block flush
-state machine cannot coalesce them and dispatches a second sequential
-cache flush once the first completes.
+bitmap_load() sets MD_RECOVERY_NEEDED right after initializing the counters
+to 2.  On a degraded RAID5 with resync_offset < MaxSector,
+raid5_sync_request() immediately skips the whole array and invokes
+bitmap_close_sync() milliseconds later, turning bitmap_keep_recent() true
+while all initial counters are still 2 and pinning every untouched chunk at
+1 for the rest of the degraded lifetime.
 
-This doubles periodic flush-induced latency spikes on steady-state write
-workloads and contradicts the commit message's statement that each
-member gets one flush every 5 seconds.
+[Severity: Medium]
+Should bitmap_close_sync() avoid clearing bitmap->fresh while
+mddev->degraded is still non-zero?
+
+Running a check or repair scrub on a degraded array within 2 * daemon_sleep
+of bitmap_load() completes via sync_request(max_sectors) ->
+bitmap_close_sync() while md_reap_sync_thread() skips spare_active() due to
+MD_RECOVERY_REQUESTED.  Clearing bitmap->fresh while still degraded traps
+all remaining initial counters at 1, keeps all on-disk bitmap bits dirty,
+and forces a subsequent re-add recovery to copy the entire array.
+
+[Severity: Medium]
+Is there a data race on bitmap->fresh between bitmap_close_sync() /
+bitmap_load() and bitmap_keep_recent()?
+
+bitmap_close_sync() writes bitmap->fresh =3D false on mddev->sync_thread wi=
+th
+no lock held, and bitmap_load() writes it before taking bitmap_info.mutex
+after mddev->bitmap is already published during live bitmap hot-add, while
+mddev->thread reads it concurrently:
+
+mddev->sync_thread                mddev->thread
+bitmap_close_sync()               md_check_recovery()
+                                    bitmap_daemon_work()
+                                      mutex_lock(&bitmap_info.mutex)
+                                      spin_lock_irq(&counts->lock)
+                                      bitmap_keep_recent()
+  bitmap->fresh =3D false;                read bitmap->fresh  <-- data race
+
+Without synchronization (or READ_ONCE()/WRITE_ONCE() under counts->lock),
+the compiler can hoist the read out of bitmap_daemon_work()'s chunk loop
+and clear *bmc =3D=3D 1 chunks after an aborted sync has cleared bitmap->fr=
+esh.
 
 [ ... ]
-
-> @@ -2024,10 +2105,13 @@ static void bitmap_flush(struct mddev *mddev)
->  	 * that can be
->  	 */
->  	sleep =3D mddev->bitmap_info.daemon_sleep * 2;
-> +	bitmap_wait_flushes(bitmap);
->  	bitmap->daemon_lastrun -=3D sleep;
->  	bitmap_daemon_work(mddev);
-> +	bitmap_wait_flushes(bitmap);
->  	bitmap->daemon_lastrun -=3D sleep;
->  	bitmap_daemon_work(mddev);
-> +	bitmap_wait_flushes(bitmap);
->  	bitmap->daemon_lastrun -=3D sleep;
->  	bitmap_daemon_work(mddev);
->  	if (mddev->bitmap_info.external)
-
-[Severity: Medium]
-Can bitmap_flush() race with mddev->thread because bitmap_wait_flushes()
-and daemon_lastrun updates run outside mddev->bitmap_info.mutex?
-
-All callers of __md_stop_writes() invoke bitmap_flush() while
-mddev->thread is still running md_check_recovery() ->
-bitmap_daemon_work().  If mddev->thread starts a flush after
-bitmap_flush() observes pending_flushes =3D=3D 0, pass 1 bails out early:
-
-CPU0 (mddev->thread)                  CPU1 (__md_stop_writes)
-bitmap_daemon_work()
-  mutex_lock(&bitmap_info.mutex)
-  sweep chunk A (2 -> 1)
-  spin_unlock_irq(&counts->lock)
-                                      bitmap_flush()
-                                        bitmap_wait_flushes() // sees 0
-                                        bitmap->daemon_lastrun -=3D sleep
-                                        bitmap_daemon_work()
-                                          mutex_lock(&bitmap_info.mutex)
-  bitmap_flush_members()
-  mutex_unlock(&bitmap_info.mutex)
-                                          if (pending_flushes)
-                                            goto done; <-- skips pass 1
-
-A chunk dirtied just before quiesce() is then only moved 2 -> 1 on pass
-2 and cleared to BITMAP_PAGE_PENDING on pass 3, leaving its bitmap page
-unwritten and causing unnecessary resync on the next assembly.  Holding
-bitmap_info.mutex across the flush loop would close the race and also
-protect the daemon_lastrun updates.
-
-[Severity: Medium]
-Should bitmap_wait_flushes(bitmap) also be called after the third
-bitmap_daemon_work(mddev) pass?
-
-Pass 3 can still invoke bitmap_flush_members(), for example on an
-external-metadata array with bitmap->need_sync set or after a non-fatal
-member flush failure on pass 2, and neither md_super_wait() nor
-bitmap_update_sb() waits on bitmap->pending_flushes.
-
-As a result, __md_stop_writes() can write a clean superblock and callers
-such as dm-raid's raid_postsuspend() and md_set_readonly() can return
-while member flush bios are still in flight.
-
-[ ... ]
-
-> @@ -2122,6 +2206,7 @@ static void bitmap_destroy(struct mddev *mddev)
->  		mddev_destroy_serial_pool(mddev, NULL);
+> @@ -2241,11 +2264,13 @@ static int bitmap_load(struct mddev *mddev)
+>  	}
+>  	bitmap_close_sync(mddev);
 > =20
->  	mutex_lock(&mddev->bitmap_info.mutex);
-> +	bitmap_wait_flushes(bitmap);
->  	spin_lock(&mddev->lock);
->  	mddev->bitmap =3D NULL; /* disconnect from the md device */
->  	spin_unlock(&mddev->lock);
+> -	if (mddev->degraded =3D=3D 0
+> -	    || bitmap->events_cleared =3D=3D mddev->events)
+> +	if (mddev->degraded =3D=3D 0 ||
+> +	    bitmap->events_cleared =3D=3D mddev->events) {
+>  		/* no need to keep dirty bits to optimise a
+>  		 * re-add of a missing device */
+>  		start =3D mddev->resync_offset;
+> +		bitmap->fresh =3D mddev->degraded;
+> +	}
 
-[Severity: Low]
-Does waiting for member flushes inside mddev->bitmap_info.mutex stall
-/proc/mdstat readers across the system?
+[Severity: High]
+Does setting bitmap->fresh when bitmap->events_cleared =3D=3D mddev->events
+misclassify an existing non-stale dirty bitmap as fresh?
 
-md_seq_show() iterates all_mddevs and acquires bitmap_info.mutex on
-every array.  During online bitmap removal (such as location_store(),
-which calls bitmap_destroy() without bitmap_flush()), a slow or hanging
-member flush blocks all /proc/mdstat readers uninterruptibly until it
-completes.
+On a healthy array, bitmap_end_write() sets events_cleared =3D mddev->events
+and writes it to disk while recently written chunks still have their
+on-disk bitmap bits set.  If power fails and a 2-disk RAID1 is assembled
+degraded with the surviving member, raid1_run() sets resync_offset =3D
+MaxSector without bumping mddev->events, so bitmap_load() sees
+events_cleared =3D=3D mddev->events and sets bitmap->fresh =3D true even th=
+ough
+BITMAP_STALE is clear.
 
-Passing bitmap directly to end_member_flush() would let bitmap_destroy()
-disconnect mddev->bitmap and release bitmap_info.mutex before waiting.
+md_bitmap_init_from_disk() then loads those dirty on-disk bits without
+NEEDED_MASK, and because bitmap->fresh is true, bitmap_daemon_work() clears
+them on disk and a re-add of the returning member skips them, leaving lost
+writes uncopied.  Should bitmap->fresh only be set when BITMAP_STALE is set
+or there is no permanent backing bitmap?
+
+[Severity: Medium]
+Can concurrent updates to mddev->degraded race with the double read here
+and with bitmap_keep_recent() in bitmap_daemon_work()?
+
+RAID personalities update mddev->degraded under conf->device_lock (for
+example raid1_error()), while live bitmap hot-add paths such as
+set_bitmap_file() call bitmap_load() without quiescing I/O:
+
+CPU0 (set_bitmap_file)            CPU1 (raid1_error)
+bitmap_load()
+  if (mddev->degraded =3D=3D 0 || ...)
+                                  spin_lock(&conf->device_lock)
+                                  mddev->degraded++
+                                  spin_unlock(&conf->device_lock)
+  bitmap->fresh =3D mddev->degraded;  <-- sets fresh with stale events
+
+Similarly, the plain read of bitmap->mddev->degraded in
+bitmap_keep_recent() inside bitmap_daemon_work()'s chunk loop races with
+raid*_error() and allows the compiler to hoist the load above the loop,
+clearing remaining *bmc =3D=3D 1 chunks after a disk failure occurs mid-loo=
+p.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261225134811.3332=
-19-1-mc@raidlab.org?part=3D3
+19-1-mc@raidlab.org?part=3D2
