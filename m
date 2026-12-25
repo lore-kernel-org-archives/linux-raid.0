@@ -1,55 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=182.48.54.220
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798143013;
-	b=lMaDmfEAMjOqilHL1PEfLdwGGEBUvoZv4zj4jicgMOkWmhGAJzddhxhhg4ACge6x2ecy
-	 orcYKxbDtqzrrLTj4n7xWf7QQqnuyDRBNBxtfL7yy7zH2YJnNtZ5I1JI5b3WhGEAs+Svu
-	 czcRa8UFy2F0IWZYTGsIqFL+Jlucn5lr65uy0Q9N1wZuJHpEkJQYb/p78mPY7IfFYVhRS
-	 oSlO3K+vEJXX2l37gyP95m6HfktmMEhoY+nM/ynsaigktvQTUg941+EL0H6lubHo52IfH
-	 rjOn+2RtNweJDh/GdUFF3cU+fVkPkFx0KkXrqPrbBxvEhGaN4gc/l3fjOym4Hr2SeYQ==
+	t=1798161942;
+	b=Ggb5KvpckbvKzdpV/KulDqjjmfrlxwnAPtStRfaXJbgM1xlSgMOgwmSNPaiUmxJsNrJL
+	 dW243v8XZEUcO2Ryt4mIfKfMn6PcSA3yo9r1uQgixwbY3reh7lm5Q4DE/PMJ5S0diNhp7
+	 jZP8N0xiRXKL1oyF2pa63FKk4eeRq6tpY0uqfKyqXCHYI/BCs9xch4piA+pUvuQTgwAno
+	 mC+lqG2xDMhfGsadkYplWYfLnVtqgry1VJg6M8EIizAl9/hRLeeb3WG3U+wgBr2Gn+Mq3
+	 XkZPsyk5FkXwHGuLIzyZNxopArSEUmsDCQteDZTT87cpGiblg7NkEgme6Y6P5MLMXRQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798143013;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=38URQkGn/MkddlpfxJ5QmVUiZ8euvkHErGnAHgBEbUE=;
-	b=N5+aVRyuuxUjzjckYi2dGevaNBvkNxxgvfA9UE8TjiC4W5yhRMR8aRvmPIfG7+DaPwFN
-	 11JWoJXya/8Fp3IrrbGeYeaqMvOrTzdcVVXWDsQL9nrxYOEaaZ8zFp1TZUA+b9X47G89d
-	 Gx0+YBErxQi2BFP7rg1THbtmRA5zFYHT2lKNP50qGPJYsY5+Z1XE0JLJ4PB4tmsWBhfWn
-	 HmvceMJvAhES8B3y6ILB5EEAZwknj3juExcOhm8hNmYwtQB39+VThLDdLBLFcKQv0AlgS
-	 LlsLcT7zSPtODaUlRqCk7kRAxwknGgN3a2QTmBNe/+nRBpF9N+sHAd53/y3xDyvacVQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798161942;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Message-ID:
+	 Date:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=Wu/dvzCV6hp/Fy5oN+EfDEbVKVu9eZWIdnARP9Y6GMM=;
+	b=ZXDuZB2QKofT/Pt6c6nYKs9xD1weJpWomOnrqtR73KTkL5wfLwmIHaj3CAfKXBh+Kl34
+	 dFh1h9gBLXZ7aPSt4kQNnekg3wlbz+nW2Z8oo92LGKH9g2YBynJNoX3vbHN1FdR8Wzyep
+	 OqSz43nLWEHYuyCOal95gAXZSgwkY1X8/vthuWR8yNSgSDUMDkbNHzssL8vJBirmbs3OB
+	 N8RbYTllEjwhEIgK8jEeDezDlPCYALoiiqdeXcirInthBW8c9TvpA0JKVkBv2Du5XcO29
+	 q+v8wAUU3ILpwJw2aWJSbyn8PfN17xKuC0ArV5CkvGU5vmF/3Wc0/G2xsvq4dEPXWow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="BGwWsZ/D";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1359606A31A
-	for <linux-raid@vger.kernel.org>; Thu, 24 Dec 2026 20:10:12 +0000 (UTC)
+	dmarc=none header.from=snowrabbit.org;
+	spf=pass smtp.mailfrom=snowrabbit.org;
+	dkim=pass header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=Eo6ILUMI;
+	arc=none smtp.remote-ip=182.48.54.220
+Received: from bambi.snowrabbit.org (bambi.snowrabbit.org [182.48.54.220])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 3566B606A31A;
+	Fri, 25 Dec 2026 01:25:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3566B606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=snowrabbit.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=snowrabbit.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BGwWsZ/D
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 634851F000D9;
-	Thu, 24 Dec 2026 20:10:12 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798143012;
-	bh=38URQkGn/MkddlpfxJ5QmVUiZ8euvkHErGnAHgBEbUE=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=BGwWsZ/DHzxqJCNwFMZBRYWCP7uMRvDrHHx1qB0/qWF8CJrDqEvX1lSkBxI1crca8
-	 xhHrAM1gBRfpSAWGhH8eGUdo15YtuUxVMRD3iL8e04ftuXh2FrNZTDxX1YeYHEjkne
-	 uWdcIvLIZ8ld84j+3AGb4voVrvc24CR7uTaHXS3UkAmbiRViieMtSXhfPHPW4rmnQB
-	 9Gq83alKcGAhgVxx8CyoJ9R+ymMDKU+7VcxAkn53t6HwUgJPUOLEz50hN3jZfBZQdD
-	 WVKaupyGRgAqr67t1PZogtBM2sBoefIchQB3Uk/PO3a4Wrbw2cGcvubDocizmI9ZL5
-	 9wwNgCHlQkc/Q==
-Message-ID: <sashiko-outbox-287666@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] md/raid10: fix use-after-free of conf when ending IO
-Reply-To: sashiko-reviews@lists.linux.dev
-To: =?utf-8?b?w5ZtZXIgTWV0ZSBLYXlh?= <omermetekaya0@gmail.com>
-Cc: linux-raid@vger.kernel.org, yukuai@fygo.io
-In-Reply-To: <20261224195409.1859651-1-omermetekaya0@gmail.com>
-References: <20261224195409.1859651-1-omermetekaya0@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=Eo6ILUMI
+Received: by bambi.snowrabbit.org (Postfix, from userid 3001)
+	id 3778AC9358; Fri, 25 Dec 2026 10:25:40 +0900 (JST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=snowrabbit.org;
+	s=bambi; t=1798161940;
+	bh=9RrKBg5teppFk4vkB7QZn6YY/xYYewApu4JtgRPCsW0=;
+	h=From:To:Cc:Subject:Date:From;
+	b=Eo6ILUMI6LdgKI24DnFUdDXMKBLAFcqfvrvOcIXtqphUgmA7vfIwXE2ZIawP3Wx2S
+	 DN6mKwTA6G5Iu/6/SwAKo7EAVrFgKckCs83lU130YgUgw/rQE8y8OvB+eiSDYRAc12
+	 wZRJmfSHPdyjfcm2gRk5scbd/9ul62nQBHIT/zXHda53TK++Oy4bRLhH0LYiAgH5Tv
+	 7bc1nGYHcG/2A8bb68iTDbVAQmV69AGyNtNrxsDcm/teQsq8QXpepOxQ2L1uN9ltXa
+	 TfQ7DMGOoNZ3hun9MlhmuFdTUzJI0iYJddIq7QfsBW9yOMwvD4ZPys60GQi616m7Tl
+	 16yF1/v0Fr4GQ==
+From: Showta Ishizaki <zakinko@snowrabbit.org>
+To: Song Liu <song@kernel.org>, Yu Kuai <yukuai@fygo.io>
+Cc: Li Nan <magiclinan@didiglobal.com>, Ni Xiao <nixiao@fygo.io>,
+	Amy Chiang <amychiang@qnap.com>,
+	linux-raid@vger.kernel.org, linux-kernel@vger.kernel.org,
+	Showta Ishizaki <zakinko@snowrabbit.org>
+Subject: [PATCH 0/3] md/raid5: fix data loss when a reshape is interrupted
+Message-ID: <20261225-md-raid5-reshape-0@snowrabbit.org>
+Date: Fri, 25 Dec 2026 10:24:07 +0900
 X-Mailing-List: linux-raid@vger.kernel.org
 List-Id: <linux-raid.vger.kernel.org>
 List-Post: <mailto:linux-raid@vger.kernel.org>
@@ -59,91 +59,53 @@ List-Unsubscribe: <mailto:linux-raid+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-raid+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 24 Dec 2026 20:10:12 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] md/raid10: UAF of mddev->active_io after allow_barrier() in
-  raid_end_bio_io()
---
+A RAID5 or RAID6 reshape that moves the data offset needs no backup file,
+because the kernel updates the superblocks before it overwrites anything
+that they still describe as the old layout.  There are three cases where
+it does not do that.  If the machine then stops, the array assembles and
+finishes the reshape without an error, but part of the data is wrong.
 
-commit 7e44bfee30f30a57476bbd463a2ada62c73bf7bf
-Author: =C3=96mer Mete Kaya <omermetekaya0@gmail.com>
+The first patch is for a reshape that was started since the array was
+assembled.  Amy Chiang described this in 2018 and suggested the same
+change.  The second is for the case where the write ends exactly where
+the remaining reads begin.  The third is for a data offset that changes
+by less than two chunks.  With the smallest change that mdadm allows, all
+three are needed.
 
-md/raid10: fix use-after-free of conf when ending IO
+I tested this by killing a guest at random times during a reshape and
+comparing the array after the next assembly: adding a disk, going from
+RAID5 to RAID6, a larger and a smaller chunk and another layout, forwards
+and backwards.  Without the patches, changing the chunk size or the
+layout left wrong data nearly every time the reshape was still running.
+With them it did not happen again, on the md tree and on 6.1, 6.12 and
+6.18.
 
-This commit holds an extra mddev->active_io reference across
-bio_endio() and allow_barrier() in raid_end_bio_io(), and moves
-rdev_dec_pending() before completing the r10_bio in the read, write,
-and discard completion handlers.
+One small window is left at the very end, with or without the patches.
+end_reshape() sets the new data offset and marks the reshape as finished,
+but the chunk size only follows in raid5_finish_reshape().  If the
+superblocks are written in between and the machine stops there, they have
+the new offset with the old chunk size.  I hit this in 9 of 1200 runs
+that were aimed at the end of the reshape with the patches, and in 16 of
+1200 without.  It is a separate problem, so I left it out of this series.
 
-> diff --git a/drivers/md/raid10.c b/drivers/md/raid10.c
-> index 8a3bfd0421d37..b4cc9fea01efc 100644
-> --- a/drivers/md/raid10.c
-> +++ b/drivers/md/raid10.c
-> @@ -330,7 +330,8 @@ static void reschedule_retry(struct r10bio *r10_bio)
->  static void raid_end_bio_io(struct r10bio *r10_bio)
->  {
->  	struct bio *bio =3D r10_bio->master_bio;
-> -	struct r10conf *conf =3D r10_bio->mddev->private;
-> +	struct mddev *mddev =3D r10_bio->mddev;
-> +	struct r10conf *conf =3D mddev->private;
->  	bool returned =3D true;
-> =20
->  	if (!test_and_set_bit(R10BIO_Returned, &r10_bio->state)) {
-> @@ -341,14 +342,19 @@ static void raid_end_bio_io(struct r10bio *r10_bio)
-> =20
->  	free_r10bio(r10_bio);
-> =20
-> -	if (!returned)
-> +	if (!returned) {
-> +		percpu_ref_get(&mddev->active_io);
->  		bio_endio(bio);
-> +	}
-> =20
->  	/*
->  	 * Wake up any possible resync thread that waits for the device
->  	 * to go idle.
->  	 */
->  	allow_barrier(conf);
-> +
-> +	if (!returned)
-> +		percpu_ref_put(&mddev->active_io);
->  }
+There is a cost when the offset changes by little, as the superblocks
+then have to be written for each chunk.  With disks that take 5 ms for a
+request, going from 64K to 128K chunks on 3 x 256M took 32 seconds
+instead of 7.5 with the smallest offset.  With the offset that mdadm
+picks when there is room, the time did not change.
 
-[Severity: Medium]
-Can calling percpu_ref_put(&mddev->active_io) after allow_barrier(conf)
-trigger a use-after-free of mddev when the array is stopped via sysfs?
+The three belong together.  By calculation, there are a few unusual
+geometries that are safe today and are not with only the first patch.
 
-Unlike the STOP_ARRAY ioctl, writing "clear" to array_state in
-array_state_store() calls do_md_stop() without mddev_suspend().  That
-path synchronizes only on conf->nr_pending via raid10_quiesce() and
-never waits for mddev->active_io to drain.
+The series is against md-7.5.  6.1 needs a small change in context.
 
-Once bio_endio(bio) and allow_barrier(conf) have run, do_md_stop() and
-the delayed delete path can call percpu_ref_exit(&mddev->active_io)
-and kfree(mddev) before percpu_ref_put() executes:
+Showta Ishizaki (3):
+  md/raid5: set min_offset_diff when a reshape is started
+  md/raid5: update the superblock when readpos meets writepos
+  md/raid5: calculate readpos and safepos of a reshape exactly
 
-CPU0                                CPU1
-raid_end_bio_io()
-  percpu_ref_get(&mddev->active_io)
-  bio_endio(bio)
-  allow_barrier(conf)
-                                    array_state_store() /* "clear" */
-                                      do_md_stop()
-                                        raid10_quiesce()
-                                          raise_barrier()
-                                      mddev_put()
-                                        ...
-                                        mddev_free()
-                                          percpu_ref_exit(&mddev->active_io)
-                                          kfree(mddev)
-  percpu_ref_put(&mddev->active_io) <-- use-after-free
-
-Before this patch, bio_endio(bio) dropped the active_io reference
-before allow_barrier(conf), so raise_barrier() prevented teardown from
-racing with active_io release.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224195409.1859=
-651-1-omermetekaya0@gmail.com?part=3D1
+ drivers/md/raid5.c | 92 +++++++++++++++++++++++++++++++++---------------------
+ 1 file changed, 56 insertions(+), 36 deletions(-)
