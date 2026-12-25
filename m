@@ -1,62 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798194032;
-	b=Oj8KjYSQZR3Kfl92PElqjkjnWLmoAGdl0ExshCSaLLiWRi9xchc3LEf4TFdVCJacaBhm
-	 zv+BnKndgMcvUt4kpPm6OVjrViGJjCGFWldhzerMpScSSa2dVp0tOLMTGO76u/lb2dvZE
-	 mscOCAQtBD18NMya5jsYSAVY4FVawbDOCvJWfbfJcoQ3Er/af+2/nFkM4ynzxQ1cpxGGV
-	 SHdC4wQ2dXo+mvGLpJGzqqHzM9K0A0+i3VaKsOb3cC3hNOdUQN3kejtNYfejbXLpXBqjh
-	 x3WWaov+E6jMKTuPdmjuryGTYuistLdwW3BZsIxgkx2V+PZ7igcTGJFQd5ZhvzokIEQ==
+	t=1798194033;
+	b=Bil1hgkud0UXGYqKwbhkJjoDaztoGxdDFEVmxRRInDLByH6Oj0nPVzPKDZ7MtY4x7v8Q
+	 G/U/esS1RQzi9dLajfGHT9f5FnySH+feKGSD8mmkW1y4qdHL3yKGRmT2ZnPgBCKQbKtVW
+	 MBJIfFvXe6IzJHGB7mqVcSghgJVrhBtMU/0zDfZNfx5oY8fDfApE8vJICYjaSy20iJah+
+	 NbIZyuq+bIACJNAn3963urBRPB3bFa4tK6JhR8x3DOdkWf1LEs6C3jSPhECXPbiTSXhul
+	 glzEiKOXY8WhsVW/cS2k02BnrJmLEEGhQi5/z2kdidXqQg16IucKinp9imG9OCKzSbA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798194032;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798194033;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=6LyTmuOGwQUaNzugFsJn9V0FXiyzh424OS9v3svxek0=;
-	b=3MV+8J4Qqv1oEcmulnLUYjP6cOwy08VKS3zcrXLeO9mVieKbC+CVNkBWHTbpGUc7RT7F
-	 GBmXhr2Xji+HSQtqIKC6OkXb7TFt05OiJqeQKFzFoC+YLoMJ67SXswr8U1r9Ib5xjdBjf
-	 7/SUP1rhe9JEKSBKcnFg28IEGuk+x8NBAYneeocm/8BVmpg+XC9b2JBcMBcakqLjaDMBL
-	 mLBSmmBD+/uSFcLk7H5/okD0p3MLMUcVNFC/Sk+LIeEl0DmLe92y+RD2S5BVxJOpdcXzi
-	 Oyate6q/zEn9ngqQNIFABLjCq3MsTdI5/d9KJ0W/hokjUnoLktyQrqYjnTWmeBaT04g==
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=vtr4xmAVt1lEkeY/v1tYiHNorz6jwWpcVCQEh0dyKyw=;
+	b=rYDK4gHuGTEV4a7bPrPGSphOtDsFUMMlmi4/Dean8RNriz1MATZ3LuHLXT6cSuoX4UOM
+	 L4n+yCXiXo3YA/gfvj9uTdjRaEhByFvBqv5MuRn5vuiNY84DXUFivIEFS4+fCGKONOqXp
+	 rJFJyO1pFYqjydQ0ZhgSJiFBN5WEdpP+6gLO7SSHZhdeRzXlzMiAUBurK46nmkoQcqmAG
+	 K0zZaxUd7uos1UnUMAM0ZeF35zlcWQ6UDkx6jztldkiLiAHaz5melYrcrO6ScLOkJBOPm
+	 7MnpnV9zo6OkF6Uhhrb/XaeE6roG9iXH7/0x1rYWNYywuRgK0SxfVadKXpjxVpJaVFA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=XCoFtbJK;
-	arc=none smtp.remote-ip=117.135.210.5
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.5])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=JFUDdoeG;
+	arc=none smtp.remote-ip=117.135.210.4
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 811F4606A31F;
-	Fri, 25 Dec 2026 10:20:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 811F4606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C5AB606A321
+	for <linux-raid@vger.kernel.org>; Fri, 25 Dec 2026 10:20:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0C5AB606A321
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=XCoFtbJK
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=JFUDdoeG
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=6L
-	yTmuOGwQUaNzugFsJn9V0FXiyzh424OS9v3svxek0=; b=XCoFtbJKSE4BfW1ner
-	fwnOW2V67hnOA80pLDaVVfVOhqzih/k1h0b+m8ODg+LlCUtze84Hszir77Px/cq8
-	VT6ZRWH8xOdvg1021TulY0M9pPawS4VwuhCyXGwzs/DGL+oSt0frhgn+X76k6DDW
-	dJd1vOMPOwYglg5vgTAHb39iI=
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=vt
+	r4xmAVt1lEkeY/v1tYiHNorz6jwWpcVCQEh0dyKyw=; b=JFUDdoeG3NqYuLOoC7
+	zdiEiagx3SQtHS7OqD1hTaMRWi7Yfbo4MQbPLOB25x22QiDybrPy5/6Olvj95osj
+	YoX4abXAl/u1TL24n7Ieoe9B1Myj+Mjw7pcwZG5RLRzP/Bghar9uBiPsJLhJEZC5
+	OjgsY5XEO2Ex8ZmlGefNpeDPE=
 Received: from localhost.localdomain (unknown [])
-	by gzga-smtp-mtada-g1-3 (Coremail) with SMTP id _____wD3fwNSQy5rdYG_Qw--.51177S7;
-	Fri, 25 Dec 2026 18:20:11 +0800 (CST)
+	by gzga-smtp-mtada-g1-3 (Coremail) with SMTP id _____wD3fwNSQy5rdYG_Qw--.51177S2;
+	Fri, 25 Dec 2026 18:20:03 +0800 (CST)
 From: "Li Youhong" <dayou5941@163.com>
 To: song@kernel.org,
 	yukuai@fygo.io
 Cc: magiclinan@didiglobal.com,
 	xiao@kernel.org,
 	linux-raid@vger.kernel.org,
-	Li Youhong <liyouhong@kylinos.cn>,
-	stable@vger.kernel.org
-Subject: [PATCH v3 5/14] md/raid10: fix wrong data offset for frozen reshape
-Date: Fri, 25 Dec 2026 18:19:51 +0800
-Message-Id: <20261225102000.793218-6-dayou5941@163.com>
+	Li Youhong <liyouhong@kylinos.cn>
+Subject: [PATCH v3 00/14] md: fixes for raid1, raid10, raid5-ppl and llbitmap
+Date: Fri, 25 Dec 2026 18:19:46 +0800
+Message-Id: <20261225102000.793218-1-dayou5941@163.com>
 X-Mailer: git-send-email 2.25.1
-In-Reply-To: <20261225102000.793218-1-dayou5941@163.com>
-References: <20261225102000.793218-1-dayou5941@163.com>
 X-Mailing-List: linux-raid@vger.kernel.org
 List-Id: <linux-raid.vger.kernel.org>
 List-Post: <mailto:linux-raid@vger.kernel.org>
@@ -67,69 +63,147 @@ List-Owner: <mailto:linux-raid+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3fwNSQy5rdYG_Qw--.51177S7
-X-Coremail-Antispam: 1Uf129KBjvJXoWxXw17ur1kur1rZF1DZryfXrb_yoW5Gryxpa
-	y8tFy5Wr48Cr98XrWqvw12g34Y9w1DGrWYkasrC34DA3s8tayfJFW8C3yUKa4qyrs8Zr12
-	qayYgrW7ZF4q9a7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jcb1bUUUUU=
-X-CM-SenderInfo: 5gd103ivzuiqqrwthudrp/xtbC3RtN+2suQ1swqgAA33
+X-CM-TRANSID:_____wD3fwNSQy5rdYG_Qw--.51177S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxKr15trWfAr1UKr1rZF18Zrb_yoW3Jr1fp3
+	98tF13Jr1qkr9avFsrZ3Wxtr9Y9397JrWay3srK34UA3y5tFWIqay8XFyDWFyjvrn3Jw4j
+	qr1Yg3y7GFyv9aDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07UPpnLUUUUU=
+X-CM-SenderInfo: 5gd103ivzuiqqrwthudrp/xtbC3RVM+msuQ1UwVgAA3L
 
 From: Li Youhong <liyouhong@kylinos.cn>
 
-For a reshape that changes the data offset, the data of a block that is
-already moved lives at new_data_offset, and the data of a block that is
-not moved yet lives at data_offset.
+Hi,
 
-raid10_find_phys() tells the two cases apart with
-conf->reshape_progress, however choose_data_offset() checks
-MD_RECOVERY_RESHAPE instead:
+This series fixes raid1, raid10, raid5-ppl and llbitmap bugs:
 
-	if (!test_bit(MD_RECOVERY_RESHAPE, &rdev->mddev->recovery) ||
-	    test_bit(R10BIO_Previous, &r10_bio->state))
-		return rdev->data_offset;
+- raid1: writing "-writemostly" frees the serial resources of the rdev
+  even if serialize_policy is enabled, then the normal write path
+  dereferences a NULL pointer.
+- llbitmap: IOs that are waiting for a bitmap page are not woken up
+  when the suspend of the page times out, so those IOs, and
+  mddev_suspend() which waits for them, hang forever.
+- raid10: a write to the data moved by reshape must update
+  reshape_position first. The update is skipped once the reshape is
+  frozen or interrupted, then a crash can restart reshape from the old
+  position and overwrite the write.
+- raid10: discard is mapped with the new geometry and does not set
+  R10BIO_Previous, so it is rejected while reshape is running. The
+  reject is skipped once the reshape is frozen or interrupted, then
+  discard can go to the wrong data offset.
+- raid10: choose_data_offset() checks MD_RECOVERY_RESHAPE to tell the
+  data moved by a reshape from the data that is not moved, and the
+  flag is cleared once the reshape is frozen or interrupted, then
+  IOs to the moved data go to the old data offset.
+- raid10: read errors are handled with a data offset chosen by
+  comparing a device sector with mddev->reshape_position, which is an
+  array sector, then stale data can be written back to all copies.
+- raid10: handle_reshape_read_error() calculates the address of each
+  page with 'idx * PAGE_SIZE', while the address is in sector, then
+  data of other blocks is written to all copies by reshape.
+- raid1: write IO holds the reference of conf->nr_pending while
+  waiting for a blocked rdev, then raid1d can deadlock with it.
+- raid10: write IO that waits for a blocked rdev doesn't recalculate
+  the layout after the wait, then the write can go to the old data
+  location that is already moved away by reshape.
+- raid5-ppl: PPL IO is issued with a sector relative to
+  rdev->data_offset. sync_page_io() compares that sector with
+  mddev->reshape_position, so a configured data-offset reshape makes
+  the PPL header be read from and written to the wrong device sector.
+- raid10: wait_blocked_dev() checks conf->mirrors[i] for i < copies,
+  while a write is submitted to the disks mapped by
+  r10_bio->devs[i].devnum. A blocked target disk can be missed, and a
+  blocked disk that is not a target of the bio can stall the write.
+- md: the start of a bad range underflows if the range starts before
+  data_offset.
+- raid10: bad block checks and updates always use rdev->data_offset,
+  while a reshape that changes the data offset can already have moved
+  the data to rdev->new_data_offset. The bad block is then recorded
+  or cleared at the old location.
+- raid10: a write IO waits for the superblock while it holds the
+  reference of conf->nr_pending, then raid10d can deadlock with it
+  while it handles a read error.
 
-MD_RECOVERY_RESHAPE means a reshape is running by the sync thread, and
-it's cleared once the sync thread is stopped, for example by writing
-'frozen' to sync_action. The reshape is not finished in this case,
-conf->reshape_progress is still valid and normal IO can continue, then
-IOs to the blocks that are already moved go to data_offset, which is
-the old location, and the wrong data will be read or written.
+These problems were found, and the fixes were drafted, with the help
+of an AI coding assistant.
 
-Fix this problem by using new_data_offset unless the reshape is fully
-finished. The reshape is fully finished only when both
-conf->reshape_progress is MaxSector and MD_RECOVERY_RESHAPE is clear.
+One related problem is not addressed by this series:
 
-Checking reshape_progress covers the frozen case, because the flag is
-already clear while the reshape is incomplete. Checking
-MD_RECOVERY_RESHAPE covers the window after end_reshape(), and the
-window on a clustered array where check_sb_changes() sets
-reshape_progress to MaxSector before the other rdevs are reloaded. In
-those windows the flag is still set, and new_data_offset is still the
-location of the moved data.
+- A bio that crosses reshape_progress must be split, otherwise it is
+  mapped with one layout. Such a bio waits for reshape to pass it
+  while reshape is running, but is not split if reshape is frozen or
+  interrupted, then part of the bio goes to the wrong location.
 
-Fixes: f8c9e74ff083 ("md/raid10: Introduce 'prev' geometry to support reshape.")
-Cc: stable@vger.kernel.org
-Signed-off-by: Li Youhong <liyouhong@kylinos.cn>
----
- drivers/md/raid10.c | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+v3:
+- Patch 3 skips the reshape checkpoint when reshape_safe already
+  equals reshape_progress, so a bio that still crosses
+  reshape_progress does not keep writing the superblock.
+- Patch 4 still rejects discard while MD_RECOVERY_RESHAPE is set, so
+  discard stays rejected after end_reshape() sets reshape_progress to
+  MaxSector and before finish_reshape() updates mddev->chunk_sectors.
+- Patch 5 uses new_data_offset unless reshape_progress is MaxSector
+  and MD_RECOVERY_RESHAPE is clear. The progress check keeps the new
+  offset after the reshape is frozen. The flag check keeps the new
+  offset after end_reshape(), and on a clustered array after
+  check_sb_changes() sets reshape_progress to MaxSector, until the
+  reshape state is fully updated.
+- Patch 6 keeps the original sync_page_io() order: check
+  reshape_position before reading rdev->data_offset.
+- Patch 8 and 9 return from the blocked-rdev wait without taking the
+  barrier again. The caller retries from the beginning.
+- Patch 10 is new. It uses sync_page_io_at() for raid5-ppl IO of the
+  PPL header and the logged partial parity, so that IO stays at
+  rdev->data_offset when a data-offset reshape is configured.
+- Patch 11 is new. It makes wait_blocked_dev() check the disks that
+  the write is mapped to, and check every member disk for discard.
+- Patch 12 is new. It trims a bad range that starts before data_offset.
+- Patch 13 is new. It checks and updates raid10 bad blocks at the
+  same data offset as the IO, so a reshape that changes the data
+  offset does not record the bad block at the old location.
+- Patch 14 is new. It releases the barrier while a write IO waits for
+  the superblock, so that raid10d can still freeze the array and
+  handle read errors.
+v2: link: https://lore.kernel.org/linux-raid/20261223095654.847848-1-dayou5941@163.com/
 
-diff --git a/drivers/md/raid10.c b/drivers/md/raid10.c
-index ff65f3bc8f5b..6dcc653bc3de 100644
---- a/drivers/md/raid10.c
-+++ b/drivers/md/raid10.c
-@@ -1067,8 +1067,11 @@ static void unfreeze_array(struct r10conf *conf)
- static sector_t choose_data_offset(struct r10bio *r10_bio,
- 				   struct md_rdev *rdev)
- {
--	if (!test_bit(MD_RECOVERY_RESHAPE, &rdev->mddev->recovery) ||
--	    test_bit(R10BIO_Previous, &r10_bio->state))
-+	struct r10conf *conf = rdev->mddev->private;
-+
-+	if (test_bit(R10BIO_Previous, &r10_bio->state) ||
-+	    (conf->reshape_progress == MaxSector &&
-+	     !test_bit(MD_RECOVERY_RESHAPE, &rdev->mddev->recovery)))
- 		return rdev->data_offset;
- 	else
- 		return rdev->new_data_offset;
+v2:
+- Patch 3 and 4 are new. They fix the other raid10 checks of
+  MD_RECOVERY_RESHAPE that are wrong once the reshape is frozen or
+  interrupted: updating reshape_position before a write to the moved
+  data, and rejecting discard.
+- Patch 5 is new, it fixes choose_data_offset() for a reshape that is
+  frozen or interrupted, which is reported for patch 4 of v1.
+- Patch 8 reloads conf->raid_disks on each retry of
+  wait_blocked_rdev(), and rechecks the resyncing area of a clustered
+  array after waiting for a blocked rdev.
+- Patch 9 retries from the beginning of raid10_write_request() after
+  waiting for a blocked rdev, so that the layout is calculated again
+  and the resyncing area of a clustered array is checked again.
+  wait_blocked_dev() returns right after the wait for writes, instead
+  of checking the blocked rdevs again with the layout calculated
+  before the wait.
+v1: link: https://lore.kernel.org/linux-raid/20261218085425.1168894-1-dayou5941@163.com/
+
+Li Youhong (14):
+  md: fix NULL pointer dereference for -writemostly with
+    serialize_policy
+  md/llbitmap: wake up IOs waiting for the page if suspend timed out
+  md/raid10: checkpoint reshape before write when reshape is frozen
+  md/raid10: reject discard when reshape is frozen
+  md/raid10: fix wrong data offset for frozen reshape
+  md/raid10: fix wrong data offset for read error with reshape
+  md/raid10: fix wrong page address for reshape read error
+  md/raid1: fix deadlock between write IO and raid1d
+  md/raid10: fix lost write for write IO that waits for blocked rdev
+  md/raid5-ppl: fix wrong device sector for PPL IO during reshape
+  md/raid10: check mapped disks when waiting for blocked rdev
+  md: fix underflow for bad blocks that start before data_offset
+  md/raid10: use the data IO offset for bad block accounting
+  md/raid10: release the barrier while waiting for reshape metadata
+
+ drivers/md/md-llbitmap.c |   6 ++
+ drivers/md/md.c          |  61 ++++++++++---
+ drivers/md/md.h          |  41 +++++++--
+ drivers/md/raid1.c       |  13 ++-
+ drivers/md/raid10.c      | 181 +++++++++++++++++++++++++++------------
+ drivers/md/raid5-ppl.c   |  27 +++---
+ 6 files changed, 238 insertions(+), 91 deletions(-)
 
