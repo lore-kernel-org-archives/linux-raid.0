@@ -1,56 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=182.48.54.220
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798258013;
-	b=Y3BHlId1Pa+qBO7Jml45Da9udhA1Qlk85BLieCNDIQnkcuKmuS1aMtfdzSQZU0l3XcLK
-	 Oi3PO41NgtNDET6Dg8pP4Ea4jqpsxkzecWndDxoCMUxU9rveFZv+0+q5yxw6906lBcJn+
-	 OAQIJNEFZYEbBc3dUYSBBTdAFx+8qowXnYep7yfWfwahmRYh6Sq7En66zIJNj8hqqV1i5
-	 7cOwcEeq8ArHVBpOk0dH6TqtX/AvJCyUOErzoUHD6ZTUVLirHNtmPTyURI2YByVI+gV63
-	 Z1GLN6yOTc1S/7mrDvT/fhRWB3o8DP14EhXr3nZDn3Gh9VKJ7xdy4wUTm1Rrdcb4RcA==
+	t=1798302743;
+	b=UKmQF5tj/GzfUNvFkQ7z3ee+OB0VE96k/IvPrEMWMUQhUCqNtZXVplyKec0yRnjSck51
+	 /gxI/xuRzZ/4H7t0YwoS5oMmKqJwRnSENQHkUBrj+wFvVrov4zR5vxC6MhewNVtiNHOlo
+	 jk41w/qkTsnLyqQlr+OaxTHzE2Yuv1fosZpjkYyW9KrTHZziZ6YdCkgPk4Hjnygo1KYv8
+	 fQ4IG0fzdnvu8b5EiNnkd0eBoNKIb/6s6TgIdjNXgkLbGMm7kygkKBCI+t+wWE4H008rk
+	 kY31YSE70zP+NKkVAE7l+JXsPjuWfQDZsrRpHguoCLoHUSzFRRWCid5XvE1aSk0+Zzg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798258013;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=/J/rZ0MGsVM6H814Vnqpkv70c5PnEdZee2Kt1G2EjlQ=;
-	b=mRbwagYOf7zoLmeVHymS0SKvXBn0LmSQAXi+2A3zB1WUv0oaWz21D9bk6FErHiW3K4O/
-	 neBXDq+vRtJnXWqMOwYF3RIURe/xJgqfGu09hnqw+RSkQBEyOj2GHgRKhj4KE77eqI4My
-	 fj/dUWSWbq4CeSIuNomV7GigFf33j6t+N4vgfelpaVSGoLgcevw3f56mbcpm210UX3+lf
-	 lD+xashwtnls9aquvygyUwNmrbbQaS9TKwT/V2rpDxbOJpVakv3BGV2kEb9lJYSBe+k6M
-	 70KU4OfV8tVTOcG8rJf5pwvc/hqBn6zej32OBA7gahpyh6XjPRMsRmrCOn6Xi9c8P1Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798302743;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Message-ID:
+	 Date:In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=/yPPqVPcixLPUJ6gTPRue3Y9tYtJURECrQDWchZ5g5s=;
+	b=06HU4UH1YQ5KL+uu/zYlBEkWjNyVseEexBk/zQ6BiYZqSE8bVLAbSzJFp0ilPHzaCTxJ
+	 txsnjuyeLWv1sEIw6Ii+4JdfA8Ghr3KvJ/L3DxAZbGKmiQSjhsEoRpvawEzUYv4D+UqG6
+	 8KCkZ9wjUPqQpUQYkxPITNs079lS3e2AytFwuU1upOcaJsLK8ouL7p5jNfhUtY98Zcuzs
+	 r21ukbTOlv3RzU/TlPg7Yd5Z9uD8V03LRJau0tn3Dz0WtMroogTjPeQO6rnwx5zjoGWM7
+	 OmbD37V0fdMb4eBur97YrKnBz/FFmBnGXl/Qq7201xPoYSBH0HHd5x/uyTgIW4WUTYA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lExPq3hM;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53604606A31A
-	for <linux-raid@vger.kernel.org>; Sat, 26 Dec 2026 04:06:53 +0000 (UTC)
+	dmarc=none header.from=snowrabbit.org;
+	spf=pass smtp.mailfrom=snowrabbit.org;
+	dkim=pass header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=RuFh02DR;
+	arc=none smtp.remote-ip=182.48.54.220
+Received: from bambi.snowrabbit.org (bambi.snowrabbit.org [182.48.54.220])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 5879C606A31A;
+	Sat, 26 Dec 2026 16:32:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5879C606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=snowrabbit.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=snowrabbit.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lExPq3hM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C04B01F000D9;
-	Sat, 26 Dec 2026 04:06:52 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798258012;
-	bh=/J/rZ0MGsVM6H814Vnqpkv70c5PnEdZee2Kt1G2EjlQ=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=lExPq3hMMLLtwXrxgwXuTenr94M8U+RzeWyjT5miQPY6Da5ozv07bxepDMHThcyME
-	 3opaobbB0xcoGbFfEuNwfADgCdch8kzK2tOyMuJ0PB0q3w4Im+p8ea41/qdBgLy9Ed
-	 nC3erto7Rq1RzDZp1wKMtebHxia+dATrqP8J6gGxT+wQgYJos/7Yb+SvsN4RZfWf/p
-	 SGJtEQyCAPWpu4c0NiM4R8Lrr/4vODRzWIII7PTAX6V0+mP4G07ZMqekmIhoG0jbWz
-	 Qk57q7kRzfjktfLu+eE4TvCJ96DqF9Vq1O9cceNfkY97gVylrkUOY6GfH7tenmqus1
-	 tv8G29JmxAJ/Q==
-Message-ID: <sashiko-outbox-288642@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] md/raid5: set STRIPE_EXPANDING after the zeroed blocks
- are marked
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Showta Ishizaki" <zakinko@snowrabbit.org>
-Cc: linux-raid@vger.kernel.org, yukuai@fygo.io
-In-Reply-To: <20261226-md-raid5-expanding-1@snowrabbit.org>
-References: <20261226-md-raid5-expanding-1@snowrabbit.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=RuFh02DR
+Received: by bambi.snowrabbit.org (Postfix, from userid 3001)
+	id 107ADC9336; Sun, 27 Dec 2026 01:32:15 +0900 (JST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=snowrabbit.org;
+	s=bambi; t=1798302735;
+	bh=HrSmcSSohh84xKBtjGotR18RqGtrsNgJ23FPck6i4NE=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+	b=RuFh02DRekA+JMPp3a5IBbJ2gPshbIuxfP5i9NXbHIz8zcfMDpS97kj2NEmO5/w8V
+	 S+hgkaY7C/o+VRPPBdOsZmkSsAm72KoumkNdbBdusKjYgNjDjAYcAMQujxAtItVG6r
+	 EqVILwmbofhYNEsurcIkInij06Nw2H/DllSM80un9N1SRJhh6W7rucRuwpqAQBXSKW
+	 WepewsQdnauH+t1V1sIp892EU3KHxHpgtlolOKJHSmVRXe/uZ5UeURHOZ5fmSq4RPQ
+	 o7Ip63RBH9rTBnjjsi9DXqw1z7dHMHle4+HT20d6EXonwhMyyL7D24gvVrG7OwnYxt
+	 7CpeQI1cWrvQA==
+From: Showta Ishizaki <zakinko@snowrabbit.org>
+To: Song Liu <song@kernel.org>,
+	Yu Kuai <yukuai@fygo.io>
+Cc: Li Nan <magiclinan@didiglobal.com>,
+	Ni Xiao <nixiao@fygo.io>,
+	linux-raid@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Showta Ishizaki <zakinko@snowrabbit.org>
+Subject: [PATCH v2] md/raid10: set the stride of the new geometry when a reshape
+ is started
+Message-ID: <20261226-md-raid10-stride-2@snowrabbit.org>
+Date: Sun, 27 Dec 2026 01:32:13 +0900
+In-Reply-To: <20261226-md-raid10-stride-1@snowrabbit.org>
+References: <20261226-md-raid10-stride-1@snowrabbit.org>
 X-Mailing-List: linux-raid@vger.kernel.org
 List-Id: <linux-raid.vger.kernel.org>
 List-Post: <mailto:linux-raid@vger.kernel.org>
@@ -60,85 +65,110 @@ List-Unsubscribe: <mailto:linux-raid+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-raid+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 26 Dec 2026 04:06:52 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] md/raid5: missing barrier before R5_Expanded in
-  handle_stripe_expansion()
---
+A RAID10 is damaged by "mdadm --grow --layout=o2" when it had a near
+layout, and by "mdadm --grow --chunk" when it has an offset layout.
 
-commit b9fddf360dc27fa4e0d6ed6ffea66c636bb7f09e
-Author: Showta Ishizaki <zakinko@snowrabbit.org>
+raid10_start_reshape() fills in conf->geo with setup_geo(), which does
+not touch geo.stride.  Only calc_sectors() sets that, when the array is
+assembled or resized, so the reshape runs with the stride of the old
+geometry.
 
-md/raid5: set STRIPE_EXPANDING after the zeroed blocks are marked
+For an offset layout the stride is the distance to the next copy, one
+chunk.  After a near layout it is the size used on each device, and the
+second copy is written that far beyond its place.  Without spare room on
+the devices these writes fail, and two of four members were kicked.
+With enough room nothing is reported, and the second copies are found to
+be in the wrong place when the array is assembled again.  With a changed
+chunk size the stride is the old chunk, and the copies overwrite other
+data.  On an array of 64 MiB 25% of the blocks read back wrong right
+after the chunk was doubled, and 52% after it was halved, again with
+nothing reported.
 
-This commit moves set_bit(STRIPE_EXPANDING, &sh->state) in reshape_request()
-after the loop that zeroes blocks beyond the old array end and marks them
-R5_Expanded, and adds memory barriers to pair that ordering with
-handle_stripe_expansion().
+From an offset to a near layout the data is moved correctly.  But
+raid10_find_virt() uses the stride as well, and when a device was
+replaced before the array was assembled again, the recovery hit a
+BUG_ON() in raid10_sync_request().
 
-> diff --git a/drivers/md/raid5.c b/drivers/md/raid5.c
-> index 29d4f57e4b545..e23ae3364fe7f 100644
-> --- a/drivers/md/raid5.c
-> +++ b/drivers/md/raid5.c
-> @@ -4707,6 +4707,12 @@ static void handle_stripe_expansion(struct r5conf =
-*conf, struct stripe_head *sh)
-> =20
->  			set_bit(R5_Expanded, &sh2->dev[dd_idx].flags);
->  			set_bit(R5_UPTODATE, &sh2->dev[dd_idx].flags);
-> +			/* Another thread can copy a block to this stripe now.
-> +			 * One of the two must see that all are there.  This
-> +			 * also pairs with reshape_request(): the marks of the
-> +			 * zeroed blocks are read after STRIPE_EXPANDING.
-> +			 */
-> +			smp_mb__after_atomic();
->  			for (j =3D 0; j < conf->raid_disks; j++)
->  				if (j !=3D sh2->pd_idx &&
->  				    j !=3D sh2->qd_idx &&
+When a reshape is continued after an assembly, setup_conf() has set both
+strides.  Use the same calculation for the new geometry when a reshape is
+started.
 
-[Severity: Medium]
-Does handle_stripe_expansion() also need an acquire or read barrier between
-testing STRIPE_EXPANDING and testing R5_Expanded earlier in the loop?
+That calculation is not right for a far layout, so refuse one in
+raid10_start_reshape().  raid10_check_reshape() does that already, but it
+is not called when only the data offsets were changed and "reshape" is
+written to sync_action.  So far raid10_start_reshape() accepted this, and
+md_start_sync(), which asks raid10_check_reshape(), then did not go on.
+No data was moved, but no recovery ran any more, and the array could not
+be assembled again.
 
-The new smp_mb__after_atomic() orders the final scan loop, but does not
-order the earlier check that skips already-expanded blocks:
+Fixes: 3ea7daa5d7fd ("md/raid10: add reshape support")
+Cc: stable@vger.kernel.org
+Signed-off-by: Showta Ishizaki <zakinko@snowrabbit.org>
+---
+v2: refuse a far layout in raid10_start_reshape().  The numbers of damaged
+    blocks are from a new run.
 
-drivers/md/raid5.c:handle_stripe_expansion() {
-    ...
-			if (!test_bit(STRIPE_EXPANDING, &sh2->state) ||
-			   test_bit(R5_Expanded, &sh2->dev[dd_idx].flags)) {
-				/* must have already done this block */
-				raid5_release_stripe(sh2);
-				continue;
-			}
-    ...
-}
+ drivers/md/raid10.c | 24 +++++++++++++++++++-----
+ 1 file changed, 19 insertions(+), 5 deletions(-)
 
-test_bit() has no acquire semantics, and a control dependency does not order
-Load->Load on weakly ordered architectures (arm64, powerpc, riscv):
-
-CPU0 (reshape_request)        CPU1 (handle_stripe_expansion)
-memset(..., 0, ...)
-set_bit(R5_Expanded, ...)
-smp_mb__before_atomic()
-set_bit(STRIPE_EXPANDING, ...)
-                              test_bit(R5_Expanded, ...) -> 0 (reordered)
-                              test_bit(STRIPE_EXPANDING, ...) -> 1
-                              async_memcpy(...)  <-- overwrites zeroed block
-
-This hits a zeroed block when growing disks and chunk_sectors with
-mddev->dev_sectors unaligned to the new chunk size.
-
-raid5_size() masks dev_sectors down by both chunk sizes, while
-reshape_request() clamps last_sector to dev_sectors - 1 without chunk
-alignment, so a source stripe can map onto blocks that the next call zeroes.
-
-Bypassing the R5_Expanded check lets async_memcpy() overwrite the zeroed
-block and race with memset() or parity reconstruction, corrupting the
-expansion area and parity.  Using test_bit_acquire(STRIPE_EXPANDING,
-&sh2->state) or smp_rmb() before the R5_Expanded test closes this gap.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261226-md-raid5-e=
-xpanding-1@snowrabbit.org?part=3D1
+diff --git a/drivers/md/raid10.c b/drivers/md/raid10.c
+index 8a3bfd04..35a5835d 100644
+--- a/drivers/md/raid10.c
++++ b/drivers/md/raid10.c
+@@ -3717,6 +3717,16 @@ static void calc_sectors(struct r10conf *conf, sector_t size)
+ 	}
+ }
+ 
++/* calc_sectors() does this for an array that is not being reshaped. */
++static void set_reshape_stride(struct r10conf *conf, struct geom *geo)
++{
++	if (geo->far_offset)
++		geo->stride = 1 << geo->chunk_shift;
++	else
++		/* far_copies must be 1 */
++		geo->stride = conf->dev_sectors;
++}
++
+ enum geo_type {geo_new, geo_old, geo_start};
+ static int setup_geo(struct geom *geo, struct mddev *mddev, enum geo_type new)
+ {
+@@ -3846,11 +3856,7 @@ static struct r10conf *setup_conf(struct mddev *mddev)
+ 			goto out;
+ 		}
+ 		conf->reshape_progress = mddev->reshape_position;
+-		if (conf->prev.far_offset)
+-			conf->prev.stride = 1 << conf->prev.chunk_shift;
+-		else
+-			/* far_copies must be 1 */
+-			conf->prev.stride = conf->dev_sectors;
++		set_reshape_stride(conf, &conf->prev);
+ 	}
+ 	conf->reshape_safe = conf->reshape_progress;
+ 	spin_lock_init(&conf->device_lock);
+@@ -4344,6 +4350,13 @@ static int raid10_start_reshape(struct mddev *mddev)
+ 
+ 	if (setup_geo(&new, mddev, geo_start) != conf->copies)
+ 		return -EINVAL;
++	/*
++	 * A 'far' layout cannot be reshaped.  raid10_check_reshape() is not
++	 * called when only the data offsets are changed.
++	 */
++	if ((conf->geo.far_copies > 1 && !conf->geo.far_offset) ||
++	    (new.far_copies > 1 && !new.far_offset))
++		return -EINVAL;
+ 
+ 	before_length = ((1 << conf->prev.chunk_shift) *
+ 			 conf->prev.far_copies);
+@@ -4390,6 +4403,7 @@ static int raid10_start_reshape(struct mddev *mddev)
+ 		conf->mirrors_new = NULL;
+ 	}
+ 	setup_geo(&conf->geo, mddev, geo_start);
++	set_reshape_stride(conf, &conf->geo);
+ 	smp_mb();
+ 	if (mddev->reshape_backwards) {
+ 		sector_t size = raid10_size(mddev, 0, 0);
+-- 
+2.54.0 (Apple Git-157)
