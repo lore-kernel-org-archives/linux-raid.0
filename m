@@ -1,58 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=106.153.227.39
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=106.153.227.37
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798373424;
-	b=Jn6iBkT91u0PM4qEkrMjoSnttWRR762BdsFDZjMfRc50BEDVg+Ls7fqmCv2J/5Sps1N+
-	 lK+u7PNtLMmZ++itMudIIJf4YUS4GkYmx9cDSUom7M7RkRW46bEfG3/eM3opojK3By3pA
-	 T00AC93mDyixQmYaBBfQmqQ7bx5gyfD9zP1QMiAjoNyWQfT2xcjBuRH9FzEcG4smBZ+Xs
-	 x5IC2Mph7asq0KP30cdGHt5gQn37zkxaVtVkyKh4BLa+PYQ6yTR/Tt0UgrNlhHiGNtAyP
-	 kmGNmf2ks5x+TO7MKcET46pfRSXfVlWD4S+hWfxgVCsij77+OtdZnZq6nzBHDz8eVlQ==
+	t=1798374512;
+	b=vtGry3HE8axVsJjJ5bSHoiLm7plCFUambyuqxwxwsKYVFoaL+eZOLVkjjV5DVMOCgVeH
+	 bEhB8kVZpAuCQCWOgGxk4W4lbwlCVLeOIEHRLgT3L3CH9tErk44N+C2ANWP/ssOz8ACVO
+	 ponGdX1vJyS0xwYnEYabBcV74ywZgWKEGwSc1xBGgp4nvmaiFLao2oLkDYyZVqFdUiYf9
+	 toDDL2Gm+ezsg/XXldFn95C9bdqBfTwLqsC622vXbWZvi6K/bLIrfADmA3aJsHI/PFxSY
+	 C7QYE0FFSnJ42tjEL8xXyawjwVITnZm8MXIuMfd3fAKTwTS3XueKmvn3HeZV5NWNdGg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798373424;
-	h=DMARC-Filter:Received:Received:Date:Message-ID:From:To:Cc:Subject:
-	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
-	 DKIM-Signature;
-	bh=ocRoRj2k4Mhi07CFK0kFqhM9hfMPlKvIG4JVFx4CH0Y=;
-	b=ypqjss5u9JC5Bn0K2L7SejUM2aWi7rOvUMsRnNhNeb5AspNs6NRlc+SIZmtuG4cQtJJw
-	 cjhm4C/nKyT5vvm78iPQo1aZ9WFFa3m6IVSrF7xlwjl5209i+Qri+yM4OEW9JEXKB5WPv
-	 1oVzcmcKlnDtEsljaowY6EUY5HlL0KFShymPF0h3xyYQJV2IOPxBZJEUUDu8kdWu+hpy3
-	 +cNcPFZiuL7SWRAja+krYERSRxgGMEHwTnSX2qbZJyGppS/2j96TOAJ+SDB4KM+HsGb02
-	 3T2DlgvGvIb6sRWjONLjlcL/AhXfWDVNdhR9ZaY7heMwiXmZpIE3wo+0iC8a8pA5nHg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798374512;
+	h=DMARC-Filter:Received:Received:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:DKIM-Signature;
+	bh=PF7I6i3/7zn7f8VLD3cMBOUVJvhwtqTJjDhbFLOiKCc=;
+	b=X9352mnAXNoPdw1YZszTMn4Dp/neqImjC8QUY+Isx6FhAb/ab0bhwgjHOaEE1bske9u6
+	 rf34OqxpGCvp4UrVn87LjZ9wr46uBo67ZsjfmAkEv1QOohNjTntGhJDt84xjNCluYSApf
+	 Z9ZbIXVhsED09iJvgacSOIMaf4SbDmIFMjaD38/EhSqgLIG0TN4HmwnIrgzoqsbASJBM3
+	 uMSmVLn6B2FXiS+1EdcwgJGoUuYlbH62uE3zTSimaqFBCMMEu7ZFxeUyluoSlNqsPl+Ld
+	 esjnrQvpbr0/julkl34mGLlbblc726882Ityxgb8fi38JE/faODHgfRTE1UO3OJQMxw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=nifty.com;
 	spf=pass smtp.mailfrom=nifty.com;
-	dkim=pass header.d=nifty.com header.i=@nifty.com header.a=rsa-sha256 header.s=default-1th84yt82rvi header.b=SlsboQup;
-	arc=none smtp.remote-ip=106.153.227.39
-Received: from mta-snd-w07.mail.nifty.com (mta-snd-w07.mail.nifty.com [106.153.227.39])
+	dkim=pass header.d=nifty.com header.i=@nifty.com header.a=rsa-sha256 header.s=default-1th84yt82rvi header.b=tJbSD1CR;
+	arc=none smtp.remote-ip=106.153.227.37
+Received: from mta-snd-w05.mail.nifty.com (mta-snd-w05.mail.nifty.com [106.153.227.37])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B930B606A31A
-	for <linux-raid@vger.kernel.org>; Sun, 27 Dec 2026 12:10:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B930B606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92FC2606A31A;
+	Sun, 27 Dec 2026 12:28:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 92FC2606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=nifty.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nifty.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=nifty.com header.i=@nifty.com header.a=rsa-sha256 header.s=default-1th84yt82rvi header.b=SlsboQup
-Received: from sakura.ysato.name by mta-snd-w07.mail.nifty.com with ESMTP
-          id <20261227121014546.QBQU.18412.sakura.ysato.name@nifty.com>;
-          Sun, 27 Dec 2026 21:10:14 +0900
-Received: from SIOS1075.ysato.ml (ZM005235.ppp.dion.ne.jp [222.8.5.235])
-	by sakura.ysato.name (Postfix) with ESMTPSA id 082FD1C022E;
-	Sun, 27 Dec 2026 21:10:14 +0900 (JST)
-Date: Sun, 27 Dec 2026 21:10:11 +0900
-Message-ID: <87jykukjq4.wl-yoshinori.sato@nifty.com>
-From: yoshinori.sato@nifty.com
-To: linux-raid@vger.kernel.org
-Cc: yo-satoh@sios.com,
-	song@kernel.org,
-	yukuai@fygo.io,
-	xiao@kernel.org
-Subject: Re: [PATCH] md/bitmap: keep dirty bits of a degraded non-persistent array
-In-Reply-To: <20261225064542.13296-1-yoshinori.sato@nifty.com>
-References: <20261225064542.13296-1-yoshinori.sato@nifty.com>
-User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
- FLIM-LB/1.14.9 (=?ISO-8859-4?Q?Goj=F2?=) APEL-LB/10.8 EasyPG/1.0.0
- Emacs/30.1 (x86_64-pc-linux-gnu) MULE/6.0 (HANACHIRUSATO)
+	dkim=pass (2048-bit key) header.d=nifty.com header.i=@nifty.com header.a=rsa-sha256 header.s=default-1th84yt82rvi header.b=tJbSD1CR
+Received: from sakura.ysato.name by mta-snd-w05.mail.nifty.com with ESMTP
+          id <20261227122824531.FBGX.117312.sakura.ysato.name@nifty.com>;
+          Sun, 27 Dec 2026 21:28:24 +0900
+Received: from SIOS1075.constellations.internal (ZM005235.ppp.dion.ne.jp [222.8.5.235])
+	by sakura.ysato.name (Postfix) with ESMTPSA id D55231C022E;
+	Sun, 27 Dec 2026 21:28:23 +0900 (JST)
+From: Yoshinori Sato <yoshinori.sato@nifty.com>
+To: Mykola Marzhan <mykola@meshstor.io>
+Cc: Song Liu <song@kernel.org>,
+	Yu Kuai <yukuai@fygo.io>,
+	Li Nan <magiclinan@didiglobal.com>,
+	Ni Xiao <nixiao@fygo.io>,
+	Corey Hickey <bugfood-c@fatooh.org>,
+	linux-raid@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] md/md-bitmap: keep dirty bits when starting a degraded array
+Date: Sun, 27 Dec 2026 21:28:20 +0900
+Message-ID: <20261227122820.60578-1-yoshinori.sato@nifty.com>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261213161404.488349-1-mykola@meshstor.io>
+References: <20261213161404.488349-1-mykola@meshstor.io>
 X-Mailing-List: linux-raid@vger.kernel.org
 List-Id: <linux-raid.vger.kernel.org>
 List-Post: <mailto:linux-raid@vger.kernel.org>
@@ -61,66 +62,35 @@ List-Subscribe: <mailto:linux-raid+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-raid+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-raid+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
-Content-Type: text/plain; charset=US-ASCII
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nifty.com; s=default-1th84yt82rvi; t=1798373414;
- bh=ocRoRj2k4Mhi07CFK0kFqhM9hfMPlKvIG4JVFx4CH0Y=;
- h=Date:From:To:Cc:Subject:In-Reply-To;
- b=SlsboQupLr3gyphXXKIVV4iguPrpYJ9exSvJTTTxCwBiysYPW75gFwoxMHBqBlGI8IgvbHN9
- Zv0TaMSeSZylhHxNHH/XmHrf/pCQ4VSDaiy1va/EdkvowBleMhM/YGy4Q0cqCdMvmpm5hN9U+Z
- Y8BgOsRok+aPTNKPjbVuFoBQwhRa2uwHdgK2yWliY4CabhPvYBLoR4WWX3VsC5xzM148lupnkJ
- aCU4IYj9jzPWKid1A+OzgZwp+RJsfE+3jLOxYjnk5uWfd4BVGYXPfrsSo0atq/aDJVrRR1GJAf
- WdE0tJIKzwT1ZvI83FU90AvnbNYeWGEg8U9dJaoUk2FrZQaw==
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nifty.com; s=default-1th84yt82rvi; t=1798374504;
+ bh=PF7I6i3/7zn7f8VLD3cMBOUVJvhwtqTJjDhbFLOiKCc=;
+ h=From:To:Cc:Subject:Date:In-Reply-To;
+ b=tJbSD1CRjOvYhGGmu7Ko9LKC5YgyFGd1Kj7pWm/vMCVxJy0/XxhS9TgjLl8QAmQiOoWACc3I
+ i1qGCj8khhzq8CfkTiw4XzV9eOsENORb8nltHA6lTBICgM10g3RDAKd5HzBbzf5y2ZhsDH49iG
+ 5aKB/iTjsjxy1fKhZ7lHnUBQ6SAwALSVupM6S5cineavtCcRK4N+7fdN3+MzyBUgPbWR9PrmP5
+ zo2zpe6yljshNWgCWbQtGacXeq6XIawUWUB7vVEA/iP91N0hFIkp1jRcNx0/hEOrWazbLAkpSf
+ 28746VyW6mz5THmoBwGcc+no+D20VZpr7ri7DUhdE7dzMgkA==
 
-On Fri, 25 Dec 2026 15:45:40 +0900,
-Yoshinori Sato wrote:
-> 
-> When an array has no persistent metadata (e.g. one created with mdadm
-> --build), mddev->events restarts from 0 on every start, so comparing it
-> with bitmap->events_cleared saved by the previous run is meaningless.
-> bitmap_load() uses that comparison to decide that no dirty bits need to
-> be kept when a degraded array is started, and as a result the dirty bits
-> are dropped.  A device that is re-added later is then "recovered"
-> without copying anything, although it missed the writes made while it
-> was absent.
-> 
-> Seen on 6.8 with mdadm --build and a bitmap file: the bitmap file had
-> 1024 dirty chunks after the array was stopped, but after it was started
-> degraded again, --re-add completed the recovery within about a
-> millisecond and the region written in between differed on the two
-> members.
-> 
-> Only compare the counters when the array has persistent metadata.
-> 
-> Fixes: 6a07997fc34a ("[PATCH] md: improve handling of bitmap initialisation.")
-> Signed-off-by: Yoshinori Sato <yoshinori.sato@nifty.com>
-> ---
->  drivers/md/md-bitmap.c | 4 ++--
->  1 file changed, 2 insertions(+), 2 deletions(-)
-> 
-> diff --git a/drivers/md/md-bitmap.c b/drivers/md/md-bitmap.c
-> index 8adf6ddca3d6..dd26108b4878 100644
-> --- a/drivers/md/md-bitmap.c
-> +++ b/drivers/md/md-bitmap.c
-> @@ -2237,8 +2237,8 @@ static int bitmap_load(struct mddev *mddev)
->  	}
->  	bitmap_close_sync(mddev);
->  
-> -	if (mddev->degraded == 0
-> -	    || bitmap->events_cleared == mddev->events)
-> +	if (mddev->degraded == 0 ||
-> +	    (mddev->persistent && bitmap->events_cleared == mddev->events))
->  		/* no need to keep dirty bits to optimise a
->  		 * re-add of a missing device */
->  		start = mddev->resync_offset;
-> -- 
-> 2.47.3
-> 
+Tested-by: Yoshinori Sato <yoshinori.sato@nifty.com>
 
-Please disregard this patch.  Mykola Marzhan's "md/md-bitmap: keep dirty
-bits when starting a degraded array" removes the same test altogether
-and so covers this case too:
-https://lore.kernel.org/linux-raid/20261213161404.488349-1-mykola@meshstor.io/
+I hit the same condition from another direction: for an array without
+persistent metadata (mdadm --build) mddev->events and events_cleared are
+both 0 on every start, so the test was always true and the dirty bits
+were dropped on every degraded start.  On 6.18 with a bitmap file, the
+file had 1024 dirty chunks after the stop, and after a degraded start
+--re-add finished the recovery within a millisecond without copying
+anything.
 
--- 
-Yosinori Sato
+With your change applied on 7.4-rc5 (with my out-of-tree external
+bitmap series on top), the same flow with mdadm --build and a bitmap on
+a separate device (fail one member, write, stop, start degraded,
+--re-add) resyncs exactly the written region, an untouched region is
+left alone, and "check" reports mismatch_cnt 0.
+
+The condition was introduced by 6a07997fc34a ("[PATCH] md: improve
+handling of bitmap initialisation."), in 2.6.14.  Your Fixes: tag points
+to a commit that is only in md-7.5; you may want to add this one too,
+since raid1 is affected in released kernels.
+
