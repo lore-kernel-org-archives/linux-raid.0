@@ -1,58 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=182.48.54.220
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=106.153.227.39
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798314278;
-	b=nGfsn/jqeN0N5C+PKLqGq2aSG5cgOJSgGwILN9cNLYTuW25/svliMUHA2drZ3IozJPxu
-	 wkKmvirr4npqf7X7s0cqbeaAvaNFXP4zYEReJ4/Po+aag6dpBlwc21WFDGCvcGgE5js7o
-	 VUKjSu97nboJBouQBGa1uvfi9t54ZZLT0qsCcWngKsOGf1C8WByc3UXzbepOIAGV66Fn9
-	 ApbkLA0wteovUVZjMaia3oHI1/D0Gy+ahiS+6qv+8YGDa+e4tT1Pl/PvU3t3oIIdFFNwU
-	 dvmO9L2WC03nsmGYSNK4Qo6BdGR8ED7hM/f0piDNtWye7fjUpHFw40iShxeEODSWdjQ==
+	t=1798373424;
+	b=Jn6iBkT91u0PM4qEkrMjoSnttWRR762BdsFDZjMfRc50BEDVg+Ls7fqmCv2J/5Sps1N+
+	 lK+u7PNtLMmZ++itMudIIJf4YUS4GkYmx9cDSUom7M7RkRW46bEfG3/eM3opojK3By3pA
+	 T00AC93mDyixQmYaBBfQmqQ7bx5gyfD9zP1QMiAjoNyWQfT2xcjBuRH9FzEcG4smBZ+Xs
+	 x5IC2Mph7asq0KP30cdGHt5gQn37zkxaVtVkyKh4BLa+PYQ6yTR/Tt0UgrNlhHiGNtAyP
+	 kmGNmf2ks5x+TO7MKcET46pfRSXfVlWD4S+hWfxgVCsij77+OtdZnZq6nzBHDz8eVlQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798314278;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Message-ID:
-	 Date:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=cGG295pA1+sozGXfdd1uvtgTN8LWIg9zOI9RNCUHJXE=;
-	b=epPiPYNZJ5jawX+RPF8PvMEX8M/jouMuG+mfdAGt4tlsnJkT4h+pCbif3yBh5n/QfXvV
-	 OBJT/QHPims/bLySRhVg2iTOiAZFH32aPqHiPKLGtUAUSXkNfFFXu1YIEaBosNjr9zDPB
-	 rNfhaj4AC8r2uwC4nyVK0EzUcSd8gPIrgpPub8OaLV+LzagAI3TusYLckq+/EpBZ+VHQ+
-	 XkrmE92SaomR9MHRF/ajDtG/PZq+zTQ83dadiueSBT2RURem5gjmSsVlYhB8PKHFZafLj
-	 /byGl7e7axgPueYZDyFpzBU2bw9RKIzdo3v8FQSPnqopHhCx07a/MD4VDL7wtMfNyTQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798373424;
+	h=DMARC-Filter:Received:Received:Date:Message-ID:From:To:Cc:Subject:
+	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
+	 DKIM-Signature;
+	bh=ocRoRj2k4Mhi07CFK0kFqhM9hfMPlKvIG4JVFx4CH0Y=;
+	b=ypqjss5u9JC5Bn0K2L7SejUM2aWi7rOvUMsRnNhNeb5AspNs6NRlc+SIZmtuG4cQtJJw
+	 cjhm4C/nKyT5vvm78iPQo1aZ9WFFa3m6IVSrF7xlwjl5209i+Qri+yM4OEW9JEXKB5WPv
+	 1oVzcmcKlnDtEsljaowY6EUY5HlL0KFShymPF0h3xyYQJV2IOPxBZJEUUDu8kdWu+hpy3
+	 +cNcPFZiuL7SWRAja+krYERSRxgGMEHwTnSX2qbZJyGppS/2j96TOAJ+SDB4KM+HsGb02
+	 3T2DlgvGvIb6sRWjONLjlcL/AhXfWDVNdhR9ZaY7heMwiXmZpIE3wo+0iC8a8pA5nHg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=snowrabbit.org;
-	spf=pass smtp.mailfrom=snowrabbit.org;
-	dkim=pass header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b="npZjIT/L";
-	arc=none smtp.remote-ip=182.48.54.220
-Received: from bambi.snowrabbit.org (bambi.snowrabbit.org [182.48.54.220])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 41F54606A31A;
-	Sat, 26 Dec 2026 19:44:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 41F54606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=snowrabbit.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=snowrabbit.org
+	dmarc=pass header.from=nifty.com;
+	spf=pass smtp.mailfrom=nifty.com;
+	dkim=pass header.d=nifty.com header.i=@nifty.com header.a=rsa-sha256 header.s=default-1th84yt82rvi header.b=SlsboQup;
+	arc=none smtp.remote-ip=106.153.227.39
+Received: from mta-snd-w07.mail.nifty.com (mta-snd-w07.mail.nifty.com [106.153.227.39])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B930B606A31A
+	for <linux-raid@vger.kernel.org>; Sun, 27 Dec 2026 12:10:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B930B606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=nifty.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nifty.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=npZjIT/L
-Received: by bambi.snowrabbit.org (Postfix, from userid 3001)
-	id 1566BC8FFF; Sun, 27 Dec 2026 04:44:35 +0900 (JST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=snowrabbit.org;
-	s=bambi; t=1798314276;
-	bh=NAYPwkz5LveVgCZvvZnvIlj1PovvpfvaST+hkZZPsDI=;
-	h=From:To:Cc:Subject:Date:From;
-	b=npZjIT/LvRJToPmwKByb3QpCpaBamFdH3PKnhD+GRw8E46ixvjW4erY+vcJKmkV/7
-	 +LneU574NEPWznTQ06FU8wQy2URwmVvdb+2mviVFNOOfrC3kEaVuRgiLaOJsF36zPp
-	 g8sefJFTXoYUAJ8sPIEUXVVHFwJFnP+7Eiz6gmb1Ye/UmUHZ++8+Hpt8k41k6N8fGW
-	 BEpCD4MIedvKQteh66QuXrNNy0Rdesl3WiHWcvXnlxJR5/AFIT8GhzCJh5s1P1rZHc
-	 3biE9zDUzBUqIkJaDFaZJhKCqLytF3fWEJFY5EgvoqFhiFbPdHPBlzz0/UoDWWTiKV
-	 iyQK86G8Wk+yQ==
-From: Showta Ishizaki <zakinko@snowrabbit.org>
-To: Song Liu <song@kernel.org>,
-	Yu Kuai <yukuai@fygo.io>
-Cc: Li Nan <magiclinan@didiglobal.com>,
-	Ni Xiao <nixiao@fygo.io>,
-	linux-raid@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Showta Ishizaki <zakinko@snowrabbit.org>
-Subject: [PATCH] md/raid5: don't skip the recovery of blocks that were
- reshaped
-Message-ID: <20261227-md-raid5-expanded-1@snowrabbit.org>
-Date: Sun, 27 Dec 2026 04:44:34 +0900
+	dkim=pass (2048-bit key, unprotected) header.d=nifty.com header.i=@nifty.com header.a=rsa-sha256 header.s=default-1th84yt82rvi header.b=SlsboQup
+Received: from sakura.ysato.name by mta-snd-w07.mail.nifty.com with ESMTP
+          id <20261227121014546.QBQU.18412.sakura.ysato.name@nifty.com>;
+          Sun, 27 Dec 2026 21:10:14 +0900
+Received: from SIOS1075.ysato.ml (ZM005235.ppp.dion.ne.jp [222.8.5.235])
+	by sakura.ysato.name (Postfix) with ESMTPSA id 082FD1C022E;
+	Sun, 27 Dec 2026 21:10:14 +0900 (JST)
+Date: Sun, 27 Dec 2026 21:10:11 +0900
+Message-ID: <87jykukjq4.wl-yoshinori.sato@nifty.com>
+From: yoshinori.sato@nifty.com
+To: linux-raid@vger.kernel.org
+Cc: yo-satoh@sios.com,
+	song@kernel.org,
+	yukuai@fygo.io,
+	xiao@kernel.org
+Subject: Re: [PATCH] md/bitmap: keep dirty bits of a degraded non-persistent array
+In-Reply-To: <20261225064542.13296-1-yoshinori.sato@nifty.com>
+References: <20261225064542.13296-1-yoshinori.sato@nifty.com>
+User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
+ FLIM-LB/1.14.9 (=?ISO-8859-4?Q?Goj=F2?=) APEL-LB/10.8 EasyPG/1.0.0
+ Emacs/30.1 (x86_64-pc-linux-gnu) MULE/6.0 (HANACHIRUSATO)
 X-Mailing-List: linux-raid@vger.kernel.org
 List-Id: <linux-raid.vger.kernel.org>
 List-Post: <mailto:linux-raid@vger.kernel.org>
@@ -61,53 +61,66 @@ List-Subscribe: <mailto:linux-raid+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-raid+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-raid+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
+Content-Type: text/plain; charset=US-ASCII
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nifty.com; s=default-1th84yt82rvi; t=1798373414;
+ bh=ocRoRj2k4Mhi07CFK0kFqhM9hfMPlKvIG4JVFx4CH0Y=;
+ h=Date:From:To:Cc:Subject:In-Reply-To;
+ b=SlsboQupLr3gyphXXKIVV4iguPrpYJ9exSvJTTTxCwBiysYPW75gFwoxMHBqBlGI8IgvbHN9
+ Zv0TaMSeSZylhHxNHH/XmHrf/pCQ4VSDaiy1va/EdkvowBleMhM/YGy4Q0cqCdMvmpm5hN9U+Z
+ Y8BgOsRok+aPTNKPjbVuFoBQwhRa2uwHdgK2yWliY4CabhPvYBLoR4WWX3VsC5xzM148lupnkJ
+ aCU4IYj9jzPWKid1A+OzgZwp+RJsfE+3jLOxYjnk5uWfd4BVGYXPfrsSo0atq/aDJVrRR1GJAf
+ WdE0tJIKzwT1ZvI83FU90AvnbNYeWGEg8U9dJaoUk2FrZQaw==
 
-R5_Expanded is set on the blocks of a destination stripe, and stays set
-as long as the stripe is in the cache.  analyse_stripe() takes a block
-with R5_Expanded and R5_UPTODATE as in sync, whatever recovery_offset of
-the device says.
+On Fri, 25 Dec 2026 15:45:40 +0900,
+Yoshinori Sato wrote:
+> 
+> When an array has no persistent metadata (e.g. one created with mdadm
+> --build), mddev->events restarts from 0 on every start, so comparing it
+> with bitmap->events_cleared saved by the previous run is meaningless.
+> bitmap_load() uses that comparison to decide that no dirty bits need to
+> be kept when a degraded array is started, and as a result the dirty bits
+> are dropped.  A device that is re-added later is then "recovered"
+> without copying anything, although it missed the writes made while it
+> was absent.
+> 
+> Seen on 6.8 with mdadm --build and a bitmap file: the bitmap file had
+> 1024 dirty chunks after the array was stopped, but after it was started
+> degraded again, --re-add completed the recovery within about a
+> millisecond and the region written in between differed on the two
+> members.
+> 
+> Only compare the counters when the array has persistent metadata.
+> 
+> Fixes: 6a07997fc34a ("[PATCH] md: improve handling of bitmap initialisation.")
+> Signed-off-by: Yoshinori Sato <yoshinori.sato@nifty.com>
+> ---
+>  drivers/md/md-bitmap.c | 4 ++--
+>  1 file changed, 2 insertions(+), 2 deletions(-)
+> 
+> diff --git a/drivers/md/md-bitmap.c b/drivers/md/md-bitmap.c
+> index 8adf6ddca3d6..dd26108b4878 100644
+> --- a/drivers/md/md-bitmap.c
+> +++ b/drivers/md/md-bitmap.c
+> @@ -2237,8 +2237,8 @@ static int bitmap_load(struct mddev *mddev)
+>  	}
+>  	bitmap_close_sync(mddev);
+>  
+> -	if (mddev->degraded == 0
+> -	    || bitmap->events_cleared == mddev->events)
+> +	if (mddev->degraded == 0 ||
+> +	    (mddev->persistent && bitmap->events_cleared == mddev->events))
+>  		/* no need to keep dirty bits to optimise a
+>  		 * re-add of a missing device */
+>  		start = mddev->resync_offset;
+> -- 
+> 2.47.3
+> 
 
-That is right while the reshape runs.  When a member fails after it and
-a spare takes its place, the recovery finds the same stripes in the
-cache, believes that the spare has the data already, and does not write
-it.  The spare is then in sync, but has old data in these blocks.
+Please disregard this patch.  Mykola Marzhan's "md/md-bitmap: keep dirty
+bits when starting a degraded array" removes the same test altogether
+and so covers this case too:
+https://lore.kernel.org/linux-raid/20261213161404.488349-1-mykola@meshstor.io/
 
-Reducing a RAID5 from 5 to 4 devices leaves the removed device as a
-spare, and failing a member after that gave wrong data every time.
-
-A recovery never runs together with a reshape, so ignore the flag when
-the stripe is syncing.
-
-Fixes: 30d7a4836847 ("md/raid5: ensure correct assessment of drives during degraded reshape.")
-Cc: stable@vger.kernel.org
-Signed-off-by: Showta Ishizaki <zakinko@snowrabbit.org>
----
- drivers/md/raid5.c | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
-
-diff --git a/drivers/md/raid5.c b/drivers/md/raid5.c
-index 29d4f57e..f988e2c9 100644
---- a/drivers/md/raid5.c
-+++ b/drivers/md/raid5.c
-@@ -4838,11 +4838,13 @@ static void analyse_stripe(struct stripe_head *sh, struct stripe_head_state *s)
- 			    !test_bit(MD_RECOVERY_LAZY_RECOVER,
- 				      &conf->mddev->recovery))
- 				set_bit(R5_Insync, &dev->flags);
--		} else if (test_bit(R5_UPTODATE, &dev->flags) &&
--			 test_bit(R5_Expanded, &dev->flags))
-+		} else if (!test_bit(STRIPE_SYNCING, &sh->state) &&
-+			   test_bit(R5_UPTODATE, &dev->flags) &&
-+			   test_bit(R5_Expanded, &dev->flags))
- 			/* If we've reshaped into here, we assume it is Insync.
- 			 * We will shortly update recovery_offset to make
--			 * it official.
-+			 * it official.  When syncing, the flag is left over
-+			 * from an earlier reshape and says nothing.
- 			 */
- 			set_bit(R5_Insync, &dev->flags);
- 
 -- 
-2.54.0 (Apple Git-157)
+Yosinori Sato
