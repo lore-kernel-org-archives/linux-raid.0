@@ -1,55 +1,48 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.101.248.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798431720;
-	b=ZD7EnLmhx4yyrrHT4XZnxNyvL/5PdHvQDUT7BSljy22VRUOWgGhgpMzNFK0J4j2EpDml
-	 OMDRpXSOIzicULsx2usXo8lC1S5uHoj5agTrGvcqkOcoxOXpUD+JeeEloPkyM2Nlgvyzm
-	 n6ETXk0uGGwC0vo/LE7RAMxvLCEkTB/QsfB60OYx48nR71AkY7RM+6iwZ8PQKv/VXSly3
-	 xgW6WcVxd/pDXQDhpxNjQtvPoIcV6V/esmMMOMoohArN4ikV49k1yXwqVhUj9FQeTtd9f
-	 pUOIeNfBL8U3j1c//Qazl67Vz+n3OqFa3NDuwWHd6KizBqQzxhQRCyET2FpjxXoM87w==
+	t=1798434915;
+	b=u1g+Es4/5LRvpXsTpJh2QpGhWPIyUAuiloTAelwW5co/64ToPv77/qoqhRhXodM3QfQM
+	 fqktnZuwhKVv7PIO+DdtJDlL7orez93bGV/SxW+ywpg7Ok7eZMQOi8KfQCnkv7MEhT+sQ
+	 7y1BUgR5EtDWl9CPwIjwLoH27Vr7L+qXWWVsOs1803njetcYt3Tyx/q6WeCbPNbwfwuOx
+	 pLQf6g/wlTNnnWhf6DJGk9u/Vu/qUg8dAJvytfmnhYtPf6BbQC3w6BA+rvuU68M8zmGG0
+	 c8hLfgyecHdDYbf1QE4l25ievkal/YX1+h9LhdRa8sCL3ZhvdQF9V7LvhzSsKot2sCw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798431720;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=BmsCgt7+fPLimAHIBTpuvee+y5As0Tb0CfYBQACYbtQ=;
-	b=RQUHAhZJJJeK5YccTWa1tGs7HZP9Qbtkujqt2ehISAUT1PCtpXj61sp0c9Lopz//rV+x
-	 0hPNQYvGDgtI6bCzR8xTJrPfGtciYfGLVWyGrdMq+/womzXUpV/1HpWMK5na5rcunpkvV
-	 3gpWvCbP00af0aniOy79AgS9JN8uhsLYGsuqGLd/pXa3G/WZEbtRUIuE4PKgHV7KSi5Jy
-	 Edz6tXFRK9Gv0MDXdkdUyeLzuUhhOk5bdUrk+OTUz6Jul3EXI4xXtvZdfrY3gWa3PPz7u
-	 KRpnH9Z3dHtUQoC0umHe2Nlyk+ivXnUUUglWnqTA9OD87nL+ij+uzdll7GO3XAydBMQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798434915;
+	h=DMARC-Filter:Received:X-Originating-IP:Date:X-CM-HeaderCharset:From:
+	 To:Cc:Subject:X-Priority:X-Mailer:Content-Transfer-Encoding:
+	 Content-Type:MIME-Version:Message-ID:X-Coremail-Locale:X-CM-TRANSID:
+	 X-CM-SenderInfo:X-Coremail-Antispam;
+	bh=DXS98pgBNTJQ/xVTp6ftHTjlkFWaiFV01H9nUDC599k=;
+	b=jZDTvGp1D+X03ZXL2RoZo2YBdFql+kO0ZlOVq8+WnLO8nAu6g5XD2auyzm2c8R5fGxuS
+	 kaZovJ7W0AeUUOThJeBYhAG6CQwx9uqvpqKgPX3L8rcrl8DM59i90KAjtidVZetgrMpP9
+	 PfgIfZHRvRcPB+g/paca8EzsNHO1bqcuLvqJJBykU+lJNk5wWdqdm+bjVe6mwu0jDbppG
+	 7Vi7//4Uck0H6GRO7gU3ovv9zNWh7i8vSJTca+43ln4x5z9Z9ENiRohRunDyRrh51WBju
+	 jhlYV9OAAWyEJMd2Bb5G41lPLYD0+Ox13XrxX4OvkxK+DfeXD3WL5mYKS1C+LFCcDNg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q+A3xAHg;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC118606A31F
-	for <linux-raid@vger.kernel.org>; Mon, 28 Dec 2026 04:22:00 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q+A3xAHg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3A93A1F000DB;
-	Mon, 28 Dec 2026 04:22:00 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798431720;
-	bh=BmsCgt7+fPLimAHIBTpuvee+y5As0Tb0CfYBQACYbtQ=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Q+A3xAHgIfDDNlWe2VeqCa4S3BW4gf+B6gYvz2MoAzwKglZ2O/+7rIvp+zGAfSZxu
-	 daFSR5U2TiOnD8JDPjgaaombUyQYtyXomQ6/3oC5PfZ/lFgT99VH9bYuWeLDSUjyqM
-	 jhK+bN2TW5ZWjHMY8NLv86Bs6AltUlUc6BfIwv4O5qYNYbegjZcTzQ5fhnfHqsF1OA
-	 /c8Mt13ezr91VUDkTLmCgyT1uVMAjMDdSC4OqTQS8C2NP9LcLi1xEr0N2jtH9BZ/+f
-	 C3uN7EU79Kn4LE2m84C4k0CHAy9yCPViI4IARqy3HRw0nn1nEdh5tER3u4eMVbxIkn
-	 5jX3DRY43HA3g==
-Message-ID: <sashiko-outbox-289967@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] md: check for a reshape before a resync
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Miroslav Cimerman" <mc@raidlab.org>
-Cc: linux-raid@vger.kernel.org, yukuai@fygo.io
-In-Reply-To: <20261228041134.2734962-1-mc@raidlab.org>
-References: <20261228041134.2734962-1-mc@raidlab.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dmarc=pass header.from=csu.edu.cn;
+	spf=pass smtp.mailfrom=csu.edu.cn;
+	arc=none smtp.remote-ip=46.101.248.176
+Received: from zg8tndyumtaxlji0oc4xnzya.icoremail.net (zg8tndyumtaxlji0oc4xnzya.icoremail.net [46.101.248.176])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2DD2C606A684;
+	Mon, 28 Dec 2026 05:15:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2DD2C606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=csu.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=csu.edu.cn
+Received: from klc666$csu.edu.cn ( [100.64.107.108] ) by ajax-webmail-app2
+ (Coremail) ; Mon, 28 Dec 2026 13:15:01 +0800 (GMT+08:00)
+Date: Mon, 28 Dec 2026 13:15:01 +0800 (GMT+08:00)
+X-CM-HeaderCharset: UTF-8
+From: =?UTF-8?B?5a2U5Luk5pmo?= <klc666@csu.edu.cn>
+To: song@kernel.org, yukuai@fygo.io
+Cc: magiclinan@didiglobal.com, xiao@kernel.org, linux-raid@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Subject: [BUG] md: refcount use-after-free in
+ sysfs_break_active_protection() via concurrent array_state=clear
+X-Priority: 3
+X-Mailer: Coremail Webmail Server Version 2023.1-cmXT5 build
+ 20230419(ff23bf83) Copyright (c) 2002-2026 www.mailtech.cn csu
+Content-Transfer-Encoding: base64
+Content-Type: text/plain; charset=UTF-8
 X-Mailing-List: linux-raid@vger.kernel.org
 List-Id: <linux-raid.vger.kernel.org>
 List-Post: <mailto:linux-raid@vger.kernel.org>
@@ -59,59 +52,72 @@ List-Unsubscribe: <mailto:linux-raid+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-raid+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 28 Dec 2026 04:21:59 +0000
+Message-ID: <5363948c.11b1c.1a2bb12ce20.Coremail.klc666@csu.edu.cn>
+X-Coremail-Locale: zh_CN
+X-CM-TRANSID:FEDFygD3r9NV8DFrgjimAA--.21731W
+X-CM-SenderInfo: iysqmjauquiko6fv3hxhgxhubq/1tbiAQcOAmsvqFo1agABsi
+X-Coremail-Antispam: 1Ur529EdanIXcx71UUUUU7IcSsGvfJ3iIAIbVAYjsxI4VWDJw
+	CS07vEb4IE77IF4wCS07vE1I0E4x80FVAKz4kxMIAIbVAFxVCaYxvI4VCIwcAKzIAtYxBI
+	daVFxhVjvjDU=
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] md: missing Fixes tag for commit b7ee30f0efd1 in
-  md_get_active_sync_action()
---
-
-commit 8a90d93ccad71d1967d68bb12d42e0f78fcb005e
-Author: Miroslav Cimerman <mc@raidlab.org>
-
-> md: check for a reshape before a resync
->
-> If the machine crashes during a reshape while the array is written,
-> both resync_offset and reshape_position are set at the next start. md
-> continues the reshape, but md_get_active_sync_action() checks
-> resync_offset first and returns ACTION_RESYNC.
->
-> md_finish_sync() then marks the resync as complete, although only the
-> reshape has run. A stripe with a write in flight during the crash can
-> keep wrong parity. After a disk failure, reads from it return wrong
-> data.
->
-> ->finish_reshape() is also not called. After a chunk size change, a
-> RAID5 superblock keeps the old chunk size, and reads return wrong data
-> after the next start. RAID10 starts the finished reshape again and hits
-> a BUG_ON() in reshape_request().
->
-> Check reshape_position first as in md_choose_sync_action() to make the
-> resync run after the reshape.
->
-> Found with FuzzyRAID, a fault injection tester for RAID.
->
-> Fixes: 6dd3aa08e83b ("md: factor out sync completion update into helper")
-> Fixes: 8ff59a72478d ("md: move finish_reshape to md_finish_sync()")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Miroslav Cimerman <mc@raidlab.org>
-
-[Severity: Low]
-Should this also include a Fixes tag for the commit that introduced the
-inverted check order in md_get_active_sync_action()?
-
-  Fixes: b7ee30f0efd1 ("md: fix sync_action incorrect display during resync=
-")
-
-Commit b7ee30f0efd1 ("md: fix sync_action incorrect display during resync")
-already made md_sync_action() return ACTION_RESYNC instead of
-ACTION_RESHAPE for md_do_sync() and sysfs when both reshape_position and
-resync_offset are set.
-
-Without this Fixes tag, stable trees that have that commit without the
-later January 2026 commits may miss the backport.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261228041134.2734=
-962-1-mc@raidlab.org?part=3D1
+IEhpLAoKICAgIEkgYW0gcmVwb3J0aW5nIGEgcmVmY291bnQgdXNlLWFmdGVyLWZyZWUgKGByZWZj
+b3VudF90OiBhZGRpdGlvbiBvbiAwOwogICAgdXNlLWFmdGVyLWZyZWVgLCBmb2xsb3dlZCBieSBg
+c2F0dXJhdGVkYCBhbmQgYHVuZGVyZmxvdzsgdXNlLWFmdGVyLWZyZWVgCiAgICB3YXJuaW5ncykg
+cmVwcm9kdWNlZCBvbiBMaW51eCA3LjMuMSBpbiBgZHJpdmVycy9tZC9tZC5jYCAoYG1kX2F0dHJf
+c3RvcmUoKWApLgoKICAgIEFuYWx5c2lzOgogICAgSW4gYGRyaXZlcnMvbWQvbWQuYzo2MTQ3LTYx
+NTZgOgoKICAgICAgICBpZiAoZW50cnktPnN0b3JlID09IGFycmF5X3N0YXRlX3N0b3JlICYmIGNt
+ZF9tYXRjaChwYWdlLCAiY2xlYXIiKSkKICAgICAgICAgICAga24gPSBzeXNmc19icmVha19hY3Rp
+dmVfcHJvdGVjdGlvbihrb2JqLCBhdHRyKTsKCiAgICAgICAgc3Bpbl9sb2NrKCZhbGxfbWRkZXZz
+X2xvY2spOwogICAgICAgIGlmICghbWRkZXZfZ2V0KG1kZGV2KSkgewogICAgICAgICAgICBzcGlu
+X3VubG9jaygmYWxsX21kZGV2c19sb2NrKTsKICAgICAgICAgICAgaWYgKGtuKQogICAgICAgICAg
+ICAgICAgc3lzZnNfdW5icmVha19hY3RpdmVfcHJvdGVjdGlvbihrbik7CiAgICAgICAgICAgIHJl
+dHVybiAtRUJVU1k7CiAgICAgICAgfQogICAgICAgIHNwaW5fdW5sb2NrKCZhbGxfbWRkZXZzX2xv
+Y2spOwoKICAgIEFsdGhvdWdoIHRoZSBleGl0IHBhdGggYWxyZWFkeSByZXN0b3JlcyBhY3RpdmUg
+cHJvdGVjdGlvbiBiZWZvcmUKICAgIGBtZGRldl9wdXQoKWAgKGxpbmVzIDYxNjQtNjE2NiksIHRo
+ZSBlbnRyeSBwYXRoIHN0aWxsIGNhbGxzCiAgICBgc3lzZnNfYnJlYWtfYWN0aXZlX3Byb3RlY3Rp
+b24oa29iaiwgYXR0cilgICpiZWZvcmUqIGFjcXVpcmluZyBhCiAgICByZWZlcmVuY2UgdmlhIGBt
+ZGRldl9nZXQobWRkZXYpYC4gQmVjYXVzZQogICAgYHN5c2ZzX2JyZWFrX2FjdGl2ZV9wcm90ZWN0
+aW9uKClgIHVuY29uZGl0aW9uYWxseSBpbnZva2VzCiAgICBga29iamVjdF9nZXQoa29iailgLCB3
+aGVuIG11bHRpcGxlIHRocmVhZHMgY29uY3VycmVudGx5IHdyaXRlIGAiY2xlYXIiYAogICAgdG8g
+YC9zeXMvYmxvY2svbWRYL21kL2FycmF5X3N0YXRlYCwgb25lIHRocmVhZCBjYW4gY29tcGxldGUg
+dGVhcmRvd24gYW5kCiAgICBkcm9wIGBtZGRldi0+a29iamAncyByZWZjb3VudCB0byAwIHdoaWxl
+IGFub3RoZXIgdGhyZWFkIGlzIGFib3V0IHRvIGNhbGwKICAgIGBzeXNmc19icmVha19hY3RpdmVf
+cHJvdGVjdGlvbigpYCAtPiBga29iamVjdF9nZXQoKWAsIHRyaWdnZXJpbmcKICAgIGByZWZjb3Vu
+dF90OiBhZGRpdGlvbiBvbiAwOyB1c2UtYWZ0ZXItZnJlZWAgYW5kIHN1YnNlcXVlbnQgcmVmY291
+bnQKICAgIHNhdHVyYXRpb24vdW5kZXJmbG93IHdhcm5pbmdzLgoKICAgIFJlcHJvZHVjdGlvbiAo
+My8zIHdpdGhpbiB+MSBzZWNvbmQ7IDAvMSBvbiBjb250cm9sKToKICAgIDEuIENvbmN1cnJlbnRs
+eSBvcGVuL2Nsb3NlIGAvZGV2L21kOWAgd2hpbGUgbXVsdGlwbGUgdGhyZWFkcyB3cml0ZQogICAg
+ICAgYCJjbGVhclxuImAgdG8gYC9zeXMvYmxvY2svbWQ5L21kL2FycmF5X3N0YXRlYC4KICAgIDIu
+IFdpdGhpbiB+MSBzZWNvbmQsIHRoZSBrZXJuZWwgbG9ncyBgcmVmY291bnRfdDogYWRkaXRpb24g
+b24gMDsKICAgICAgIHVzZS1hZnRlci1mcmVlYCBpbiBga29iamVjdF9nZXQoKWAgPC0gYHN5c2Zz
+X2JyZWFrX2FjdGl2ZV9wcm90ZWN0aW9uKClgCiAgICAgICA8LSBgbWRfYXR0cl9zdG9yZSgpYCwg
+Zm9sbG93ZWQgYnkgYHJlZmNvdW50X3Q6IHNhdHVyYXRlZGAgYW5kCiAgICAgICBgcmVmY291bnRf
+dDogdW5kZXJmbG93OyB1c2UtYWZ0ZXItZnJlZWAuCgogICAgQXMgYSBjb250cm9sIG9uIHRoZSBz
+YW1lIGtlcm5lbCwgcnVubmluZyB0aGUgZXhhY3Qgc2FtZSBjb25jdXJyZW50IGxvb3AKICAgIHdy
+aXRpbmcgYCJpbmFjdGl2ZVxuImAgaW5zdGVhZCBvZiBgImNsZWFyXG4iYCBjb21wbGV0ZXMgY2xl
+YW5seSB3aXRoCiAgICB6ZXJvIHdhcm5pbmdzLgoKICAgIFN1Z2dlc3RlZCBmaXg6CiAgICBBY3F1
+aXJlIHRoZSBgbWRkZXZgIHJlZmVyZW5jZSB2aWEgYG1kZGV2X2dldChtZGRldilgIHVuZGVyCiAg
+ICBgYWxsX21kZGV2c19sb2NrYCAqYmVmb3JlKiBjYWxsaW5nIGBzeXNmc19icmVha19hY3RpdmVf
+cHJvdGVjdGlvbihrb2JqLAogICAgYXR0cilgIHNvIHRoYXQgYHN5c2ZzX2JyZWFrX2FjdGl2ZV9w
+cm90ZWN0aW9uKClgIGFuZAogICAgYHN5c2ZzX3VuYnJlYWtfYWN0aXZlX3Byb3RlY3Rpb24oKWAg
+YXJlIHN0cmljdGx5IG5lc3RlZCB3aXRoaW4KICAgIGBtZGRldl9nZXQoKWAgLyBgbWRkZXZfcHV0
+KClgLgoKICAgIFRoaXMgY2FuIGJlIHJlcHJvZHVjZWQgb246CiAgICBIRUFEIGNvbW1pdDogNzlh
+OTA3NjA5ZDUzZDVjZDY0NWI0MmMxMTU1MGQyOTVkNDNhYmY5OQogICAgZ2l0IHRyZWU6IHN0YWJs
+ZS9saW51eCAodGFnIHY3LjMuMSkKICAgIGtlcm5lbCB2ZXJzaW9uOiA3LjMuMS1jZnV6ei1kZWJ1
+Z2xpc3QgIzIgUFJFRU1QVChsYXp5KSAoUUVNVSB4ODZfNjQsIEtBU0FOKQogICAgcmVwb3J0OiBo
+dHRwczovL3Bhc3RlYmluLmNvbS9yYXcvTDRLZjBRUTIKICAgIGNvbnNvbGUgb3V0cHV0OiBodHRw
+czovL3Bhc3RlYmluLmNvbS9yYXcvWjczdXdSaTkKICAgIGtlcm5lbCBjb25maWc6IGh0dHBzOi8v
+cGFzdGViaW4uY29tL3Jhdy9FMjVpdnpnNQogICAgQyByZXByb2R1Y2VyOiBodHRwczovL3Bhc3Rl
+YmluLmNvbS9yYXcvYXh0amFHNGsKCiAgICBbICAgMTMuMDU5NTE0XSByZWZjb3VudF90OiBhZGRp
+dGlvbiBvbiAwOyB1c2UtYWZ0ZXItZnJlZS4KICAgIFsgICAxMy4wNTk1MjBdIFdBUk5JTkc6IGxp
+Yi9yZWZjb3VudC5jOjI1IGF0IHJlZmNvdW50X3dhcm5fc2F0dXJhdGUrMHhhZC8weDExMCwgQ1BV
+IzE6IHJlcHJvLzIzMwogICAgWyAgIDEzLjA5NTg5M10gIGtvYmplY3RfZ2V0KzB4MTM1LzB4MTUw
+CiAgICBbICAgMTMuMDk1ODkzXSAgc3lzZnNfYnJlYWtfYWN0aXZlX3Byb3RlY3Rpb24rMHgxZS8w
+eGQwCiAgICBbICAgMTMuMDk4MDAzXSAgbWRfYXR0cl9zdG9yZSsweDFlMi8weDJmMAogICAgWyAg
+IDEzLjEzMDQzMF0gcmVmY291bnRfdDogc2F0dXJhdGVkOyBsZWFraW5nIG1lbW9yeS4KICAgIFsg
+ICAxMy4xMzA0MzRdIFdBUk5JTkc6IGxpYi9yZWZjb3VudC5jOjIyIGF0IHJlZmNvdW50X3dhcm5f
+c2F0dXJhdGUrMHg5NS8weDExMCwgQ1BVIzE6IHJlcHJvLzIzNAogICAgWyAgIDEzLjE5NTM1OV0g
+cmVmY291bnRfdDogdW5kZXJmbG93OyB1c2UtYWZ0ZXItZnJlZS4KICAgIFsgICAxMy4xOTUzNjRd
+IFdBUk5JTkc6IGxpYi9yZWZjb3VudC5jOjI4IGF0IHJlZmNvdW50X3dhcm5fc2F0dXJhdGUrMHhj
+NS8weDExMCwgQ1BVIzE6IHJlcHJvLzIzMgogICAgWyAgIDEzLjIyNTE2N10gIG1kX2F0dHJfc3Rv
+cmUrMHgyNjcvMHgyZjAKCiAgICBCZXN0IHJlZ2FyZHMsCiAgICBsaW5nY2hlbiBLb25n
