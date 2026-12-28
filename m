@@ -1,48 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.101.248.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798434915;
-	b=u1g+Es4/5LRvpXsTpJh2QpGhWPIyUAuiloTAelwW5co/64ToPv77/qoqhRhXodM3QfQM
-	 fqktnZuwhKVv7PIO+DdtJDlL7orez93bGV/SxW+ywpg7Ok7eZMQOi8KfQCnkv7MEhT+sQ
-	 7y1BUgR5EtDWl9CPwIjwLoH27Vr7L+qXWWVsOs1803njetcYt3Tyx/q6WeCbPNbwfwuOx
-	 pLQf6g/wlTNnnWhf6DJGk9u/Vu/qUg8dAJvytfmnhYtPf6BbQC3w6BA+rvuU68M8zmGG0
-	 c8hLfgyecHdDYbf1QE4l25ievkal/YX1+h9LhdRa8sCL3ZhvdQF9V7LvhzSsKot2sCw==
+	t=1798457747;
+	b=BqL8ydMQ/2OxCXlaG9aBEw9QII6MHoFbba8zAOV6+nemBXw9rEoFdIgFZfMMv6mMUEG6
+	 gK5EuiZYuBEqTlgBhXy9P3H0L+kkiILgOxkOWqjCrvBb4Kx7jxSymh71HzAApFIN2wSsE
+	 X2oAFHMuCnbwgTV2LbjpmA58xjY1VR3WVO3qNDlFypz4D/j9ZnZAdX14ZQaL4jbXd0v8T
+	 8XICcQTdlR+9OZACGLF4aBaMA+DyXzCNwVUewdM8VKhdnqUCZZMGnL+fZgklOYAZy9QEG
+	 HmPg+p/3T+igCQDOmcEUtQlh7XCO0+3kQpb1kOoL5G+RS+GOAPwTNh+kOxonsvCUm1w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798434915;
-	h=DMARC-Filter:Received:X-Originating-IP:Date:X-CM-HeaderCharset:From:
-	 To:Cc:Subject:X-Priority:X-Mailer:Content-Transfer-Encoding:
-	 Content-Type:MIME-Version:Message-ID:X-Coremail-Locale:X-CM-TRANSID:
-	 X-CM-SenderInfo:X-Coremail-Antispam;
-	bh=DXS98pgBNTJQ/xVTp6ftHTjlkFWaiFV01H9nUDC599k=;
-	b=jZDTvGp1D+X03ZXL2RoZo2YBdFql+kO0ZlOVq8+WnLO8nAu6g5XD2auyzm2c8R5fGxuS
-	 kaZovJ7W0AeUUOThJeBYhAG6CQwx9uqvpqKgPX3L8rcrl8DM59i90KAjtidVZetgrMpP9
-	 PfgIfZHRvRcPB+g/paca8EzsNHO1bqcuLvqJJBykU+lJNk5wWdqdm+bjVe6mwu0jDbppG
-	 7Vi7//4Uck0H6GRO7gU3ovv9zNWh7i8vSJTca+43ln4x5z9Z9ENiRohRunDyRrh51WBju
-	 jhlYV9OAAWyEJMd2Bb5G41lPLYD0+Ox13XrxX4OvkxK+DfeXD3WL5mYKS1C+LFCcDNg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798457747;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=gZR/17IKplbDJa31EPW5KViOa+5FWCWJx6pKDorhXw8=;
+	b=dubiyhEts6xM7oN9kOvpTlhpsk1rBSHZYbkwoqdXrs+wdET9IO3flHr0x8RqgXE9Q1F3
+	 6znZkW7bqvWdRHXdpfRtX1KTZFg5Ts9+ryKlzFnzi2edFtodR1w0OTmVFCBYmFw/16qkg
+	 yzeFu6PgtFBzgEHAz2hISSkylMOYaaX0JiG7pXGKpGzUj2J5UOnTt95rEclj/w706RvNB
+	 X3ffxoZY3Ui5AjZB2dDLxKvTA3Wu5vW7sZ50MhJdzXFQZYnWnC/kmlfNQZqGIIfYZyv48
+	 0soi6LHrZoQJt57Jjs91a9MDPdNOn5CvBkxWNyTvbgAHej78/35BvIGUfelurlRwkHQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=csu.edu.cn;
-	spf=pass smtp.mailfrom=csu.edu.cn;
-	arc=none smtp.remote-ip=46.101.248.176
-Received: from zg8tndyumtaxlji0oc4xnzya.icoremail.net (zg8tndyumtaxlji0oc4xnzya.icoremail.net [46.101.248.176])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2DD2C606A684;
-	Mon, 28 Dec 2026 05:15:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2DD2C606A684
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=csu.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=csu.edu.cn
-Received: from klc666$csu.edu.cn ( [100.64.107.108] ) by ajax-webmail-app2
- (Coremail) ; Mon, 28 Dec 2026 13:15:01 +0800 (GMT+08:00)
-Date: Mon, 28 Dec 2026 13:15:01 +0800 (GMT+08:00)
-X-CM-HeaderCharset: UTF-8
-From: =?UTF-8?B?5a2U5Luk5pmo?= <klc666@csu.edu.cn>
-To: song@kernel.org, yukuai@fygo.io
-Cc: magiclinan@didiglobal.com, xiao@kernel.org, linux-raid@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Subject: [BUG] md: refcount use-after-free in
- sysfs_break_active_protection() via concurrent array_state=clear
-X-Priority: 3
-X-Mailer: Coremail Webmail Server Version 2023.1-cmXT5 build
- 20230419(ff23bf83) Copyright (c) 2002-2026 www.mailtech.cn csu
-Content-Transfer-Encoding: base64
-Content-Type: text/plain; charset=UTF-8
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0T9Cmfqa;
+	arc=none smtp.remote-ip=209.85.221.41
+Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7808E606A31F
+	for <linux-raid@vger.kernel.org>; Mon, 28 Dec 2026 11:35:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7808E606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0T9Cmfqa
+Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-4f1540b4945so1278580f8f.1
+        for <linux-raid@vger.kernel.org>; Mon, 28 Dec 2026 03:35:47 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798457746; x=1799062546; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=gZR/17IKplbDJa31EPW5KViOa+5FWCWJx6pKDorhXw8=;
+        b=0T9CmfqafCEg+7lHUMjFuXl19iMHDJedJlxjmf35eYBTil3lJjM6CVHAJUl21PitvE
+         svlaRoJ7LI52rowmadR2z0J5BMptzA6yca0+1+oPuqAtlk2VzaIa6P7icSivcE07dkm6
+         M/tfcc227miRlKI2umN4J5Mjbrq5j9nWTqa8aw3sohV4Aa3UiWjo6/VrHuXNLlHTo1MQ
+         lmdwUwHA7Oo9H/TUYJ38KIUnceNFRmLf2fJm2LLLCpRLVgpOVHPEB+MUfJr/+2kMLlFe
+         hr0FzmRLqDrlOepIoaJlyZocIHhRaoHXzYkHtcgYgR+mbYySHAL9xsGAQfD0ckuSZWQf
+         gDKw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798457746; x=1799062546;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=gZR/17IKplbDJa31EPW5KViOa+5FWCWJx6pKDorhXw8=;
+        b=jqQChOCCv2x33KH2zGlkIJtmhTdS6wAsrdQbjMtplAFDmuPlk71S91T0q8XFiQ185e
+         baTHidYuWo1OaVdlJmaoyMB73IunDmNZBu7u7sWa3GgXPnxO8jFkBPZXNqdIyhMAxIHP
+         Sj9O/ERqsmNpmzIcgSY9NMbOczAdUIxCzsKrDvX5y+GWJ9MxatRtLc20wsraBa8uTc6T
+         89l+u6UPDz3GuazpN65TQ4smN87P3HDYoGyVdpQ9yVreUaBuFi00ghVdF/1vZzm0LtiH
+         g5ukDyRK3BTqaiPVEWb/iSzsOWM/bKQt6VJA82tR4ZP1nGor/oQxA3waS2iMSzvEdXna
+         4noQ==
+X-Forwarded-Encrypted: i=1; AL+hErEkWZjIEWKz+c4yy71HzAt1UGEnQi3A0Y4G5UDGWm4N3tUUsrpdDaC3Gyn7ETGzjjKIDljrto4t6vgi@vger.kernel.org
+X-Gm-Message-State: AB4q+uGRwsKbfALtqTmeaI0q5GPgpJaJpE3ZGVtyWfKdq5aUYmN7LNkL
+	ydoOXQXIrxzvmC274NKUDiFf5LXhU8suAXU4I5Dzg8/V/v1klKhcegdU
+X-Gm-Gg: AZFdTZdUmW9U6cu5pzjSMvmgrlc42JdM1b2gnhHHTSHTWJeUGRb1FsZuYCJn8AuZxlY
+	RJxeNjNCyDJvvYADfT3R7nUHR+darw/Y6zgtlrD2JXJe4JJNSN2HQmbKr+lZY6mhaCy6tQexN3f
+	BCqxyeGyRUfYrnG5rkQFHQOmsJFB8d9yyDNlkEA4WoIV7LH4PblDtayJBUFzo7MVIka09ivdQAS
+	sf6Auwf6YKaIGBeR0Z5mMac6N1+aArlBAhUHjDD8LdPJiMiUreYu2CxrDrvSUHzxuwQDdSOr/1z
+	nvrEc+fsmZv+rvoHRLa5czGxLq5HTda2D8NDk0hion3UcIp5x3kCgLet37JS2t8HToAtXPKBv44
+	fVufglszeRI55zZ7CpjlT9KykgmPjYxSfi8p82jAl71o47Zmg+IOuYwQRRzT4H6tVNG84J2ypFT
+	z1jfNZijHFSszRkeNS/MSmllexEARYVZ2P3APXMlJ+QAYgre9QNnHEcdCg9VR0wS7TfV8Q3uO5H
+	pO7NEqQOiUmpsi98bOI9jOs0PbfhjRBe6YFUPt7S6c5/XJNEXpEDCzvAQZO1bl6bLRQ9vNLpD52
+	8cnhiV5Tzq5+r60s+9V6glnkuJ0Sc7FqpU/Ds/7vMXSWYHIP
+X-Received: by 2002:a5d:5d0c:0:b0:49d:78ad:a2ec with SMTP id ffacd0b85a97d-4f00dee9088mr29398984f8f.25.1798457745665;
+        Mon, 28 Dec 2026 03:35:45 -0800 (PST)
+Received: from metepc ([46.197.184.18])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eff9fd21dasm44333652f8f.47.2026.12.28.03.35.44
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 28 Dec 2026 03:35:45 -0800 (PST)
+From: =?UTF-8?q?=C3=96mer=20Mete=20Kaya?= <omermetekaya0@gmail.com>
+To: Song Liu <song@kernel.org>,
+	Yu Kuai <yukuai@fygo.io>,
+	Li Nan <magiclinan@didiglobal.com>,
+	Ni Xiao <nixiao@fygo.io>
+Cc: =?UTF-8?q?=C3=96mer=20Mete=20Kaya?= <omermetekaya0@gmail.com>,
+	Yu Kuai <yukuai3@huawei.com>,
+	linux-raid@vger.kernel.org
+Subject: [PATCH] md: suspend the array when stopping it through sysfs
+Date: Mon, 28 Dec 2026 14:34:39 +0300
+Message-ID: <20261228113512.254620-1-omermetekaya0@gmail.com>
+X-Mailer: git-send-email 2.98.0
 X-Mailing-List: linux-raid@vger.kernel.org
 List-Id: <linux-raid.vger.kernel.org>
 List-Post: <mailto:linux-raid@vger.kernel.org>
@@ -52,72 +99,56 @@ List-Unsubscribe: <mailto:linux-raid+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-raid+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-ID: <5363948c.11b1c.1a2bb12ce20.Coremail.klc666@csu.edu.cn>
-X-Coremail-Locale: zh_CN
-X-CM-TRANSID:FEDFygD3r9NV8DFrgjimAA--.21731W
-X-CM-SenderInfo: iysqmjauquiko6fv3hxhgxhubq/1tbiAQcOAmsvqFo1agABsi
-X-Coremail-Antispam: 1Ur529EdanIXcx71UUUUU7IcSsGvfJ3iIAIbVAYjsxI4VWDJw
-	CS07vEb4IE77IF4wCS07vE1I0E4x80FVAKz4kxMIAIbVAFxVCaYxvI4VCIwcAKzIAtYxBI
-	daVFxhVjvjDU=
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-IEhpLAoKICAgIEkgYW0gcmVwb3J0aW5nIGEgcmVmY291bnQgdXNlLWFmdGVyLWZyZWUgKGByZWZj
-b3VudF90OiBhZGRpdGlvbiBvbiAwOwogICAgdXNlLWFmdGVyLWZyZWVgLCBmb2xsb3dlZCBieSBg
-c2F0dXJhdGVkYCBhbmQgYHVuZGVyZmxvdzsgdXNlLWFmdGVyLWZyZWVgCiAgICB3YXJuaW5ncykg
-cmVwcm9kdWNlZCBvbiBMaW51eCA3LjMuMSBpbiBgZHJpdmVycy9tZC9tZC5jYCAoYG1kX2F0dHJf
-c3RvcmUoKWApLgoKICAgIEFuYWx5c2lzOgogICAgSW4gYGRyaXZlcnMvbWQvbWQuYzo2MTQ3LTYx
-NTZgOgoKICAgICAgICBpZiAoZW50cnktPnN0b3JlID09IGFycmF5X3N0YXRlX3N0b3JlICYmIGNt
-ZF9tYXRjaChwYWdlLCAiY2xlYXIiKSkKICAgICAgICAgICAga24gPSBzeXNmc19icmVha19hY3Rp
-dmVfcHJvdGVjdGlvbihrb2JqLCBhdHRyKTsKCiAgICAgICAgc3Bpbl9sb2NrKCZhbGxfbWRkZXZz
-X2xvY2spOwogICAgICAgIGlmICghbWRkZXZfZ2V0KG1kZGV2KSkgewogICAgICAgICAgICBzcGlu
-X3VubG9jaygmYWxsX21kZGV2c19sb2NrKTsKICAgICAgICAgICAgaWYgKGtuKQogICAgICAgICAg
-ICAgICAgc3lzZnNfdW5icmVha19hY3RpdmVfcHJvdGVjdGlvbihrbik7CiAgICAgICAgICAgIHJl
-dHVybiAtRUJVU1k7CiAgICAgICAgfQogICAgICAgIHNwaW5fdW5sb2NrKCZhbGxfbWRkZXZzX2xv
-Y2spOwoKICAgIEFsdGhvdWdoIHRoZSBleGl0IHBhdGggYWxyZWFkeSByZXN0b3JlcyBhY3RpdmUg
-cHJvdGVjdGlvbiBiZWZvcmUKICAgIGBtZGRldl9wdXQoKWAgKGxpbmVzIDYxNjQtNjE2NiksIHRo
-ZSBlbnRyeSBwYXRoIHN0aWxsIGNhbGxzCiAgICBgc3lzZnNfYnJlYWtfYWN0aXZlX3Byb3RlY3Rp
-b24oa29iaiwgYXR0cilgICpiZWZvcmUqIGFjcXVpcmluZyBhCiAgICByZWZlcmVuY2UgdmlhIGBt
-ZGRldl9nZXQobWRkZXYpYC4gQmVjYXVzZQogICAgYHN5c2ZzX2JyZWFrX2FjdGl2ZV9wcm90ZWN0
-aW9uKClgIHVuY29uZGl0aW9uYWxseSBpbnZva2VzCiAgICBga29iamVjdF9nZXQoa29iailgLCB3
-aGVuIG11bHRpcGxlIHRocmVhZHMgY29uY3VycmVudGx5IHdyaXRlIGAiY2xlYXIiYAogICAgdG8g
-YC9zeXMvYmxvY2svbWRYL21kL2FycmF5X3N0YXRlYCwgb25lIHRocmVhZCBjYW4gY29tcGxldGUg
-dGVhcmRvd24gYW5kCiAgICBkcm9wIGBtZGRldi0+a29iamAncyByZWZjb3VudCB0byAwIHdoaWxl
-IGFub3RoZXIgdGhyZWFkIGlzIGFib3V0IHRvIGNhbGwKICAgIGBzeXNmc19icmVha19hY3RpdmVf
-cHJvdGVjdGlvbigpYCAtPiBga29iamVjdF9nZXQoKWAsIHRyaWdnZXJpbmcKICAgIGByZWZjb3Vu
-dF90OiBhZGRpdGlvbiBvbiAwOyB1c2UtYWZ0ZXItZnJlZWAgYW5kIHN1YnNlcXVlbnQgcmVmY291
-bnQKICAgIHNhdHVyYXRpb24vdW5kZXJmbG93IHdhcm5pbmdzLgoKICAgIFJlcHJvZHVjdGlvbiAo
-My8zIHdpdGhpbiB+MSBzZWNvbmQ7IDAvMSBvbiBjb250cm9sKToKICAgIDEuIENvbmN1cnJlbnRs
-eSBvcGVuL2Nsb3NlIGAvZGV2L21kOWAgd2hpbGUgbXVsdGlwbGUgdGhyZWFkcyB3cml0ZQogICAg
-ICAgYCJjbGVhclxuImAgdG8gYC9zeXMvYmxvY2svbWQ5L21kL2FycmF5X3N0YXRlYC4KICAgIDIu
-IFdpdGhpbiB+MSBzZWNvbmQsIHRoZSBrZXJuZWwgbG9ncyBgcmVmY291bnRfdDogYWRkaXRpb24g
-b24gMDsKICAgICAgIHVzZS1hZnRlci1mcmVlYCBpbiBga29iamVjdF9nZXQoKWAgPC0gYHN5c2Zz
-X2JyZWFrX2FjdGl2ZV9wcm90ZWN0aW9uKClgCiAgICAgICA8LSBgbWRfYXR0cl9zdG9yZSgpYCwg
-Zm9sbG93ZWQgYnkgYHJlZmNvdW50X3Q6IHNhdHVyYXRlZGAgYW5kCiAgICAgICBgcmVmY291bnRf
-dDogdW5kZXJmbG93OyB1c2UtYWZ0ZXItZnJlZWAuCgogICAgQXMgYSBjb250cm9sIG9uIHRoZSBz
-YW1lIGtlcm5lbCwgcnVubmluZyB0aGUgZXhhY3Qgc2FtZSBjb25jdXJyZW50IGxvb3AKICAgIHdy
-aXRpbmcgYCJpbmFjdGl2ZVxuImAgaW5zdGVhZCBvZiBgImNsZWFyXG4iYCBjb21wbGV0ZXMgY2xl
-YW5seSB3aXRoCiAgICB6ZXJvIHdhcm5pbmdzLgoKICAgIFN1Z2dlc3RlZCBmaXg6CiAgICBBY3F1
-aXJlIHRoZSBgbWRkZXZgIHJlZmVyZW5jZSB2aWEgYG1kZGV2X2dldChtZGRldilgIHVuZGVyCiAg
-ICBgYWxsX21kZGV2c19sb2NrYCAqYmVmb3JlKiBjYWxsaW5nIGBzeXNmc19icmVha19hY3RpdmVf
-cHJvdGVjdGlvbihrb2JqLAogICAgYXR0cilgIHNvIHRoYXQgYHN5c2ZzX2JyZWFrX2FjdGl2ZV9w
-cm90ZWN0aW9uKClgIGFuZAogICAgYHN5c2ZzX3VuYnJlYWtfYWN0aXZlX3Byb3RlY3Rpb24oKWAg
-YXJlIHN0cmljdGx5IG5lc3RlZCB3aXRoaW4KICAgIGBtZGRldl9nZXQoKWAgLyBgbWRkZXZfcHV0
-KClgLgoKICAgIFRoaXMgY2FuIGJlIHJlcHJvZHVjZWQgb246CiAgICBIRUFEIGNvbW1pdDogNzlh
-OTA3NjA5ZDUzZDVjZDY0NWI0MmMxMTU1MGQyOTVkNDNhYmY5OQogICAgZ2l0IHRyZWU6IHN0YWJs
-ZS9saW51eCAodGFnIHY3LjMuMSkKICAgIGtlcm5lbCB2ZXJzaW9uOiA3LjMuMS1jZnV6ei1kZWJ1
-Z2xpc3QgIzIgUFJFRU1QVChsYXp5KSAoUUVNVSB4ODZfNjQsIEtBU0FOKQogICAgcmVwb3J0OiBo
-dHRwczovL3Bhc3RlYmluLmNvbS9yYXcvTDRLZjBRUTIKICAgIGNvbnNvbGUgb3V0cHV0OiBodHRw
-czovL3Bhc3RlYmluLmNvbS9yYXcvWjczdXdSaTkKICAgIGtlcm5lbCBjb25maWc6IGh0dHBzOi8v
-cGFzdGViaW4uY29tL3Jhdy9FMjVpdnpnNQogICAgQyByZXByb2R1Y2VyOiBodHRwczovL3Bhc3Rl
-YmluLmNvbS9yYXcvYXh0amFHNGsKCiAgICBbICAgMTMuMDU5NTE0XSByZWZjb3VudF90OiBhZGRp
-dGlvbiBvbiAwOyB1c2UtYWZ0ZXItZnJlZS4KICAgIFsgICAxMy4wNTk1MjBdIFdBUk5JTkc6IGxp
-Yi9yZWZjb3VudC5jOjI1IGF0IHJlZmNvdW50X3dhcm5fc2F0dXJhdGUrMHhhZC8weDExMCwgQ1BV
-IzE6IHJlcHJvLzIzMwogICAgWyAgIDEzLjA5NTg5M10gIGtvYmplY3RfZ2V0KzB4MTM1LzB4MTUw
-CiAgICBbICAgMTMuMDk1ODkzXSAgc3lzZnNfYnJlYWtfYWN0aXZlX3Byb3RlY3Rpb24rMHgxZS8w
-eGQwCiAgICBbICAgMTMuMDk4MDAzXSAgbWRfYXR0cl9zdG9yZSsweDFlMi8weDJmMAogICAgWyAg
-IDEzLjEzMDQzMF0gcmVmY291bnRfdDogc2F0dXJhdGVkOyBsZWFraW5nIG1lbW9yeS4KICAgIFsg
-ICAxMy4xMzA0MzRdIFdBUk5JTkc6IGxpYi9yZWZjb3VudC5jOjIyIGF0IHJlZmNvdW50X3dhcm5f
-c2F0dXJhdGUrMHg5NS8weDExMCwgQ1BVIzE6IHJlcHJvLzIzNAogICAgWyAgIDEzLjE5NTM1OV0g
-cmVmY291bnRfdDogdW5kZXJmbG93OyB1c2UtYWZ0ZXItZnJlZS4KICAgIFsgICAxMy4xOTUzNjRd
-IFdBUk5JTkc6IGxpYi9yZWZjb3VudC5jOjI4IGF0IHJlZmNvdW50X3dhcm5fc2F0dXJhdGUrMHhj
-NS8weDExMCwgQ1BVIzE6IHJlcHJvLzIzMgogICAgWyAgIDEzLjIyNTE2N10gIG1kX2F0dHJfc3Rv
-cmUrMHgyNjcvMHgyZjAKCiAgICBCZXN0IHJlZ2FyZHMsCiAgICBsaW5nY2hlbiBLb25n
+md_end_clone_io() drops active_io after ending the original bio. Writing
+"clear" to array_state doesn't wait for that, unlike the STOP_ARRAY ioctl,
+so mddev can be freed before the reference is dropped:
+
+  BUG: KASAN: slab-use-after-free in raid_end_bio_io
+
+Suspend the array for "clear" and "inactive" too.
+
+Fixes: 1b0a2d950ee2 ("md: use new apis to suspend array for ioctls involed array reconfiguration")
+Signed-off-by: Ömer Mete Kaya <omermetekaya0@gmail.com>
+---
+Depends on "md/raid10: fix use-after-free of conf when ending IO" and on
+the same fix for raid1 by Haoli Zhang.
+
+ drivers/md/md.c | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/md/md.c b/drivers/md/md.c
+index 73fe58cf261b..70496de5fae3 100644
+--- a/drivers/md/md.c
++++ b/drivers/md/md.c
+@@ -4805,6 +4805,7 @@ array_state_store(struct mddev *mddev, const char *buf, size_t len)
+ {
+ 	int err = 0;
+ 	enum array_state st = match_word(buf, array_states);
++	bool suspend = st == clear || st == inactive;
+ 	bool set_closing = false;
+ 
+ 	/* No lock dependent actions */
+@@ -4853,7 +4854,7 @@ array_state_store(struct mddev *mddev, const char *buf, size_t len)
+ 		spin_unlock(&mddev->lock);
+ 		return err ?: len;
+ 	}
+-	err = mddev_lock(mddev);
++	err = suspend ? mddev_suspend_and_lock(mddev) : mddev_lock(mddev);
+ 	if (err) {
+ 		/* Interrupted before any teardown ran, don't leak MD_CLOSING */
+ 		if (set_closing)
+@@ -4930,7 +4931,7 @@ array_state_store(struct mddev *mddev, const char *buf, size_t len)
+ 			mddev->hold_active = 0;
+ 		sysfs_notify_dirent_safe(mddev->sysfs_state);
+ 	}
+-	mddev_unlock(mddev);
++	suspend ? mddev_unlock_and_resume(mddev) : mddev_unlock(mddev);
+ 
+ 	/* A successful clear must keep MD_CLOSING set, see md_clean() */
+ 	if (set_closing && (st != clear || err))
+-- 
+2.98.0
+
