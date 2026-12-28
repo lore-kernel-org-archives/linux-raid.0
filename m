@@ -1,95 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798457747;
-	b=BqL8ydMQ/2OxCXlaG9aBEw9QII6MHoFbba8zAOV6+nemBXw9rEoFdIgFZfMMv6mMUEG6
-	 gK5EuiZYuBEqTlgBhXy9P3H0L+kkiILgOxkOWqjCrvBb4Kx7jxSymh71HzAApFIN2wSsE
-	 X2oAFHMuCnbwgTV2LbjpmA58xjY1VR3WVO3qNDlFypz4D/j9ZnZAdX14ZQaL4jbXd0v8T
-	 8XICcQTdlR+9OZACGLF4aBaMA+DyXzCNwVUewdM8VKhdnqUCZZMGnL+fZgklOYAZy9QEG
-	 HmPg+p/3T+igCQDOmcEUtQlh7XCO0+3kQpb1kOoL5G+RS+GOAPwTNh+kOxonsvCUm1w==
+	t=1798458544;
+	b=FIPNFaaWBNrrYSp3d+fDWNZ2SR+ofw4ouuDQ4hp33M4VZfvupFoaPoVMDoBZG0T0lQJL
+	 hSJyOCKV/q17h83nuGEt4eVQGtxQsfqk8ZzQp+18cZO/ZlsQNoJFBrv5eHkF84rlh6bM+
+	 kjAlzGXfdPKByX7RdSEHpt/9nsUVzUYJbZDNd09/sS4or9ZgXpnyrUCaG2PRQcEPDes0c
+	 qijui3qMFm/hRoftDdqwnbz0Sdl2AT+O4LGfEz64OAcOs0tAyRJu07DcmlMUW18Gdm7EC
+	 FsMZzkCEfU2yslJ4UZGTR4EV62+Pj6XIcxN81uMDZ/sU317MiQSAinIi1ygXC1E8XGQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798457747;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=gZR/17IKplbDJa31EPW5KViOa+5FWCWJx6pKDorhXw8=;
-	b=dubiyhEts6xM7oN9kOvpTlhpsk1rBSHZYbkwoqdXrs+wdET9IO3flHr0x8RqgXE9Q1F3
-	 6znZkW7bqvWdRHXdpfRtX1KTZFg5Ts9+ryKlzFnzi2edFtodR1w0OTmVFCBYmFw/16qkg
-	 yzeFu6PgtFBzgEHAz2hISSkylMOYaaX0JiG7pXGKpGzUj2J5UOnTt95rEclj/w706RvNB
-	 X3ffxoZY3Ui5AjZB2dDLxKvTA3Wu5vW7sZ50MhJdzXFQZYnWnC/kmlfNQZqGIIfYZyv48
-	 0soi6LHrZoQJt57Jjs91a9MDPdNOn5CvBkxWNyTvbgAHej78/35BvIGUfelurlRwkHQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798458544;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=PQmSMtSCZ2eQicsCbeGznlJKh29EW4t//Q6LGfpwnkc=;
+	b=mrCu/ISACvRqrilMZxqdGfxQRQm5j/jSIqO+pTdFxSNpgAFsql6oWwqyeKIF8xCiYAu4
+	 tThpsSf0UJ75wmRToDe4QQdeDDzG+zPwMvLVtdh7AVX8Hdk3JVRkyMzd+f7vWerNNpZka
+	 tqSw6XXl0drK48/XeJMV8H0Ok1VASsZIqvOns1apSSj0UhER3s3vE1U8y9pPaJfqD/h3c
+	 zcIZVa23XhjJJxn+LH9J7o6jXZZghmC3k7/zmHXWcBX69kw10cCrEotxSDBrSYakezDvX
+	 eshhc5pZechdtnzupxCVlmY/ZzlzrPR5mjZyRbR5zi/VlrTsaI3MUrUZo1W3Cl2tP/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0T9Cmfqa;
-	arc=none smtp.remote-ip=209.85.221.41
-Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S0dJKLkM;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7808E606A31F
-	for <linux-raid@vger.kernel.org>; Mon, 28 Dec 2026 11:35:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7808E606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33A8C606A31F
+	for <linux-raid@vger.kernel.org>; Mon, 28 Dec 2026 11:49:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0T9Cmfqa
-Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-4f1540b4945so1278580f8f.1
-        for <linux-raid@vger.kernel.org>; Mon, 28 Dec 2026 03:35:47 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798457746; x=1799062546; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=gZR/17IKplbDJa31EPW5KViOa+5FWCWJx6pKDorhXw8=;
-        b=0T9CmfqafCEg+7lHUMjFuXl19iMHDJedJlxjmf35eYBTil3lJjM6CVHAJUl21PitvE
-         svlaRoJ7LI52rowmadR2z0J5BMptzA6yca0+1+oPuqAtlk2VzaIa6P7icSivcE07dkm6
-         M/tfcc227miRlKI2umN4J5Mjbrq5j9nWTqa8aw3sohV4Aa3UiWjo6/VrHuXNLlHTo1MQ
-         lmdwUwHA7Oo9H/TUYJ38KIUnceNFRmLf2fJm2LLLCpRLVgpOVHPEB+MUfJr/+2kMLlFe
-         hr0FzmRLqDrlOepIoaJlyZocIHhRaoHXzYkHtcgYgR+mbYySHAL9xsGAQfD0ckuSZWQf
-         gDKw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798457746; x=1799062546;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=gZR/17IKplbDJa31EPW5KViOa+5FWCWJx6pKDorhXw8=;
-        b=jqQChOCCv2x33KH2zGlkIJtmhTdS6wAsrdQbjMtplAFDmuPlk71S91T0q8XFiQ185e
-         baTHidYuWo1OaVdlJmaoyMB73IunDmNZBu7u7sWa3GgXPnxO8jFkBPZXNqdIyhMAxIHP
-         Sj9O/ERqsmNpmzIcgSY9NMbOczAdUIxCzsKrDvX5y+GWJ9MxatRtLc20wsraBa8uTc6T
-         89l+u6UPDz3GuazpN65TQ4smN87P3HDYoGyVdpQ9yVreUaBuFi00ghVdF/1vZzm0LtiH
-         g5ukDyRK3BTqaiPVEWb/iSzsOWM/bKQt6VJA82tR4ZP1nGor/oQxA3waS2iMSzvEdXna
-         4noQ==
-X-Forwarded-Encrypted: i=1; AL+hErEkWZjIEWKz+c4yy71HzAt1UGEnQi3A0Y4G5UDGWm4N3tUUsrpdDaC3Gyn7ETGzjjKIDljrto4t6vgi@vger.kernel.org
-X-Gm-Message-State: AB4q+uGRwsKbfALtqTmeaI0q5GPgpJaJpE3ZGVtyWfKdq5aUYmN7LNkL
-	ydoOXQXIrxzvmC274NKUDiFf5LXhU8suAXU4I5Dzg8/V/v1klKhcegdU
-X-Gm-Gg: AZFdTZdUmW9U6cu5pzjSMvmgrlc42JdM1b2gnhHHTSHTWJeUGRb1FsZuYCJn8AuZxlY
-	RJxeNjNCyDJvvYADfT3R7nUHR+darw/Y6zgtlrD2JXJe4JJNSN2HQmbKr+lZY6mhaCy6tQexN3f
-	BCqxyeGyRUfYrnG5rkQFHQOmsJFB8d9yyDNlkEA4WoIV7LH4PblDtayJBUFzo7MVIka09ivdQAS
-	sf6Auwf6YKaIGBeR0Z5mMac6N1+aArlBAhUHjDD8LdPJiMiUreYu2CxrDrvSUHzxuwQDdSOr/1z
-	nvrEc+fsmZv+rvoHRLa5czGxLq5HTda2D8NDk0hion3UcIp5x3kCgLet37JS2t8HToAtXPKBv44
-	fVufglszeRI55zZ7CpjlT9KykgmPjYxSfi8p82jAl71o47Zmg+IOuYwQRRzT4H6tVNG84J2ypFT
-	z1jfNZijHFSszRkeNS/MSmllexEARYVZ2P3APXMlJ+QAYgre9QNnHEcdCg9VR0wS7TfV8Q3uO5H
-	pO7NEqQOiUmpsi98bOI9jOs0PbfhjRBe6YFUPt7S6c5/XJNEXpEDCzvAQZO1bl6bLRQ9vNLpD52
-	8cnhiV5Tzq5+r60s+9V6glnkuJ0Sc7FqpU/Ds/7vMXSWYHIP
-X-Received: by 2002:a5d:5d0c:0:b0:49d:78ad:a2ec with SMTP id ffacd0b85a97d-4f00dee9088mr29398984f8f.25.1798457745665;
-        Mon, 28 Dec 2026 03:35:45 -0800 (PST)
-Received: from metepc ([46.197.184.18])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eff9fd21dasm44333652f8f.47.2026.12.28.03.35.44
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 03:35:45 -0800 (PST)
-From: =?UTF-8?q?=C3=96mer=20Mete=20Kaya?= <omermetekaya0@gmail.com>
-To: Song Liu <song@kernel.org>,
-	Yu Kuai <yukuai@fygo.io>,
-	Li Nan <magiclinan@didiglobal.com>,
-	Ni Xiao <nixiao@fygo.io>
-Cc: =?UTF-8?q?=C3=96mer=20Mete=20Kaya?= <omermetekaya0@gmail.com>,
-	Yu Kuai <yukuai3@huawei.com>,
-	linux-raid@vger.kernel.org
-Subject: [PATCH] md: suspend the array when stopping it through sysfs
-Date: Mon, 28 Dec 2026 14:34:39 +0300
-Message-ID: <20261228113512.254620-1-omermetekaya0@gmail.com>
-X-Mailer: git-send-email 2.98.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S0dJKLkM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B57F81F000D9;
+	Mon, 28 Dec 2026 11:49:03 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798458543;
+	bh=PQmSMtSCZ2eQicsCbeGznlJKh29EW4t//Q6LGfpwnkc=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=S0dJKLkMQ3PuFNa0ot7u2vVk4l2dth5oxGXaqPtE0DlXLWYnHOR2xH7MrdPSetwYT
+	 vlQFSPhNIo54MVkv7CndAQL6/sdeN0KJZLD8x+R1jnaugG8xsAuhfFxuaCvfOjvxwn
+	 Xsn1+7dOJCXuhhpSsfOVh1wjwa3SAJH8cLxCTK7S6R7P/NDM6FycGgMYkik4eYlUuT
+	 y9jNyV9yuOiD5ToZM2qLQj67EfJNZRK70YCGzJTbTFrWCCtywnWKAOcFLEdhCU3ah8
+	 yuJTZvHxVD78kXVQuuS3L0OzHxUhIqrbC6Vra+aoCee0m6ab8Ai9lyrqVk7Y2D/nGW
+	 44PGux+jmTarQ==
+Message-ID: <sashiko-outbox-290336@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] md: suspend the array when stopping it through sysfs
+Reply-To: sashiko-reviews@lists.linux.dev
+To: =?utf-8?b?w5ZtZXIgTWV0ZSBLYXlh?= <omermetekaya0@gmail.com>
+Cc: linux-raid@vger.kernel.org, yukuai@fygo.io
+In-Reply-To: <20261228113512.254620-1-omermetekaya0@gmail.com>
+References: <20261228113512.254620-1-omermetekaya0@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-raid@vger.kernel.org
 List-Id: <linux-raid.vger.kernel.org>
 List-Post: <mailto:linux-raid@vger.kernel.org>
@@ -99,56 +59,129 @@ List-Unsubscribe: <mailto:linux-raid+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-raid+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Date: Mon, 28 Dec 2026 11:49:03 +0000
 
-md_end_clone_io() drops active_io after ending the original bio. Writing
-"clear" to array_state doesn't wait for that, unlike the STOP_ARRAY ioctl,
-so mddev can be freed before the reference is dropped:
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] md: AB-BA deadlock between del_gendisk() and bio in
+  md_handle_request()
+- [Medium] md: missing memalloc_noio_save() across suspended
+  array_state_store()
+- [Low] md: incorrect Fixes trailer citing 1b0a2d950ee2 instead of
+  76fed01420bb
+--
 
-  BUG: KASAN: slab-use-after-free in raid_end_bio_io
+commit eb99784285e8e33401e4468c67a88bced2b5c045
+Author: =C3=96mer Mete Kaya <omermetekaya0@gmail.com>
 
-Suspend the array for "clear" and "inactive" too.
+> md: suspend the array when stopping it through sysfs
+>
+> md_end_clone_io() drops active_io after ending the original bio. Writing
+> "clear" to array_state doesn't wait for that, unlike the STOP_ARRAY ioctl,
+> so mddev can be freed before the reference is dropped:
+>
+>   BUG: KASAN: slab-use-after-free in raid_end_bio_io
+>
+> Suspend the array for "clear" and "inactive" too.
+>
+> Fixes: 1b0a2d950ee2 ("md: use new apis to suspend array for ioctls invole=
+d array reconfiguration")
+> Signed-off-by: =C3=96mer Mete Kaya <omermetekaya0@gmail.com>
 
-Fixes: 1b0a2d950ee2 ("md: use new apis to suspend array for ioctls involed array reconfiguration")
-Signed-off-by: Ömer Mete Kaya <omermetekaya0@gmail.com>
----
-Depends on "md/raid10: fix use-after-free of conf when ending IO" and on
-the same fix for raid1 by Haoli Zhang.
+[Severity: Low]
+Does the Fixes tag point to the right commit?  Commit 1b0a2d950ee2 ("md: use
+new apis to suspend array for ioctls involed array reconfiguration") only
+suspended five non-stop ioctls and did not touch array_state_store() or
+active_io completion.
 
- drivers/md/md.c | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+Dropping active_io after bio_endio(orig_bio) was introduced in 76fed01420bb
+("md: account io_acct_set usage with active_io"), so this should probably
+be:
 
-diff --git a/drivers/md/md.c b/drivers/md/md.c
-index 73fe58cf261b..70496de5fae3 100644
---- a/drivers/md/md.c
-+++ b/drivers/md/md.c
-@@ -4805,6 +4805,7 @@ array_state_store(struct mddev *mddev, const char *buf, size_t len)
- {
- 	int err = 0;
- 	enum array_state st = match_word(buf, array_states);
-+	bool suspend = st == clear || st == inactive;
- 	bool set_closing = false;
- 
- 	/* No lock dependent actions */
-@@ -4853,7 +4854,7 @@ array_state_store(struct mddev *mddev, const char *buf, size_t len)
- 		spin_unlock(&mddev->lock);
- 		return err ?: len;
- 	}
--	err = mddev_lock(mddev);
-+	err = suspend ? mddev_suspend_and_lock(mddev) : mddev_lock(mddev);
- 	if (err) {
- 		/* Interrupted before any teardown ran, don't leak MD_CLOSING */
- 		if (set_closing)
-@@ -4930,7 +4931,7 @@ array_state_store(struct mddev *mddev, const char *buf, size_t len)
- 			mddev->hold_active = 0;
- 		sysfs_notify_dirent_safe(mddev->sysfs_state);
- 	}
--	mddev_unlock(mddev);
-+	suspend ? mddev_unlock_and_resume(mddev) : mddev_unlock(mddev);
- 
- 	/* A successful clear must keep MD_CLOSING set, see md_clean() */
- 	if (set_closing && (st != clear || err))
--- 
-2.98.0
+  Fixes: 76fed01420bb ("md: account io_acct_set usage with active_io")
 
+> diff --git a/drivers/md/md.c b/drivers/md/md.c
+> index 73fe58cf261b8..70496de5fae32 100644
+> --- a/drivers/md/md.c
+> +++ b/drivers/md/md.c
+> @@ -4805,6 +4805,7 @@ array_state_store(struct mddev *mddev, const char *=
+buf, size_t len)
+>  {
+>  	int err =3D 0;
+>  	enum array_state st =3D match_word(buf, array_states);
+> +	bool suspend =3D st =3D=3D clear || st =3D=3D inactive;
+>  	bool set_closing =3D false;
+> =20
+>  	/* No lock dependent actions */
+> @@ -4853,7 +4854,7 @@ array_state_store(struct mddev *mddev, const char *=
+buf, size_t len)
+>  		spin_unlock(&mddev->lock);
+>  		return err ?: len;
+>  	}
+> -	err =3D mddev_lock(mddev);
+> +	err =3D suspend ? mddev_suspend_and_lock(mddev) : mddev_lock(mddev);
+
+[Severity: Medium]
+Can suspending here without memalloc_noio_save() deadlock under memory
+pressure?
+
+Since commit bace2010dd7a ("md: scope memalloc_noio to allocation critical
+sections"), callers that allocate while mddev is suspended must enter
+PF_MEMALLOC_NOIO themselves, as md_ioctl() does for STOP_ARRAY.
+
+When stopping a read-only or read-auto array, do_md_stop() calls
+set_disk_ro() -> set_disk_ro_uevent() -> kobject_uevent_env(), which
+allocates with GFP_KERNEL while mddev->pers is still set.  Direct reclaim
+targeting the suspended array blocks in md_handle_request() and deadlocks.
+
+Scoping the suspended section with memalloc_noio_save() and
+memalloc_noio_restore() would prevent reclaim from re-entering the array.
+
+[ ... ]
+
+> @@ -4930,7 +4931,7 @@ array_state_store(struct mddev *mddev, const char *=
+buf, size_t len)
+>  			mddev->hold_active =3D 0;
+>  		sysfs_notify_dirent_safe(mddev->sysfs_state);
+>  	}
+> -	mddev_unlock(mddev);
+> +	suspend ? mddev_unlock_and_resume(mddev) : mddev_unlock(mddev);
+
+[Severity: Medium]
+Can calling mddev_unlock_and_resume() here deadlock when
+legacy_async_del_gendisk is disabled?
+
+For "clear", do_md_stop() sets MD_DELETED when !legacy_async_del_gendisk.
+mddev_unlock_and_resume() calls mddev_unlock() before mddev_resume(), so
+mddev_unlock() runs del_gendisk() while mddev->active_io is still dying:
+
+CPU0                                   CPU1
+----                                   ----
+array_state_store() [clear]
+  mddev_suspend_and_lock()
+    percpu_ref_kill(&active_io)
+                                       __submit_bio()
+                                         bio_queue_enter()
+                                         md_handle_request()
+                                           wait_event(sb_wait,
+                                             !is_suspended(...))
+  do_md_stop(mddev, 0)
+    set_bit(MD_DELETED, ...)
+  mddev_unlock_and_resume()
+    mddev_unlock()
+      del_gendisk()
+        blk_mq_freeze_queue_wait()     <-- waits for bio_queue_enter()
+    mddev_resume()                     <-- never reached to wake sb_wait
+
+A concurrent bio reaching md_handle_request() before __md_stop() clears
+mddev->pers (for example background writeback on a partition not flushed by
+sync_blockdev()) sleeps uninterruptibly on sb_wait while holding
+q_usage_counter, wedging both tasks permanently.
+
+Although md_ioctl(STOP_ARRAY) has the same mddev_unlock_and_resume()
+ordering, this patch introduces the deadlock to the sysfs array_state
+clear path.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261228113512.2546=
+20-1-omermetekaya0@gmail.com?part=3D1
