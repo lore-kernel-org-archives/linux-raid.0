@@ -1,61 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=182.48.54.220
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.118
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798466644;
-	b=XObKDZOvNVLWTOS4L3zCh/UusC93lgka51mQqQmDPInZ606+aCh6b95a9toP++6DOfFc
-	 fETfXQ599oGn04SVUGKOc0WQG2mirIy7pQ1VZnGqyqfehophCmQsiFMPtt1p/XiImUpw3
-	 QK/zBxB2JNqfL1BSKDQzMb2rNZw48iEkcP8ON3R2pep51w1Ocpcy+xHaj6xVx2FMvfplx
-	 YOgJECT3Yl1o5t+/vQ9eKjal8AQR7Lt8/z1C1fD9HRao4krLoyOG8GSOaXYWogXkmiVSA
-	 5/fwsTydy+G4ZPIHM2OZIH8MB+AaL9D4d/cyOFIUac4aDFcBAWgMCMp561wzRnIMk0Q==
+	t=1798466980;
+	b=nmD3EAMW/y9FITNpaNKaAGooZnuwaZ3d/zfCdwMHmzKwnBubE7Y91ohIEFjYVtC/P2Lm
+	 3UH1ytEPslcVunxlZFuLl0Cxy1oFJfKy1ZUniFNy9I25nGBs74at+fX2rPMtgKcJxp1vr
+	 jhJ70aOLFCsM44mNZZi947NDY7OMnSE4JXlfFLnNPt26K0KMbK/Vtt+18HvWcKbraScx9
+	 cZaP8pv3s7grcLqDlVW5eF87hd9pdX4FcN/6XHrpqvOmmK64K6jtigCYi6l/NguW71tPB
+	 D8E9hF7IcVoKhIjTwZGSNX7aOqL7BUtc8AefdNbXifEdA9UHI6q66aChDWZn9aDz01w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798466644;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=wwQS9o3y+e97HmyQur7gqsBspXrkwNZelJZEbQqrsGA=;
-	b=gi1SjgypKhcVj3XwRStKwK1j3sksAWtyupFLW+iMkKsi5gUoCZBQONhzC83pTP3dP9xU
-	 ix/p/5YPT97qtVXT4Nsxr6poMCMwa7xdSqCK/cx1Xi2+Wu1t8Yl7CXIJOFnNNo/fcRU0W
-	 p3L43HNRbJFyHu8xqWpCcKCsPO7xfY/bSjb3gIkj46I+i6QEgJURLXCIcEBuR1hoNwTwv
-	 6ZinZKNh5uwXLXo25dfjMDVIWdvndk7/d8ErlneM9+gGxDTFRKVte+9wg3Ww3yvZNlYOr
-	 vTBg4wYNEGUcl+wrRrnLvP5EuRX1Y6OO7HsKGYwEZXTAG8yQRLMRLYqdUyqTPW9bdRg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798466980;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=z52rKOiZLWtqmR45yeuuDC4CXwMIj+9ApbnxjfaHhLk=;
+	b=NjxEVGGcEdSnLRFKb5o7lPXNqolOamnA2HDBTYzMDyew8xEW+toHnEtH+RbAZzUikU7z
+	 7wRFqWaEIOwD2tL5XFcGdax8OKlDe/zzJPCZdZOJhsmVQ2b//UxNIYPG7ZZZgKPv4BJbo
+	 Hjg5FSeiiMm3+fX0XjJGaMX5+ljZ9Lo3+H9ccRXu+k9nlhugeFJed9hHUxht7UXNmw6q7
+	 IHHNs53mAPyMY6tHxw1lqGO/klRmY1IGX1dK6IUMN7i4iusyvTuyDJICKSAwChVeb4mnv
+	 CP/WSmrujSCv4ZKQobXqGLFgeAuJ4qa2I2HGCEsv3nV09eKtui0pgiAHYdpQdkbo1Cw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=snowrabbit.org;
-	spf=pass smtp.mailfrom=snowrabbit.org;
-	dkim=pass header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=C4PEBqeR;
-	arc=none smtp.remote-ip=182.48.54.220
-Received: from bambi.snowrabbit.org (bambi.snowrabbit.org [182.48.54.220])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 30D20606A31F;
-	Mon, 28 Dec 2026 14:04:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 30D20606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=snowrabbit.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=snowrabbit.org
+	dmarc=pass header.from=raidlab.org;
+	spf=pass smtp.mailfrom=raidlab.org;
+	dkim=pass header.d=raidlab.org header.i=@raidlab.org header.a=rsa-sha256 header.s=protonmail header.b=GsUj9pvG;
+	arc=none smtp.remote-ip=109.224.244.118
+Received: from mail-244118.protonmail.ch (mail-244118.protonmail.ch [109.224.244.118])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BCFF606A683;
+	Mon, 28 Dec 2026 14:09:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0BCFF606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=raidlab.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=raidlab.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=C4PEBqeR
-Received: by bambi.snowrabbit.org (Postfix, from userid 3001)
-	id 46B03C92FC; Mon, 28 Dec 2026 23:04:01 +0900 (JST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=snowrabbit.org;
-	s=bambi; t=1798466641;
-	bh=Qn3IbzC1hXu4JR3WAl7nyERg0qbOdICNS01rrL4Ie7c=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=C4PEBqeRRn5UAW5Rzhvq7+PRP2UnbwHkWVIBzxt3fno35Tq/We1MY+EdS8WJs5j2z
-	 kmxUTDiB8haxtkyJAyHwFBxBqCI4hIuz3LVAvJDcNY9GVoitOWUPi4NmC+xxm9IXhn
-	 8CVL8bct9fw/avFGsrFUBywphGfL20iUs0CFj6d3klO/JIyLtlaXQbOBM/QDB5Okld
-	 tCK2Dzc+fHkHWmnTsoUozsce2MEfZqUPRjXV2FVY6R+1lj0oSwL49GF3O8FUR7yPrP
-	 VOYMVPWt2irKTzcVC2faevyaSw38nw49nutBCTA607kOruSbEHNk3c1hkZjTrJiUQP
-	 ILxx5a+muWKkw==
-From: Showta Ishizaki <zakinko@snowrabbit.org>
-To: Miroslav Cimerman <mc@raidlab.org>
-Cc: Song Liu <song@kernel.org>,
-	Yu Kuai <yukuai@fygo.io>,
-	Li Nan <magiclinan@didiglobal.com>,
-	Ni Xiao <nixiao@fygo.io>,
-	linux-raid@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Showta Ishizaki <zakinko@snowrabbit.org>
+	dkim=pass (2048-bit key, unprotected) header.d=raidlab.org header.i=@raidlab.org header.a=rsa-sha256 header.s=protonmail header.b=GsUj9pvG
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=raidlab.org;
+	s=protonmail; t=1798466976; x=1798726176;
+	bh=z52rKOiZLWtqmR45yeuuDC4CXwMIj+9ApbnxjfaHhLk=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=GsUj9pvGyXa4Th0OFjjkWx8DBb6bopV8/vZx3FL6Zh9Akyo3NuNEba4q3cL1UXjrZ
+	 ZcY6PCqirZpgLGE+XPTSbWClw4KA13JDX9oxStTKahGG2MKJXwEsZUx6jiwxxDYbqs
+	 k8ajHMZDqIXdbhKXDDzEy2s3ztoZ5TU54tinkMri0dv1bpWALYL3SSdhdWDdEq7MbA
+	 c8DDx+dcSvLxDLv7lUh5s9mBfBBVjEw0sUw6OzMF+kWOEHcSD6XzR0Bee9j/zhyLKa
+	 uSsibPOUC/aIsErBNTuHm19BXOY8ahROQUXDIjNu0ZVfmdfA88nRYUo58OPLplBJLg
+	 inBzA5/LDOGUw==
+Date: Mon, 28 Dec 2026 14:09:31 +0000
+To: Showta Ishizaki <zakinko@snowrabbit.org>
+From: Miroslav Cimerman <mc@raidlab.org>
+Cc: Song Liu <song@kernel.org>, Yu Kuai <yukuai@fygo.io>, Li Nan <magiclinan@didiglobal.com>, Ni Xiao <nixiao@fygo.io>, linux-raid@vger.kernel.org, linux-kernel@vger.kernel.org
 Subject: Re: [PATCH] md: check for a reshape before a resync
-Date: Mon, 28 Dec 2026 22:34:19 +0900
-Message-ID: <20261228-md-reshape-check-reply@snowrabbit.org>
-In-Reply-To: <20261228041134.2734962-1-mc@raidlab.org>
-References: <20261228041134.2734962-1-mc@raidlab.org>
+Message-ID: <07rmViCHmAqjg1FMW8sz7Tg0OQZLIbKhTW7I0m29eD1Z78PLsDXDbACbgCYeCLLLxhY5WIBPOUlTLSZrDLSSDG3R32xGJxHNghnk_rW-370=@raidlab.org>
+In-Reply-To: <20261228-md-reshape-check-reply@snowrabbit.org>
+References: <20261228041134.2734962-1-mc@raidlab.org> <20261228-md-reshape-check-reply@snowrabbit.org>
+Feedback-ID: 232820807:user:proton
+X-Pm-Message-ID: 3227066c24c3cb085d572e8da359f7c55631add7
 X-Mailing-List: linux-raid@vger.kernel.org
 List-Id: <linux-raid.vger.kernel.org>
 List-Post: <mailto:linux-raid@vger.kernel.org>
@@ -65,43 +64,13 @@ List-Unsubscribe: <mailto:linux-raid+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-raid+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-Hi Miroslav,
+Hi Showta,
 
-> If the machine crashes during a reshape while the array is written,
-> both resync_offset and reshape_position are set at the next start. md
-> continues the reshape, but md_get_active_sync_action() checks
-> resync_offset first and returns ACTION_RESYNC.
-
-Thank you for this.  I had seen the BUG_ON() and put it down to
-something else, so your explanation helped me a lot.
-
-I logged the writes to the members during a reshape with writes to the
-array running, and rebuilt the disks as a power cut in the middle would
-leave them.  Then I assembled the array, let the reshape finish, and
-assembled it once more.
-
-Without the patch, a RAID5 going from 64K to 128K chunks kept the old
-chunk size in its superblock in all nine cuts, and after the second
-assembly about 80% of the array read back wrong.  When a device was
-added to RAID5 or RAID6, the new size only showed up after the second
-assembly.  A RAID10 going from 64K to 128K chunks hit the BUG_ON() in
-reshape_request() in all three cuts I tried.
-
-With the patch the chunk size and the array size were right as soon as
-the reshape had finished, and the BUG_ON() did not come in nine cuts.
-
-This was master at a79543c10b20 in x86_64 VMs, with some other raid5
-fixes applied and a delay added at the end of the reshape.  I did not
-try the wrong parity after a disk failure.
-
-Tested-by: Showta Ishizaki <zakinko@snowrabbit.org>
-
-Some writes that complete right at the end of a reshape can still be
-lost in such a cut.  That is a different problem, and I am working on
-patches for it.
+thank you for testing it. I also tested some of your recent md patches
+and will reply in their threads.
 
 Thanks,
-Showta
+Miroslav
