@@ -1,57 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798545173;
-	b=Q9mIfPk0HIa5JGHEK05Cb+cL8edaRKZKwkV2uAb1Wz7tnqIYkUisXzDeAicvFqzSKbGn
-	 ndWH7w16VkCQgmwBKw0wA56MGLYMSsIjkxjuhY7u4z56cZhXecJt5oUrvUKnL4efGqVOe
-	 nslujIlKVrE0bsDe18EGI5wCUDdOUvKkzn1oS1zSdo8R2UxuNjSLlflry2sod5KDp8vgQ
-	 6YmhRJY0n6Idn2ao56kAD0FVVdpYUOlHc7q2pcRSpovm7TPrI1hl4v5niyzPxEFYmXivo
-	 TRzBLHxFcNBq8+juPOruNBv1z7s4umCvOqBM9cPmqlUTswVjtbMetfkvL7+vcr/9ntA==
+	t=1798551238;
+	b=YtiSaql3TdYTMPOGshb3fLmdtGwZhl+WpBZC2lLnVAb3MWdAx3pTRKnuG3xcmV/2Ghx1
+	 pREorVC/j7H7qGP3lTbuQDWAqZq7AQCUWlwgNUrI3UNqtWFr5Xbqw8I8T6Ex6WnBc1k76
+	 PZSaxHl7pSy/0vWNLCEV2YxIs5uyZUQn8ENtda50gq0EGfiIsgP2z3o5VpgNeitH7114P
+	 Rvg+/FDMjROWfODFMNs32ohUHyvV2Cb/qbOKw2OQQkCzpqYir1tDngoBfxNqzshtEQJHs
+	 6E02H36fI3BwUCJ+mt6bc/ZS6ohFyBxx2Vf9yNNaGMNMhdMsRwoklxqGi7TxRE6lT7g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798545173;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=JKRTy8DLGsy5/HmDKHevGYiusQFmV5jqVVzydh0BzVQ=;
-	b=TAKDInDJvTedDbuyxYz1UOAb8qBflrok4aWMJujcaGx6k1sMWlhN6cO5msbu7+BVzoEa
-	 rB/VlzVwPXduP52HAM/nBt9IP78hnP+Eqy273FeLafB0DG1HgpVhwgnxcAC/Ssl75vNLt
-	 Ws8eKWUKHVphkz3mjewtvW608xR1LcwfNcvO7IKSFawRI3n7cK/3MmFOhDuYEm1UsRBaE
-	 EVfV93t9/WTjXBFCX0F0LJ8kS8NscpsTXNfmBEofVq4XguuUmD/PyZu9IMLSD73GMb6SD
-	 g+TstEEI6Gj60wwBLLT6JE/fxwa65hZcVl3mJ3b8Et6Q6xmkSUpapQfcZiS32hTp2Gg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798551238;
+	h=Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
+	 References:MIME-Version:Content-Transfer-Encoding;
+	bh=QyZXzf4gNRQZvIxq+R5r2RKYrNmQxdq4dFJfuaXI9oc=;
+	b=ig36m4DzZ68hZhRva2P+HSkdCJw3c0W+6tVlS/MHW+TnZN21NvdnDpWDj+lErLl76koA
+	 szt2ivpCZ7hVbaXTnuata+GfpyYT8GxUSf3veRZgYCT2/FeBTL8Uv15ZyYZ9M7Lyk3vbN
+	 tMNPhOBtdQ7WqQi5IzYB0OpSqr7ObvT3iKDaxGWzb/hGWQSEGWKJnsanJxFaeS99terBb
+	 YUs6UliD+mqgqOelOlDM4lLM23/tqIthscjmL0l+FI/091mxhhRf/Kxn4bLiNizzfLAcj
+	 0hHNXcT+W1Brn4IhgZBJ2wEPtQk5+ws6nzGJt3jUZNtYBPkpziwwAMQ/b6iM1HEt9lg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DNPVnLbR;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1339606A31F
-	for <linux-raid@vger.kernel.org>; Tue, 29 Dec 2026 11:52:53 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DNPVnLbR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2977D1F000D9;
-	Tue, 29 Dec 2026 11:52:53 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798545173;
-	bh=JKRTy8DLGsy5/HmDKHevGYiusQFmV5jqVVzydh0BzVQ=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=DNPVnLbR7UPXYXiTm68chVMxViFnihC1v+wXJZHypc1VgE5c4UKwm619B1Fh8xFv0
-	 khpUmjA1SF6gENBV3b6YfNYVHHD/8Xa2o/CZge0Tp+R00thuPJqETt/lk1/j9QxLe6
-	 dM31qoeuAyPlfu+eBMg9qfX2eLHnElk2bwegz7YkFLqIIbE+lJbZlHfhRb2uZTA5x9
-	 l+2/StDHJqa2md074nWI8cJCd9Xu9v2BfvkgLLce137axVvtZyN84KkruqbfZLblZF
-	 NddrAYUV7f01Q4Htf+Gx/X+Q+2VEPEG2dhDwNTvIvGojlKIL5hwLm691b7y+hfS2ER
-	 eoJQdKuZv24GQ==
-Message-ID: <sashiko-outbox-291461@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 6.18.y 6.12.y 6.6.y 6.1.y] md/raid10: fix stale
- bi_offset in sync_request_write()
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Showta Ishizaki" <zakinko@snowrabbit.org>
-Cc: linux-raid@vger.kernel.org, yukuai@fygo.io
-In-Reply-To: <20261229-raid10-stable-1@snowrabbit.org>
-References: <20261229-raid10-stable-0@snowrabbit.org>
- <20261229-raid10-stable-1@snowrabbit.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 209DA606A335;
+	Tue, 29 Dec 2026 13:33:57 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 99B881F000D9;
+	Tue, 29 Dec 2026 13:33:53 +0000 (UTC)
+From: Coly Li <colyli@fygo.io>
+To: linux-block@vger.kernel.org,
+	linux-raid@vger.kernel.org,
+	nvdimm@lists.linux.dev
+Cc: Jens Axboe <axboe@kernel.dk>,
+	NeilBrown <neil@brown.name>,
+	Yu Kuai <yukuai@fygo.io>,
+	Li Nan <magiclinan@didiglobal.com>,
+	Ni Xiao <nixiao@fygo.io>,
+	Zheng Qixing <zhengqixing@huawei.com>,
+	Vishal Verma <vishal@kernel.org>,
+	Shin'ichiro Kawasaki <shinichiro.kawasaki@wdc.com>
+Subject: [PATCH 01/25] badblocks: convert sectors to block units in _badblocks_set()
+Date: Tue, 29 Dec 2026 21:33:19 +0800
+Message-ID: <20261229133343.253158-2-colyli@fygo.io>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261229133343.253158-1-colyli@fygo.io>
+References: <20261229133343.253158-1-colyli@fygo.io>
 X-Mailing-List: linux-raid@vger.kernel.org
 List-Id: <linux-raid.vger.kernel.org>
 List-Post: <mailto:linux-raid@vger.kernel.org>
@@ -61,61 +53,136 @@ List-Unsubscribe: <mailto:linux-raid+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-raid+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 29 Dec 2026 11:52:52 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found no new issues
-in this patch, but noticed 1 related pre-existing issue it does not
-introduce:
-- [Critical] md/raid10: resync reads unrecovered sectors in
-  raid10_sync_request() [1]
---
+The badblocks API takes ranges in sectors, but bb->shift defines the
+block size used by the badblocks table. When bb->shift is positive,
+each block spans 1 << bb->shift sectors. The table stores both the
+offset and the length in units of these blocks.
 
-commit ad7893c53b52c8ba23d5c4f418e43fa13af2e702
-Author: Zhou Minqiang <zhouminqiang2@huawei.com>
+_badblocks_set() treats bb->shift only as an alignment requirement.
+It calls rounddown() and roundup() but discards their results. Even
+if it used the rounded values, the offset and length would still be
+in sectors.
 
-md/raid10: fix stale bi_offset in sync_request_write()
+For example, with bb->shift set to 3, sectors 10 through 24 touch
+blocks 1 through 3. _badblocks_set() stores offset 10 and length 15.
+Rounding alone would give offset 8 and length 24, still in sectors.
+The table needs offset 1 and length 3 in blocks. MD copies the offset
+and length directly from the table to its bad block log, so it records
+the wrong range.
 
-This commit clears bi_iter.bi_bvec_done on the source bio fbio in
-sync_request_write() before reusing it in bio_copy_data().
+Since the table can only mark whole blocks bad, include every block
+touched by the request, even if only partially covered. Shift the
+first and last sector numbers by bb->shift to get their block numbers
+and count both endpoints. Use block units throughout the insertion
+loop. With a zero shift, the offset and length are unchanged.
 
-Link: https://patch.msgid.link/20261126080632.1598653-1-zhouminqiang2@huawe=
-i.com
+Fixes: 1726c7746783 ("badblocks: improve badblocks_set() for multiple ranges handling")
+Cc: <stable@vger.kernel.org> # 6.7+
+Signed-off-by: Coly Li <colyli@fygo.io>
+---
+ block/badblocks.c | 32 ++++++++++++++++----------------
+ 1 file changed, 16 insertions(+), 16 deletions(-)
 
-> diff --git a/drivers/md/raid10.c b/drivers/md/raid10.c
-> index 18b5695345999..51d8a3a960fd8 100644
-> --- a/drivers/md/raid10.c
-> +++ b/drivers/md/raid10.c
-> @@ -2334,6 +2334,7 @@ static void sync_request_write(struct mddev *mddev,=
- struct r10bio *r10_bio)
->  	fbio =3D r10_bio->devs[i].bio;
->  	fbio->bi_iter.bi_size =3D r10_bio->sectors << 9;
->  	fbio->bi_iter.bi_idx =3D 0;
-> +	fbio->bi_iter.bi_bvec_done =3D 0;
->  	fpages =3D get_resync_pages(fbio)->pages;
-> =20
->  	vcnt =3D (r10_bio->sectors + (PAGE_SIZE >> 9) - 1) >> (PAGE_SHIFT - 9);
+diff --git a/block/badblocks.c b/block/badblocks.c
+index 1d7f14c1d747..943ca4f05ffb 100644
+--- a/block/badblocks.c
++++ b/block/badblocks.c
+@@ -841,37 +841,37 @@ static bool _badblocks_set(struct badblocks *bb, sector_t s, sector_t sectors,
+ {
+ 	int len = 0, added = 0;
+ 	struct badblocks_context bad;
+ 	int prev = -1, hint = -1;
+ 	unsigned long flags;
++	sector_t bb_start, bb_length;
+ 	u64 *p;
+ 
+ 	if (bb->shift < 0)
+ 		/* badblocks are disabled */
+ 		return false;
+ 
+ 	if (sectors == 0)
+ 		/* Invalid sectors number */
+ 		return false;
+ 
+-	if (bb->shift) {
+-		/* round the start down, and the end up */
+-		sector_t next = s + sectors;
+-
+-		rounddown(s, 1 << bb->shift);
+-		roundup(next, 1 << bb->shift);
+-		sectors = next - s;
+-	}
++	/*
++	 * Convert the requested sector range to block units according
++	 * to the badblocks block size. Include every block touched by
++	 * the requested range.
++	 */
++	bb_start = s >> bb->shift;
++	bb_length = ((s + sectors - 1) >> bb->shift) - bb_start + 1;
+ 
+ 	write_seqlock_irqsave(&bb->lock, flags);
+ 
+ 	bad.ack = acknowledged;
+ 	p = bb->page;
+ 
+ re_insert:
+-	bad.start = s;
+-	bad.len = sectors;
++	bad.start = bb_start;
++	bad.len = bb_length;
+ 	len = 0;
+ 
+ 	if (badblocks_full(bb))
+ 		goto out;
+ 
+@@ -917,12 +917,12 @@ static bool _badblocks_set(struct badblocks *bb, sector_t s, sector_t sectors,
+ 
+ 		if (!can_front_overwrite(bb, prev, &bad, &extra)) {
+ 			if (extra > 0)
+ 				goto out;
+ 
+-			len = min_t(sector_t,
+-				    BB_END(p[prev]) - s, sectors);
++			len = min_t(sector_t, BB_END(p[prev]) - bb_start,
++				    bb_length);
+ 			hint = prev;
+ 			goto update_sectors;
+ 		}
+ 
+ 		len = front_overwrite(bb, prev, &bad, extra);
+@@ -948,14 +948,14 @@ static bool _badblocks_set(struct badblocks *bb, sector_t s, sector_t sectors,
+ 	bb->count++;
+ 	added++;
+ 	hint = ++prev;
+ 
+ update_sectors:
+-	s += len;
+-	sectors -= len;
++	bb_start += len;
++	bb_length -= len;
+ 
+-	if (sectors > 0)
++	if (bb_length > 0)
+ 		goto re_insert;
+ 
+ 	/*
+ 	 * Check whether the following already set range can be
+ 	 * merged. (prev < 0) condition is not handled here,
+@@ -973,11 +973,11 @@ static bool _badblocks_set(struct badblocks *bb, sector_t s, sector_t sectors,
+ 			badblocks_update_acked(bb);
+ 	}
+ 
+ 	write_sequnlock_irqrestore(&bb->lock, flags);
+ 
+-	return sectors == 0;
++	return bb_length == 0;
+ }
+ 
+ /*
+  * Clear the bad block range from bad block table which is front overlapped
+  * with the clearing range. The return value is how many sectors from an
+-- 
+2.47.3
 
-[Severity: Critical]
-This problem wasn't introduced by this patch, but during resync of a dirty
-array with a recovering member, raid10_sync_request() reads unrecovered
-sectors past rdev->recovery_offset [1], which can fail a FailFast
-member in sync_request_write().
-
-After a power loss mid-recovery on a dirty array, md_choose_sync_action()
-runs resync ahead of recovery while the recovering non-In_sync member stays
-in conf->mirrors[].  Because raid10_sync_request() only skips NULL or
-Faulty members, it issues REQ_OP_READ (with MD_FAILFAST if set) to it.
-
-When that read fails, sync_request_write() hits the FailFast branch and
-calls md_error() -> raid10_error(), marking the member Faulty, aborting
-resync, and leaving the array degraded even though resync was about to
-overwrite those sectors.
-
-Without FailFast, a read error on unrecovered sectors still wastes read
-I/O and spuriously increments rdev->corrected_errors in __end_sync_read().
-
-[1] https://sashiko.dev/#/bug/linux-6bb6be89-6b7c-4f26-8594-a7ba9fd6a30f
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261229-raid10-sta=
-ble-1@snowrabbit.org?part=3D1
