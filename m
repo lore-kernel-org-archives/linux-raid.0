@@ -1,61 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.2
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=182.48.54.220
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798525981;
-	b=LOVisAhiYkYYEIf8OTEOHmLW4nSjbZJd6w7i0CRGHKRtR52t5Btuc9ibU21HLb0MKgdn
-	 jFo81hHr+LjsH33U+vDVAC6Bd0RTQjpDXYA/4WYpyoGLqhB1VaqXlk/IR67+Euak8apPk
-	 rR6k+U6HbW9QUMeHn/If6+jk/rcVO45PRaLLTo1piEHvVZ4fDyynWLns1f6g0LeQ15fkb
-	 wrsP/QOkaDeWSXovwKxvj9V3SVYja1k+6VO5r2Nb7ldne1PZV9p4hAVX4QQhOQ8DdkD9a
-	 bHKsGE3JzM1c2Yn0JmTbSIXLkrFV85/+y5jfJknbe+2uX4lkU+0QvIC//H6qZ5N41Xg==
+	t=1798544684;
+	b=170cARj4H0akpmXugZ7U5yhaOjGkdBlXhIO6AIaFGEe2c4haEcL6UySJb43SBwMP/vhq
+	 pog1ezok+shN161mPJjpazDK5dG4YSgRf/TlKXobH6fZukHM3ZBtG3BT/SZuk0X66rIaw
+	 qG9rvaMcFWgNa19rrDDQqsXkAUjdQT/kuHZ0VcjihVyvpDtxGmNz/t0cOPH1eCx7XNOFR
+	 nTAm+AWXlEBddG5l21zCowJ6ozM157WwMW/mQYpWa9b56HPe90xP8x3awZqyIdQcN2UBJ
+	 KcdkLdGH0XR7sWPdZWDzrZR7gbQF29wu7Hrazo2SYx1jd+TEbVqSp5I4PKd/ZA1DxlA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798525981;
-	h=DMARC-Filter:DKIM-Signature:Date:From:To:Cc:Subject:X-Priority:
-	 X-Mailer:In-Reply-To:References:X-NTES-SC:Content-Transfer-Encoding:
-	 Content-Type:MIME-Version:Message-ID:X-Coremail-Locale:X-CM-TRANSID:
-	 X-CM-SenderInfo:X-Coremail-Antispam;
-	bh=BJhlvvDLuZ9d1W7jz0Wwq9rUs7jTVd8hJJbm87qycBg=;
-	b=KdpmwCav/Z3mHYjDIWXBA6ApHnBL3to+ZsWUNgn7BhgHdzkw9a850Pbzk7BIAmI/Pk5W
-	 pw7YdJJ5uiHJ7XmLs0CVf4LvTyMAhPVAZezAa9Ps1YKouXL7Raindx2Zgu6MwVcEH7Cf/
-	 oFgNifsB5iH+PGfHAd1AV3Duh0+5FhGvUIQ+EBogW+ofyqzAQpJ2MW7IlVelseMX1P98U
-	 64Gjo/VAWS4wkmP40UxMLLSY+9mzhb7h7feHaSkfuX1rEJMCtTE1p/g+rKk3G3WfEEQhy
-	 KsgJ7HzLm83Sz4kfLDlvACQaEwwHUGFlXMO88hiBNo3HzJodvk7MaL0/ikmotIU6YdA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798544684;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Message-ID:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Date;
+	bh=mRw+btYKuMIDCHNyhDRl/SLweGYcRa+rXC4IF8nfUeY=;
+	b=r+7aQG4lSCNXvAYDqebH8RqMhTTehughgXlO46gvXcOGdOdCJRkpWdxzp+/CsKTJw2PB
+	 LMr+wiMfXpecTCbQknGEIN93GhpGRWTrYIWierzAuJAfKfBXUAVMqYI+cr5vdcFSRjlfW
+	 p1Rb1ekTa538ZY3/Zw+cxMvFZUqRMazjqBiL6+KHk3qYUm+1ITwJWvf7LNQNnQeaXwpQJ
+	 nVRhx1nEJXeCB9fBnXaPxy8Oec1xfNxkiRT2QWaXMsAgGXClA8fyGCr2snmQTAhzFCcNq
+	 Y5ZMsOnAGRbhcN325tFryUGhmwlEBzKahGEeFqx64q6W8QBkYcnh7Pnm2nRKPfXYzew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=ZXwfGyi1;
-	arc=none smtp.remote-ip=220.197.31.2
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.2])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C96E7606A31F
-	for <linux-raid@vger.kernel.org>; Tue, 29 Dec 2026 06:33:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C96E7606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	dmarc=none header.from=snowrabbit.org;
+	spf=pass smtp.mailfrom=snowrabbit.org;
+	dkim=pass header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=rMMXevbN;
+	arc=none smtp.remote-ip=182.48.54.220
+Received: from bambi.snowrabbit.org (bambi.snowrabbit.org [182.48.54.220])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 31F35606A689;
+	Tue, 29 Dec 2026 11:44:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 31F35606A689
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=snowrabbit.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=snowrabbit.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=ZXwfGyi1
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=Date:From:To:Subject:Content-Type:MIME-Version:
-	Message-ID; bh=BJhlvvDLuZ9d1W7jz0Wwq9rUs7jTVd8hJJbm87qycBg=; b=Z
-	XwfGyi1n+WRtpSH0qFglS0t0JyMjV3GkuK1AaSycpWtgt3JAfdFDGdSqiHeCmdHl
-	feziBPBiZURbq3Xu88ugLco6lHqmp6xZzAdEFC/sr365kQdMnMVlFgffvBI7cbzK
-	WRatYaQ5ES/gl/gq+O3x2736gvpR55mx+9U6kulp4U=
-Date: Tue, 29 Dec 2026 14:32:37 +0800 (CST)
-From: =?GBK?B?wO7T07roIA==?= <dayou5941@163.com>
-To: sashiko-reviews@lists.linux.dev
-Cc: linux-raid@vger.kernel.org, yukuai@fygo.io
-Subject: Re:Re: [PATCH v4 10/14] md/raid10: fix lost write for write IO that
- waits for blocked rdev
-X-Priority: 3
-X-Mailer: Coremail Webmail Server Version 2023.4-cmXT build
- 20260511(2e539873) Copyright (c) 2002-2026 www.mailtech.cn 163com
-In-Reply-To: <sashiko-outbox-291114@kernel.org>
-References: <20261229021733.3418651-1-dayou5941@163.com>
- <20261229021733.3418651-11-dayou5941@163.com>
- <sashiko-outbox-291114@kernel.org>
-X-NTES-SC: AL_Qu2SCvmZukEu4SGeY+kckk4Wjug8Wcexufwj34NTc+MGpTvx3AAGeV9YE0nd8eCMMj+jsDqZVTle1O9jZLB49ARbfLeOYmdJ2J33kucFTw==
-Content-Transfer-Encoding: base64
-Content-Type: text/plain; charset=GBK
+	dkim=pass (2048-bit key, unprotected) header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=rMMXevbN
+Received: by bambi.snowrabbit.org (Postfix, from userid 3001)
+	id 9E082C9314; Tue, 29 Dec 2026 20:44:35 +0900 (JST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=snowrabbit.org;
+	s=bambi; t=1798544675;
+	bh=h670Uu5o6eTrQ4/ZD2pOFGanQtLL/kFlczwfMyO5Gtc=;
+	h=From:To:Cc:Subject:Date:From;
+	b=rMMXevbNqCyiAyuelWErlp0s1/j49bghJQCgQMNvgYdaElmQgnS0jRrQ5ezjb90XT
+	 eAM3Zt5pUTP+Dq+mGAFeNHCw0lwHByRbdpwXX63x5mM8wd4ve0e+7JROj9+aVe/J7A
+	 EI6SjG1xfnO6/c0XH/ncIBxUsW7lPsEZ5iurKJS2UjLZysAFtQxzma9DTjyv9eggXe
+	 tJ6nph2HpG07EvYAnY5F0m1jOEa+iO0oLL9EXy7g8L7nG9ZmotwKgnYRgeSN2NTiim
+	 nJpxR+V3W3wLhk8Fv+DJ3e2YBXyhCeCS5PLZlNo+n5FOThv8NTc259BDNb8YQ/sx82
+	 /KtDgj1aRKCvQ==
+From: Showta Ishizaki <zakinko@snowrabbit.org>
+To: Song Liu <song@kernel.org>,
+	Yu Kuai <yukuai@fygo.io>
+Cc: Li Nan <magiclinan@didiglobal.com>,
+	Ni Xiao <nixiao@fygo.io>,
+	linux-raid@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Showta Ishizaki <zakinko@snowrabbit.org>
+Subject: [PATCH] md/raid5: don't spin on a stripe that waits for a reshape
+ read
+Message-ID: <20261229-md-raid5-delay-1@snowrabbit.org>
 X-Mailing-List: linux-raid@vger.kernel.org
 List-Id: <linux-raid.vger.kernel.org>
 List-Post: <mailto:linux-raid@vger.kernel.org>
@@ -65,81 +61,61 @@ List-Unsubscribe: <mailto:linux-raid+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-raid+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-ID: <2c0f33d6.4efa.1a2c0803436.Coremail.dayou5941@163.com>
-X-Coremail-Locale: zh_CN
-X-CM-TRANSID:lSgvCgD33+MGVDNrleqMAA--.25190W
-X-CM-SenderInfo: 5gd103ivzuiqqrwthudrp/xtbC+ga9bGszVAbqXwAA3S
-X-Coremail-Antispam: 1U5529EdanIXcx71UUUUU7vcSsGvfC2KfnxnUU==
+Content-Type: text/plain; charset=us-ascii
+Content-Transfer-Encoding: 7bit
+Date: Tue, 29 Dec 2026 20:44:35 +0900 (JST)
 
-CgoKCgoKCgoKCgoKCgoKCgpBdCAyMDI2LTEyLTI5IDEwOjUwOjEzLCBzYXNoaWtvLWJvdEBrZXJu
-ZWwub3JnIHdyb3RlOgo+VGhhbmsgeW91IGZvciB5b3VyIGNvbnRyaWJ1dGlvbiEgU2FzaGlrbyBB
-SSByZXZpZXcgZm91bmQgMSBwb3RlbnRpYWwKPmlzc3VlIHRvIGNvbnNpZGVyOgo+LSBbSGlnaF0g
-bWQvcmFpZDEwOiB3cml0ZSByZXRyeSBhZnRlciB3YWl0X2Jsb2NrZWRfZGV2KCkgbG9zZXMgdGFp
-bCBvbgo+ICBmcm96ZW4gcmVzaGFwZQo+LS0KPgo+Y29tbWl0IDMzNDVjOWFiNGQ2NmNkM2U5ZDFm
-ODM2MTBjYzZlMjg5MWEzMTcxMzkKPkF1dGhvcjogTGkgWW91aG9uZyA8bGl5b3Vob25nQGt5bGlu
-b3MuY24+Cj4KPm1kL3JhaWQxMDogZml4IGxvc3Qgd3JpdGUgZm9yIHdyaXRlIElPIHRoYXQgd2Fp
-dHMgZm9yIGJsb2NrZWQgcmRldgo+Cj5UaGlzIGNvbW1pdCBtYWtlcyB3YWl0X2Jsb2NrZWRfZGV2
-KCkgcmV0dXJuIGVhcmx5IGZvciBub24tZGlzY2FyZCB3cml0ZXMKPmFmdGVyIHdhaXRpbmcgZm9y
-IGEgYmxvY2tlZCByZGV2LCBzbyByYWlkMTBfd3JpdGVfcmVxdWVzdCgpIHJldHJpZXMgZnJvbQo+
-dGhlIGJlZ2lubmluZyBhbmQgcmVjYWxjdWxhdGVzIHRoZSBwaHlzaWNhbCBsYXlvdXQuCj4KPj4g
-ZGlmZiAtLWdpdCBhL2RyaXZlcnMvbWQvcmFpZDEwLmMgYi9kcml2ZXJzL21kL3JhaWQxMC5jCj4+
-IGluZGV4IDM1MDE5N2NhYzdmMTEuLjMzYTVkMTM3YjVjMWUgMTAwNjQ0Cj4+IC0tLSBhL2RyaXZl
-cnMvbWQvcmFpZDEwLmMKPj4gKysrIGIvZHJpdmVycy9tZC9yYWlkMTAuYwo+Cj5bIC4uLiBdCj4K
-Pj4gQEAgLTEzMzQsNiArMTMzOCw3IEBAIHN0YXRpYyBib29sIHJhaWQxMF93cml0ZV9yZXF1ZXN0
-KHN0cnVjdCBtZGRldiAqbWRkZXYsIHN0cnVjdCBiaW8gKmJpbywKPj4gIAlpbnQgbWF4X3NlY3Rv
-cnM7Cj4+ICAJYm9vbCBhdG9taWMgPSBiaW8tPmJpX29wZiAmIFJFUV9BVE9NSUM7Cj4+ICAKPj4g
-K3JldHJ5Ogo+PiAgCWlmICgobWRkZXZfaXNfY2x1c3RlcmVkKG1kZGV2KSAmJgo+PiAgCSAgICAg
-bWRkZXYtPmNsdXN0ZXJfb3BzLT5hcmVhX3Jlc3luY2luZyhtZGRldiwgV1JJVEUsCj4+ICAJCQkJ
-CQliaW8tPmJpX2l0ZXIuYmlfc2VjdG9yLAo+PiBAQCAtMTM4MCw3ICsxMzg1LDggQEAgc3RhdGlj
-IGJvb2wgcmFpZDEwX3dyaXRlX3JlcXVlc3Qoc3RydWN0IG1kZGV2ICptZGRldiwgc3RydWN0IGJp
-byAqYmlvLAo+PiAgCXIxMF9iaW8tPnJlYWRfc2xvdCA9IC0xOyAvKiBtYWtlIHN1cmUgcmVwbF9i
-aW8gZ2V0cyBmcmVlZCAqLwo+PiAgCXJhaWQxMF9maW5kX3BoeXMoY29uZiwgcjEwX2Jpbyk7Cj4+
-ICAKPj4gLQl3YWl0X2Jsb2NrZWRfZGV2KG1kZGV2LCByMTBfYmlvKTsKPj4gKwlpZiAod2FpdF9i
-bG9ja2VkX2RldihtZGRldiwgcjEwX2JpbykpCj4+ICsJCWdvdG8gcmV0cnk7Cj4+ICAKPj4gIAlt
-YXhfc2VjdG9ycyA9IHIxMF9iaW8tPnNlY3RvcnM7Cj4KPltTZXZlcml0eTogSGlnaF0KPkNhbiB0
-aGlzIHJldHJ5IHN0aWxsIGxvc2UgdGhlIHRhaWwgb2YgYSB3cml0ZSBiaW8gaWYgYSByZXNoYXBl
-IGFkdmFuY2VzCj5pbnRvIHRoZSBtaWRkbGUgb2YgdGhlIGJpbyBhbmQgaXMgZnJvemVuIHdoaWxl
-IHdhaXRpbmc/Cj4KPnJlc2hhcGVfcmVxdWVzdCgpIGFkdmFuY2VzIGNvbmYtPnJlc2hhcGVfcHJv
-Z3Jlc3MgaW4gUkVTWU5DX1NFQ1RPUlMKPig2NCBLaUIpIGluY3JlbWVudHMsIHNvIG9uIGFuIGFy
-cmF5IHdpdGggYSBsYXJnZXIgY2h1bmsgc2l6ZSAoc3VjaCBhcyB0aGUKPmRlZmF1bHQgNTEyIEtp
-QiksIGEgd3JpdGUgYmlvIGxhcmdlciB0aGFuIDY0IEtpQiBjYW4gZW5kIHVwIHN0cmFkZGxpbmcK
-PmNvbmYtPnJlc2hhcGVfcHJvZ3Jlc3MgYWZ0ZXIgd2FpdF9ibG9ja2VkX2RldigpIGRyb3BzIHRo
-ZSBiYXJyaWVyOgo+Cj5Xcml0ZSAoc2VjdG9ycyAwLi4yNTYpICAgICAgICAgICAgIFJlc2hhcGUg
-LyBzeXNmcwo+cmFpZDEwX3dyaXRlX3JlcXVlc3QoKQo+ICB3YWl0X2Jsb2NrZWRfZGV2KCkKPiAg
-ICBhbGxvd19iYXJyaWVyKGNvbmYpCj4gICAgbWRfd2FpdF9mb3JfYmxvY2tlZF9yZGV2KCkKPiAg
-ICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgcmVzaGFwZV9yZXF1ZXN0KCkKPiAgICAg
-ICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICBjb25mLT5yZXNoYXBlX3Byb2dyZXNzID0g
-MTI4Cj4gICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIGFjdGlvbl9zdG9yZSgiZnJv
-emVuIikKPiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICBtZF9yZWFwX3N5bmNf
-dGhyZWFkKCkKPiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIGNsZWFyIE1E
-X1JFQ09WRVJZX1JFU0hBUEUKPiAgLyogcmRldiB1bmJsb2NrcyAqLwo+ICBnb3RvIHJldHJ5Cj4g
-IHJlZ3VsYXJfcmVxdWVzdF93YWl0KCkgICAgICAgICAgIC8qIHNraXBzIHdhaXQ6IG5vdCByZXNo
-YXBpbmcgKi8KPiAgcmFpZDEwX2ZpbmRfcGh5cygpICAgICAgICAgICAgICAgPC0tIG1hcHMgMC4u
-MjU2IHRvIG5ldyBsYXlvdXQKPgo+QmVjYXVzZSBNRF9SRUNPVkVSWV9SRVNIQVBFIGlzIGNsZWFy
-LCByZWd1bGFyX3JlcXVlc3Rfd2FpdCgpIHJldHVybnMKPmltbWVkaWF0ZWx5IHdpdGhvdXQgd2Fp
-dGluZywgYW5kIHJhaWQxMF9maW5kX3BoeXMoKSBwaWNrcyBjb25mLT5nZW8gYW5kCj5jbGVhcnMg
-UjEwQklPX1ByZXZpb3VzIGJhc2VkIHNvbGVseSBvbiByMTBfYmlvLT5zZWN0b3IuCj4KPlRoZSB1
-bnJlc2hhcGVkIHRhaWwgWzEyOCwgMjU2KSBpcyB0aGVuIHdyaXR0ZW4gdG8gbmV3X2RhdGFfb2Zm
-c2V0IHdoaWxlCj5saXZlIGRhdGEgc3RpbGwgcmVzaWRlcyBhdCBkYXRhX29mZnNldC4gIFRoZSB3
-cml0ZSBjb21wbGV0ZXMgd2l0aG91dAo+ZXJyb3IsIHJlYWRzIHJldHVybiBzdGFsZSBkYXRhLCBh
-bmQgcmVzdW1pbmcgdGhlIHJlc2hhcGUgb3ZlcndyaXRlcyB0aGF0Cj50YWlsIHdpdGggb2xkIGRh
-dGEuICBTcGxpdHRpbmcgdGhlIGJpbyBhdCBjb25mLT5yZXNoYXBlX3Byb2dyZXNzIG9uIHJldHJ5
-Cj53aGVuIGl0IHNwYW5zIGEgZnJvemVuIHJlc2hhcGUgd291bGQgYXZvaWQgd3JpdGluZyBhY3Jv
-c3MgdGhlIGJvdW5kYXJ5Lgo+CgpZZXMsIHRoaXMgaXMgdGhlIGtub3duIGlzc3VlIG1lbnRpb25l
-ZCBpbiB0aGUgY292ZXIgbGV0dGVyLiAgSXQgaXNuJ3QKaW50cm9kdWNlZCBieSB0aGlzIHBhdGNo
-LgoKQmVmb3JlIHRoaXMgcGF0Y2gsIHRoZSBsYXlvdXQgd2FzIGNhbGN1bGF0ZWQgYmVmb3JlIHdh
-aXRpbmcgZm9yIHRoZQpibG9ja2VkIHJkZXYsIGFuZCBub3RoaW5nIGNoZWNrZWQgaXQgYWdhaW4g
-YWZ0ZXJ3YXJkcy4gIFNvIGlmIHRoZQpyZXNoYXBlIG1vdmVkIHBhcnQgb2YgdGhlIGJpbyBkdXJp
-bmcgdGhlIHdhaXQsIHRoYXQgcGFydCB3ZW50IHRvIHRoZQpvbGQgbG9jYXRpb24gYW5kIHdhcyBs
-b3N0LCBubyBtYXR0ZXIgd2hldGhlciB0aGUgcmVzaGFwZSB3YXMgc3RpbGwKcnVubmluZyBvciBo
-YWQgYmVlbiBmcm96ZW4uCgpOb3cgdGhlIHdyaXRlIGlzIHJldHJpZWQgYWZ0ZXIgdGhlIHdhaXQu
-ICBJZiB0aGUgcmVzaGFwZSBpcyBzdGlsbApydW5uaW5nLCB0aGUgYmlvIHNpbXBseSB3YWl0cyBm
-b3IgdGhlIHJlc2hhcGUgdG8gcGFzcyBpdCwgYW5kIG5vdGhpbmcKaXMgbG9zdC4gIFdoYXQgaXMg
-bGVmdCBpcyBhIHJlc2hhcGUgdGhhdCBnZXRzIGZyb3plbiBvciBpbnRlcnJ1cHRlZCBpbgp0aGUg
-bWlkZGxlIG9mIHRoZSBiaW86IHRoZSBwYXJ0IHRoYXQgaXMgbm90IG1vdmVkIHlldCBnb2VzIHRv
-IHRoZSBuZXcKbG9jYXRpb24uICBBbnkgYmlvIGNyb3NzaW5nIHJlc2hhcGVfcHJvZ3Jlc3MgaGFz
-IHRoaXMgcHJvYmxlbSB3aGVuIHRoZQpyZXNoYXBlIGlzIGZyb3plbiwgbm90IG9ubHkgdGhlIG9u
-ZXMgd2FpdGluZyBmb3IgYSBibG9ja2VkIHJkZXYuCgpJJ2xsIHNlbmQgYSBzZXBhcmF0ZSBwYXRj
-aCBmb3IgdGhpcy4KClRoYW5rcwpMaSBZb3Vob25nCgo+LS0gCj5TYXNoaWtvIEFJIHJldmlldyCh
-pCBodHRwczovL3Nhc2hpa28uZGV2LyMvcGF0Y2hzZXQvMjAyNjEyMjkwMjE3MzMuMzQxODY1MS0x
-LWRheW91NTk0MUAxNjMuY29tP3BhcnQ9MTAK
+While an array is reshaped, a stripe of the new layout must not be written
+until the stripe of the old layout at the same sector has been read.
+handle_stripe() marks it STRIPE_DELAYED to wait for that. But when the
+stripe still has STRIPE_PREREAD_ACTIVE from an earlier delay,
+do_release_stripe() puts it back on handle_list instead of delayed_list,
+and raid5d handles it again at once.
+
+raid5d leaves its loop, and submits its plug, only when it finds nothing to
+handle. If the stripe of the old layout waits for writes that are in this
+plug, they are never submitted, and the reshape and the writes to the array
+hang with raid5d at 100% CPU. Growing a small 4-disk RAID5 to 5 disks while
+it is being written stops like this about once in 60 tries, and shrinking
+one from 5 disks to 4 stops in the same way.
+
+Clear STRIPE_PREREAD_ACTIVE, so that the stripe goes to delayed_list and is
+handled again when the stripe that it waits for is done.
+
+Fixes: fab363b5ff50 ("raid5: delayed stripe fix")
+Cc: stable@vger.kernel.org
+Signed-off-by: Showta Ishizaki <zakinko@snowrabbit.org>
+---
+When a disk also fails during the reshape, my test finds wrong data in the
+array, as often with this patch as without it.  That comes from two other
+bugs, which these fix:
+https://lore.kernel.org/linux-raid/20261225-md-raid5-reshape-0@snowrabbit.org/
+https://lore.kernel.org/linux-raid/20261227-md-raid5-expanded-1@snowrabbit.org/
+With both applied, the test found no wrong data.  It still hung without this
+patch, and ran 9425 times with it.
+
+ drivers/md/raid5.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/drivers/md/raid5.c b/drivers/md/raid5.c
+index 29d4f57..926b677 100644
+--- a/drivers/md/raid5.c
++++ b/drivers/md/raid5.c
+@@ -5376,6 +5376,12 @@ static void handle_stripe(struct stripe_head *sh)
+ 			if (!test_and_set_bit(STRIPE_PREREAD_ACTIVE,
+ 					      &sh_src->state))
+ 				atomic_inc(&conf->preread_active_stripes);
++			/* sh keeps this from an earlier delay, and would be
++			 * handled again and again instead of being delayed
++			 */
++			if (test_and_clear_bit(STRIPE_PREREAD_ACTIVE,
++					       &sh->state))
++				s.dec_preread_active = 1;
+ 			raid5_release_stripe(sh_src);
+ 			goto finish;
+ 		}
+
+base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
+-- 
+2.54.0 (Apple Git-157)
+
