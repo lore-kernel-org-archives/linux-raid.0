@@ -1,31 +1,31 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798551287;
-	b=ISAo9hy1/gK1QgcJ/Fsy5OnZiAeMF4PCSzq6pmRi6mBxBdvqF2KbLrgtUomyCyxsfrA+
-	 G7g6W9Mq3FBX1e1E+OadHGpdYPQdzrvadZE3H4Ejnpuy8uyvkdK4dnPB1/0Rvphx5xzom
-	 n0rXXZpEc93OeflJZX7q15+Yxi8DvGJfMOkIgQI8rwcJWmb1hap+vFut+fyg887r5k0Vk
-	 Zkis/p+U2nMaKhUDzjngwU2arLcdF5bHGTohWtg7OHz9D33ptUNcoy2tNG+6oDYbk4rpP
-	 gbra9lR9hTnko2uPcyh3jD8EYrGXSNnQQ4Ya7QmOLa+Wc760pw6kQceiO54Y27uZlOA==
+	t=1798551296;
+	b=4uU+DI95SuB95k61MpFtBaKHWjBTIqt8V0OvW2aF128jf/w7PUt3XCQy4abp+wNjbTKn
+	 FULch41VUTT2ztXUoUGkKbQzkRhQxLeoD3FWXLQo9UUzfyjE6vFTc4U7Lw33m7CDZIfDj
+	 cgO66myYm3JNC3m/aXRabf7Y8+wXAujh2eM32pCeilchkBBfvbrdH5HWgrZqipwFRlx++
+	 6V2u5Anfgur0QElyqSBl/DF3c2A089D5dYJ/jWsuNAlgaVOk/1ux9L+/W0ivqNKQp7HXh
+	 OiZxRbWlINT09IeuCQLjK3hiChC2CLQNLSgwIx9uJOY6Zdrzgr4eO529TkgfCMAaPjA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798551287;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798551296;
 	h=Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
 	 References:MIME-Version:Content-Transfer-Encoding;
-	bh=KXPJ1hTDHSZv6o0qu69zg0HKY67z+TsKaD3tiqifIfg=;
-	b=u1fHDrChR8rIM8tP2zsdZ13t0vjXs/iaoxs+o1Cwik7oRWkr44fbjNCEehC3NzaJsC1w
-	 IePejWqhN+glM/umBHqEw3H657ywMquDvj0Ta/+/Yyipmfu6ytGA6VEa6CfG1lWlU4uIC
-	 0g3RBdp/w0NRzxmyaXl10trUawNZgLnqFbOZf/UDunztER1XoqY5k+QSkPju9wWm13vkF
-	 4nv4fogVUpnUOowcnL4qKAIFXpojk8MRSs2pmY8GkPafvuwbw5ue3VAQ3ik2QiMOStKIE
-	 RzzWki1ziw1PhfPgcuhFNr1NTFx5Ep4JzM8MtAEsJkIzchJARHd2Lwqq9ALhI2AugCQ==
+	bh=0OYEgHQbdte55ofhZa/B+739u9jHhbE9yAsl2/q4UPE=;
+	b=FOWtUWTEuEDTnDnJ5aA4ok7FtQl0ze0zpaqu6HNqBgJBOiFY0Kknk0N5H0F3cBpvOXU5
+	 2ajRYMFoKo7wzXvvaJeu9/WsZEDVIBx0OAKWSjc8BtvTWEGjcfP8y3r0GS+fHOhALajXo
+	 ty+1GJASIP2rwETMc5vQ3AylsRs8l/MgHmYqNp+E2kzoxSf93w/p3B8V0zcwqFl+WtY0H
+	 Kk201RM0txkda7wgtO5IIcoOnpNVSSkgjt2DdDv3w7So7BQUVpUsUL8hZ0F7DLtnaURXH
+	 Jr2dzaGAUROefSWoPqe5xX84uGj8AqMbSiVllnW1DMxOpzDTJvzdOTmAuvYdjJvqgmQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B107606A68C;
-	Tue, 29 Dec 2026 13:34:47 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 25BB01F000DA;
-	Tue, 29 Dec 2026 13:34:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09509606A699;
+	Tue, 29 Dec 2026 13:34:56 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2F34D1F000DA;
+	Tue, 29 Dec 2026 13:34:51 +0000 (UTC)
 From: Coly Li <colyli@fygo.io>
 To: linux-block@vger.kernel.org,
 	linux-raid@vger.kernel.org,
@@ -38,9 +38,9 @@ Cc: Jens Axboe <axboe@kernel.dk>,
 	Zheng Qixing <zhengqixing@huawei.com>,
 	Vishal Verma <vishal@kernel.org>,
 	Shin'ichiro Kawasaki <shinichiro.kawasaki@wdc.com>
-Subject: [PATCH 14/25] badblocks: avoid marking the table changed on a no-op clear
-Date: Tue, 29 Dec 2026 21:33:32 +0800
-Message-ID: <20261229133343.253158-15-colyli@fygo.io>
+Subject: [PATCH 16/25] badblocks: return the actual number of bytes written by badblocks_show()
+Date: Tue, 29 Dec 2026 21:33:34 +0800
+Message-ID: <20261229133343.253158-17-colyli@fygo.io>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261229133343.253158-1-colyli@fygo.io>
 References: <20261229133343.253158-1-colyli@fygo.io>
@@ -55,74 +55,60 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-In _badblocks_clear(), clearing a range that contains no bad blocks
-is considered successful. Therefore, cleared is incremented even
-when no record in the badblocks table is modified.
+When an output line does not fit in the remaining buffer space,
+snprintf() truncates the output but returns the length of the
+complete output line. Adding that length to len can make
+badblocks_show() return PAGE_SIZE or more even though the write
+stays within the buffer.
 
-Currently _badblocks_clear() also uses cleared to determine whether
-to set bb->changed. As a result, a successful clearing request may
-mark an unchanged badblocks table as dirty. For a nonempty table,
-this may cause MD to unnecessarily rewrite the bad block log during
-a subsequent metadata update.
+For example, with six bytes left in a 4 KiB page, a ten-byte output
+line contributes only five bytes of text. badblocks_show() returns
+4100 instead of 4095. Sysfs warns and clamps the count, while
+configfs rejects a null_blk badblocks read with -EIO in this case.
 
-A successful clearing request does not necessarily mean that the
-badblocks table has been modified.
+Use scnprintf() to count the bytes actually written. Stop at
+PAGE_SIZE - 1 when only space for the terminating NUL remains.
+This preserves the existing truncation of the last output line.
 
-This patch moves set_changed() to the locations where an existing
-badblocks record is shortened, removed or split. The return value
-of _badblocks_clear() and the handling of bb->unacked_exist remain
-unchanged.
-
-Fixes: 2230dfe4ccc3 ("md: beginnings of bad block management.")
+Fixes: 16c791a5af3e ("md/bad-block-log: add sysfs interface for accessing bad-block-log.")
 Cc: <stable@vger.kernel.org> # 3.1+
 Signed-off-by: Coly Li <colyli@fygo.io>
 ---
- block/badblocks.c | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ block/badblocks.c | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/block/badblocks.c b/block/badblocks.c
-index 5be96ed58049..6024b35709d3 100644
+index 73659ef61eb7..07bf45a0897e 100644
 --- a/block/badblocks.c
 +++ b/block/badblocks.c
-@@ -1171,20 +1171,22 @@ static bool _badblocks_clear(struct badblocks *bb, sector_t s, sector_t sectors)
- 		    (BB_END(p[prev]) > (bad.start + bad.len))) {
- 			/* Splitting */
- 			if ((bb->count + 1) <= MAX_BADBLOCKS) {
- 				len = front_splitting_clear(bb, prev, &bad);
- 				bb->count += 1;
-+				set_changed(bb);
- 				cleared++;
- 			} else {
- 				/* No space to split, give up */
- 				len = bb_length;
- 			}
- 		} else {
- 			int deleted = 0;
+@@ -1523,23 +1523,23 @@ ssize_t badblocks_show(struct badblocks *bb, char *page, int unack)
+ 	seq = read_seqbegin(&bb->lock);
  
- 			len = front_clear(bb, prev, &bad, &deleted);
- 			bb->count -= deleted;
-+			set_changed(bb);
- 			cleared++;
- 			hint = prev;
- 		}
+ 	len = 0;
+ 	i = 0;
  
- 		goto update_sectors;
-@@ -1209,14 +1211,12 @@ static bool _badblocks_clear(struct badblocks *bb, sector_t s, sector_t sectors)
- 	bb_length -= len;
+-	while (len < PAGE_SIZE && i < bb->count) {
++	while (len < (PAGE_SIZE - 1) && i < bb->count) {
+ 		sector_t bb_start = BB_OFFSET(p[i]);
+ 		sector_t bb_length = BB_LEN(p[i]);
+ 		int ack = BB_ACK(p[i]);
  
- 	if (bb_length > 0)
- 		goto re_clear;
+ 		i++;
  
--	if (cleared) {
-+	if (cleared)
- 		badblocks_update_unacked(bb);
--		set_changed(bb);
--	}
+ 		if (unack && ack)
+ 			continue;
  
- 	write_sequnlock_irq(&bb->lock);
+-		len += snprintf(page + len, PAGE_SIZE - len, "%llu %llu\n",
+-				(unsigned long long)bb_start << bb->shift,
+-				(unsigned long long)bb_length << bb->shift);
++		len += scnprintf(page + len, PAGE_SIZE - len, "%llu %llu\n",
++				 (unsigned long long)bb_start << bb->shift,
++				 (unsigned long long)bb_length << bb->shift);
+ 	}
  
- 	if (!cleared)
- 		return false;
+ 	if (read_seqretry(&bb->lock, seq))
+ 		goto retry;
+ 
 -- 
 2.47.3
 
