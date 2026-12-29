@@ -1,48 +1,48 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.3
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798511094;
-	b=LKvds1+98d8/PUEf5lB3DmibDaOuct0iCY5OmbAqanwEPvTbkZNtO3R5x+YBsikbO7X4
-	 frF/Ktq1c9wjesmHSfd/+N3M9XzTCx1tDRKijINYBef16zUcWRglAbaZqGhJiHXdcq9Av
-	 2KxP/AOHie2Mng3FNHH9Hrnd2gjrgvELqOKr0e+0E4nZ/e+fCuGI/G4BzwxwvUqVJ2i1d
-	 jWJK3k7033v6jgDWVdARpfQttJHjN4QvdAEDKWUx63u2NorMkpnIMwzruKmaZzwK8a+is
-	 21bUi1yFs7xZgCcJ5ZqbfLpjXpDb8c/ivm6K0FZp4vVtMZDCXANI9S8XLmBm+9TXlEA==
+	t=1798511096;
+	b=wzwFP7Z32MDxMOYiwpmjPGb97Q43QniEc0ddXHg2WMLiAXwV0SWx0pXPiYky1r/ZgSge
+	 6p19qcy5HLMogNZRhd+1dGuZazhO2IZPlwDTjT96R8Pl6RxOu3dlsQIJIdoceC+UzIJIm
+	 Jjnc2hk65J+6SSlNy7B7Y0ySWRa53P/A8BhvCjgY9F5TNA90jd6pj9+7d3ls2JmRLvT9p
+	 sYskPQF9xDW/W4ogoN/kt7zMW9qQKq/r8GttkTMjJfSQPDP9hmBrPjkfz5IPh7xhK09Ty
+	 uIGRn+xSXU1CWhC2CzTfR4F9qTpqWO9qG2x+1npIXapRh4KEV7jG9CYqkFOgUB7ZHdg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798511094;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798511096;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
 	 X-CM-SenderInfo;
-	bh=JUzIpVlj6PaCH2nzgIdxVolF6H9eVVHHozJ3fgaedxw=;
-	b=wMOnDPkDmeuNpJ5grfT0BIpYAFbY7xLVsENVNFfzCYPGyEng94zFvtuCXGfkGtHIbz9R
-	 XeKTjIotDITaiODedUI9JN7R2rTukxFt72b4Mir0AfQxI+Skzlw6SVa9B1dehmtZ4DVsG
-	 wUJjBbEVhTCmeJdrIcXfPnNQdDVWWI94xYIxxcwkhoeM49SeITLD28I0plYhvbCjVXJ9l
-	 WzZbEhQXh7FOFG/+c77PnrZnJJ7DoPHgBFkmxbeKVnxMkP7MM1IIgzYhwO73FX5KZeL3d
-	 JzyEiJhs+v/6p9IMW0V7+RmJHgXxuBtDSxS8j0T07unn9GSjxrGuU/CUyCGBzO6Gsdw==
+	bh=DP3yILi49hLO3CykBAbG0JFljLXPC47F9uRukPpv+hQ=;
+	b=FY/FTo8b9EiKeGnN7jUyS+pDWs8HgsQ/fLnvmpYYODSj52Scz6Bvsk/qqRxKDvV1xegf
+	 wVsoZ3FrHjUXrZ77ZDetc0zwSGaw8iRsIL4J4D5lyE1HHYmJkFZdb3EWF/CfZVTo07NXq
+	 1pKKoXpS4tpE0hwyRbTwQ1C2s9cddHB0Ur4LoIEW8OCpt+pMVAG3TR2/PO6VQkAiyqHzi
+	 Iwq3SVKfxKr4bEZsNg/ORHJkX3ZpkIiVV9R5pwz9CrxMWOG+n9QT94FWBtIyvR8JLNXnG
+	 NW2Zuav5vN0LYB4reIvbqWaSErLieW9hrwo50JG9WxQy0H8z9rFDVGEnuMpwPr2e8cA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=P2geOI2q;
-	arc=none smtp.remote-ip=117.135.210.3
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.3])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=J+0ls5PH;
+	arc=none smtp.remote-ip=220.197.31.4
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA03A606A31F;
-	Tue, 29 Dec 2026 02:24:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AA03A606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96779606A68E;
+	Tue, 29 Dec 2026 02:24:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 96779606A68E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=P2geOI2q
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=J+0ls5PH
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=JU
-	zIpVlj6PaCH2nzgIdxVolF6H9eVVHHozJ3fgaedxw=; b=P2geOI2qLS4DFsR2pI
-	9Ds5CilMExZAwYiHzp+Pd8akqEAonD/IjknF3LuNcRoBm7JabsgJ2fZAQ+ycUoDl
-	4JnmjvBnhmmU7Jn05SC/9IkU/poLDEOiTKrn5hsUtmf4AIYtfrrLwB+ag6kfXKoK
-	5Wo5U6He96RmCt6WT+VSywie0=
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=DP
+	3yILi49hLO3CykBAbG0JFljLXPC47F9uRukPpv+hQ=; b=J+0ls5PHRTwa3jN3+r
+	/rvlJEPJPDFBg7vY6cGk+jXdJNTe1HkwFQGHXUEY9MSOF3ebTUhWSUvtLsQ6Virb
+	dIhvfcX3FKzT5H+ssXgPV6m+A3VAX37+OF+JJdSdzynZqhhw3fvInlAw348iCg+v
+	PqUruNojqfek+7n3sIuEJBUsw=
 Received: from localhost.localdomain (unknown [])
-	by gzga-smtp-mtada-g0-4 (Coremail) with SMTP id _____wD3_+vhGTNrS0zQTA--.44264S3;
-	Tue, 29 Dec 2026 10:24:34 +0800 (CST)
+	by gzga-smtp-mtada-g0-4 (Coremail) with SMTP id _____wD3_+vhGTNrS0zQTA--.44264S4;
+	Tue, 29 Dec 2026 10:24:35 +0800 (CST)
 From: "Li Youhong" <dayou5941@163.com>
 To: song@kernel.org,
 	yukuai@fygo.io
@@ -51,9 +51,9 @@ Cc: magiclinan@didiglobal.com,
 	linux-raid@vger.kernel.org,
 	Li Youhong <liyouhong@kylinos.cn>,
 	stable@vger.kernel.org
-Subject: [PATCH v4 12/14] md: fix underflow for bad blocks that start before data_offset
-Date: Tue, 29 Dec 2026 10:24:30 +0800
-Message-Id: <20261229022432.3438712-2-dayou5941@163.com>
+Subject: [PATCH v4 13/14] md/raid10: use the data IO offset for bad block accounting
+Date: Tue, 29 Dec 2026 10:24:31 +0800
+Message-Id: <20261229022432.3438712-3-dayou5941@163.com>
 X-Mailer: git-send-email 2.25.1
 In-Reply-To: <20261229021733.3418651-1-dayou5941@163.com>
 References: <20261229021733.3418651-1-dayou5941@163.com>
@@ -67,62 +67,288 @@ List-Owner: <mailto:linux-raid+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3_+vhGTNrS0zQTA--.44264S3
-X-Coremail-Antispam: 1Uf129KBjvJXoW7AryUWw4kXF4xAry8ury8Zrb_yoW8uryrpF
-	WDKFy3try3CFW8Wws7Z3y7Za4rZwnxWrZ8J3yUGasrW34rt392gayUXrWUCFyqgr13Zr42
-	qF4F9rWUua4DuFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07j7o7NUUUUU=
-X-CM-SenderInfo: 5gd103ivzuiqqrwthudrp/xtbC3gIm1GszGeIOKAAA3r
+X-CM-TRANSID:_____wD3_+vhGTNrS0zQTA--.44264S4
+X-Coremail-Antispam: 1Uf129KBjvJXoW3KF4Utw13Xw4kXryrGr47XFb_yoWDWw15pr
+	WDtas3JrW5JFyrWa1DZrZrWr9Y934fJrWUt39xW34xG34rK3s7tFy8XrWYgFyj9Fy3Zr1j
+	qws8urW7uwsrGFDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jqQ6LUUUUU=
+X-CM-SenderInfo: 5gd103ivzuiqqrwthudrp/xtbC3gMm1GszGeMOQAAA3D
 
 From: Li Youhong <liyouhong@kylinos.cn>
 
-badblocks_check() returns the start of the whole bad range, which is not
-trimmed to the range that is checked. is_badblock() then subtracts
-rdev->data_offset from it, and the result underflows if the bad range
-starts before data_offset and ends after it.
+Bad blocks are stored as absolute sectors on the member disk.
+rdev_set_badblocks() and rdev_clear_badblocks() add rdev->data_offset
+or rdev->new_data_offset according to is_new. is_badblock() always
+adds rdev->data_offset, and raid10 always passes is_new 0.
 
-This is possible after a reshape that increases the data offset, because
-bad blocks are recorded with the absolute sector of the disk, and a range
-that is recorded before the reshape can cross the new data offset.
+That is wrong while a reshape that changes the data offset is
+incomplete. A block that has already been moved is accessed at
+new_data_offset, but the bad block check and update still use
+data_offset:
 
-The callers then consider that the bad range starts far behind the IO. For
-example, raid10_write_request() stores 'first_bad - dev_sector' in an int
-and gets a negative max_sectors, so the write is not limited to the part
-before the bad block and is issued to the known bad block as well.
+	data_offset = 2048
+	new_data_offset = 4096
+	sector = 1000
+	IO address: 5096
+	bad block address: 3048
 
-This was reproduced with a raid10 array whose member disk has a bad range
-that crosses data_offset, with WriteErrorSeen set on that disk and a write
-error at the location of the write. The write was sent to the bad block.
-When it failed, raid10d handled the error with the negative value, a
-WARNING was reported in bio_trim(), and the member disk was marked faulty.
+The same mismatch exists in the normal read and write paths, in
+wait_blocked_dev(), and in the read-error recovery that now issues IO
+with choose_data_offset(). A write can then clear or record a bad
+block at the old location, and a known bad block at the new location
+can be missed.
 
-Fix this problem by trimming the bad range to data_offset.
+Fix this problem by checking and updating bad blocks at the same data
+offset as the IO. Add helpers that take is_new, and pass is_new from
+raid10 whenever the IO uses choose_data_offset(). This includes
+fix_recovery_read_error(), where it doesn't change anything because
+recovery can't run until the reshape is finished. The other resync and
+recovery paths use data_offset directly, so they keep is_new 0.
 
-Fixes: 2230dfe4ccc3 ("md: beginnings of bad block management.")
+Note that this issue only exists if new_data_offset doesn't match
+data_offset.
+
+Fixes: f8c9e74ff083 ("md/raid10: Introduce 'prev' geometry to support reshape.")
 Cc: stable@vger.kernel.org
 Signed-off-by: Li Youhong <liyouhong@kylinos.cn>
 ---
- drivers/md/md.h | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+ drivers/md/md.h     | 38 +++++++++++++++++++--------
+ drivers/md/raid10.c | 63 +++++++++++++++++++++++++++++++--------------
+ 2 files changed, 71 insertions(+), 30 deletions(-)
 
 diff --git a/drivers/md/md.h b/drivers/md/md.h
-index a42d1ae60031..50b932b568ed 100644
+index 50b932b568ed..c38670480b7c 100644
 --- a/drivers/md/md.h
 +++ b/drivers/md/md.h
-@@ -303,8 +303,14 @@ static inline int is_badblock(struct md_rdev *rdev, sector_t s, sector_t sectors
- 		int rv = badblocks_check(&rdev->badblocks, rdev->data_offset + s,
+@@ -296,33 +296,49 @@ enum flag_bits {
+ 	Nonrot,			/* non-rotational device (SSD) */
+ };
+ 
+-static inline int is_badblock(struct md_rdev *rdev, sector_t s, sector_t sectors,
+-			      sector_t *first_bad, sector_t *bad_sectors)
++static inline int is_badblock_at(struct md_rdev *rdev, sector_t s,
++				 sector_t sectors, int is_new,
++				 sector_t *first_bad, sector_t *bad_sectors)
+ {
++	sector_t offset = is_new ? rdev->new_data_offset : rdev->data_offset;
++
+ 	if (unlikely(rdev->badblocks.count)) {
+-		int rv = badblocks_check(&rdev->badblocks, rdev->data_offset + s,
++		int rv = badblocks_check(&rdev->badblocks, offset + s,
  					sectors,
  					first_bad, bad_sectors);
--		if (rv)
-+		if (rv) {
-+			/* The bad range can start before data_offset */
-+			if (*first_bad < rdev->data_offset) {
-+				*bad_sectors -= rdev->data_offset - *first_bad;
-+				*first_bad = rdev->data_offset;
-+			}
- 			*first_bad -= rdev->data_offset;
-+		}
+ 		if (rv) {
+-			/* The bad range can start before data_offset */
+-			if (*first_bad < rdev->data_offset) {
+-				*bad_sectors -= rdev->data_offset - *first_bad;
+-				*first_bad = rdev->data_offset;
++			/* The bad range can start before offset */
++			if (*first_bad < offset) {
++				*bad_sectors -= offset - *first_bad;
++				*first_bad = offset;
+ 			}
+-			*first_bad -= rdev->data_offset;
++			*first_bad -= offset;
+ 		}
  		return rv;
  	}
  	return 0;
+ }
+ 
+-static inline int rdev_has_badblock(struct md_rdev *rdev, sector_t s,
+-				    sector_t sectors)
++static inline int is_badblock(struct md_rdev *rdev, sector_t s, sector_t sectors,
++			      sector_t *first_bad, sector_t *bad_sectors)
++{
++	return is_badblock_at(rdev, s, sectors, 0, first_bad, bad_sectors);
++}
++
++static inline int rdev_has_badblock_at(struct md_rdev *rdev, sector_t s,
++				       sector_t sectors, int is_new)
+ {
+ 	sector_t first_bad;
+ 	sector_t bad_sectors;
+ 
+-	return is_badblock(rdev, s, sectors, &first_bad, &bad_sectors);
++	return is_badblock_at(rdev, s, sectors, is_new, &first_bad,
++			      &bad_sectors);
++}
++
++static inline int rdev_has_badblock(struct md_rdev *rdev, sector_t s,
++				    sector_t sectors)
++{
++	return rdev_has_badblock_at(rdev, s, sectors, 0);
+ }
+ 
+ extern bool rdev_set_badblocks(struct md_rdev *rdev, sector_t s, sector_t sectors,
+diff --git a/drivers/md/raid10.c b/drivers/md/raid10.c
+index 33a5d137b5c1..1787641c706f 100644
+--- a/drivers/md/raid10.c
++++ b/drivers/md/raid10.c
+@@ -71,6 +71,9 @@ static void allow_barrier(struct r10conf *conf);
+ static void lower_barrier(struct r10conf *conf);
+ static int _enough(struct r10conf *conf, int previous, int ignore);
+ static int enough(struct r10conf *conf, int ignore);
++static sector_t choose_data_offset(struct r10bio *r10_bio,
++				   struct md_rdev *rdev);
++static int r10_badblocks_is_new(struct r10bio *r10_bio, struct md_rdev *rdev);
+ static sector_t reshape_request(struct mddev *mddev, sector_t sector_nr,
+ 				int *skipped);
+ static void reshape_request_write(struct mddev *mddev, struct r10bio *r10_bio);
+@@ -539,8 +542,9 @@ static void raid10_end_write_request(struct bio *bio)
+ 			set_bit(R10BIO_Uptodate, &r10_bio->state);
+ 
+ 		/* Maybe we can clear some bad blocks. */
+-		if (rdev_has_badblock(rdev, r10_bio->devs[slot].addr,
+-				      r10_bio->sectors) &&
++		if (rdev_has_badblock_at(rdev, r10_bio->devs[slot].addr,
++					 r10_bio->sectors,
++					 r10_badblocks_is_new(r10_bio, rdev)) &&
+ 		    !ignore_error) {
+ 			bio_put(bio);
+ 			if (repl)
+@@ -783,8 +787,9 @@ static struct md_rdev *read_balance(struct r10conf *conf,
+ 			continue;
+ 
+ 		dev_sector = r10_bio->devs[slot].addr;
+-		if (is_badblock(rdev, dev_sector, sectors,
+-				&first_bad, &bad_sectors)) {
++		if (is_badblock_at(rdev, dev_sector, sectors,
++				   r10_badblocks_is_new(r10_bio, rdev),
++				   &first_bad, &bad_sectors)) {
+ 			if (best_dist < MaxSector)
+ 				/* Already have a better slot */
+ 				continue;
+@@ -1077,6 +1082,11 @@ static sector_t choose_data_offset(struct r10bio *r10_bio,
+ 		return rdev->new_data_offset;
+ }
+ 
++static int r10_badblocks_is_new(struct r10bio *r10_bio, struct md_rdev *rdev)
++{
++	return choose_data_offset(r10_bio, rdev) != rdev->data_offset;
++}
++
+ static void raid10_unplug(struct blk_plug_cb *cb, bool from_schedule)
+ {
+ 	struct raid1_plug_cb *plug = container_of(cb, struct raid1_plug_cb, cb);
+@@ -1290,8 +1300,10 @@ static bool wait_blocked_dev(struct mddev *mddev, struct r10bio *r10_bio)
+ 			 */
+ 			if (test_bit(WriteErrorSeen, &rdev->flags) &&
+ 			    r10_bio->sectors &&
+-			    rdev_has_badblock(rdev, dev_sector,
+-					      r10_bio->sectors) < 0)
++			    rdev_has_badblock_at(rdev, dev_sector,
++						 r10_bio->sectors,
++						 r10_badblocks_is_new(r10_bio,
++								      rdev)) < 0)
+ 				/*
+ 				 * Mustn't write here until the bad
+ 				 * block is acknowledged
+@@ -1412,8 +1424,10 @@ static bool raid10_write_request(struct mddev *mddev, struct bio *bio,
+ 			sector_t bad_sectors;
+ 			int is_bad;
+ 
+-			is_bad = is_badblock(rdev, dev_sector, max_sectors,
+-					     &first_bad, &bad_sectors);
++			is_bad = is_badblock_at(rdev, dev_sector, max_sectors,
++						r10_badblocks_is_new(r10_bio,
++								     rdev),
++						&first_bad, &bad_sectors);
+ 			if (is_bad && first_bad <= dev_sector) {
+ 				/* Cannot write here at all */
+ 				bad_sectors -= (dev_sector - first_bad);
+@@ -2500,13 +2514,17 @@ static void fix_recovery_read_error(struct r10bio *r10_bio)
+ 			 * it really is bad so there is no loss in not
+ 			 * recording it yet
+ 			 */
+-			rdev_set_badblocks(rdev, addr, s, 0);
++			rdev_set_badblocks(rdev, addr, s,
++					   r10_badblocks_is_new(r10_bio, rdev));
+ 
+ 			if (rdev != conf->mirrors[dw].rdev) {
+ 				/* need bad block on destination too */
+ 				struct md_rdev *rdev2 = conf->mirrors[dw].rdev;
++				int is_new;
++
++				is_new = r10_badblocks_is_new(r10_bio, rdev2);
+ 				addr = r10_bio->devs[1].addr + sect;
+-				ok = rdev_set_badblocks(rdev2, addr, s, 0);
++				ok = rdev_set_badblocks(rdev2, addr, s, is_new);
+ 				if (!ok) {
+ 					/* just abort the recovery */
+ 					pr_notice("md/raid10:%s: recovery aborted due to read error\n",
+@@ -2567,7 +2585,9 @@ static int r10_sync_page_io(struct md_rdev *rdev, sector_t sector,
+ 			    int sectors, struct page *page, enum req_op op,
+ 			    sector_t data_offset)
+ {
+-	if (rdev_has_badblock(rdev, sector, sectors) &&
++	int is_new = data_offset != rdev->data_offset;
++
++	if (rdev_has_badblock_at(rdev, sector, sectors, is_new) &&
+ 	    (op == REQ_OP_READ || test_bit(WriteErrorSeen, &rdev->flags)))
+ 		return -1;
+ 	if (sync_page_io_at(rdev, sector, sectors << 9, page, op,
+@@ -2578,7 +2598,7 @@ static int r10_sync_page_io(struct md_rdev *rdev, sector_t sector,
+ 		rdev_record_write_error(rdev);
+ 	}
+ 	/* need to record an error - either for the block or the device */
+-	rdev_set_badblocks(rdev, sector, sectors, 0);
++	rdev_set_badblocks(rdev, sector, sectors, is_new);
+ 	return 0;
+ }
+ 
+@@ -2627,9 +2647,11 @@ static void fix_read_error(struct r10conf *conf, struct mddev *mddev, struct r10
+ 			if (rdev &&
+ 			    test_bit(In_sync, &rdev->flags) &&
+ 			    !test_bit(Faulty, &rdev->flags) &&
+-			    rdev_has_badblock(rdev,
+-					      r10_bio->devs[sl].addr + sect,
+-					      s) == 0) {
++			    rdev_has_badblock_at(rdev,
++						 r10_bio->devs[sl].addr + sect,
++						 s,
++						 r10_badblocks_is_new(r10_bio,
++								      rdev)) == 0) {
+ 				atomic_inc(&rdev->nr_pending);
+ 				success = sync_page_io_at(rdev,
+ 							  r10_bio->devs[sl].addr +
+@@ -2659,7 +2681,7 @@ static void fix_read_error(struct r10conf *conf, struct mddev *mddev, struct r10
+ 				    rdev,
+ 				    r10_bio->devs[slot].addr
+ 				    + sect,
+-				    s, 0)) {
++				    s, r10_badblocks_is_new(r10_bio, rdev))) {
+ 				r10_bio->devs[slot].bio
+ 					= IO_BLOCKED;
+ 			}
+@@ -2790,7 +2812,8 @@ static void narrow_write_error(struct r10bio *r10_bio, int i)
+ 		wbio->bi_opf = REQ_OP_WRITE;
+ 
+ 		if (submit_bio_wait(wbio) &&
+-		    !rdev_set_badblocks(rdev, wsector, sectors, 0)) {
++		    !rdev_set_badblocks(rdev, wsector, sectors,
++					r10_badblocks_is_new(r10_bio, rdev))) {
+ 			/*
+ 			 * Badblocks set failed, disk marked Faulty.
+ 			 * No further operations needed.
+@@ -2898,7 +2921,8 @@ static void handle_write_completed(struct r10conf *conf, struct r10bio *r10_bio)
+ 				rdev_clear_badblocks(
+ 					rdev,
+ 					r10_bio->devs[m].addr,
+-					r10_bio->sectors, 0);
++					r10_bio->sectors,
++					r10_badblocks_is_new(r10_bio, rdev));
+ 				rdev_dec_pending(rdev, conf->mddev);
+ 			} else if (bio != NULL && bio->bi_status) {
+ 				fail = true;
+@@ -2911,7 +2935,8 @@ static void handle_write_completed(struct r10conf *conf, struct r10bio *r10_bio)
+ 				rdev_clear_badblocks(
+ 					rdev,
+ 					r10_bio->devs[m].addr,
+-					r10_bio->sectors, 0);
++					r10_bio->sectors,
++					r10_badblocks_is_new(r10_bio, rdev));
+ 				rdev_dec_pending(rdev, conf->mddev);
+ 			}
+ 		}
 
