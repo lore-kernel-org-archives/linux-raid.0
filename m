@@ -1,31 +1,31 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798551252;
-	b=rO8rm2mpfM/7doLBHMWproAblasZV6IMtG0mVxdoyZCrp7GM4Y0wzB4CMpcjYZQtPQtu
-	 oiOKU+/+WMw9oC8ekvNXcqN9buARPFBx1D2Ys6/MddAqXF/Fl6MykCWTu9T8vlDBMSSgO
-	 VUUfIKmo2FsDYW13CGJresHq7Q1lxFtrhVE5OL3Wnt5TPc/CXa2OBR0T8YVqnd1LjO9Zf
-	 HMNtHLLgHCH6Uyc63J4GTnLlNzrp1wwjAHX3XyiH6CBdZLGGwNS2sRr5TRsp+fNRjYcpO
-	 kK0GWMcl0jwzdWWFw/eQPREXlVjjm8ODck931F4rPP+XvRs+vp8tgW+EIfdZGvrwe2Q==
+	t=1798551248;
+	b=rAufMahTvzOHOavIPraXp5Pt9h5WZZ8yH9sIN50XDiwJqRm4JuiJffPIrY4dpGVyQAom
+	 AkFp01u7C9SCVkNw+oK3XJyz3aeNtYgSVg8LDhE3Tb5TYcjDqVHdOHVi8mgEFdt94IylL
+	 niC74Wu6dUA2la5JaBJs5m8dqhLQUavMR9nOA3aZWQSGDhzt18OfMFXm/ea5Mn9TKi+OY
+	 /E6PTnV/BiQyE4Yhm7d+DnBMgqj3QwvqggshHi7pXWnODidE6zxFt8ypk+fed3OTR1ByC
+	 7YeJXYdzvUHTw99NqCF6SEcHqGmVF9Uj8pq8yAVKP6p60O2GXw7lWO18Rz2B7vg9v5A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798551252;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798551248;
 	h=Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
 	 References:MIME-Version:Content-Transfer-Encoding;
-	bh=O7qPDiZFh+FrcPeH5pYT1Y/IioZ4gSKc6AMcHn4kByE=;
-	b=zddRuv77KZAVB7euGsekFnrbkqpme8L2E1RvNvjxvEwKVO9L+ppC5lUkXvv+eyPjL9Z1
-	 Rbv62zQ95Hv5lLgi5Clw8lRSipwdTgijrwDX3Ze8sCVgampGjJfK2zcjkdpgwhZEe+v8f
-	 ekElnpl0IHwkDGNPlX2zjbj/7Zk64KyB5T3wLcbl12YpN175IWkoXDtH365k8FaQTTYnX
-	 Pb69KF3rnmdFzXcZXLtZDgLetG3XCHplCfJtz/7Qlh1KWmxjWH6qZ6VL7Fio5YfdXF6wR
-	 yhJFMEthUvKIk7zPPT1T9Ylzc9T007xodYBQ0td8hgb/K6KRk+Fa33St6aDjeOfjjbQ==
+	bh=WtF4H0NYq2Lc3RWeB8EmCadwedChYjyxeOKRBFK3+fk=;
+	b=uhJ0Vp7otGpNcAM+rUu3h6eyV/FJalaDez15JTS/HtIT6U9+H4Up3IOmp201P2ZSFpoe
+	 e912rsAUaS6N2Ome7woByAgdT8P4Q30P4XDNi6XVO2HFu8yoeSFIIy+SwGU9vGOQfB/PP
+	 DkS9tj3FSkwS80bh18UzPr2b2XYhqePuI7XHIDWOx4nrs00qXkvg3cZ8TKTVKcLcf/bTA
+	 Pw6jNgCdNwmWk4HZOjjhMM9+VuDwE0fdqMXbMyWa32aXA/cBeJhovhQZaoCuQt0HKV+jj
+	 aNlyNWQ1y3ueDmYPwRHi7uD6d6nGvLzUU+QNKjcKfnl3/AXmCbm1pmLbN4X6MFzoO0A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00AD2606A335;
-	Tue, 29 Dec 2026 13:34:11 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A86F51F000DA;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8734F606A683;
 	Tue, 29 Dec 2026 13:34:08 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6A9EF1F000DA;
+	Tue, 29 Dec 2026 13:34:05 +0000 (UTC)
 From: Coly Li <colyli@fygo.io>
 To: linux-block@vger.kernel.org,
 	linux-raid@vger.kernel.org,
@@ -38,9 +38,9 @@ Cc: Jens Axboe <axboe@kernel.dk>,
 	Zheng Qixing <zhengqixing@huawei.com>,
 	Vishal Verma <vishal@kernel.org>,
 	Shin'ichiro Kawasaki <shinichiro.kawasaki@wdc.com>
-Subject: [PATCH 05/25] badblocks: fix sector length overflow in badblocks_show()
-Date: Tue, 29 Dec 2026 21:33:23 +0800
-Message-ID: <20261229133343.253158-6-colyli@fygo.io>
+Subject: [PATCH 04/25] badblocks: return early on invalid input to badblocks_check()
+Date: Tue, 29 Dec 2026 21:33:22 +0800
+Message-ID: <20261229133343.253158-5-colyli@fygo.io>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261229133343.253158-1-colyli@fygo.io>
 References: <20261229133343.253158-1-colyli@fygo.io>
@@ -55,65 +55,42 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Each record in the badblocks table covers at most 512 blocks, but the
-number of sectors it covers depends on the block size. When bb->shift
-is positive, each block spans 1 << bb->shift sectors.
+badblocks_check() warns if badblocks are disabled or the requested
+sector count is zero, but continues to convert the range to block
+units. A negative shift count makes the conversion undefined. An
+empty range starting inside a block can be converted to a one-block
+lookup and incorrectly report a bad block.
 
-badblocks_show() converts the block offset and length to sectors for
-sysfs. It shifts the offset as a 64-bit value but shifts the length
-as an unsigned int. For example, with bb->shift set to 23, a range
-of 512 blocks spans 4294967296 sectors. The 32-bit calculation wraps
-to zero, so sysfs reports a zero-length range. A shift count of 32
-or more is undefined for an unsigned int.
+This patch checks the return value of WARN_ON() and returns 0 if
+the input is invalid, avoiding the subsequent sector range conversion
+and badblocks table lookup.
 
-Such an overflow is rare in practice. Even for a 512-block record,
-the badblocks table would need a block size of at least 4 GiB for
-the sector count to exceed 32 bits.
-
-This patch uses sector_t for both the block offset and length,
-performs both shifts in 64 bits and prints the sector count with
-%llu to match the start sector. This also helps avoid static analysis
-warnings about shifting a 32-bit value by 32 bits or more.
-
-Fixes: 16c791a5af3e ("md/bad-block-log: add sysfs interface for accessing bad-block-log.")
+Fixes: 2230dfe4ccc3 ("md: beginnings of bad block management.")
+Fixes: 3ea3354cb9f0 ("badblocks: improve badblocks_check() for multiple ranges handling")
 Cc: <stable@vger.kernel.org> # 3.1+
 Signed-off-by: Coly Li <colyli@fygo.io>
 ---
- block/badblocks.c | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ block/badblocks.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
 diff --git a/block/badblocks.c b/block/badblocks.c
-index 5fada2621715..142c56bd4169 100644
+index 7c6956be8dcc..5fada2621715 100644
 --- a/block/badblocks.c
 +++ b/block/badblocks.c
-@@ -1459,22 +1459,22 @@ ssize_t badblocks_show(struct badblocks *bb, char *page, int unack)
+@@ -1326,11 +1326,12 @@ int badblocks_check(struct badblocks *bb, sector_t s, sector_t sectors,
+ {
+ 	sector_t bb_start, bb_length;
+ 	unsigned int seq;
+ 	int rv;
  
- 	len = 0;
- 	i = 0;
+-	WARN_ON(bb->shift < 0 || sectors == 0);
++	if (WARN_ON(bb->shift < 0 || sectors == 0))
++		return 0;
  
- 	while (len < PAGE_SIZE && i < bb->count) {
--		sector_t s = BB_OFFSET(p[i]);
--		unsigned int length = BB_LEN(p[i]);
-+		sector_t bb_start = BB_OFFSET(p[i]);
-+		sector_t bb_length = BB_LEN(p[i]);
- 		int ack = BB_ACK(p[i]);
- 
- 		i++;
- 
- 		if (unack && ack)
- 			continue;
- 
--		len += snprintf(page+len, PAGE_SIZE-len, "%llu %u\n",
--				(unsigned long long)s << bb->shift,
--				length << bb->shift);
-+		len += snprintf(page + len, PAGE_SIZE - len, "%llu %llu\n",
-+				(unsigned long long)bb_start << bb->shift,
-+				(unsigned long long)bb_length << bb->shift);
- 	}
- 	if (unack && len == 0)
- 		bb->unacked_exist = 0;
- 
- 	if (read_seqretry(&bb->lock, seq))
+ 	/*
+ 	 * Convert the sector range to badblock block size units.
+ 	 * Round the start down to the first badblock block size boundary
+ 	 * and round the length from that boundary up to include every
 -- 
 2.47.3
 
