@@ -1,60 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=182.48.54.220
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798544693;
-	b=0CxIVoLbXTqZDM2TgV5TrEzegRc1R8p8++wmkH73rr813FtDRRqtnSdhw43S4dv4BJwQ
-	 PbRZLgp8AQ32DIO13cH7Z75hib5f0oWnfyzt2pzkIYm+Sw5mhOSw/44Ltbr7+8/kFdRz+
-	 eNf7Hepi3KocrucmGz6w4wTfUcG6jktAt8hqT0nUs/Z6lk8A+qgIrEy3827XWy2+Hwku1
-	 9dP+t39Y2uVo8DYHxHN0g6q7z4Qb1VIz1YspNv+xxz0/eX3uvHdJk9dqIbr+XYjeOiDcU
-	 McorA/D8HSsCH+i/VoPqEfXrIgAeQEud8DLWN+QJ39ZCKMy3zRJWTQF9F1Yjr5TN8VQ==
+	t=1798545173;
+	b=Q9mIfPk0HIa5JGHEK05Cb+cL8edaRKZKwkV2uAb1Wz7tnqIYkUisXzDeAicvFqzSKbGn
+	 ndWH7w16VkCQgmwBKw0wA56MGLYMSsIjkxjuhY7u4z56cZhXecJt5oUrvUKnL4efGqVOe
+	 nslujIlKVrE0bsDe18EGI5wCUDdOUvKkzn1oS1zSdo8R2UxuNjSLlflry2sod5KDp8vgQ
+	 6YmhRJY0n6Idn2ao56kAD0FVVdpYUOlHc7q2pcRSpovm7TPrI1hl4v5niyzPxEFYmXivo
+	 TRzBLHxFcNBq8+juPOruNBv1z7s4umCvOqBM9cPmqlUTswVjtbMetfkvL7+vcr/9ntA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798544693;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=/QBjb629xlP/rTwv/GTXtbo8YQlPODMx605F0dRf2Bg=;
-	b=l5VUBDseAD8guqjWWxqOwj5ljyEjTf+afr5VYoUpPEHn1VRsujwgiCuKZvuBQBoLS87j
-	 NaD3qye6XL6K9DBh9GuK2aT0W/R9cY+vM+QKeIELeiPz7CilU+xpc1QXdSdXE1qfiQl2D
-	 QfZDnNKN49M60X1jwbknZxgXm1Kfkv7KkgO0np7jnRsBo0Ud3rTaZ/4ZGcZGjkFiRg3jn
-	 L8HW65EPwlc0selsF8fa367zO17YVpX2Gv7Xs8F9Ej2A42ruqahrquiq7aaZV31FGSyhn
-	 1Q/tBZe0vDiGD2+xIXBS6ifqaeidn7Pdo3lL2FsCmyQjS2l7iIjEU/cSN/vGFaGD/Dg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798545173;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=JKRTy8DLGsy5/HmDKHevGYiusQFmV5jqVVzydh0BzVQ=;
+	b=TAKDInDJvTedDbuyxYz1UOAb8qBflrok4aWMJujcaGx6k1sMWlhN6cO5msbu7+BVzoEa
+	 rB/VlzVwPXduP52HAM/nBt9IP78hnP+Eqy273FeLafB0DG1HgpVhwgnxcAC/Ssl75vNLt
+	 Ws8eKWUKHVphkz3mjewtvW608xR1LcwfNcvO7IKSFawRI3n7cK/3MmFOhDuYEm1UsRBaE
+	 EVfV93t9/WTjXBFCX0F0LJ8kS8NscpsTXNfmBEofVq4XguuUmD/PyZu9IMLSD73GMb6SD
+	 g+TstEEI6Gj60wwBLLT6JE/fxwa65hZcVl3mJ3b8Et6Q6xmkSUpapQfcZiS32hTp2Gg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=snowrabbit.org;
-	spf=pass smtp.mailfrom=snowrabbit.org;
-	dkim=pass header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=zuRlpqqK;
-	arc=none smtp.remote-ip=182.48.54.220
-Received: from bambi.snowrabbit.org (bambi.snowrabbit.org [182.48.54.220])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id D97AE606A68F;
-	Tue, 29 Dec 2026 11:44:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D97AE606A68F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=snowrabbit.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=snowrabbit.org
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DNPVnLbR;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1339606A31F
+	for <linux-raid@vger.kernel.org>; Tue, 29 Dec 2026 11:52:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=zuRlpqqK
-Received: by bambi.snowrabbit.org (Postfix, from userid 3001)
-	id F1981C9336; Tue, 29 Dec 2026 20:44:51 +0900 (JST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=snowrabbit.org;
-	s=bambi; t=1798544691;
-	bh=vVQwnwnMikL+YPS4dMA9I0frxkA6OQr11K4VFe7wSk0=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=zuRlpqqKGyL57dWW5EOO/RWK2/1w7udhMfeJbCE6iIw2TprNVxq7iuaR0hFtoXy83
-	 eQkYN/GkEwc7NVb3NlL9hFBGez/n4Ph/TV0LfQ6qDw2QXYEP8ZhlA4lSELJO9vD4uE
-	 RbJkJZg5nZH4/g3X59xYn/hyEgWPOMuu6sSO+fGo36Bxh5+ISSc7tWjAxynNwo4yss
-	 k4a3ULg10FFf70ckzvblUiFDBTqOzVKiiUfFTjOTNJkbbaz4Zaj3Wq5OqFl4W3+Y/y
-	 DE2EHESHa+wpXKrDh/gDIG1OEPJjyirsj7sjNhA82g5fs/si1JTWrSOIdnPO+d6Z3a
-	 sYODRAv5mEwlg==
-From: Showta Ishizaki <zakinko@snowrabbit.org>
-To: stable@vger.kernel.org
-Cc: Zhou Minqiang <zhouminqiang2@huawei.com>,
-	Yu Kuai <yukuai@fygo.io>,
-	Song Liu <song@kernel.org>,
-	linux-raid@vger.kernel.org,
-	Showta Ishizaki <zakinko@snowrabbit.org>
-Subject: [PATCH 6.18.y 6.12.y 6.6.y 6.1.y] md/raid10: fix stale bi_offset in
- sync_request_write()
-Date: Tue, 29 Dec 2026 20:44:33 +0900
-Message-ID: <20261229-raid10-stable-1@snowrabbit.org>
-In-Reply-To: <20261229-raid10-stable-0@snowrabbit.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DNPVnLbR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2977D1F000D9;
+	Tue, 29 Dec 2026 11:52:53 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798545173;
+	bh=JKRTy8DLGsy5/HmDKHevGYiusQFmV5jqVVzydh0BzVQ=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=DNPVnLbR7UPXYXiTm68chVMxViFnihC1v+wXJZHypc1VgE5c4UKwm619B1Fh8xFv0
+	 khpUmjA1SF6gENBV3b6YfNYVHHD/8Xa2o/CZge0Tp+R00thuPJqETt/lk1/j9QxLe6
+	 dM31qoeuAyPlfu+eBMg9qfX2eLHnElk2bwegz7YkFLqIIbE+lJbZlHfhRb2uZTA5x9
+	 l+2/StDHJqa2md074nWI8cJCd9Xu9v2BfvkgLLce137axVvtZyN84KkruqbfZLblZF
+	 NddrAYUV7f01Q4Htf+Gx/X+Q+2VEPEG2dhDwNTvIvGojlKIL5hwLm691b7y+hfS2ER
+	 eoJQdKuZv24GQ==
+Message-ID: <sashiko-outbox-291461@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 6.18.y 6.12.y 6.6.y 6.1.y] md/raid10: fix stale
+ bi_offset in sync_request_write()
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Showta Ishizaki" <zakinko@snowrabbit.org>
+Cc: linux-raid@vger.kernel.org, yukuai@fygo.io
+In-Reply-To: <20261229-raid10-stable-1@snowrabbit.org>
 References: <20261229-raid10-stable-0@snowrabbit.org>
+ <20261229-raid10-stable-1@snowrabbit.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-raid@vger.kernel.org
 List-Id: <linux-raid.vger.kernel.org>
 List-Post: <mailto:linux-raid@vger.kernel.org>
@@ -64,89 +61,61 @@ List-Unsubscribe: <mailto:linux-raid+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-raid+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Date: Tue, 29 Dec 2026 11:52:52 +0000
 
-From: Zhou Minqiang <zhouminqiang2@huawei.com>
+Thank you for your contribution! Sashiko AI review found no new issues
+in this patch, but noticed 1 related pre-existing issue it does not
+introduce:
+- [Critical] md/raid10: resync reads unrecovered sectors in
+  raid10_sync_request() [1]
+--
 
-[ Upstream commit 45c21dacd2992c46797d2af5a8244f3d5692e778 ]
+commit ad7893c53b52c8ba23d5c4f418e43fa13af2e702
+Author: Zhou Minqiang <zhouminqiang2@huawei.com>
 
-sync_request_write() reuses the bio that completed the resync read (fbio)
-as the source bio of bio_copy_data(). Commit cc57858831e3 ("md/raid10:
-fix data corruption and crash during resync") restored bi_iter.bi_size and
-bi_iter.bi_idx, but missed bi_iter.bi_offset. When bi_offset is non-zero,
-bio_copy_data() starts copying from the middle of the first bvec and
-walks past the end of the bvec table:
+md/raid10: fix stale bi_offset in sync_request_write()
 
-    BUG: KASAN: wild-memory-access in bio_copy_data+0x3d4/0x8f0
-    Read of size 1919 at addr 00050880ffff8881 by task md0_raid10/2674
-    CPU: 7 UID: 0 PID: 2674 Comm: md0_raid10 Not tainted
-    Call Trace:
-      bio_copy_data
-      raid10d
-      md_thread
+This commit clears bi_iter.bi_bvec_done on the source bio fbio in
+sync_request_write() before reusing it in bio_copy_data().
 
-Commit d4aa57a1cac3 ("block: don't bother iter advancing a fully done bio")
-added a fast path to bio_advance(): a bio that completes its full length
-returns without calling __bio_advance(), which makes a stale bi_offset
-possible and lets this bug be triggered.
+Link: https://patch.msgid.link/20261126080632.1598653-1-zhouminqiang2@huawe=
+i.com
 
-The residue is produced when the block layer splits the resync bio inside
-a merged bvec. The resync bio is built in raid10_sync_request() with a
-series of bio_add_page() calls, and bio_add_page() merges physically
-contiguous pages into one bvec. blk_mq_submit_bio() then passes the bio
-to __bio_split_to_limits(), where bio_may_need_split() checks the merged
-bvec against max_fast_segment_size (4096 bytes on loop), and exceeding
-it forces bio_split_rw() to cut in the middle of the bvec and resubmit
-the remainder. With all 16 resync pages merged into a single bvec:
+> diff --git a/drivers/md/raid10.c b/drivers/md/raid10.c
+> index 18b5695345999..51d8a3a960fd8 100644
+> --- a/drivers/md/raid10.c
+> +++ b/drivers/md/raid10.c
+> @@ -2334,6 +2334,7 @@ static void sync_request_write(struct mddev *mddev,=
+ struct r10bio *r10_bio)
+>  	fbio =3D r10_bio->devs[i].bio;
+>  	fbio->bi_iter.bi_size =3D r10_bio->sectors << 9;
+>  	fbio->bi_iter.bi_idx =3D 0;
+> +	fbio->bi_iter.bi_bvec_done =3D 0;
+>  	fpages =3D get_resync_pages(fbio)->pages;
+> =20
+>  	vcnt =3D (r10_bio->sectors + (PAGE_SIZE >> 9) - 1) >> (PAGE_SHIFT - 9);
 
-split 1:  orig 65536 offset=0     -> frag 4096 | orig 61440 offset=4096
-split 2:  orig 61440 offset=4096  -> frag 4096 | orig 57344 offset=8192
-...
-split 15: orig 8192  offset=57344 -> frag 4096 | orig 4096  offset=61440
-no split: orig 4096  offset=61440
+[Severity: Critical]
+This problem wasn't introduced by this patch, but during resync of a dirty
+array with a recovering member, raid10_sync_request() reads unrecovered
+sectors past rdev->recovery_offset [1], which can fail a FailFast
+member in sync_request_write().
 
-After these 15 splits, there is nothing left to cut, so the remaining
-4096 bytes are submitted as the original bio itself. When it completes,
-blk_update_request() calls bio_advance() with nbytes equal to bi_size,
-which takes the fast path and skips __bio_advance():
+After a power loss mid-recovery on a dirty array, md_choose_sync_action()
+runs resync ahead of recovery while the recovering non-In_sync member stays
+in conf->mirrors[].  Because raid10_sync_request() only skips NULL or
+Faulty members, it issues REQ_OP_READ (with MD_FAILFAST if set) to it.
 
-    blk_mq_end_request
-      blk_update_request
-        bio_advance(bio, 4096)       /* 4096 == bi_size, fast path */
-          bi_size = 0                /* bi_offset left at 61440 */
+When that read fails, sync_request_write() hits the FailFast branch and
+calls md_error() -> raid10_error(), marking the member Faulty, aborting
+resync, and leaving the array degraded even though resync was about to
+overwrite those sectors.
 
-sync_request_write() then resets bi_idx to 0 but keeps bi_offset at
-61440, so bio_copy_data() starts at offset 61440 of bvec 0 while claiming
-to copy the full 64 KiB, and the crash above follows.
+Without FailFast, a read error on unrecovered sectors still wastes read
+I/O and spuriously increments rdev->corrected_errors in __end_sync_read().
 
-Reuse fbio with bio_reuse() so the iterator always starts at the beginning
-of the first bvec, and no other field is left stale.
+[1] https://sashiko.dev/#/bug/linux-6bb6be89-6b7c-4f26-8594-a7ba9fd6a30f
 
-Fixes: cc57858831e3 ("md/raid10: fix data corruption and crash during resync")
-Fixes: d4aa57a1cac3 ("block: don't bother iter advancing a fully done bio")
-Signed-off-by: Zhou Minqiang <zhouminqiang2@huawei.com>
-Link: https://patch.msgid.link/20261126080632.1598653-1-zhouminqiang2@huawei.com
-Signed-off-by: Yu Kuai <yukuai@fygo.io>
-[ There is no bio_reuse() here, so clear bi_bvec_done, which is the old
-  name of bi_offset. ]
-Signed-off-by: Showta Ishizaki <zakinko@snowrabbit.org>
----
- drivers/md/raid10.c | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/drivers/md/raid10.c b/drivers/md/raid10.c
-index 18b5695..51d8a3a 100644
---- a/drivers/md/raid10.c
-+++ b/drivers/md/raid10.c
-@@ -2334,6 +2334,7 @@ static void sync_request_write(struct mddev *mddev, struct r10bio *r10_bio)
- 	fbio = r10_bio->devs[i].bio;
- 	fbio->bi_iter.bi_size = r10_bio->sectors << 9;
- 	fbio->bi_iter.bi_idx = 0;
-+	fbio->bi_iter.bi_bvec_done = 0;
- 	fpages = get_resync_pages(fbio)->pages;
- 
- 	vcnt = (r10_bio->sectors + (PAGE_SIZE >> 9) - 1) >> (PAGE_SHIFT - 9);
--- 
-2.54.0 (Apple Git-157)
-
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261229-raid10-sta=
+ble-1@snowrabbit.org?part=3D1
