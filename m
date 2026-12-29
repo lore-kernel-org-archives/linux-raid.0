@@ -1,58 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.3
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798510684;
-	b=1N+Jt14ddV9uHRMW4oPDIDPWnmqHSHr43PHCxANA2v4nPAqv5/TOreUxGlmKl1GvM8it
-	 HzIFoZahXnNX3QdUIKCNWp/hl0l6tJmrAIz65WO5KBk/7OuY5sZgVpKBgb3qY5enb7MFk
-	 BLMqNZMJ5C/DwPLTzopcazE2xtx0vgCQ9H78BC5r8MElvpoEepKNzbIiySi372PEbyLY/
-	 hfFqUM+fl1RJhRPknxusCgOXMW2GW0C1g64fouNKNaPOK6Eq2dhRhbx/z+D+dyyv7nKcV
-	 LkdLRAXLrLsJnRrTm1j7K7di+Hd8G/IFGMwsqUSwAOHgQx7cTqrq5/g1Yp30iyYYdhw==
+	t=1798510685;
+	b=4ZIc4iiHgzy3pDVaWEK62bE144Bm0iGRS7PwPeAY7hIG+HcDea/7Selyq76ZFBmmZCw+
+	 DK38Sk7+UqIdrWDpJ6XYW8XyauSAQtZLp+kGgPuH3H4vE9rZzimAlshwsGqiAUeCOagqF
+	 xEauDMnMUYLKQDUUkmx2hzgD2Du8lFBQsvVC/oIl2RQu58OdLeb/MKmzAbQkqzk0F4U/s
+	 bKVj+TmPfT5ZW9enaghjEW3rRdn4ztr1b0JPI6rZxI4RSGDuiLfdZ2BBv6FWZ3IPf18p7
+	 cKjKEv8T7lFSxK38hYIAIXpVqU6aDCGzfkk89UvrePj+by9j9UWi2QnFu8n3pVfnK3Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798510684;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798510685;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
 	 X-CM-SenderInfo;
-	bh=l4dtsXKm4/lC6Gc579050NCW6qK6umzEGdI2C0FlcMw=;
-	b=n/k3P8Lia9by4R0t626mTdYXAqzZcEiUA4yC8ZdFOx1rJkDX3l9ishxBKdVUbKoKFS6x
-	 9qLkIEfkxhGcPTtpEnpZ2OBMnaNmyGhtJognAU/CHlUPDr7iI5RJZx3sxQWfJ8vemrQ4D
-	 3hon5XRyLWtN3QW84e6HUskwC9/3lg5noJdzWLc4r0EHSwrHC9gJt4xTVkWglPL0xyOzw
-	 DorUHG2nxf44d83nVyQox+ha0K6uaDqGvIGVk1CYR76J3+6j+dU/aZkcKeoUXV9KhQ1MR
-	 AuckJ5o21xV+NZ7adD+n9HVJRm2yhC8xvbkWtHG1hD48rDHMgB4Yl2X7XNhiw09U9cA==
+	bh=d0ehtZQmXSajaYjhr6dIFBGfDsEvEabyuEvKjRIJKbA=;
+	b=ERNTbhcc3kSd+z6fSAq4j9UwNNjwh9kTr3+4cVTxzEMoJYtRyY08AckYHAdvx5SKaAGZ
+	 mG0b/J+VvMHIAqttT/4tlNbLgqss8iHZsQDpGWw3IHhCD0WbdFwQyEkD9RcS/CvJ3ukcg
+	 l9BW6ku1htFaecvtbRK1KaWBEQ4bauNKVHKoIEhg2iyEycSEg4MlZG/O9VV3jPruvMjKi
+	 BeHUMMHLJbjMQkzyVXQUopkmjHeRT8GJKLjQvrQdTZDNVaRFl4LNQmT+t3T7qtCpXeY/m
+	 +aTmq/RE33VmGjvn4XvYh5+OZqZJwJhBc0fdSaPlyvXwpDCX233sqjz3YH91vy9nMCQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=U7Za28Ws;
-	arc=none smtp.remote-ip=117.135.210.3
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.3])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=HgbtaGCC;
+	arc=none smtp.remote-ip=117.135.210.4
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C73AE606A683
-	for <linux-raid@vger.kernel.org>; Tue, 29 Dec 2026 02:18:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C73AE606A683
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB9BF606A682;
+	Tue, 29 Dec 2026 02:18:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BB9BF606A682
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=U7Za28Ws
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=HgbtaGCC
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=l4
-	dtsXKm4/lC6Gc579050NCW6qK6umzEGdI2C0FlcMw=; b=U7Za28Ws+WAIGzs407
-	LPYS7FyjsYJUmttZka8sfMDH+Vt0JNi60uD2xp2jd/1/V7yGklkxNwAbjuPOEpjP
-	cR3LbkAp1TR7b7VhMHywhuQwicQ7iab5LeRTCzaEMB33GCUtJh0K0Mfhuzsj9THn
-	kMdTOIYRI13vt7oujr/2KWoS0=
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=d0
+	ehtZQmXSajaYjhr6dIFBGfDsEvEabyuEvKjRIJKbA=; b=HgbtaGCCySsht4/9KS
+	wwDqpGfXf1pdN3UCegSWGFL5gxopiHum+t+x2Hsort9JjnnIQ5z02uOafUBiUWKJ
+	CRnXI1S8nU3e+hwPe2KE5n6c8N9EljAD46lPOAq8WzqPCz8+u/KZSaGlWtUkuQBT
+	8VEB69ulU73y51aO4OFWHU9oc=
 Received: from localhost.localdomain (unknown [])
-	by gzga-smtp-mtada-g1-0 (Coremail) with SMTP id _____wD3F+5AGDNr8r1mRA--.34977S8;
-	Tue, 29 Dec 2026 10:17:47 +0800 (CST)
+	by gzga-smtp-mtada-g1-0 (Coremail) with SMTP id _____wD3F+5AGDNr8r1mRA--.34977S5;
+	Tue, 29 Dec 2026 10:17:44 +0800 (CST)
 From: "Li Youhong" <dayou5941@163.com>
 To: song@kernel.org,
 	yukuai@fygo.io
 Cc: magiclinan@didiglobal.com,
 	xiao@kernel.org,
 	linux-raid@vger.kernel.org,
-	Li Youhong <liyouhong@kylinos.cn>
-Subject: [PATCH v4 6/14] md: add sync_page_io_at()
-Date: Tue, 29 Dec 2026 10:17:25 +0800
-Message-Id: <20261229021733.3418651-7-dayou5941@163.com>
+	Li Youhong <liyouhong@kylinos.cn>,
+	stable@vger.kernel.org
+Subject: [PATCH v4 3/14] md/raid10: checkpoint reshape before write when reshape is frozen
+Date: Tue, 29 Dec 2026 10:17:22 +0800
+Message-Id: <20261229021733.3418651-4-dayou5941@163.com>
 X-Mailer: git-send-email 2.25.1
 In-Reply-To: <20261229021733.3418651-1-dayou5941@163.com>
 References: <20261229021733.3418651-1-dayou5941@163.com>
@@ -66,124 +67,60 @@ List-Owner: <mailto:linux-raid+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3F+5AGDNr8r1mRA--.34977S8
-X-Coremail-Antispam: 1Uf129KBjvJXoWxGF1UJr4DWFW5uFy3KFyrXrb_yoWrCr43pa
-	45JFyfA3y5Zr4fXw17XFn7uasYqasa9rWUtry3C34fZw1xKryvyF4UtFy09FyDGF98Cr47
-	t3yjqFW3u3Z3W3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07URCJQUUUUU=
-X-CM-SenderInfo: 5gd103ivzuiqqrwthudrp/xtbC+Qu-bmszGEu-qwAA38
+X-CM-TRANSID:_____wD3F+5AGDNr8r1mRA--.34977S5
+X-Coremail-Antispam: 1Uf129KBjvJXoW7WFy5Wr1kXFW8KrWxWFWfKrg_yoW8tr4Dpa
+	9FkF95ZrWDAws0qa1Dta4xKry5C3yDJry3tw1DW34UArn5tFyIyF4YqFWqkFWDZr95Xr4Y
+	qa1DAFWUCF1j9a7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jlNtsUUUUU=
+X-CM-SenderInfo: 5gd103ivzuiqqrwthudrp/xtbC3Qi-bmszGEjhMwAA3e
 
 From: Li Youhong <liyouhong@kylinos.cn>
 
-sync_page_io() chooses between rdev->data_offset and rdev->new_data_offset
-by comparing the sector it is given with mddev->reshape_position, which is
-an array sector. A caller that passes a sector that is not an array
-sector can't use that choice and needs to give the data offset itself.
+During a reshape, a write between reshape_safe and reshape_progress
+lands on the new layout. raid10_write_request() first updates
+mddev->reshape_position and waits for the superblock write, so that a
+crash cannot restart reshape from the old position and overwrite the
+write with the old data.
 
-Add sync_page_io_at() for such callers. It takes the data offset as an
-argument and uses it as given. Both functions submit the IO through the
-same helper, __sync_page_io(), and sync_page_io() keeps its behavior.
+This checkpoint is skipped unless MD_RECOVERY_RESHAPE is set:
 
-This patch doesn't change any behavior. The next patch uses the new
-helper to fix raid10, and the raid5-ppl fix in this series uses it as
-well, so they depend on it.
+	if (test_bit(MD_RECOVERY_RESHAPE, &mddev->recovery) &&
+	    ...)
 
+MD_RECOVERY_RESHAPE means a reshape is running by the sync thread, and
+it's cleared once the sync thread is stopped, for example by writing
+'frozen' to sync_action. The reshape is not finished in this case,
+conf->reshape_progress and conf->reshape_safe are still valid, and
+normal writes can continue. A write to the already moved region can
+then go to new_data_offset without updating reshape_position. After a
+crash, reshape restarts from the old reshape_position and copies the
+old data over that write.
+
+Fix this problem by checking conf->reshape_progress instead of
+MD_RECOVERY_RESHAPE. Also skip the checkpoint when reshape_safe equals
+reshape_progress: reshape_position is already up to date in this case.
+Otherwise a bio that crosses reshape_progress would keep writing the
+superblock repeatedly.
+
+Fixes: 3ea7daa5d7fd ("md/raid10: add reshape support")
+Cc: stable@vger.kernel.org
 Signed-off-by: Li Youhong <liyouhong@kylinos.cn>
 ---
- drivers/md/md.c | 54 ++++++++++++++++++++++++++++++++++++++++---------
- drivers/md/md.h |  3 +++
- 2 files changed, 48 insertions(+), 9 deletions(-)
+ drivers/md/raid10.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/md/md.c b/drivers/md/md.c
-index 93d1e08f069d..31f953248482 100644
---- a/drivers/md/md.c
-+++ b/drivers/md/md.c
-@@ -1188,8 +1188,9 @@ int md_super_wait(struct mddev *mddev)
- 	return 0;
- }
+diff --git a/drivers/md/raid10.c b/drivers/md/raid10.c
+index 8a3bfd0421d3..62ba8442727a 100644
+--- a/drivers/md/raid10.c
++++ b/drivers/md/raid10.c
+@@ -1344,7 +1344,8 @@ static bool raid10_write_request(struct mddev *mddev, struct bio *bio,
+ 	sectors = r10_bio->sectors;
+ 	regular_request_wait(mddev, conf, bio, sectors);
  
--int sync_page_io(struct md_rdev *rdev, sector_t sector, int size,
--		 struct page *page, blk_opf_t opf, bool metadata_op)
-+static int __sync_page_io(struct md_rdev *rdev, sector_t sector, int size,
-+			  struct page *page, blk_opf_t opf, bool metadata_op,
-+			  sector_t data_offset)
- {
- 	struct bio bio;
- 	struct bio_vec bvec;
-@@ -1199,19 +1200,54 @@ int sync_page_io(struct md_rdev *rdev, sector_t sector, int size,
- 	else
- 		bio_init(&bio, rdev->bdev, &bvec, 1, opf);
- 
-+	bio.bi_iter.bi_sector = sector + data_offset;
-+	__bio_add_page(&bio, page, size, 0);
-+
-+	submit_bio_wait(&bio);
-+
-+	return !bio.bi_status;
-+}
-+
-+/**
-+ * sync_page_io_at - synchronously submit a page of IO to a device with
-+ *		     the given data offset.
-+ * @rdev:		device to write/read
-+ * @sector:		sector to write/read (in 512-byte sectors), relative
-+ *			to @data_offset
-+ * @size:		size of the page, bytes
-+ * @page:		page to write/read
-+ * @opf:		operation flags (e.g. REQ_OP_READ)
-+ * @data_offset:	data offset of @sector in @rdev
-+ *
-+ * Same as sync_page_io(), except that the data offset is provided by the
-+ * caller. This must be used if @sector is not an array sector, because
-+ * sync_page_io() chooses the data offset by comparing @sector with
-+ * mddev->reshape_position, which is an array sector.
-+ */
-+int sync_page_io_at(struct md_rdev *rdev, sector_t sector, int size,
-+		    struct page *page, blk_opf_t opf, sector_t data_offset)
-+{
-+	return __sync_page_io(rdev, sector, size, page, opf, false,
-+			      data_offset);
-+}
-+EXPORT_SYMBOL_GPL(sync_page_io_at);
-+
-+int sync_page_io(struct md_rdev *rdev, sector_t sector, int size,
-+		 struct page *page, blk_opf_t opf, bool metadata_op)
-+{
-+	sector_t data_offset;
-+
- 	if (metadata_op)
--		bio.bi_iter.bi_sector = sector + rdev->sb_start;
-+		data_offset = rdev->sb_start;
- 	else if (rdev->mddev->reshape_position != MaxSector &&
- 		 (rdev->mddev->reshape_backwards ==
- 		  (sector >= rdev->mddev->reshape_position)))
--		bio.bi_iter.bi_sector = sector + rdev->new_data_offset;
-+		data_offset = rdev->new_data_offset;
- 	else
--		bio.bi_iter.bi_sector = sector + rdev->data_offset;
--	__bio_add_page(&bio, page, size, 0);
-+		data_offset = rdev->data_offset;
- 
--	submit_bio_wait(&bio);
--
--	return !bio.bi_status;
-+	return __sync_page_io(rdev, sector, size, page, opf, metadata_op,
-+			      data_offset);
- }
- EXPORT_SYMBOL_GPL(sync_page_io);
- 
-diff --git a/drivers/md/md.h b/drivers/md/md.h
-index 6440da292105..a42d1ae60031 100644
---- a/drivers/md/md.h
-+++ b/drivers/md/md.h
-@@ -937,6 +937,9 @@ void md_write_metadata(struct mddev *mddev, struct md_rdev *rdev,
- extern int md_super_wait(struct mddev *mddev);
- extern int sync_page_io(struct md_rdev *rdev, sector_t sector, int size,
- 		struct page *page, blk_opf_t opf, bool metadata_op);
-+extern int sync_page_io_at(struct md_rdev *rdev, sector_t sector, int size,
-+			   struct page *page, blk_opf_t opf,
-+			   sector_t data_offset);
- extern void md_do_sync(struct md_thread *thread);
- extern void md_new_event(void);
- extern void md_allow_write(struct mddev *mddev);
+-	if (test_bit(MD_RECOVERY_RESHAPE, &mddev->recovery) &&
++	if (conf->reshape_progress != MaxSector &&
++	    conf->reshape_safe != conf->reshape_progress &&
+ 	    (mddev->reshape_backwards
+ 	     ? (bio->bi_iter.bi_sector < conf->reshape_safe &&
+ 		bio->bi_iter.bi_sector + sectors > conf->reshape_progress)
 
