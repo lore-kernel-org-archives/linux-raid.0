@@ -1,48 +1,48 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.3
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.3
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798510683;
-	b=wKoV55QQmtGq5AfONklisGX4EQX4pqapyt166i/Dgp+WtnrkBjmLhnUjV5sjZyymoCQc
-	 sQL2Jx7ni2F8WdwdwwA8KhES5EhJUh70st1xs0WsOCO/FXvHVLC5jopiAyXXg8F1r/gJJ
-	 iz5EkX7Opj+HhsyHiKqxEQcXmYB3mAoUz4N66u+YQxSPNvKA68M5oiFa8lnpfOnT12Llk
-	 rzkUWggTpWcIDFQl/RL1FPA/+Y1BoSBf/5GXsCGjGT4Rd7bNPlNTErdt7WpYIFyhByvDW
-	 PvztXqd8+JMT1LfPTGh9gfivsNLXM8QbSSIhXfJXwGyDkj9f8cJIwEkgpk4cMx6miCQ==
+	b=KHLA++w68X4550QpkRXjjzqyX/6W0TEnlxSBG8EL6hiAsZn/JwI8hMlbL/PelI+z904b
+	 0xQRtwksGLkvCDW8gbYuTNK4TbNgqXiE6CzLuDUwBf2tJ4mmxn+ISqhLaNuT4d9JWmDDO
+	 VHmoi+nOOr12BQduKfSclpa9pdP7wtbdbGgz9abbKMHRYG1fbK4hSS6z5uYegy75vbSzH
+	 F+RF6y7k/T1PRD2f5wJ4gfEaeh8vec8qQeaCPu8AlqBdcDIgYhlIAbAitFeukA9FnTOQy
+	 ai1veWM9TqlfgGj/fuWL0+CjsO7XTGuGvQJfmMA6ZZHyQ2kJAKWUzW1mzKSzYZeMJgg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798510683;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
 	 X-CM-SenderInfo;
-	bh=0a/wEbKIawdDWrRBYuH1vLeZ7sowlcxA+mNtQUY0OMQ=;
-	b=m2cJlQgPp4pixmQDDCRkgVzP5lbOLpO4uiQpHYmErySSyIajNoKB/Wmev6O7YW3srk+8
-	 h0F2fWz3GiIAH/Dh0O0YwV//KZQp+dFCABzSAX8qWClkUpiTKxL3zqKG/FLwTsl3S3tSb
-	 VH9/QMrE1BCM+5pAg8fWzLAWLo80ezDPD4SgKvT57x/FH/ODeV3M/KZkk65fXdQW0RLjE
-	 dJsSJ6DB72iOxOr7n/YJSd303sn361JJCJIJHYFvhj+kSHkQG3FBhJ77yfphDmpS8OaM7
-	 3QnbczHwS3UUmNoa8ozrHL9yIZz3ivZPs493oDiGYuRShJVXN1gNb3Dj14Q/6zkyImg==
+	bh=kbTfZ0ICdn1qrSwwonRx224NKTESYyAK5mkVBmNZmj4=;
+	b=rHnuIJjGgRNzT6LP7DzNlpqf9zU0IFVX/0Bks6nhw95W0oVS3zIzaFlWb1WaH5wig11X
+	 Ejh2peSY3u1/ehrkZ4Wok4iufvLREUhdrlYYQpfFxb7EOn+3oFKcdB0i0Do4qYtaKNTzZ
+	 Pt1Cx7L7TiToDVzeR4Wj1qQVaDHqhbqgWCHykwr8BV4CmKyxB+0AsruKp993HiPilOHPN
+	 vzro+F6/Dn3U+hQccoZY0DsvT7tdC2+n9o2Iiw56x+9+t0WysbiCoZ+XGebD3nYHI4Y+b
+	 gblG8ILqQvygNTwtM3KFXeJzRJ9FZrHG0pyGE9eZ2JpuUaqljXwrJ9ruteVlYF8Zyvw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=gmiY0ael;
-	arc=none smtp.remote-ip=220.197.31.3
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.3])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=bYjE8cm7;
+	arc=none smtp.remote-ip=117.135.210.3
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.3])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B966606A31F;
-	Tue, 29 Dec 2026 02:17:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5B966606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4F8C606A335;
+	Tue, 29 Dec 2026 02:18:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C4F8C606A335
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=gmiY0ael
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=bYjE8cm7
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=0a
-	/wEbKIawdDWrRBYuH1vLeZ7sowlcxA+mNtQUY0OMQ=; b=gmiY0aelh0jEtDSVQ6
-	JYqSbRoeM6q6LF8F0vF+lIZ4Vn2FyRzNY+w/8blRu3GjfwfM3I3mMBhiFXxdRL2e
-	z4RBTPsWCMV1Vf8mtYFSXbIT8XUr+JuZU0rrZUfoZ5uGlaYk68k8i6QqwrLushUR
-	Oug9/pLtwuzGGU0CoVCSK/l+Y=
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=kb
+	TfZ0ICdn1qrSwwonRx224NKTESYyAK5mkVBmNZmj4=; b=bYjE8cm7TVawC4MeZc
+	MuNbTXoH1p3rPXiBAXF9n1NJlxQsxgFTI2RESfe4ZOnN/mU0D1qGjiVmGvajQm4d
+	xhHQQ1YGLjugB4jNUWgiwlyV0zHorHeFvU4wHDNOi01TQBzAcdfQCSLOvuG8KBQK
+	IoPjkncYginv68qwc3UpQ8sqA=
 Received: from localhost.localdomain (unknown [])
-	by gzga-smtp-mtada-g1-0 (Coremail) with SMTP id _____wD3F+5AGDNr8r1mRA--.34977S4;
-	Tue, 29 Dec 2026 10:17:43 +0800 (CST)
+	by gzga-smtp-mtada-g1-0 (Coremail) with SMTP id _____wD3F+5AGDNr8r1mRA--.34977S6;
+	Tue, 29 Dec 2026 10:17:45 +0800 (CST)
 From: "Li Youhong" <dayou5941@163.com>
 To: song@kernel.org,
 	yukuai@fygo.io
@@ -51,9 +51,9 @@ Cc: magiclinan@didiglobal.com,
 	linux-raid@vger.kernel.org,
 	Li Youhong <liyouhong@kylinos.cn>,
 	stable@vger.kernel.org
-Subject: [PATCH v4 2/14] md/llbitmap: wake up IOs waiting for the page if suspend timed out
-Date: Tue, 29 Dec 2026 10:17:21 +0800
-Message-Id: <20261229021733.3418651-3-dayou5941@163.com>
+Subject: [PATCH v4 4/14] md/raid10: reject discard when reshape is frozen
+Date: Tue, 29 Dec 2026 10:17:23 +0800
+Message-Id: <20261229021733.3418651-5-dayou5941@163.com>
 X-Mailer: git-send-email 2.25.1
 In-Reply-To: <20261229021733.3418651-1-dayou5941@163.com>
 References: <20261229021733.3418651-1-dayou5941@163.com>
@@ -67,56 +67,78 @@ List-Owner: <mailto:linux-raid+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3F+5AGDNr8r1mRA--.34977S4
-X-Coremail-Antispam: 1Uf129KBjvJXoW7KFy5Gr4kuw4xGFyfKw1kuFg_yoW8AFykpF
-	WfGr4FkFs5JF42ga1UAwsxZF1Yvan7trZ3Cry8Aas5Za15KFZ5tw48GFW0q3Z7Crn5JF98
-	tw45Wa93Ga4UCrJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jqeHDUUUUU=
-X-CM-SenderInfo: 5gd103ivzuiqqrwthudrp/xtbC+Qe+bWszGEe-NwAA3i
+X-CM-TRANSID:_____wD3F+5AGDNr8r1mRA--.34977S6
+X-Coremail-Antispam: 1Uf129KBjvJXoWxCF1Dtw15Xr45XF17Ar4rAFb_yoW5XF47pa
+	95tFn0gr48Aw1Yq3yDtayUtFWYk34UJ343AFWagay5A3ZxKFWfAFyY9w47KFWDZ3sYq3y7
+	X3Z5JFW7AFWjgaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jcnYrUUUUU=
+X-CM-SenderInfo: 5gd103ivzuiqqrwthudrp/xtbC3gm-bmszGEnmWgAA3z
 
 From: Li Youhong <liyouhong@kylinos.cn>
 
-llbitmap_suspend_timeout() kills the percpu reference of a page and
-waits for in-flight writes to be done, so that daemon can clear dirty
-bits for the page. If it times out, the percpu reference is resurrected
-and the page is skipped.
+raid10_handle_discard() maps a discard with the new geometry, and the
+r10_bio does not go through raid10_find_phys(), so R10BIO_Previous is
+not set. Discard is therefore rejected while a reshape is running, and
+the bio is handled by raid10_write_request() instead:
 
-However, IOs that hit the page while the reference was dying are waiting
-in llbitmap_raise_barrier():
+	if (test_bit(MD_RECOVERY_RESHAPE, &mddev->recovery))
+		return -EAGAIN;
 
-	wait_event(pctl->wait, !percpu_ref_is_dying(&pctl->active));
+	wait_barrier(conf);
 
-percpu_ref_resurrect() doesn't wake them up, and if no other page is
-dirty but not expired, the daemon timer will not be armed again, in
-this case, the IOs will hang forever. And since those IOs hold the
-reference of mddev->active_io, mddev_suspend() will hang as well.
+	/* Check reshape again to avoid reshape happens after checking
+	 * MD_RECOVERY_RESHAPE and before wait_barrier
+	 */
+	if (test_bit(MD_RECOVERY_RESHAPE, &mddev->recovery))
+		goto out;
 
-Fix this problem by waking up the waiting IOs after the reference is
-resurrected.
+MD_RECOVERY_RESHAPE means a reshape is running by the sync thread, and
+it's cleared once the sync thread is stopped, for example by writing
+'frozen' to sync_action. The reshape is not finished in this case,
+conf->reshape_progress is still valid and normal IO can continue. A
+discard can then be mapped with the new geometry and submitted to the
+wrong data offset, and the data of the old or the new location can be
+discarded by mistake.
 
-Fixes: d119bd2e1643 ("md/md-llbitmap: fix percpu_ref not resurrected on suspend timeout")
+Fix this problem by checking conf->reshape_progress instead of
+MD_RECOVERY_RESHAPE, so that discard is still rejected while the
+reshape is incomplete.
+
+Also keep the MD_RECOVERY_RESHAPE check. end_reshape() sets
+conf->reshape_progress to MaxSector before raid10_finish_reshape()
+updates mddev->chunk_sectors, and the flag is cleared later by
+md_reap_sync_thread(). Discard uses geo->chunk_shift together with
+mddev->chunk_sectors, so it must stay rejected in that window.
+
+Fixes: d30588b2731f ("md/raid10: improve raid10 discard request")
 Cc: stable@vger.kernel.org
 Signed-off-by: Li Youhong <liyouhong@kylinos.cn>
 ---
- drivers/md/md-llbitmap.c | 6 ++++++
- 1 file changed, 6 insertions(+)
+ drivers/md/raid10.c | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/md/md-llbitmap.c b/drivers/md/md-llbitmap.c
-index 1c9fcc746ec6..8af29a06e5c9 100644
---- a/drivers/md/md-llbitmap.c
-+++ b/drivers/md/md-llbitmap.c
-@@ -1112,7 +1112,13 @@ static int llbitmap_suspend_timeout(struct llbitmap *llbitmap, int page_idx)
+diff --git a/drivers/md/raid10.c b/drivers/md/raid10.c
+index 62ba8442727a..b90cf7fe50f5 100644
+--- a/drivers/md/raid10.c
++++ b/drivers/md/raid10.c
+@@ -1583,7 +1583,8 @@ static int raid10_handle_discard(struct mddev *mddev, struct bio *bio)
+ 	unsigned int end_disk_index;
+ 	unsigned int remainder;
  
- 	if (!wait_event_timeout(pctl->wait, percpu_ref_is_zero(&pctl->active),
- 			llbitmap->mddev->bitmap_info.daemon_sleep * HZ)) {
-+		/*
-+		 * IOs that hit this page while the reference was dying are
-+		 * waiting on pctl->wait, wake them up after the reference is
-+		 * resurrected, otherwise they will never be woken up.
-+		 */
- 		percpu_ref_resurrect(&pctl->active);
-+		wake_up(&pctl->wait);
- 		return -ETIMEDOUT;
- 	}
+-	if (test_bit(MD_RECOVERY_RESHAPE, &mddev->recovery))
++	if (conf->reshape_progress != MaxSector ||
++	    test_bit(MD_RECOVERY_RESHAPE, &mddev->recovery))
+ 		return -EAGAIN;
  
+ 	wait_barrier(conf);
+@@ -1592,7 +1593,8 @@ static int raid10_handle_discard(struct mddev *mddev, struct bio *bio)
+ 	 * Check reshape again to avoid reshape happens after checking
+ 	 * MD_RECOVERY_RESHAPE and before wait_barrier
+ 	 */
+-	if (test_bit(MD_RECOVERY_RESHAPE, &mddev->recovery))
++	if (conf->reshape_progress != MaxSector ||
++	    test_bit(MD_RECOVERY_RESHAPE, &mddev->recovery))
+ 		goto out;
+ 
+ 	if (geo->near_copies)
 
