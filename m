@@ -1,57 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=182.48.54.220
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798544684;
-	b=170cARj4H0akpmXugZ7U5yhaOjGkdBlXhIO6AIaFGEe2c4haEcL6UySJb43SBwMP/vhq
-	 pog1ezok+shN161mPJjpazDK5dG4YSgRf/TlKXobH6fZukHM3ZBtG3BT/SZuk0X66rIaw
-	 qG9rvaMcFWgNa19rrDDQqsXkAUjdQT/kuHZ0VcjihVyvpDtxGmNz/t0cOPH1eCx7XNOFR
-	 nTAm+AWXlEBddG5l21zCowJ6ozM157WwMW/mQYpWa9b56HPe90xP8x3awZqyIdQcN2UBJ
-	 KcdkLdGH0XR7sWPdZWDzrZR7gbQF29wu7Hrazo2SYx1jd+TEbVqSp5I4PKd/ZA1DxlA==
+	t=1798544691;
+	b=PJHXjGJGdmhOTriqwSFT8zpSbQHTGACRg8qa+WZtdsb8XuUCyv1rTjl2+GewgOiAwQTr
+	 qrpvTzae26aAbp0bIUfaFUklkIc3Nz//pR3c5JjSLBLz8KRd4gH62RN05fEDxpXqPfUIU
+	 yF7L9EuK3yLXE+KiFhic2sqqHXFjNewKUJ0ZC3rRiCJvsDNPA6G0QGXg+PQjZlNOtdLng
+	 for+cKDzXJ4QQVnFrZ/0X+ungF7sRy88vwQYwgCuqfRj6DVc/GFGnnoMbi+lnp5such62
+	 JE4aQzKa9lpDBD+ZKM9yYE+avd4Nf+YzjcuwoZ8Z63hJ/Pn09UY9Me7yQiXPtmo+w2g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798544684;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Message-ID:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Date;
-	bh=mRw+btYKuMIDCHNyhDRl/SLweGYcRa+rXC4IF8nfUeY=;
-	b=r+7aQG4lSCNXvAYDqebH8RqMhTTehughgXlO46gvXcOGdOdCJRkpWdxzp+/CsKTJw2PB
-	 LMr+wiMfXpecTCbQknGEIN93GhpGRWTrYIWierzAuJAfKfBXUAVMqYI+cr5vdcFSRjlfW
-	 p1Rb1ekTa538ZY3/Zw+cxMvFZUqRMazjqBiL6+KHk3qYUm+1ITwJWvf7LNQNnQeaXwpQJ
-	 nVRhx1nEJXeCB9fBnXaPxy8Oec1xfNxkiRT2QWaXMsAgGXClA8fyGCr2snmQTAhzFCcNq
-	 Y5ZMsOnAGRbhcN325tFryUGhmwlEBzKahGEeFqx64q6W8QBkYcnh7Pnm2nRKPfXYzew==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798544691;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=jf7HGXRmxkev4wTdr4Z2qeNfEdLlUsCZPn3OqNAApdU=;
+	b=zOQ7goJ4rMRsRVGkpfHVTZ6ud/kpQyUlM0zKe/PcM0fITVkEDHrNXoHW322qnVMD9foc
+	 ZvAGEOGqBL4hxnx+0kNFHyTf3ufShCuGXDUY0/PvBuPdOKKwsMK+B7I7SJxgdDs4hEWSe
+	 oc2ICnE20oWLuHIFaSqp5s5PUBHkF2cKeTE3p6NAiKM4WZVuweLGmUZR1s2ieRuCUYz60
+	 gqoM+gNumhTv471LLozbcFindMk2zv5f5IM23bHwH3HVs4LdCMqLfXdQmDuSzkJC0dhL3
+	 fw4bIJBUvXWzpU99forA/yZAk+JSTuRx4UF8SaHL9BMnp0uC8IbQ+q0NhJpogPCnlKQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=snowrabbit.org;
 	spf=pass smtp.mailfrom=snowrabbit.org;
-	dkim=pass header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=rMMXevbN;
+	dkim=pass header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b="m/pAkPoF";
 	arc=none smtp.remote-ip=182.48.54.220
 Received: from bambi.snowrabbit.org (bambi.snowrabbit.org [182.48.54.220])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 31F35606A689;
-	Tue, 29 Dec 2026 11:44:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 31F35606A689
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id C22AF60A2624;
+	Tue, 29 Dec 2026 11:44:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C22AF60A2624
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=snowrabbit.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=snowrabbit.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=rMMXevbN
+	dkim=pass (2048-bit key) header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=m/pAkPoF
 Received: by bambi.snowrabbit.org (Postfix, from userid 3001)
-	id 9E082C9314; Tue, 29 Dec 2026 20:44:35 +0900 (JST)
+	id DBCF9C9314; Tue, 29 Dec 2026 20:44:49 +0900 (JST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=snowrabbit.org;
-	s=bambi; t=1798544675;
-	bh=h670Uu5o6eTrQ4/ZD2pOFGanQtLL/kFlczwfMyO5Gtc=;
+	s=bambi; t=1798544689;
+	bh=SeqYL8/pa6wQ7gk3WIcR5Vb7e2Fk/9j1YzCH7ZxbtcI=;
 	h=From:To:Cc:Subject:Date:From;
-	b=rMMXevbNqCyiAyuelWErlp0s1/j49bghJQCgQMNvgYdaElmQgnS0jRrQ5ezjb90XT
-	 eAM3Zt5pUTP+Dq+mGAFeNHCw0lwHByRbdpwXX63x5mM8wd4ve0e+7JROj9+aVe/J7A
-	 EI6SjG1xfnO6/c0XH/ncIBxUsW7lPsEZ5iurKJS2UjLZysAFtQxzma9DTjyv9eggXe
-	 tJ6nph2HpG07EvYAnY5F0m1jOEa+iO0oLL9EXy7g8L7nG9ZmotwKgnYRgeSN2NTiim
-	 nJpxR+V3W3wLhk8Fv+DJ3e2YBXyhCeCS5PLZlNo+n5FOThv8NTc259BDNb8YQ/sx82
-	 /KtDgj1aRKCvQ==
+	b=m/pAkPoFa7iPT0J0IWlISc7ox0x7g5POXxc8qn90VA1drKBwYZlpM4k1z5J4zeSvO
+	 6Z7aFEGkOStEzc9PAPz+7WyT+cYbfF+B98/mdrQRcPx/CGAzz8CGX2h1LQspwTeCpq
+	 JBKm6Eyy2Vt2iIifT75uBKoRzUGFi8Q6ToMQCCMaNLUtHQbIfGJjpKu7QHKPHRMCpj
+	 cScSkyrmcPBINN1nsk1h2UBZYhmAxvcJHMkwkQTERfuiYUzO1LRXSvmBjdVCxgA+ak
+	 16qfnSR9UwXyq8jXxJL6SVmMq4SKA31S6GjWlhoqUkiQIm5sQWMhp7fiAzeXbtMt8C
+	 pEqpRLjQMHlRw==
 From: Showta Ishizaki <zakinko@snowrabbit.org>
-To: Song Liu <song@kernel.org>,
-	Yu Kuai <yukuai@fygo.io>
-Cc: Li Nan <magiclinan@didiglobal.com>,
-	Ni Xiao <nixiao@fygo.io>,
+To: stable@vger.kernel.org
+Cc: Zhou Minqiang <zhouminqiang2@huawei.com>,
+	Yu Kuai <yukuai@fygo.io>,
+	Song Liu <song@kernel.org>,
 	linux-raid@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
 	Showta Ishizaki <zakinko@snowrabbit.org>
-Subject: [PATCH] md/raid5: don't spin on a stripe that waits for a reshape
- read
-Message-ID: <20261229-md-raid5-delay-1@snowrabbit.org>
+Subject: md/raid10: please take 45c21dacd299 ("fix stale bi_offset in sync_request_write()")
+Date: Tue, 29 Dec 2026 20:44:33 +0900
+Message-ID: <20261229-raid10-stable-0@snowrabbit.org>
 X-Mailing-List: linux-raid@vger.kernel.org
 List-Id: <linux-raid.vger.kernel.org>
 List-Post: <mailto:linux-raid@vger.kernel.org>
@@ -61,61 +60,28 @@ List-Unsubscribe: <mailto:linux-raid+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-raid+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Transfer-Encoding: 7bit
-Date: Tue, 29 Dec 2026 20:44:35 +0900 (JST)
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-While an array is reshaped, a stripe of the new layout must not be written
-until the stripe of the old layout at the same sector has been read.
-handle_stripe() marks it STRIPE_DELAYED to wait for that. But when the
-stripe still has STRIPE_PREREAD_ACTIVE from an earlier delay,
-do_release_stripe() puts it back on handle_list instead of delayed_list,
-and raid5d handles it again at once.
+Hello,
 
-raid5d leaves its loop, and submits its plug, only when it finds nothing to
-handle. If the stripe of the old layout waits for writes that are in this
-plug, they are never submitted, and the reshape and the writes to the array
-hang with raid5d at 100% CPU. Growing a small 4-disk RAID5 to 5 disks while
-it is being written stops like this about once in 60 tries, and shrinking
-one from 5 disks to 4 stops in the same way.
+Could you please queue this commit for the stable trees?
 
-Clear STRIPE_PREREAD_ACTIVE, so that the stripe goes to delayed_list and is
-handled again when the stripe that it waits for is done.
+  45c21dacd299 ("md/raid10: fix stale bi_offset in sync_request_write()")
 
-Fixes: fab363b5ff50 ("raid5: delayed stripe fix")
-Cc: stable@vger.kernel.org
-Signed-off-by: Showta Ishizaki <zakinko@snowrabbit.org>
----
-When a disk also fails during the reshape, my test finds wrong data in the
-array, as often with this patch as without it.  That comes from two other
-bugs, which these fix:
-https://lore.kernel.org/linux-raid/20261225-md-raid5-reshape-0@snowrabbit.org/
-https://lore.kernel.org/linux-raid/20261227-md-raid5-expanded-1@snowrabbit.org/
-With both applied, the test found no wrong data.  It still hung without this
-patch, and ran 9425 times with it.
+raid10d copies from the wrong place when the resync after a reshape has
+to rewrite a block, and it usually oopses in bio_copy_data_iter(). I
+see this on 6.18.71 when a RAID10 is grown from 4 to 5 disks while one
+disk has unreadable sectors. The commit has Fixes: tags for
+cc57858831e3 and d4aa57a1cac3 (5.16), but no Cc: stable.
 
- drivers/md/raid5.c | 6 ++++++
- 1 file changed, 6 insertions(+)
+7.4.y and 7.3.y have bio_reuse(), and the commit applies to 7.4 and 7.3.11
+as it is. The older trees do not have it. The patch in this thread is for
+6.18.y, 6.12.y, 6.6.y and 6.1.y, and clears the one field instead.
 
-diff --git a/drivers/md/raid5.c b/drivers/md/raid5.c
-index 29d4f57..926b677 100644
---- a/drivers/md/raid5.c
-+++ b/drivers/md/raid5.c
-@@ -5376,6 +5376,12 @@ static void handle_stripe(struct stripe_head *sh)
- 			if (!test_and_set_bit(STRIPE_PREREAD_ACTIVE,
- 					      &sh_src->state))
- 				atomic_inc(&conf->preread_active_stripes);
-+			/* sh keeps this from an earlier delay, and would be
-+			 * handled again and again instead of being delayed
-+			 */
-+			if (test_and_clear_bit(STRIPE_PREREAD_ACTIVE,
-+					       &sh->state))
-+				s.dec_preread_active = 1;
- 			raid5_release_stripe(sh_src);
- 			goto finish;
- 		}
+Without the fix I have seen the oops in the same test on 7.4, 7.3.11,
+6.18.71, 6.12.123, 6.6.166 and 6.1.196. With it the test ran six times on
+each of them without an oops, and the data and the mirrors were right.
 
-base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
--- 
-2.54.0 (Apple Git-157)
-
+Thanks,
+Showta Ishizaki
