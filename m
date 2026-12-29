@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798510685;
-	b=4ZIc4iiHgzy3pDVaWEK62bE144Bm0iGRS7PwPeAY7hIG+HcDea/7Selyq76ZFBmmZCw+
-	 DK38Sk7+UqIdrWDpJ6XYW8XyauSAQtZLp+kGgPuH3H4vE9rZzimAlshwsGqiAUeCOagqF
-	 xEauDMnMUYLKQDUUkmx2hzgD2Du8lFBQsvVC/oIl2RQu58OdLeb/MKmzAbQkqzk0F4U/s
-	 bKVj+TmPfT5ZW9enaghjEW3rRdn4ztr1b0JPI6rZxI4RSGDuiLfdZ2BBv6FWZ3IPf18p7
-	 cKjKEv8T7lFSxK38hYIAIXpVqU6aDCGzfkk89UvrePj+by9j9UWi2QnFu8n3pVfnK3Q==
+	b=sO8ABf2G6XlHIOG8SMA8p3uWbYucOfR3PmEhUgGmF89kADavEptVAw753N0T9LGlqfBA
+	 4f1Aludmx8UW0HluATjv5uAeV+JHVieFLN9hz1M48PrrbfJJSnFX/OxbzrTDQX4rsAV6W
+	 PhpO0MWAaFnMrY1urU79/yfkhxkfKK/NRDiVwOH+Tmnp5p6lA7L/9kORl3WcZGK1UOaHq
+	 +GPYQ3Jmx0X4iabLmh4bI6QB8k95osi4qHo9NiqDD+3gGTurBQ2VcUAYc82QLIE3Pk6Iw
+	 eAgQCM3M4eSWz9wDgmx5feA4Z3eeg0iEWUdYPy4BwllH0F7s3kpk/c+IYCrVUAgTVqw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798510685;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
 	 X-CM-SenderInfo;
-	bh=d0ehtZQmXSajaYjhr6dIFBGfDsEvEabyuEvKjRIJKbA=;
-	b=ERNTbhcc3kSd+z6fSAq4j9UwNNjwh9kTr3+4cVTxzEMoJYtRyY08AckYHAdvx5SKaAGZ
-	 mG0b/J+VvMHIAqttT/4tlNbLgqss8iHZsQDpGWw3IHhCD0WbdFwQyEkD9RcS/CvJ3ukcg
-	 l9BW6ku1htFaecvtbRK1KaWBEQ4bauNKVHKoIEhg2iyEycSEg4MlZG/O9VV3jPruvMjKi
-	 BeHUMMHLJbjMQkzyVXQUopkmjHeRT8GJKLjQvrQdTZDNVaRFl4LNQmT+t3T7qtCpXeY/m
-	 +aTmq/RE33VmGjvn4XvYh5+OZqZJwJhBc0fdSaPlyvXwpDCX233sqjz3YH91vy9nMCQ==
+	bh=lqOnO7PM4jc2siPBlPNPcCsA2utDOjgeqijCvBX4bRc=;
+	b=vfhNCpuRIitSWcmwnE4efqpy5Eld7SJOxIcJ1cN+lQVKelFsq0omcNT/avJuJ0f84LLZ
+	 QHTi5mx9ISuRMGghTnz+hSxfflnFtIQJ3zBS6pwkt7rjPCKU75KztHMmRhUQ/Qm12cjas
+	 taVAd1SXJs7kh9qNrlJthEJFfJFOD8oHvx0FoDIaT9oULuj9DeJioi5XPSloun6xwwIJZ
+	 rxn7ZUDiT6Jgm4jHmb4gGIw89YH/E1dW6eiyas9ezwA7hzLYJms0Ud20yoFWzuEqtbpvF
+	 nzfElITDEdXS8PnI+WNXIjScaBQ46TK/8iyXVSq52kqPjzGym0uY1uTOxsoUa9LwJnw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=HgbtaGCC;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b="UkOMnTt/";
 	arc=none smtp.remote-ip=117.135.210.4
 Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB9BF606A682;
-	Tue, 29 Dec 2026 02:18:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BB9BF606A682
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83602606A692;
+	Tue, 29 Dec 2026 02:18:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 83602606A692
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=HgbtaGCC
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=UkOMnTt/
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=d0
-	ehtZQmXSajaYjhr6dIFBGfDsEvEabyuEvKjRIJKbA=; b=HgbtaGCCySsht4/9KS
-	wwDqpGfXf1pdN3UCegSWGFL5gxopiHum+t+x2Hsort9JjnnIQ5z02uOafUBiUWKJ
-	CRnXI1S8nU3e+hwPe2KE5n6c8N9EljAD46lPOAq8WzqPCz8+u/KZSaGlWtUkuQBT
-	8VEB69ulU73y51aO4OFWHU9oc=
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=lq
+	OnO7PM4jc2siPBlPNPcCsA2utDOjgeqijCvBX4bRc=; b=UkOMnTt/098CJqVGEm
+	EOX7OflH8AvRCHdpbDDxAT/x0BUGi9B6oqu+HYLjirQprS6NClY0bsr1CxNTIE3E
+	X3yNVrPvryGV/MgfW9kb893XZCnbBNtTUkzAVyW10AZbtcdVKwV+DU7kykbek11/
+	YPQMZ/JlSlj8YSjqQ8CYMg0f0=
 Received: from localhost.localdomain (unknown [])
-	by gzga-smtp-mtada-g1-0 (Coremail) with SMTP id _____wD3F+5AGDNr8r1mRA--.34977S5;
-	Tue, 29 Dec 2026 10:17:44 +0800 (CST)
+	by gzga-smtp-mtada-g1-0 (Coremail) with SMTP id _____wD3F+5AGDNr8r1mRA--.34977S3;
+	Tue, 29 Dec 2026 10:17:41 +0800 (CST)
 From: "Li Youhong" <dayou5941@163.com>
 To: song@kernel.org,
 	yukuai@fygo.io
@@ -51,9 +51,9 @@ Cc: magiclinan@didiglobal.com,
 	linux-raid@vger.kernel.org,
 	Li Youhong <liyouhong@kylinos.cn>,
 	stable@vger.kernel.org
-Subject: [PATCH v4 3/14] md/raid10: checkpoint reshape before write when reshape is frozen
-Date: Tue, 29 Dec 2026 10:17:22 +0800
-Message-Id: <20261229021733.3418651-4-dayou5941@163.com>
+Subject: [PATCH v4 1/14] md: fix NULL pointer dereference for -writemostly with serialize_policy
+Date: Tue, 29 Dec 2026 10:17:20 +0800
+Message-Id: <20261229021733.3418651-2-dayou5941@163.com>
 X-Mailer: git-send-email 2.25.1
 In-Reply-To: <20261229021733.3418651-1-dayou5941@163.com>
 References: <20261229021733.3418651-1-dayou5941@163.com>
@@ -67,60 +67,55 @@ List-Owner: <mailto:linux-raid+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3F+5AGDNr8r1mRA--.34977S5
-X-Coremail-Antispam: 1Uf129KBjvJXoW7WFy5Wr1kXFW8KrWxWFWfKrg_yoW8tr4Dpa
-	9FkF95ZrWDAws0qa1Dta4xKry5C3yDJry3tw1DW34UArn5tFyIyF4YqFWqkFWDZr95Xr4Y
-	qa1DAFWUCF1j9a7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jlNtsUUUUU=
-X-CM-SenderInfo: 5gd103ivzuiqqrwthudrp/xtbC3Qi-bmszGEjhMwAA3e
+X-CM-TRANSID:_____wD3F+5AGDNr8r1mRA--.34977S3
+X-Coremail-Antispam: 1Uf129KBjvJXoWxJr4rCrykZFy7JFyDGF47twb_yoW8Aw1xpF
+	WIqFWYqr98A34UGwsFya9YvFyYva1UtrW3Kry3C3y3Xa1Fy34fKwsagayjg3sFkrsYyr1U
+	JF1UZw4DA3Z7KFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07UMrW7UUUUU=
+X-CM-SenderInfo: 5gd103ivzuiqqrwthudrp/xtbC3QW+bWszGEXg9gAA3Y
 
 From: Li Youhong <liyouhong@kylinos.cn>
 
-During a reshape, a write between reshape_safe and reshape_progress
-lands on the new layout. raid10_write_request() first updates
-mddev->reshape_position and waits for the superblock write, so that a
-crash cannot restart reshape from the old position and overwrite the
-write with the old data.
+With serialize_policy enabled, rdevs_init_serial() allocates serial
+resources for all the rdevs, and the normal write path of raid1 checks
+MD_SERIALIZE_POLICY, then uses rdev->serial[] for serialization
+directly.
 
-This checkpoint is skipped unless MD_RECOVERY_RESHAPE is set:
+However, writing "-writemostly" to a rdev will call
+mddev_destroy_serial_pool() to free the serial resources of the rdev
+unconditionally, even if serialize_policy is enabled. As a result,
+rdev->serial is NULL while MD_SERIALIZE_POLICY is still set. For an
+array with more than one device, the subsequent normal write to the
+rdev passes the check in wait_for_serialization() and dereferences a
+NULL pointer in check_and_add_serial().
 
-	if (test_bit(MD_RECOVERY_RESHAPE, &mddev->recovery) &&
-	    ...)
+Fix this problem by not freeing serial resources for "-writemostly" if
+serialize_policy is enabled, the rdev still needs them for normal
+writes.
 
-MD_RECOVERY_RESHAPE means a reshape is running by the sync thread, and
-it's cleared once the sync thread is stopped, for example by writing
-'frozen' to sync_action. The reshape is not finished in this case,
-conf->reshape_progress and conf->reshape_safe are still valid, and
-normal writes can continue. A write to the already moved region can
-then go to new_data_offset without updating reshape_position. After a
-crash, reshape restarts from the old reshape_position and copies the
-old data over that write.
-
-Fix this problem by checking conf->reshape_progress instead of
-MD_RECOVERY_RESHAPE. Also skip the checkpoint when reshape_safe equals
-reshape_progress: reshape_position is already up to date in this case.
-Otherwise a bio that crosses reshape_progress would keep writing the
-superblock repeatedly.
-
-Fixes: 3ea7daa5d7fd ("md/raid10: add reshape support")
+Fixes: 3938f5fb82ae ("md: add serialize_policy sysfs node for raid1")
 Cc: stable@vger.kernel.org
 Signed-off-by: Li Youhong <liyouhong@kylinos.cn>
 ---
- drivers/md/raid10.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ drivers/md/md.c | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/md/raid10.c b/drivers/md/raid10.c
-index 8a3bfd0421d3..62ba8442727a 100644
---- a/drivers/md/raid10.c
-+++ b/drivers/md/raid10.c
-@@ -1344,7 +1344,8 @@ static bool raid10_write_request(struct mddev *mddev, struct bio *bio,
- 	sectors = r10_bio->sectors;
- 	regular_request_wait(mddev, conf, bio, sectors);
- 
--	if (test_bit(MD_RECOVERY_RESHAPE, &mddev->recovery) &&
-+	if (conf->reshape_progress != MaxSector &&
-+	    conf->reshape_safe != conf->reshape_progress &&
- 	    (mddev->reshape_backwards
- 	     ? (bio->bi_iter.bi_sector < conf->reshape_safe &&
- 		bio->bi_iter.bi_sector + sectors > conf->reshape_progress)
+diff --git a/drivers/md/md.c b/drivers/md/md.c
+index 05d0890fc1f4..93d1e08f069d 100644
+--- a/drivers/md/md.c
++++ b/drivers/md/md.c
+@@ -3233,7 +3233,12 @@ state_store(struct md_rdev *rdev, const char *buf, size_t len)
+ 		need_update_sb = true;
+ 		err = 0;
+ 	} else if (cmd_match(buf, "-writemostly")) {
+-		mddev_destroy_serial_pool(rdev->mddev, rdev);
++		/*
++		 * With serialize_policy enabled, the rdev still needs the
++		 * serial resources for normal writes, don't free them.
++		 */
++		if (!test_bit(MD_SERIALIZE_POLICY, &rdev->mddev->flags))
++			mddev_destroy_serial_pool(rdev->mddev, rdev);
+ 		clear_bit(WriteMostly, &rdev->flags);
+ 		need_update_sb = true;
+ 		err = 0;
 
