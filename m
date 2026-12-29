@@ -1,31 +1,31 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798551299;
-	b=JIoa/EcOiRT5N8PYxAoAVXnP60P16sD/UqChub5W6lQp4FMsLjU5sttDwDtDyv4Ow3jA
-	 4HrqCkKsMA4HdVH5uY7K4EIxDX+aAZLsE8dhz3XfQ8MCxQH6yH4pER1D02lMba57QCndq
-	 fsjwxkmjYOG1XYUElAQ32/66gdIo6x2bM0D6EWjwi5K3F2xA8D4Sw3dXFuP2rHQWFnUzS
-	 FM2eIwM4k6o7XqqAJiwsagMfkVMu4aDhk4lvQvM1jjXYakPD8iQS1PIz8zQDWmuY7QxlO
-	 lSrWAy6O/W1IvJwzVPbArnRpThkjMz2RPoAJQbawvSfLdprgZHxXM0WEk5LZC8etanw==
+	t=1798551308;
+	b=ncdBEG28ic4iM722YevJr/ZZ9b/FtZaLISG4x5JGYnJVkYXmXCU6LUMKcnejxb8a/5b5
+	 V8G7w42V4b+YYILinsWyA4xao+UNU+jGD+8PA8aq07gHWg4NCEhmnLgzzauDdsmQ23kUF
+	 i/7cF9Obk1A3pRVFe2mHCsfDIxPAL0aNqNujNODvh6O5EHAnRC8gI0lDrc0Whcetudu+m
+	 GP/+uDFSCBjRYymYut1cZQm0NTcz7huchNmTTbzspFFEDzvjU+YdX+roPV2AqEAale8IW
+	 ySjhVCZZU9rKuB0nT5fybl6W+s0teq6jmlYTSGZq9P2yd4L07vAsGjggpm/Ipn1jtDw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798551299;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798551308;
 	h=Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
 	 References:MIME-Version:Content-Transfer-Encoding;
-	bh=o6ZxNWBw+YOzEU9G1emhMt6mNyJ0fjlLS+yHDcAvEuQ=;
-	b=Nlku5TFMLs7jDj/SGao85wOvU5EzhdP8leENS6+7TZPJAUkIn6W9gF0jYK32QlFtxsPd
-	 7Fsuq3puVD6Xi5zyWn02lMiuX8ZgJVd1xXcGxzzddBWa5rvKgBBfnHD2tfPCgEhRwXgph
-	 yw9qiH4GGM4tECrlJezpPsKuqfOhltS84emisOfbtLB6Jhvwj8kXL7ORedzR+KnbS/sUC
-	 /LU3WcioBjknenXF7zio6nGEgx/nRAki+JK7JeEGQMc01RELry0JzGckRnA3qKllQFGIS
-	 qzOnsjZ27+pIgkFCdp7Kw9IC2WsMdsUiZvn89vrh1o0BWBx36LwU2GYTAwkhddSyOIQ==
+	bh=Ob6TSyO9tTJf944XPpJV3Mw0KORSzlwRaLT3hGJKVQk=;
+	b=fwUMMqC4gYiSFDtK/hznEto+Tq930FCc2mSwGq4v3kUNQkd9TmnUwzJ0JbA12NF1b4Q5
+	 rprnZ06fnwcmJAxno09JHrkOvrTfE1+UZhv9J00G7aNLbCBM80jjvXtwam5rJZeh7pnAl
+	 KVZGKCHCmo5SuytQghOD3OPHGR9JxBEYxoP2Wwoa/b65NkwiyQvUrvTj9v07qkrKGo0wt
+	 EZvLUeBYnNdf+0H5gxwRVefK+UQ2Nmz2VrAVjqxAUjd1f6gCE9392taNFQ5MueVG0E1Mt
+	 i8tEXFyHGcy7wyH3guuRgmV8Fwr8aZPcnnt05Y3779hNX0zeHVd5dnOA1y9QWDMe/Kw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9EDCE606A6A1;
-	Tue, 29 Dec 2026 13:34:59 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5FBE21F000D9;
-	Tue, 29 Dec 2026 13:34:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA93F606A692;
+	Tue, 29 Dec 2026 13:35:08 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 514471F000D9;
+	Tue, 29 Dec 2026 13:35:04 +0000 (UTC)
 From: Coly Li <colyli@fygo.io>
 To: linux-block@vger.kernel.org,
 	linux-raid@vger.kernel.org,
@@ -38,9 +38,9 @@ Cc: Jens Axboe <axboe@kernel.dk>,
 	Zheng Qixing <zhengqixing@huawei.com>,
 	Vishal Verma <vishal@kernel.org>,
 	Shin'ichiro Kawasaki <shinichiro.kawasaki@wdc.com>
-Subject: [PATCH 17/25] badblocks: initialize unacked_exist and changed in __badblocks_init()
-Date: Tue, 29 Dec 2026 21:33:35 +0800
-Message-ID: <20261229133343.253158-18-colyli@fygo.io>
+Subject: [PATCH 19/25] badblocks: preserve the caller's IRQ state in _badblocks_clear()
+Date: Tue, 29 Dec 2026 21:33:37 +0800
+Message-ID: <20261229133343.253158-20-colyli@fygo.io>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261229133343.253158-1-colyli@fygo.io>
 References: <20261229133343.253158-1-colyli@fygo.io>
@@ -55,46 +55,73 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-__badblocks_init() resets the record count and allocates a zeroed
-page for the badblocks table, but leaves bb->unacked_exist and
-bb->changed untouched.
+On a zoned null_blk device without memory backing, null_lock_zone()
+acquires the zone spinlock with spin_lock_irq(). Read requests,
+regular writes to sequential zones and zone append requests may
+all call null_handle_badblocks() while holding this lock.
 
-This implicitly assumes that the caller supplies a zero-initialized
-badblocks structure. This assumption may not hold in two cases:
+When badblocks_once is enabled and an I/O request hits a bad block,
+null_handle_badblocks() calls badblocks_clear() to clear the
+corresponding bad range.
 
-1) The caller allocates the badblocks structure without zeroing it.
-2) The caller reuses the badblocks structure after badblocks_exit().
+However, _badblocks_clear() uses write_seqlock_irq() and
+write_sequnlock_irq(). It is possible that  write_sequnlock_irq()
+unconditionally enables local interrupts even though the caller
+still holds the zone spinlock.
 
-In both cases, the flags may incorrectly indicate that the empty
-badblocks table contains unacknowledged records or has been modified.
+This patch uses write_seqlock_irqsave() and
+write_sequnlock_irqrestore() to preserve the caller's IRQ state,
+as _badblocks_set() already does.
 
-This patch initializes bb->unacked_exist and bb->changed to zero
-alongside bb->count in __badblocks_init().
-
-Fixes: 9e0e252a048b ("badblocks: Add core badblock management code")
-Cc: <stable@vger.kernel.org> # 4.5+
+Fixes: 800c24391676 ("null_blk: introduce badblocks_once parameter")
+Cc: <stable@vger.kernel.org> # 6.15+
 Signed-off-by: Coly Li <colyli@fygo.io>
 ---
- block/badblocks.c | 2 ++
- 1 file changed, 2 insertions(+)
+ block/badblocks.c | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
 diff --git a/block/badblocks.c b/block/badblocks.c
-index 07bf45a0897e..65ef4b34ba1c 100644
+index ed69320ecd37..804ec8f68269 100644
 --- a/block/badblocks.c
 +++ b/block/badblocks.c
-@@ -1587,10 +1587,12 @@ EXPORT_SYMBOL_GPL(badblocks_store);
- static int __badblocks_init(struct device *dev, struct badblocks *bb,
- 		int enable)
+@@ -1071,10 +1071,11 @@ static int front_splitting_clear(struct badblocks *bb, int prev,
+ /* Do the exact work to clear bad block range from the bad block table */
+ static bool _badblocks_clear(struct badblocks *bb, sector_t s, sector_t sectors)
  {
- 	bb->dev = dev;
- 	bb->count = 0;
-+	bb->unacked_exist = 0;
-+	bb->changed = 0;
- 	if (enable)
- 		bb->shift = 0;
- 	else
- 		bb->shift = -1;
- 	if (dev)
+ 	struct badblocks_context bad;
+ 	int prev = -1, hint = -1;
++	unsigned long flags;
+ 	sector_t bb_start, bb_end, bb_length;
+ 	sector_t end;
+ 	sector_t len = 0;
+ 	int cleared = 0;
+ 	u64 *p;
+@@ -1123,11 +1124,11 @@ static bool _badblocks_clear(struct badblocks *bb, sector_t s, sector_t sectors)
+ 	if (bb_end <= bb_start)
+ 		return true;
+ 
+ 	bb_length = bb_end - bb_start;
+ 
+-	write_seqlock_irq(&bb->lock);
++	write_seqlock_irqsave(&bb->lock, flags);
+ 
+ 	bad.ack = true;
+ 	p = bb->page;
+ 
+ re_clear:
+@@ -1221,11 +1222,11 @@ static bool _badblocks_clear(struct badblocks *bb, sector_t s, sector_t sectors)
+ 		goto re_clear;
+ 
+ 	if (cleared)
+ 		badblocks_update_unacked(bb);
+ 
+-	write_sequnlock_irq(&bb->lock);
++	write_sequnlock_irqrestore(&bb->lock, flags);
+ 
+ 	if (!cleared)
+ 		return false;
+ 
+ 	return true;
 -- 
 2.47.3
 
