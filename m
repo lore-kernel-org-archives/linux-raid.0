@@ -1,48 +1,48 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.3
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798624639;
-	b=H/YBXt5NaNVY+7bOVZms4bOq3mGHRpMkDsUH+1ziWF1ZXJLBubRhBzDQDMyCk+ip8ija
-	 U4lA/yDKxhBVCNclKoGjMyF8PxOB2JMvgIkRBvvzxwPxVWDPfxMuFSjZ1jAHhtgHq9ijX
-	 i+wzJ1lIW1V+PV8e0WmJMqGnHzzZj5QVD7et8Nb9LDNqEDRwST9y2ntq/S6ISWQ7TEYfO
-	 aLdM4FQ7onficSjoOfoB0j2Dk9bI9jEMdxLqSQLV53QQzg0bISuE0puLdgiDgrUzo3939
-	 S4WHDQNghgIqKBqejRgq09M0xJk+uRYltUNzC2UXnOdlpG5LkvGfT9Y/eN07r4yJcRg==
+	t=1798624635;
+	b=0yiuAj4Lx4QNDA/muWsbk5pd4jEyISdKbQtHrliGYIJ81aL1XYtERdzRzdIXV4UyLr13
+	 /hqwAUPTiFzkRLsbNeZpFo2JeJMnYud0gPLuAm+a2bB1mj55MXN84GDRc/1xYNlYqOQiY
+	 l3kEHIhWh3jNltynThV65o6GRrFvUR9Z49hX9hxaxbzz3t0rFHRxkTZO9ppp1sqt+4qT6
+	 MBzqRyeA42RklfU/pdQu57UNPY0J2fPJO70CIQCssdhq5FIIKY+YUFdqcOycVCN1jfwf2
+	 x/NE0s1/6eHQf4f1Npg9AT3qgrvjo6PrZC6XiGZA8Ervox+pDIaNmxd3W1XL3FmFitw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798624639;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798624635;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
 	 X-CM-SenderInfo;
-	bh=6yME9YubMZUVIqZzy4eDP2oP7bPapMr98LjcdNGTnHM=;
-	b=c/43MXZUKb9qluODQz2hHDcZHG0Ac44Miff/woFQN2PKRimsLqxbJDC8ZJf5lt9mFTNI
-	 ZTYe2emh/1St1imT56YdXC6hfTrlbgiBYjfWtUYY7sbc6ofcPV6h3QNiYAJNVCXItO9de
-	 DCfq+JBU35zZ5JmhrMgiGd954w4pY1+R71MyhUXswu6RP81nSZdG/x4U9UGTVHqoPsWKm
-	 E/qBPhAYtOMONFlkKCE36nFufmaeux4SWfKNw8nzVPKBYsEQulzXHm0TA672cWkXC7vtB
-	 6+ANRaz/LmLM4RGxhC9oiK7CYJGqdfh99r7RdhS164lXO9svF7lUB7fI7tWl7CTO/BA==
+	bh=lqOnO7PM4jc2siPBlPNPcCsA2utDOjgeqijCvBX4bRc=;
+	b=tMDOXma9Zqox4dr2kdwNKB0s0y8xU+2cmYT81FixmgNuZwolvzS2uR/wakv5YCKxTJmu
+	 SjJ7kdjheHOsjVGfv/2SMZ4wxRvOqR3VyYHOsUYJNhNgUQ5sCjVjuNrtxg81oAhU4EhC/
+	 RNy+i/xg6Ga+7dImbebeF7tbHI//lpt1FTctUzlb8Oc3c5nH3xKhNYfFr86k7lyJC3e8w
+	 nIzatVd0Wz7ec6GZ9DSHEflaiNKGZgUBYcoCUC6+3nQujunNQbPZe3XATre3tCthhYZFL
+	 y0XNtn1pWaRh/ik4p6EgxFjnHyIXA7PPwVdKKgAHrCYb6PMGxvUCPeyPfTobDytbsZg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Oet9wtwG;
-	arc=none smtp.remote-ip=117.135.210.3
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.3])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=AW6znnEd;
+	arc=none smtp.remote-ip=117.135.210.4
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 564B2606A68D;
-	Wed, 30 Dec 2026 09:57:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 564B2606A68D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4391A606A686;
+	Wed, 30 Dec 2026 09:57:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4391A606A686
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Oet9wtwG
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=AW6znnEd
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=6y
-	ME9YubMZUVIqZzy4eDP2oP7bPapMr98LjcdNGTnHM=; b=Oet9wtwG/BKzP7yVw9
-	1nyzk27O02mYOPz2+RY3x2Kbf6AGCA2/1hu7/CTVisgqR6V/lwFbYLCaABgxgNss
-	+k7LAcFIEWBFgJcQHcqmM/aYPBP6ll6yw3J6URcISddWAUIQSEkG9lobDhTla/Rx
-	KMEa6adsIQvM95zhNsleSiCN0=
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=lq
+	OnO7PM4jc2siPBlPNPcCsA2utDOjgeqijCvBX4bRc=; b=AW6znnEdlpr50+lRio
+	4tCw5NCvkPe10vb31UYst9S86RM3SuhWIj0IKRvEBeh4mRYOhhjEv7mKErcJDeAb
+	RA96DbJWiVDHd0NlfZ8XREGqKwioptV/5RPM7x6VvoUIA2gGbriyjT3KNioSJLK2
+	Djnc9/ncmq6sjzE4EJiS6fha0=
 Received: from localhost.localdomain (unknown [])
-	by gzga-smtp-mtada-g1-4 (Coremail) with SMTP id _____wD3H9Vd1TRrjJNfSA--.47830S7;
-	Wed, 30 Dec 2026 17:56:52 +0800 (CST)
+	by gzga-smtp-mtada-g1-4 (Coremail) with SMTP id _____wD3H9Vd1TRrjJNfSA--.47830S3;
+	Wed, 30 Dec 2026 17:56:49 +0800 (CST)
 From: "Li Youhong" <dayou5941@163.com>
 To: song@kernel.org,
 	yukuai@fygo.io
@@ -51,9 +51,9 @@ Cc: magiclinan@didiglobal.com,
 	linux-raid@vger.kernel.org,
 	Li Youhong <liyouhong@kylinos.cn>,
 	stable@vger.kernel.org
-Subject: [PATCH v5 5/14] md/raid10: fix wrong data offset for frozen reshape
-Date: Wed, 30 Dec 2026 17:56:34 +0800
-Message-Id: <20261230095643.801655-6-dayou5941@163.com>
+Subject: [PATCH v5 1/14] md: fix NULL pointer dereference for -writemostly with serialize_policy
+Date: Wed, 30 Dec 2026 17:56:30 +0800
+Message-Id: <20261230095643.801655-2-dayou5941@163.com>
 X-Mailer: git-send-email 2.25.1
 In-Reply-To: <20261230095643.801655-1-dayou5941@163.com>
 References: <20261230095643.801655-1-dayou5941@163.com>
@@ -67,67 +67,55 @@ List-Owner: <mailto:linux-raid+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3H9Vd1TRrjJNfSA--.47830S7
-X-Coremail-Antispam: 1Uf129KBjvJXoW7tr15ZF4xtw1xJF47JryrZwb_yoW5JF4Upa
-	y8tFy5WrW8Cr98XFWqvw47Ka4rCw1DGrWYkasIk34DA3s8tFWftFW8C3yjka4qvrs8Zr12
-	qayYgrW7ZF4q9aDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jcb1bUUUUU=
-X-CM-SenderInfo: 5gd103ivzuiqqrwthudrp/xtbC+QV2JWs01WV-mAAA3n
+X-CM-TRANSID:_____wD3H9Vd1TRrjJNfSA--.47830S3
+X-Coremail-Antispam: 1Uf129KBjvJXoWxJr4rCrykZFy7JFyDGF47twb_yoW8Aw1xpF
+	WIqFWYqr98A34UGwsFya9YvFyYva1UtrW3Kry3C3y3Xa1Fy34fKwsagayjg3sFkrsYyr1U
+	JF1UZw4DA3Z7KFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07UMrW7UUUUU=
+X-CM-SenderInfo: 5gd103ivzuiqqrwthudrp/xtbC3gF1JGs01WGieQAA3+
 
 From: Li Youhong <liyouhong@kylinos.cn>
 
-For a reshape that changes the data offset, the data of a block that is
-already moved lives at new_data_offset, and the data of a block that is
-not moved yet lives at data_offset.
+With serialize_policy enabled, rdevs_init_serial() allocates serial
+resources for all the rdevs, and the normal write path of raid1 checks
+MD_SERIALIZE_POLICY, then uses rdev->serial[] for serialization
+directly.
 
-raid10_find_phys() tells the two cases apart with
-conf->reshape_progress, however choose_data_offset() checks
-MD_RECOVERY_RESHAPE instead:
+However, writing "-writemostly" to a rdev will call
+mddev_destroy_serial_pool() to free the serial resources of the rdev
+unconditionally, even if serialize_policy is enabled. As a result,
+rdev->serial is NULL while MD_SERIALIZE_POLICY is still set. For an
+array with more than one device, the subsequent normal write to the
+rdev passes the check in wait_for_serialization() and dereferences a
+NULL pointer in check_and_add_serial().
 
-	if (!test_bit(MD_RECOVERY_RESHAPE, &rdev->mddev->recovery) ||
-	    test_bit(R10BIO_Previous, &r10_bio->state))
-		return rdev->data_offset;
+Fix this problem by not freeing serial resources for "-writemostly" if
+serialize_policy is enabled, the rdev still needs them for normal
+writes.
 
-MD_RECOVERY_RESHAPE means a reshape is running by the sync thread, and
-it's cleared once the sync thread is stopped, for example by writing
-'frozen' to sync_action. The reshape is not finished in this case,
-conf->reshape_progress is still valid and normal IO can continue, then
-IOs to the blocks that are already moved go to data_offset, which is
-the old location, and the wrong data will be read or written.
-
-Fix this problem by using new_data_offset unless the reshape is fully
-finished. The reshape is fully finished only when both
-conf->reshape_progress is MaxSector and MD_RECOVERY_RESHAPE is clear.
-
-Checking reshape_progress covers the frozen case, because the flag is
-already clear while the reshape is incomplete. Checking
-MD_RECOVERY_RESHAPE covers the window after end_reshape(), and the
-window on a clustered array where check_sb_changes() sets
-reshape_progress to MaxSector before the other rdevs are reloaded. In
-those windows the flag is still set, and new_data_offset is still the
-location of the moved data.
-
-Fixes: f8c9e74ff083 ("md/raid10: Introduce 'prev' geometry to support reshape.")
+Fixes: 3938f5fb82ae ("md: add serialize_policy sysfs node for raid1")
 Cc: stable@vger.kernel.org
 Signed-off-by: Li Youhong <liyouhong@kylinos.cn>
 ---
- drivers/md/raid10.c | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ drivers/md/md.c | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/md/raid10.c b/drivers/md/raid10.c
-index ce768771e1bf..245f797abbf5 100644
---- a/drivers/md/raid10.c
-+++ b/drivers/md/raid10.c
-@@ -1067,7 +1067,10 @@ static void unfreeze_array(struct r10conf *conf)
- static sector_t choose_data_offset(struct r10bio *r10_bio,
- 				   struct md_rdev *rdev)
- {
--	if (!test_bit(MD_RECOVERY_RESHAPE, &rdev->mddev->recovery) ||
-+	struct r10conf *conf = rdev->mddev->private;
-+
-+	if ((!test_bit(MD_RECOVERY_RESHAPE, &rdev->mddev->recovery) &&
-+	     conf->reshape_progress == MaxSector) ||
- 	    test_bit(R10BIO_Previous, &r10_bio->state))
- 		return rdev->data_offset;
- 	else
+diff --git a/drivers/md/md.c b/drivers/md/md.c
+index 05d0890fc1f4..93d1e08f069d 100644
+--- a/drivers/md/md.c
++++ b/drivers/md/md.c
+@@ -3233,7 +3233,12 @@ state_store(struct md_rdev *rdev, const char *buf, size_t len)
+ 		need_update_sb = true;
+ 		err = 0;
+ 	} else if (cmd_match(buf, "-writemostly")) {
+-		mddev_destroy_serial_pool(rdev->mddev, rdev);
++		/*
++		 * With serialize_policy enabled, the rdev still needs the
++		 * serial resources for normal writes, don't free them.
++		 */
++		if (!test_bit(MD_SERIALIZE_POLICY, &rdev->mddev->flags))
++			mddev_destroy_serial_pool(rdev->mddev, rdev);
+ 		clear_bit(WriteMostly, &rdev->flags);
+ 		need_update_sb = true;
+ 		err = 0;
 
