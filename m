@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798637740;
-	b=gCOAF8sirnLYG7JsmWN2UrHa0Yn7Q3wYOXgQQnIWyrUuMjFuHE6e1okUA6I1tVXbi1Uy
-	 Gzktm87Dyh/HHP1BnGYlI0CVgeImLtY4r4J1Z08nMTcFB/SWxE5ZLGz2nmGXz/k0jnjY1
-	 k/1qQhHE12xlsBbY1tkPj8itbmvVuKZBKgX1KPd8eBMbdL2/KYptz0RMUW7OJtE8rDQv/
-	 S3WxsF1WdQhnIhtbCAckv8vU86dahM+tfFaLCIlpK40OqKO8XPjJUQEuUimhqfNk1o2w7
-	 1LhEU483GAN1gA35gLNYQxBuYwxaqddIlQ3SVoDoPbvu/3LX4fZ3mhfHrGtAF320Kpg==
+	t=1798637742;
+	b=Z8kKw2d5RT8YS1bKNSd8avszLw0pmKJZrvjuOpjBf33AgREez0s7XvRw5BleIvujaWoU
+	 zj2KFm+4ORa8fSBrNrW9zvoMurAnQ3U7c4V2gVObOaO7JyzBNTxOu8TwFN7/aZWcPDQcV
+	 MjaPbxcbh9tPbQOEpdpDPRPu1UXg1Ky9bkvqGSYqd8FhsiYtq7IbITIetc/qHjCt4RCo5
+	 meKsMpVA2EyDhZGXnoEAYzjv3CofELq4Lg3Y64q4MMDhDifXKWp468zl6vQRKl/2fgSlU
+	 hthjHYbzf4mzBTOtWYNNKc+wgCAF+wYsLt9GHFXFE79agm0aRIo870KRT1Ml1EcwaWA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798637740;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798637742;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=WSadd5IYp3z8RXQQEzQJk4TMHVI1tY6u9kVE4SUhXwE=;
-	b=PYxOQ7xm6PfHgdCEalvSj9i+nOsTjuJFou4UEpehiPaPx9XyOgSDw2181Dy9+UbsoiPd
-	 IHGg0LNs0RoxYUGIxfK7+Il7OQP63L5KjvH6aqTZvTP1g9kFPWX6DZq4MEo0+ZyRSizbc
-	 EHLNXcwIOQkqDHUky2/IsXj0CHSYGgWI04U5cYCswQjj6ahqgYIexz69aWeVg+Xh9WJOt
-	 ynchDETTCc5mkOo8swKYRPCaSkPIkusO1FsQYn+HTh6rRbA8NMrzMIog4TPevmGpRmoTl
-	 j8/sztGdUe+mDTzDwICWC0cqlWRPBHgHNHMJ+8X0thzFg+1Ra7DYqWBjET5MnBD4kyg==
+	bh=7h0mRf2PunK+aod//PZt2DjHfL7Imd4zBikdg2npUkY=;
+	b=mke7GhUYqHvWpViUKbkMskXJB35RDQU/jHQXktGYsb9LrDArmjGkExaeEEABPW1Ahulf
+	 Cx73dauX+wpLO38MZQfWInXHgltAqbzk1FDZlep0b3CrxEIhA0j5QM7d3jootYsz17w6g
+	 c0VFyz2AaNfFp5HxtznWQHaflIoZskiPsWIRlLo9gPKsWuVFUKaTk8jT4LuF9jIZVvED7
+	 iUuxHwl5ngS1qz/ptE3MYh5bI4+nHFkMY5ULZba14oOKk5QfxYftkmdTHmNwBOlJr4nyy
+	 2UqRFNZbESyOFa0EMX4xU2Kncpe1gOtZwPAvj0ZkvbYCp8YHDKMstSNib97I+4Ecn9g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d96dK8oB;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MC5hqyqG;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7AE6606A685;
-	Wed, 30 Dec 2026 13:35:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8DA8606A683;
+	Wed, 30 Dec 2026 13:35:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d96dK8oB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8A94F1F000DB;
-	Wed, 30 Dec 2026 13:35:40 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MC5hqyqG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 78A901F000DA;
+	Wed, 30 Dec 2026 13:35:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798637740;
-	bh=WSadd5IYp3z8RXQQEzQJk4TMHVI1tY6u9kVE4SUhXwE=;
+	s=k20260515; t=1798637742;
+	bh=7h0mRf2PunK+aod//PZt2DjHfL7Imd4zBikdg2npUkY=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=d96dK8oBONhqWcsQ+Dz7dP7RFEr0BF122UNT9LBbh5X8nl9reuMkY9vr42P81CoaP
-	 iBaPCcGhIrf5EF8QyWtn+HccLDB8ykIa/G9lAI4eRFomiLcbvG2gzXIe99LBLBW9Jv
-	 oDM6yaTGY4MAyL8Hdtw1UqAdRdC8Zh6rrtQwRKztsTx5023FqHRXVx4T1B+gEbUjlN
-	 o5iPqlvZD4TrJh/UmJ3jgLL7hTlhTChh5U6vqHcAttmWg5bJf30+JeaADolccis6m0
-	 iF/0GeyDH1Qg8P/sBVxXd/af3lzYxrpF4yJkO55AZPj4PLCV6nRdVJhe3y/uztYSi8
-	 slsQhlLIDCSgA==
-Message-ID: <sashiko-outbox-292865@kernel.org>
+	b=MC5hqyqGbFGAsB2po+kCGQmiCVDRdAE+srtZCpJ2/0abETKdyxRiZQQ6E1AcJL8T0
+	 tNK8AJDtIeM8OhOAnbkGzJUMjEsARnK1+a/kRpdiNSsigRd9R1sgoA+LIVFBqAr7Vo
+	 RlwhQO3l33MYMiOHOfDsQRH5JpSlG13g9C2oWy6WIFwWJgkil08FCvFaYffK5AcXjm
+	 sjRDU3F2NkFaSkF65yHaggV8EQa2bkmAHNg4u6fxI/k2HGhmxccz6eZuFoAXJ0a7B3
+	 3K7VBYJDybSG5pS79GtPutNqpBNa495cFnU1wsYQlqpre/8DToKNcpfQQgJEEvhoUY
+	 JKZmb/dJpo1SQ==
+Message-ID: <sashiko-outbox-292879@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 03/25] badblocks: convert sectors to block units in
- badblocks_check()
+Subject: Re: [PATCH 17/25] badblocks: initialize unacked_exist and changed
+ in __badblocks_init()
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Coly Li" <colyli@fygo.io>, linux-raid@vger.kernel.org, nvdimm@lists.linux.dev
 Cc: yukuai@fygo.io
-In-Reply-To: <20261229133343.253158-4-colyli@fygo.io>
+In-Reply-To: <20261229133343.253158-18-colyli@fygo.io>
 References: <20261229133343.253158-1-colyli@fygo.io>
- <20261229133343.253158-4-colyli@fygo.io>
+ <20261229133343.253158-18-colyli@fygo.io>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-raid@vger.kernel.org
@@ -61,148 +61,49 @@ List-Unsubscribe: <mailto:linux-raid+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-raid+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 30 Dec 2026 13:35:40 +0000
+Date: Wed, 30 Dec 2026 13:35:42 +0000
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] md: unsigned underflow in is_badblock() when first_bad <
-  rdev->data_offset
-- [Medium] block: badblocks_check() overflows sector_t when shifting
-  bad_sectors
-- [Medium] badblocks: unordered bb->shift load before seqlock in
-  badblocks_check()
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] block: __badblocks_init() leaves bb->sector and bb->size
+  uninitialized
 --
 
-commit df7f563df13a1c482244ebfc8cf96932ca06a06e
+commit 90d0bdb03b4033a1318630087f37a5bf20df3078
 Author: Coly Li <colyli@fygo.io>
 
-badblocks: convert sectors to block units in badblocks_check()
+badblocks: initialize unacked_exist and changed in __badblocks_init()
 
-This commit converts the sector range passed to badblocks_check() into
-badblock units using bb->shift before searching in _badblocks_check(), and
-shifts the returned first_bad and bad_sectors back to sectors.
+This commit initializes bb->unacked_exist and bb->changed to zero in
+__badblocks_init() so callers do not have to pass a zeroed struct
+badblocks.
 
 > diff --git a/block/badblocks.c b/block/badblocks.c
-> index 9e09701b0a434..7c6956be8dcc4 100644
+> index 07bf45a0897e6..65ef4b34ba1c8 100644
 > --- a/block/badblocks.c
 > +++ b/block/badblocks.c
-
-[ ... ]
-
-> @@ -1322,26 +1325,32 @@ static int _badblocks_check(struct badblocks *bb,=
- sector_t s, sector_t sectors,
->  int badblocks_check(struct badblocks *bb, sector_t s, sector_t sectors,
->  			sector_t *first_bad, sector_t *bad_sectors)
+> @@ -1586,6 +1586,8 @@ static int __badblocks_init(struct device *dev, str=
+uct badblocks *bb,
 >  {
-> +	sector_t bb_start, bb_length;
->  	unsigned int seq;
->  	int rv;
-> =20
->  	WARN_ON(bb->shift < 0 || sectors =3D=3D 0);
-> =20
-> -	if (bb->shift > 0) {
-> -		/* round the start down, and the end up */
-> -		sector_t target =3D s + sectors;
-> -
-> -		rounddown(s, 1 << bb->shift);
-> -		roundup(target, 1 << bb->shift);
-> -		sectors =3D target - s;
-> -	}
-> +	/*
-> +	 * Convert the sector range to badblock block size units.
-> +	 * Round the start down to the first badblock block size boundary
-> +	 * and round the length from that boundary up to include every
-> +	 * badblock block touched by the original sector range.
-> +	 */
-> +	bb_start =3D s >> bb->shift;
-> +	bb_length =3D ((s + sectors - 1) >> bb->shift) - bb_start + 1;
-> =20
->  retry:
->  	seq =3D read_seqbegin(&bb->lock);
+>  	bb->dev =3D dev;
+>  	bb->count =3D 0;
+> +	bb->unacked_exist =3D 0;
+> +	bb->changed =3D 0;
+>  	if (enable)
+>  		bb->shift =3D 0;
+>  	else
 
-[Severity: Medium]
-Can bb->shift be read as -1 here before read_seqbegin(&bb->lock)?
+[Severity: Low]
+Should __badblocks_init() also initialize bb->sector and bb->size?
 
-On an external-metadata md array, rdev->badblocks.shift starts at -1 and
-state_store() sets it to 0 without suspending active I/O when userspace
-writes external_bbl.  On weakly-ordered architectures (arm64, powerpc,
-riscv), the plain load of rdev->badblocks.count in is_badblock() provides
-only a control dependency and does not order the subsequent plain load of
-bb->shift before read_seqbegin(&bb->lock):
+If a caller passes an unzeroed struct badblocks or reuses one after
+badblocks_exit(), those two fields stay uninitialized or stale.  In md,
+md_update_sb() checks rdev->badblocks.size and calls md_write_metadata()
+with rdev->badblocks.sector if it is non-zero.
 
-CPU0 (sysfs)                      CPU1 (raid I/O)
-state_store() [external_bbl]
-  rdev->badblocks.shift =3D 0;
-badblocks_set()
-  write_seqlock_irqsave(&bb->lock)
-  bb->count =3D 1;
-  write_sequnlock_irqrestore(...)
-                                  is_badblock()
-                                    if (rdev->badblocks.count) /* 1 */
-                                      badblocks_check()
-                                        s >> bb->shift;  <-- stale -1
-                                        read_seqbegin(&bb->lock)
-
-Previously the shift arithmetic was guarded by if (bb->shift > 0), whereas
-now observing stale bb->shift =3D=3D -1 triggers a spurious WARN_ON() and
-performs a negative-count bit shift (undefined behavior).  Reading
-bb->shift with READ_ONCE() inside the seqlock retry loop after
-read_seqbegin(&bb->lock) would order it against bb->count.
-
-> -	rv =3D _badblocks_check(bb, s, sectors, first_bad, bad_sectors);
-> +	rv =3D _badblocks_check(bb, bb_start, bb_length, first_bad, bad_sectors=
-);
->  	if (read_seqretry(&bb->lock, seq))
->  		goto retry;
-> =20
-> +	if (rv) {
-> +		*first_bad <<=3D bb->shift;
-
-[Severity: Medium]
-Does returning a block-aligned *first_bad cause an unsigned underflow in
-md's is_badblock()?
-
-super_1_load() accepts sb->bblog_shift without checking that
-rdev->data_offset is aligned to 1 << sb->bblog_shift.  When data_offset is
-unaligned (for example, bblog_shift =3D 3 and data_offset =3D 2052) and a b=
-ad
-block is recorded at array sector 0, badblocks_check() now returns
-*first_bad =3D 2048, which is smaller than rdev->data_offset:
-
-drivers/md/md.h:is_badblock() {
-	...
-	int rv =3D badblocks_check(&rdev->badblocks, rdev->data_offset + s,
-				sectors, first_bad, bad_sectors);
-	if (rv)
-		*first_bad -=3D rdev->data_offset;
-	...
-}
-
-*first_bad then wraps around to a value near the maximum sector_t.
-Callers such as raid1_write_request() fail the first_bad <=3D sector check,
-compute a negative max_sectors =3D first_bad - sector, bypass the unsigned
-max_sectors < bio_sectors(bio) split check, and write directly to the bad
-rdev.  Clamping *first_bad and trimming *bad_sectors in is_badblock() when
-*first_bad < rdev->data_offset (or requiring aligned data_offset) would
-prevent the underflow.
-
-> +		*bad_sectors <<=3D bb->shift;
-> +	}
-
-[Severity: Medium]
-Can shifting *bad_sectors left by bb->shift overflow sector_t to 0?
-
-super_1_load() only rejects sb->bblog_shift >=3D BITS_PER_TYPE(sector_t),
-allowing shift values in 55..63.  Since BB_LEN can be up to 512, merging
-adjacent blocks (for example via bb_store() in sysfs with bb->shift =3D 63
-and BB_LEN =3D 2) makes *bad_sectors <<=3D bb->shift wrap to 0 while
-badblocks_check() still returns non-zero.
-
-Callers such as raid1_write_request() assume bad_sectors > 0 on a match;
-when bad_sectors =3D=3D 0, they either pass 0 sectors to
-bio_submit_split_bioset() or underflow bad_sectors -=3D (sector - first_bad=
-).
+Zeroing bb->sector and bb->size (or calling memset(bb, 0, sizeof(*bb)) at
+the start of __badblocks_init()) would cover all fields.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261229133343.2531=
-58-1-colyli@fygo.io?part=3D3
+58-1-colyli@fygo.io?part=3D17
