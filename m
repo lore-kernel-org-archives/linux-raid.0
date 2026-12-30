@@ -1,48 +1,48 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.3
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798624635;
-	b=0yiuAj4Lx4QNDA/muWsbk5pd4jEyISdKbQtHrliGYIJ81aL1XYtERdzRzdIXV4UyLr13
-	 /hqwAUPTiFzkRLsbNeZpFo2JeJMnYud0gPLuAm+a2bB1mj55MXN84GDRc/1xYNlYqOQiY
-	 l3kEHIhWh3jNltynThV65o6GRrFvUR9Z49hX9hxaxbzz3t0rFHRxkTZO9ppp1sqt+4qT6
-	 MBzqRyeA42RklfU/pdQu57UNPY0J2fPJO70CIQCssdhq5FIIKY+YUFdqcOycVCN1jfwf2
-	 x/NE0s1/6eHQf4f1Npg9AT3qgrvjo6PrZC6XiGZA8Ervox+pDIaNmxd3W1XL3FmFitw==
+	t=1798624640;
+	b=39JzX8gZVeFIWykLxb9jOYAzns4OyE9cK8/BLIFcoK984R8K3QLaCrZ6oLudwEIs+ZPd
+	 64/P6WUILjlUIB9Q20vjJBNPNAN0GqkAJ6O4caG0XwMG4UXzDpBfQuMtyHgCq6ZDmkv+g
+	 EaqEZtwc7iwqMfY93VwChMZtTMHif7NnPCfPRiGHMLB9qhcSi3UTKBPYKX7VXYT9kcct1
+	 lhryqppBd342Vn+ys1AALrrAVmW46Tk35Yew79fdwtx0xqC9uDD4vEvw8egkjINB0IBIp
+	 7kLZ2Xbf8uIp35K6jvXyyIVyepzPVKe0osOBBfxy/2fFGelpfu65R8nYMtTcmduFEfQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798624635;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798624640;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
 	 X-CM-SenderInfo;
-	bh=lqOnO7PM4jc2siPBlPNPcCsA2utDOjgeqijCvBX4bRc=;
-	b=tMDOXma9Zqox4dr2kdwNKB0s0y8xU+2cmYT81FixmgNuZwolvzS2uR/wakv5YCKxTJmu
-	 SjJ7kdjheHOsjVGfv/2SMZ4wxRvOqR3VyYHOsUYJNhNgUQ5sCjVjuNrtxg81oAhU4EhC/
-	 RNy+i/xg6Ga+7dImbebeF7tbHI//lpt1FTctUzlb8Oc3c5nH3xKhNYfFr86k7lyJC3e8w
-	 nIzatVd0Wz7ec6GZ9DSHEflaiNKGZgUBYcoCUC6+3nQujunNQbPZe3XATre3tCthhYZFL
-	 y0XNtn1pWaRh/ik4p6EgxFjnHyIXA7PPwVdKKgAHrCYb6PMGxvUCPeyPfTobDytbsZg==
+	bh=0a/wEbKIawdDWrRBYuH1vLeZ7sowlcxA+mNtQUY0OMQ=;
+	b=vnM9Nq9ZteLThQeR+IyalucIoi5FAKne5WUQK9pq0spagKTrYBHqEKjkNQQw31yfUN6F
+	 FcaQrNItPYV9jCJ3HX09xsjgWGeL8Mjf2lsbc1X+RA+joufFCxgNxP2sKQDevZK1rSuoE
+	 ZgJW4poMBxr/+SruEG/oyMCeqlVZuTTbx7HW7NzQ/o8pyn1h1YRWMIXpXibU61RTOeU9Y
+	 FPRxy/1LAny4XGVL7yf9ed5JtAu/xSCVe98Ka/OSCGAm/kWROC8VS4lgl2Z8i+T6DrLfj
+	 msJCmM/lXLtwTakF3ICjMajwwFjlboNerruvTSK9hT5imuhMnLOXDd0gcJ/xJMUHuFQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=AW6znnEd;
-	arc=none smtp.remote-ip=117.135.210.4
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=SSpgRQSX;
+	arc=none smtp.remote-ip=220.197.31.3
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.3])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4391A606A686;
-	Wed, 30 Dec 2026 09:57:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4391A606A686
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 734C0606A68F;
+	Wed, 30 Dec 2026 09:57:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 734C0606A68F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=AW6znnEd
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=SSpgRQSX
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=lq
-	OnO7PM4jc2siPBlPNPcCsA2utDOjgeqijCvBX4bRc=; b=AW6znnEdlpr50+lRio
-	4tCw5NCvkPe10vb31UYst9S86RM3SuhWIj0IKRvEBeh4mRYOhhjEv7mKErcJDeAb
-	RA96DbJWiVDHd0NlfZ8XREGqKwioptV/5RPM7x6VvoUIA2gGbriyjT3KNioSJLK2
-	Djnc9/ncmq6sjzE4EJiS6fha0=
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=0a
+	/wEbKIawdDWrRBYuH1vLeZ7sowlcxA+mNtQUY0OMQ=; b=SSpgRQSX/FwTTrZjl0
+	e5kZNdzbDMHbUzcyMeRjCWRJOXWV8CFf/EIj7nbYQbVeKB8ElloKRAYq9F97QDcU
+	149KiCSGBCRnP1k9pXnLVDtkOtg6rjK0xRLjnRwpKpJC0NeKa8WK9K4CQtvOZnDR
+	yQfbrOzqVJL/vh6jS/y5mytj0=
 Received: from localhost.localdomain (unknown [])
-	by gzga-smtp-mtada-g1-4 (Coremail) with SMTP id _____wD3H9Vd1TRrjJNfSA--.47830S3;
-	Wed, 30 Dec 2026 17:56:49 +0800 (CST)
+	by gzga-smtp-mtada-g1-4 (Coremail) with SMTP id _____wD3H9Vd1TRrjJNfSA--.47830S4;
+	Wed, 30 Dec 2026 17:56:50 +0800 (CST)
 From: "Li Youhong" <dayou5941@163.com>
 To: song@kernel.org,
 	yukuai@fygo.io
@@ -51,9 +51,9 @@ Cc: magiclinan@didiglobal.com,
 	linux-raid@vger.kernel.org,
 	Li Youhong <liyouhong@kylinos.cn>,
 	stable@vger.kernel.org
-Subject: [PATCH v5 1/14] md: fix NULL pointer dereference for -writemostly with serialize_policy
-Date: Wed, 30 Dec 2026 17:56:30 +0800
-Message-Id: <20261230095643.801655-2-dayou5941@163.com>
+Subject: [PATCH v5 2/14] md/llbitmap: wake up IOs waiting for the page if suspend timed out
+Date: Wed, 30 Dec 2026 17:56:31 +0800
+Message-Id: <20261230095643.801655-3-dayou5941@163.com>
 X-Mailer: git-send-email 2.25.1
 In-Reply-To: <20261230095643.801655-1-dayou5941@163.com>
 References: <20261230095643.801655-1-dayou5941@163.com>
@@ -67,55 +67,56 @@ List-Owner: <mailto:linux-raid+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3H9Vd1TRrjJNfSA--.47830S3
-X-Coremail-Antispam: 1Uf129KBjvJXoWxJr4rCrykZFy7JFyDGF47twb_yoW8Aw1xpF
-	WIqFWYqr98A34UGwsFya9YvFyYva1UtrW3Kry3C3y3Xa1Fy34fKwsagayjg3sFkrsYyr1U
-	JF1UZw4DA3Z7KFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07UMrW7UUUUU=
-X-CM-SenderInfo: 5gd103ivzuiqqrwthudrp/xtbC3gF1JGs01WGieQAA3+
+X-CM-TRANSID:_____wD3H9Vd1TRrjJNfSA--.47830S4
+X-Coremail-Antispam: 1Uf129KBjvJXoW7KFy5Gr4kuw4xGFyfKw1kuFg_yoW8AFykpF
+	WfGr4FkFs5JF42ga1UAwsxZF1Yvan7trZ3Cry8Aas5Za15KFZ5tw48GFW0q3Z7Crn5JF98
+	tw45Wa93Ga4UCrJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jqeHDUUUUU=
+X-CM-SenderInfo: 5gd103ivzuiqqrwthudrp/xtbC+QJ1JGs01WJ-agAA3X
 
 From: Li Youhong <liyouhong@kylinos.cn>
 
-With serialize_policy enabled, rdevs_init_serial() allocates serial
-resources for all the rdevs, and the normal write path of raid1 checks
-MD_SERIALIZE_POLICY, then uses rdev->serial[] for serialization
-directly.
+llbitmap_suspend_timeout() kills the percpu reference of a page and
+waits for in-flight writes to be done, so that daemon can clear dirty
+bits for the page. If it times out, the percpu reference is resurrected
+and the page is skipped.
 
-However, writing "-writemostly" to a rdev will call
-mddev_destroy_serial_pool() to free the serial resources of the rdev
-unconditionally, even if serialize_policy is enabled. As a result,
-rdev->serial is NULL while MD_SERIALIZE_POLICY is still set. For an
-array with more than one device, the subsequent normal write to the
-rdev passes the check in wait_for_serialization() and dereferences a
-NULL pointer in check_and_add_serial().
+However, IOs that hit the page while the reference was dying are waiting
+in llbitmap_raise_barrier():
 
-Fix this problem by not freeing serial resources for "-writemostly" if
-serialize_policy is enabled, the rdev still needs them for normal
-writes.
+	wait_event(pctl->wait, !percpu_ref_is_dying(&pctl->active));
 
-Fixes: 3938f5fb82ae ("md: add serialize_policy sysfs node for raid1")
+percpu_ref_resurrect() doesn't wake them up, and if no other page is
+dirty but not expired, the daemon timer will not be armed again, in
+this case, the IOs will hang forever. And since those IOs hold the
+reference of mddev->active_io, mddev_suspend() will hang as well.
+
+Fix this problem by waking up the waiting IOs after the reference is
+resurrected.
+
+Fixes: d119bd2e1643 ("md/md-llbitmap: fix percpu_ref not resurrected on suspend timeout")
 Cc: stable@vger.kernel.org
 Signed-off-by: Li Youhong <liyouhong@kylinos.cn>
 ---
- drivers/md/md.c | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ drivers/md/md-llbitmap.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/drivers/md/md.c b/drivers/md/md.c
-index 05d0890fc1f4..93d1e08f069d 100644
---- a/drivers/md/md.c
-+++ b/drivers/md/md.c
-@@ -3233,7 +3233,12 @@ state_store(struct md_rdev *rdev, const char *buf, size_t len)
- 		need_update_sb = true;
- 		err = 0;
- 	} else if (cmd_match(buf, "-writemostly")) {
--		mddev_destroy_serial_pool(rdev->mddev, rdev);
+diff --git a/drivers/md/md-llbitmap.c b/drivers/md/md-llbitmap.c
+index 1c9fcc746ec6..8af29a06e5c9 100644
+--- a/drivers/md/md-llbitmap.c
++++ b/drivers/md/md-llbitmap.c
+@@ -1112,7 +1112,13 @@ static int llbitmap_suspend_timeout(struct llbitmap *llbitmap, int page_idx)
+ 
+ 	if (!wait_event_timeout(pctl->wait, percpu_ref_is_zero(&pctl->active),
+ 			llbitmap->mddev->bitmap_info.daemon_sleep * HZ)) {
 +		/*
-+		 * With serialize_policy enabled, the rdev still needs the
-+		 * serial resources for normal writes, don't free them.
++		 * IOs that hit this page while the reference was dying are
++		 * waiting on pctl->wait, wake them up after the reference is
++		 * resurrected, otherwise they will never be woken up.
 +		 */
-+		if (!test_bit(MD_SERIALIZE_POLICY, &rdev->mddev->flags))
-+			mddev_destroy_serial_pool(rdev->mddev, rdev);
- 		clear_bit(WriteMostly, &rdev->flags);
- 		need_update_sb = true;
- 		err = 0;
+ 		percpu_ref_resurrect(&pctl->active);
++		wake_up(&pctl->wait);
+ 		return -ETIMEDOUT;
+ 	}
+ 
 
