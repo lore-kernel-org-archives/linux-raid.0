@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798637744;
-	b=H9XSl+FxenhiGg2iotvkjz5O53j85VY8IHX5K8kN8RWK5LWcFhDtOuvt7v3kDBQQd91/
-	 X3efuhFFnJIOmZYcwqO5SJjzAGcIWxSnDpd5vXduzlpnv9qsz1wmI999iOE6+gn3ybBgS
-	 oG8g2hc4uGcuY54Ofn4leDZBmyGZP2HGb2vpV7GLyvP6tV7/JDVTL8LshQJ31mh3ehaAX
-	 tSxrnoAy6VkpcLToXJBQh58Puc2iARKWqJ+iRimVC3dQExW4RTpHDyTmild+1SkNubcAh
-	 ImHreDcVSV7ACA1YzEf2B3e5KmFddY2uLDLxblHfewxyGKVP9ElGx3O/O5wyRIZDQtQ==
+	t=1798637741;
+	b=4vdpVAVGU199WYVuERUkbfECmLp75OMcift4f2vft08mmJgA0SFufkBVF3ITFpUT7Vv6
+	 r9dV+POULLXsONE3Ha8WxharuTt273uppYELBN2JYl9Vln037dFlmKoqZcof5McJ0q5RP
+	 gwmx6ircWG0wmYr1V0fcva0xlducfoPEeafa942tslUPjLQYJvA7fcbBHV7J+YWKEobqO
+	 sWdmgr3HQaUwhkrTxl8uasARpp1/cF8fcyBt+KjCHiFVTZoEJ4ytd3Zp2LwhwPBZpW919
+	 IBbC9iMkZzmh7CeN+N86LFsJWnWtIQ8PQhM36qdHA6eiChesiFA/ipOo5qLegwbOG+w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798637744;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798637741;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=XzPdVDJPD8Q7gmRUaMgK9+IX7SP2QaejYV92EtvLlEU=;
-	b=gm+T/Fn/ztPkMuomZds7Kbc0uOvArK2XEEC+ApXov0OmxMZcOXkqUoq0HU8yKx3WTa1s
-	 OqrKd+ZzuBQOcPyyjFRwEl9MaMIOD8XkmGPFkzu9L6efKWdh0yplfVGQnJR74cDf8vREO
-	 xEDSOBDhE/Y1aUq6beoDcNF2hDKwhXOzFYO3s6dwlHl8JToiwVsVVD6GBpZtRTXtZZkof
-	 JSVyJPYHWOu0x8UBonlbaeTzpxH5oZR18suW3OYSln7HKXEZ3fYy3r6KMxZ70LnV7osb3
-	 vvj6eHwYstVysGZif25EB6d500zHmgTi3YDR/lFKohxVREXO2VJQFwoRUsxXSWCbSbA==
+	bh=+CJFzhYZ+VFuY7m0IZqVl8LQ7mtTanWIo7NwopCqPT8=;
+	b=DDRqMQPKtaDBZOUCTj0SUUGBlz5/kjmHB1n1OSfDyuEQwLPsh7M/+EFg/1vXWNs/nRrC
+	 1I4qXZ6kcGW75KodH6EcOe/74HMd6lzhAMNp1cnPHIIRDRP4Kz6DYkm6Wnk/6DJ2SsENJ
+	 0xGCrrIRJXZVoVs484Mt1IsfwcAuZVcouZq1RL9I6Ffla05VBEAIreAqkXZTfxzkePgaz
+	 RrBjTDKtxq2MyBJxkgLLL2ik1N4K1exWNdYpRlUc6adQZiyqnyR2idiFFPpM2zIyChUPq
+	 PJAR98IHEreHqQ93LuDqoDU1zqmcvApn5XL3zkawKq8yfKoSQudFNNTVgX+z9qy/joQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bJ8yRJfC;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WgNUGGJ5;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E887606A68D;
-	Wed, 30 Dec 2026 13:35:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE776606A68F;
+	Wed, 30 Dec 2026 13:35:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bJ8yRJfC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B62741F000DA;
-	Wed, 30 Dec 2026 13:35:43 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WgNUGGJ5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 36E1E1F000DA;
+	Wed, 30 Dec 2026 13:35:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798637743;
-	bh=XzPdVDJPD8Q7gmRUaMgK9+IX7SP2QaejYV92EtvLlEU=;
+	s=k20260515; t=1798637741;
+	bh=+CJFzhYZ+VFuY7m0IZqVl8LQ7mtTanWIo7NwopCqPT8=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=bJ8yRJfCddeJg+WA6jLjeG/Tud9h5/42zpqOoHdfKxk5Vs7VQoBp/8QkgfGbaSDM2
-	 an4n5EuhxvK8DrRsvukff2XHOs9zls1UFiRkHF3sDCfe7y+XmSsbier+zgIgtsIxQv
-	 5A7+a749YIA3fBGTjI9FDO7hFVP5MgalXpThDFXirG6LNm9Yf2K6ma0mnEvVVSNs14
-	 ilpID6dN8nYI6cQg5rf5uHaTu29Ez1CIU6XtBUog46mr3yLCexIUuE0Wbe1kfMoYgy
-	 lxvj0otZ7QLxDrcYghGG9wkxCVO4VLYSMNBo7L+jfTEtmrhJCR9NSbpukPUzKYVTng
-	 4gLSPo+wzngng==
-Message-ID: <sashiko-outbox-292886@kernel.org>
+	b=WgNUGGJ5Hs6vXhlUz4rLB5bOFRGyY8iGEoJnf4gzZFIMRpAKhacuJ7lUtgFodjioo
+	 VkCoYddM1BfRIS31S/h3DTn79l0O0pq5sSdX96RGgSMIp1O2JMOKYnl8Q4JAGlLn1M
+	 GrjXqlXQ0lPvtLCiZu57r8qYBtUiZI75P94EaSI6UtcpQtydEqa0zFuO+JPkyXogAg
+	 6/P5o5jP1rT1antqXn/MPo2+lWUKAjK3dbTupCrEKxoN/YP1NPcFvBz8MYktcj9eov
+	 SA4QTDqYwM1LnKwh//onltKdHczDTRCpXCt/MJ5a3YanF9EquWpRXKB9CHqfrG8pRh
+	 hdxasqTCWh0jA==
+Message-ID: <sashiko-outbox-292869@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 24/25] badblocks: update copyright and authorship
- information
+Subject: Re: [PATCH 07/25] badblocks: check for sector range overflow before
+ block conversion
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Coly Li" <colyli@fygo.io>, linux-raid@vger.kernel.org, nvdimm@lists.linux.dev
 Cc: yukuai@fygo.io
-In-Reply-To: <20261229133343.253158-25-colyli@fygo.io>
+In-Reply-To: <20261229133343.253158-8-colyli@fygo.io>
 References: <20261229133343.253158-1-colyli@fygo.io>
- <20261229133343.253158-25-colyli@fygo.io>
+ <20261229133343.253158-8-colyli@fygo.io>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-raid@vger.kernel.org
@@ -61,53 +61,109 @@ List-Unsubscribe: <mailto:linux-raid+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-raid+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 30 Dec 2026 13:35:43 +0000
+Date: Wed, 30 Dec 2026 13:35:40 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] badblocks: retroactive copyright conflicts with 2023 SUSE
-  authorship
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] block/badblocks: left-shift overflow in badblocks_check() for
+  large shift
+- [Low] block/badblocks: badblocks_store() returns -ENOSPC on range
+  overflow
 --
 
-commit a9e2d7d11f60ece51fd86b96c4f07500696d3efb
+commit f08c1b5b4386ad4eb57b5122bc430136a22d07bb
 Author: Coly Li <colyli@fygo.io>
 
-badblocks: update copyright and authorship information
+badblocks: check for sector range overflow before block conversion
 
-This commit adds a 2023-2026 copyright notice for Coly Li and updates the
-authorship history in the block/badblocks.c file header.
+This commit adds check_add_overflow() checks to _badblocks_set(),
+_badblocks_clear(), and badblocks_check() so that overflowing sector
+ranges are rejected before converting to block units.
 
 > diff --git a/block/badblocks.c b/block/badblocks.c
-> index 56cb87e61db0c..7a9ac6a9e4103 100644
+> index d30202ee5c441..e68379961e660 100644
 > --- a/block/badblocks.c
 > +++ b/block/badblocks.c
-> @@ -2,9 +2,14 @@
->  /*
->   * Bad block management
->   *
-> - * - Heavily based on MD badblocks code from Neil Brown
-> - *
->   * Copyright (c) 2015, Intel Corporation.
-> + * Copyright (c) 2023-2026, Coly Li <colyli@fygo.io>
+
+[ ... ]
+
+> @@ -854,13 +856,16 @@ static bool _badblocks_set(struct badblocks *bb, se=
+ctor_t s, sector_t sectors,
+>  		/* Invalid sectors number */
+>  		return false;
+> =20
+> +	if (check_add_overflow(s, sectors, &end))
+> +		return false;
+> +
+>  	/*
+>  	 * Convert the requested sector range to block units according
+>  	 * to the badblocks block size. Include every block touched by
+>  	 * the requested range.
+>  	 */
+>  	bb_start =3D s >> bb->shift;
+> -	bb_length =3D ((s + sectors - 1) >> bb->shift) - bb_start + 1;
+> +	bb_length =3D ((end - 1) >> bb->shift) - bb_start + 1;
 
 [Severity: Low]
-Does this 2023-2026 personal copyright notice conflict with the ownership
-of the 2023 rewrite?
+Should badblocks_store() also check for sector + length overflow so
+invalid sysfs input returns -EINVAL instead of -ENOSPC?
 
-The 2023 rewrite commits, from c3c6a86e9efc ("badblocks: add helper
-routines for badblock ranges handling") through aa511ff8218b ("badblocks:
-switch to the improved badblock handling code"), were authored under
-colyli@suse.de.  Coly Li also authored no commits to this file in 2024.
+badblocks_store() maps every false return from badblocks_set() to
+-ENOSPC, so writing an overflowing range such as
+"18446744073709551615 1" to sysfs now fails with -ENOSPC even when the
+badblocks table is empty.
 
-Contributions made under an employer address typically vest copyright in
-the employer unless personally retained or assigned, and
-Documentation/process/1.Intro.rst notes that merged kernel code retains
-its original ownership.
+[ ... ]
 
-Unless personal ownership for the 2023 work is confirmed, should this
-notice cover only the verified years (for example, 2026), or attribute the
-2023 work separately?
+> @@ -1326,12 +1335,16 @@ int badblocks_check(struct badblocks *bb, sector_=
+t s, sector_t sectors,
+>  			sector_t *first_bad, sector_t *bad_sectors)
+>  {
+>  	sector_t bb_start, bb_length;
+> +	sector_t end;
+>  	unsigned int seq;
+>  	int rv;
+> =20
+>  	if (WARN_ON(bb->shift < 0 || sectors =3D=3D 0))
+>  		return 0;
+> =20
+> +	if (check_add_overflow(s, sectors, &end))
+> +		return 0;
+> +
+>  	/*
+>  	 * Convert the sector range to badblock block size units.
+>  	 * Round the start down to the first badblock block size boundary
+> @@ -1339,7 +1352,7 @@ int badblocks_check(struct badblocks *bb, sector_t =
+s, sector_t sectors,
+>  	 * badblock block touched by the original sector range.
+>  	 */
+>  	bb_start =3D s >> bb->shift;
+> -	bb_length =3D ((s + sectors - 1) >> bb->shift) - bb_start + 1;
+> +	bb_length =3D ((end - 1) >> bb->shift) - bb_start + 1;
+
+[Severity: Medium]
+Can *bad_sectors <<=3D bb->shift in badblocks_check() still overflow to 0
+when bb->shift >=3D 55?
+
+drivers/md/md.c:super_1_load() allows bb->shift up to 63.  With
+bb->shift =3D=3D 55, s =3D 0, and sectors =3D U64_MAX, check_add_overflow()
+succeeds and _badblocks_set() stores a 512-block record (BB_MAX_LEN).
+When badblocks_check() later matches it:
+
+block/badblocks.c:badblocks_check() {
+    ...
+	if (rv) {
+		*first_bad <<=3D bb->shift;
+		*bad_sectors <<=3D bb->shift;
+	}
+    ...
+}
+
+512ULL << 55 wraps to 0 in 64-bit sector_t, so badblocks_check() returns
+non-zero with *bad_sectors =3D=3D 0, which can confuse callers or stall I/O
+progress loops.  badblocks_show() similarly prints 0 for the sector
+length.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261229133343.2531=
-58-1-colyli@fygo.io?part=3D24
+58-1-colyli@fygo.io?part=3D7
