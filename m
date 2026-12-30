@@ -1,57 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798637742;
-	b=p/6Dw14hKLFUVWxhbl2qCTQ65eLUzzmLlAqWgFZkqojvjNTe5n+ZYTYb3rBCHVg6hhMN
-	 +uHtAbTwaiexvpl/jApFEySAesA6Ca6zB9Hem7xuJOqeC+vlEyI0PBbPvQ/zCymeQSBEv
-	 ebqfM6h27XCbRaPT4h+m2AtReY8xXZj++djiaMPhdq+0UDsbOJ1mg5RAMZQ8qdubYxtyp
-	 BK4DpuHDZJMBbNBShoZa+MpG0mvnagULhx1+u3NH8KEYZMvfJ3SZyuFz8OhVBmrlUlyXm
-	 l2Gs5n9FwYBcYh7iEAlbXiiVVgqd2OJ9OW5gxj/xY5kQd2sok0dv5q52FMWjglP/YsA==
+	t=1798663523;
+	b=uVY9/2ma6rDiTYi4EcyWJyyDt/+ro7kBSDkAkkrFn1e3v0dCULIipDGG2ie9mJzrJj9t
+	 ZYvHY5JRWEZdGUP7lFly/bpz0f5g5sBAoXKHDGGpT5b6/VsDb83qEb6Ndzh82KNzBaUgQ
+	 xVZDwCOMTH+qhB+Ka378pbmoWuENzjBrDxNh5vVMQM2Y5qohWSiSuile3B+gEq4l2FHF9
+	 owXDIG1b0pJJck1f36qexKuItwnYxG0UfLJjtzSVsS4A/kgS0pkGTnxGJeNud7vqfNmuy
+	 AeoYgmyWKc9STA5camAUbSEG6NTBAJK9Fk+Qi6B2XnA/tt/+Wxt9zByZ5WYv+2Hz3Hg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798637742;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=gzpNXIecgrR6l2RO+fUa/8yzJJdu0FfBqFtdJjR5HCU=;
-	b=bHHIrmpOtIFeDrVPLWypSwqcGCN+wiSaDjMJXdivHcLmj2MGLUno9eZBfrvnoDL60TQE
-	 7/N7aLFjfBORgOPcNKxmJdKGXvX0LL2yLmFjxbumQJ3uH89kXQAqXkCmbOjHNAvEzsA26
-	 92n0CpPaOaQNy39CrioLg1dZfiekuTNSttvXvVrDyIKvsQRv9qX/3QCLEntZ963VunAVU
-	 eBl4pD37Zppukt8lpvWQb+HqyflUaBiSsCNLh/hgnFa5D84IA2oID8boPWSD49aQbHGGI
-	 z43/HJs7Kbn80asHQChFoe5D27Qc/ctLOKFLo4//FIC6QBKhCs/yxPDYOBfoSDHJQBQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798663523;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=N6wZPIegGgb72eASmrVe2l4w9ljR2DBTQuYRghYrM5E=;
+	b=zR+uRuRPPkLkNo2O3HYr8l9wQ5Go61w5mfOFHll33UwPEcyBL/LrLAswJ2z4LCYP1ZqQ
+	 uPPwdkDqIOWYR5B2lHJVOTFmc0S6ZgQ4iREGmblhD5tRKUR5dCh4vizzvTWrQpv0MJ4Hm
+	 13IawX/EAvl8pWYh85nAVNY/k6V62b+BJs+GoV3qQ2cVBZ1OUaQuNxjmyv9ZD9b6HCw8Q
+	 hXB6JfihAHLv8kI5pQ0ZZ+JH030pGSiwc5a3uNfrRywZ6FFPj+A6zNEmmX7SuGmWdTutt
+	 xwPUy8rpnaG3jZqiG4dzcRkOo90Y/SB1geLxG1IQgXrEug/tWCBOq8cPox31LABumeg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Sxhc5/Gk";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WdXozOV8;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99831606A31F;
-	Wed, 30 Dec 2026 13:35:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6787606A68B;
+	Wed, 30 Dec 2026 20:45:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Sxhc5/Gk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D4FD91F000D9;
-	Wed, 30 Dec 2026 13:35:41 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WdXozOV8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 874181F000DD;
+	Wed, 30 Dec 2026 20:45:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798637742;
-	bh=gzpNXIecgrR6l2RO+fUa/8yzJJdu0FfBqFtdJjR5HCU=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Sxhc5/GkcJobMBvwgXf7LP7wOJL3pwsFfUvjPR40lcKsROv3w8M5OGMcJ2K1Haf0t
-	 NStYh9wL6NqXn+NsvjhIP9ICY4SV08C6gufIEre1DGsFY8vuruU0g71QyJg2zfQHaK
-	 UzZGNGYWLhDaPeUBlqmivQDtoLHsMS0IHka5o0bgOWFtGcz/gPxkTcW7DL0c40eCHm
-	 xxqIhKSAsVCHUm35vZIwrhJzLR1KasG/muZdPOPn7LlkGzvYnETUudcKTFVihYE1hK
-	 /crUjNytPCxmw9Sn8/1rtAXfrLpyN1Qh3fUwNzHQE/bn6w6IkLo4QiRBSbaC2WdmaE
-	 lj5TuDXtD7ewA==
-Message-ID: <sashiko-outbox-292870@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 08/25] badblocks: validate the shift count before
- converting sector ranges
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Coly Li" <colyli@fygo.io>, linux-raid@vger.kernel.org, nvdimm@lists.linux.dev
-Cc: yukuai@fygo.io
-In-Reply-To: <20261229133343.253158-9-colyli@fygo.io>
-References: <20261229133343.253158-1-colyli@fygo.io>
- <20261229133343.253158-9-colyli@fygo.io>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1798663523;
+	bh=N6wZPIegGgb72eASmrVe2l4w9ljR2DBTQuYRghYrM5E=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=WdXozOV8NkX2POwevPcyZigFX6tEnwWwrWlekxf0RZ8yVURkn9WrnAST011zxt/6E
+	 No5plYCIsIeyWKQ1eq9NdaGoY2AGz9c2628VZ20js28Qt7ZKX3jLFTbhXsNo30Y1lS
+	 fIwlHy1cWBKy5Pmw3nzMQo8ZIXXPQmMDvAqTbhPMwxc39UEPSircQXga1w1ih8KRE8
+	 /xmL7zt2XawCUHRfiyqLgGGjQPkBzP/VeaOPAQ5fLro+xhHjw1ZYbjKnudAHyUgYui
+	 g1kXMOYbbCiJ8G7+djT9IgMFM26K4bXFOougOFcABFANiEnc3/VF/Jojuv+UzVXlCC
+	 aS/TtwNLvI7fg==
+From: Sasha Levin <sashal@kernel.org>
+To: Showta Ishizaki <zakinko@snowrabbit.org>,
+	stable@vger.kernel.org
+Cc: Sasha Levin <sashal@kernel.org>,
+	Zhou Minqiang <zhouminqiang2@huawei.com>,
+	Yu Kuai <yukuai@fygo.io>,
+	Song Liu <song@kernel.org>,
+	linux-raid@vger.kernel.org
+Subject: Re: [PATCH 6.18.y 6.12.y 6.6.y 6.1.y] md/raid10: fix stale bi_offset in sync_request_write()
+Date: Wed, 30 Dec 2026 15:44:50 -0500
+Message-ID: <2026-12-30-1-daily-reply-0018@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261229-raid10-stable-1@snowrabbit.org>
+References: <20261229-raid10-stable-1@snowrabbit.org>
 X-Mailing-List: linux-raid@vger.kernel.org
 List-Id: <linux-raid.vger.kernel.org>
 List-Post: <mailto:linux-raid@vger.kernel.org>
@@ -61,64 +62,14 @@ List-Unsubscribe: <mailto:linux-raid+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-raid+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 30 Dec 2026 13:35:41 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] badblocks: badblocks_shift_valid() allows shift 55..63
-  overflowing length
---
+On Tue, Dec 29, 2026 at 08:44:33PM +0900, Showta Ishizaki wrote:
+> [ Upstream commit 45c21dacd2992c46797d2af5a8244f3d5692e778 ]
 
-commit a9bae8b1736c96b172d47d662f0a6109faf181de
-Author: Coly Li <colyli@fygo.io>
+Queued for 6.18, 6.12, 6.6 and 6.1, and the mainline commit for 7.4 and 7.3,
+thanks.
 
-badblocks: validate the shift count before converting sector ranges
-
-This commit adds badblocks_shift_valid() to check that bb->shift is
-non-negative and less than BITS_PER_TYPE(sector_t), and replaces the
-existing negative-shift checks in _badblocks_set(), _badblocks_clear(),
-badblocks_check(), and badblocks_show().
-
-> diff --git a/block/badblocks.c b/block/badblocks.c
-> index e68379961e660..ec77c33837be8 100644
-> --- a/block/badblocks.c
-> +++ b/block/badblocks.c
-
-[ ... ]
-
-> @@ -836,6 +837,11 @@ static bool try_adjacent_combine(struct badblocks *b=
-b, int prev)
->  	return false;
->  }
-> =20
-> +static bool badblocks_shift_valid(const struct badblocks *bb)
-> +{
-> +	return (bb->shift >=3D 0 && bb->shift < BITS_PER_TYPE(sector_t));
-> +}
-> +
->  /* Do exact work to set bad block range into the bad block table */
->  static bool _badblocks_set(struct badblocks *bb, sector_t s, sector_t se=
-ctors,
->  			   int acknowledged)
-
-[Severity: Medium]
-Can bb->shift values from 55 to 63 still overflow *bad_sectors in
-badblocks_check() and the length in badblocks_show()?
-
-A badblocks entry stores a length up to BB_MAX_LEN (512), so shifting
-bb_length left by bb->shift wraps 64-bit sector_t to 0 for shifts in
-55..63.  super_1_load() in drivers/md/md.c accepts sb->bblog_shift up
-to 63, where badblocks_set(bb, (1ULL << 63) - 1, 2, 1) stores length 2.
-
-When badblocks_check() matches that entry, *bad_sectors <<=3D bb->shift
-wraps to 0 while returning non-zero, and badblocks_show() emits a zero
-length to sysfs.  MD callers like raid1_check_read_range() assume
-bad_sectors > 0 on a hit and compute a zero or negative read length.
-
-Should badblocks_shift_valid() account for BB_MAX_LEN (requiring
-bb->shift < BITS_PER_TYPE(sector_t) - 9), or should the block-to-sector
-conversions handle overflow?
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261229133343.2531=
-58-1-colyli@fygo.io?part=3D8
+-- 
+Thanks,
+Sasha
