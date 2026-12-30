@@ -1,57 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798624862;
-	b=aiH7W0DvMNq/O5oWPb3i1108tLDCFDIM1U9ixS3tt+7hKcdM0ZbQKvYaGD9ll+U+/XEn
-	 rGJXrQlYiq1mv8jOmce0lWKH/Tu5v9sHav/brGB77Ob8tCs8KbklQE9jv2uDPwU4ZaPnn
-	 ohh6d3GsWq/VzKBY8jrIcUmUcXvkXUVHqHqEi69GWwqpo6ujuLqXxtCyJbz+U6OhU2BgO
-	 OSoLSIPgr85y7G9Ko2DBW0QFzLpmr+GUgsIr7s+e5qry7JQN0ioQKaZJRT2s+duQRlQlE
-	 p2bjdP7YNIvq7W0Is6vYsOcO2SDdmK0DZcGk8n3+gdJW+H6h6jqEUZZNCfF+AYAokpw==
+	b=1zNAGW4b1cYct/blqh0FlKUofkaAZb8gq+7YOMGnhMYKz6aJpoX9GAMYFIOczVI7CuNQ
+	 EKmbXVNfdZ4WiA+9X64Us1gXeX2vqBwiQyLGsRsaDh/VeVLid8ZYLCMFBy0idobgoBRqG
+	 MfRXrMpl5V8Qj/crL/X76N/SfGa+X4FAsV57p8QzKEgEFSHrlyDgV1zEhgTgM2P6Hs3Ek
+	 UWxrNNlZ2fMl8BqnKAj7lYGEY9mUlgaEoO13JIa5gJuS5iekZ7eL8qIxhstgEGUfdKybb
+	 2T55YpJNmt3PX16KGs5CBjhziwsz7StcovDzFXJTe/nSx+nctrn/lJfdWJGcR6zHYTQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798624862;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
 	 X-CM-SenderInfo;
-	bh=UDtbKnjsTYl//YJokVhyPBlavdXraDyQElKfVxGVjPA=;
-	b=iW7g13S5tCiFt35W98RHNG3MJsiSG3/+xzXNj4cWhbSeMLoxrIzqXAQmhBAqKa+YNohR
-	 Q7zgrXGa8H8VQiMgaRTBYO20laeQayYMkbGlcNglUlUW/Q2psPriLtod9CEZi8zHISFKN
-	 Mt+L8J21lEKsnu+iIFD1Es+KFCx4X3ehexpCCU6CelYQNyVOi/ZYz6bCN+k60BxDxqF0n
-	 er+ATlhAsiPrwBPJR3WtDVeUIi3Vd/VJJGCKZRvcAFFsN5zDGEM5ZXsTghyi6AchmBCP+
-	 UAZozum7zd0jNr3rBfGo8njmzeeBym1sYAJ7ixBEZaz6GtOjN0TfmrwlDz65hIhn4pA==
+	bh=i6WyfbrHlUj2xEIPRImu9D4iqIy3UWqiAdjEvvur5sI=;
+	b=CxbbjO8OU9tVXYv6UFDn6uAVa+hk0tP/FVYAXRS/PhxGP7AuGJDN5Kci8Aw9OdYu3ZkY
+	 /KMlIyV7CywvYw7Reg6u+EwrSk77RyauCT631w+QrtdK3lKg1hCVlfyU1Dc8w+vt3905L
+	 xcTvSH1ckOIJU5Lv5wi1J525z1p1YcogAlubfzsVQabEdz9vRXhsic4sf1IS/sC9q1JVP
+	 VElEZQoabRT6xg3t3b9NaMPts93iLPNT4AisyEqtuO69ibBOl2U75ty1VI88O62k3DyHX
+	 jpztvyKHYDpyayFmkUuAZJriVJ7pB7FnQji6PPVSnvc6jL/iCSxGxSNq2drbeDFg/gw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=nHRFpHO0;
-	arc=none smtp.remote-ip=117.135.210.4
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=aY1t+r65;
+	arc=none smtp.remote-ip=117.135.210.5
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41A41606A682;
-	Wed, 30 Dec 2026 10:00:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 41A41606A682
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA629606A335;
+	Wed, 30 Dec 2026 10:00:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA629606A335
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=nHRFpHO0
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=aY1t+r65
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=UD
-	tbKnjsTYl//YJokVhyPBlavdXraDyQElKfVxGVjPA=; b=nHRFpHO0PVKktlLP5n
-	gh6GOdMDyya/AaQCBl17JfuLVU3gDAdTpeuTJrGGbo6vgO+vydX5lQ9GIaFmglnJ
-	6j03mMiEf6CR4f9+VWBjXr+QBsoXLVaEbatSUuccP3uqjbIQjC+oQAgji4NUCjgp
-	vsr1pQCWH1ZMCYOp5TQfSvIw4=
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=i6
+	WyfbrHlUj2xEIPRImu9D4iqIy3UWqiAdjEvvur5sI=; b=aY1t+r65jzJb2T0+7V
+	neOXNPnl6YehMXeZS+Ge3jbI3Y8cAXKegvXos/vnhxYKxHZPwR9B4G1makwMHgoE
+	VCIDt5RNk5480mSR4zWjDri55nCk4bHGqAwFcYZlsjQKERggFPdZshMlJAFjJO9c
+	rFzJgIP3zpVL9tOW91a1jhPio=
 Received: from localhost.localdomain (unknown [])
-	by gzga-smtp-mtada-g1-3 (Coremail) with SMTP id _____wD3P7lN1jRr81pASA--.40861S4;
-	Wed, 30 Dec 2026 18:00:47 +0800 (CST)
+	by gzga-smtp-mtada-g1-3 (Coremail) with SMTP id _____wD3P7lN1jRr81pASA--.40861S2;
+	Wed, 30 Dec 2026 18:00:45 +0800 (CST)
 From: "Li Youhong" <dayou5941@163.com>
 To: linux-raid@vger.kernel.org
 Cc: Song Liu <song@kernel.org>,
 	Yu Kuai <yukuai3@huawei.com>,
 	Li Youhong <liyouhong@kylinos.cn>,
 	stable@vger.kernel.org
-Subject: [PATCH v5 13/14] md/raid10: use the data IO offset for bad block accounting
-Date: Wed, 30 Dec 2026 18:00:43 +0800
-Message-Id: <20261230100044.814590-3-dayou5941@163.com>
+Subject: [PATCH v5 11/14] md/raid5-ppl: fix wrong device sector for PPL IO during reshape
+Date: Wed, 30 Dec 2026 18:00:41 +0800
+Message-Id: <20261230100044.814590-1-dayou5941@163.com>
 X-Mailer: git-send-email 2.25.1
 In-Reply-To: <20261230095643.801655-1-dayou5941@163.com>
 References: <20261230095643.801655-1-dayou5941@163.com>
@@ -65,346 +65,117 @@ List-Owner: <mailto:linux-raid+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3P7lN1jRr81pASA--.40861S4
-X-Coremail-Antispam: 1Uf129KBjvAXoW3KF4Utw1DuF1fWF47AFW5KFg_yoW8Jr15Wo
-	Wrtw13uw15Xr13WrWktFyFyr4Yga98uryrJwsY9rs8Grs8uws0kw1fGryrX3y3Jay3ZFyU
-	J34vqFyrAFWvyrW3n29KB7ZKAUJUUUU8529EdanIXcx71UUUUU7v73VFW2AGmfu7bjvjm3
-	AaLaJ3UbIYCTnIWIevJa73UjIFyTuYvjxU3_HUUUUUU
-X-CM-SenderInfo: 5gd103ivzuiqqrwthudrp/xtbC+Q+wX2s01k+OLwAA3+
+X-CM-TRANSID:_____wD3P7lN1jRr81pASA--.40861S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxXw43uw1UXF4UCw45Kw1rJFb_yoWrZw1fp3
+	95ta4SyrZ8Xry5Jw47JFWkCFWFq3s5G3yUt343G34I9w4fKryvyayUJFW8WFy0yr95Cw47
+	J3y5trW5uFnagFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jnNVgUUUUU=
+X-CM-SenderInfo: 5gd103ivzuiqqrwthudrp/xtbC3Q2wX2s01k2zzgAA3G
 
 From: Li Youhong <liyouhong@kylinos.cn>
 
-Bad blocks are stored as absolute sectors on the member disk.
-rdev_set_badblocks() and rdev_clear_badblocks() add rdev->data_offset
-or rdev->new_data_offset according to is_new. is_badblock() always
-adds rdev->data_offset, and raid10 always passes is_new 0.
+raid5-ppl passes the location of the PPL header and of the logged
+partial parity to sync_page_io() as rdev->ppl.sector - rdev->data_offset,
+so that sync_page_io() adds the data offset back and the bio reaches
+rdev->ppl.sector. The PPL is stored before the data area, so this sector
+is negative.
 
-That is wrong while a reshape that changes the data offset is
-incomplete. A block that has already been moved is accessed at
-new_data_offset, but the bad block check and update still use
-data_offset:
+sync_page_io() compares the sector it receives with
+mddev->reshape_position to choose between rdev->data_offset and
+rdev->new_data_offset. That comparison only makes sense for an array
+sector. Once a reshape that increases the data offset is configured,
+mddev->reshape_position is not MaxSector and mddev->reshape_backwards is
+set. The comparison then holds for the negative PPL sector, and
+new_data_offset is used. The PPL header is read from and written to
+rdev->ppl.sector - data_offset + new_data_offset.
 
-	data_offset = 2048
-	new_data_offset = 4096
-	sector = 1000
-	IO address: 5096
-	bad block address: 3048
+RAID5 with PPL can not run a reshape, check_reshape() rejects it, but a
+reshape can still be configured:
 
-The same mismatch exists in the normal read and write paths, in
-wait_blocked_dev(), and in the read-error recovery that now issues IO
-with choose_data_offset(). A write can then clear or record a bad
-block at the old location, and a known bad block at the new location
-can be missed.
+	mdadm --grow /dev/md0 --data-offset=<new offset>
 
-Fix this problem by checking and updating bad blocks at the data
-offset of the IO. Add is_badblock_at() and rdev_has_badblock_at(),
-which take is_new like rdev_set_badblocks() and rdev_clear_badblocks()
-do, and pass is_new from raid10 whenever the IO uses a data offset
-other than rdev->data_offset.
+The reshape stays configured and never runs. The array is started with
+mddev->reshape_position set each time, and at each start:
 
-The completion handlers of a write must not calculate is_new again
-from the reshape state when the write completes: the state can have
-changed by then, and the result can differ from the offset that the
-write was submitted with. So raid10_find_phys() records in
-R10BIO_NewDataOffset whether the data of the IO is at
-rdev->new_data_offset, and the completion handlers use that record.
+- ppl_load_distributed() does not find the PPL header, so the entries
+  of the log are not recovered.
+- ppl_write_empty_header() zeroes the PPL space, then writes the header
+  to the wrong sector, which is in the data that still lives at
+  rdev->data_offset, and corrupts the array.
 
-This includes fix_recovery_read_error(), where it doesn't change
-anything because recovery can't run until the reshape is finished.
-The other resync and recovery paths use rdev->data_offset directly,
-so they keep is_new 0.
+This was reproduced with a 3 disk raid5 with PPL enabled, a data offset
+of 4096 sectors and a new data offset of 34816 sectors. After the array
+was stopped and assembled again, the header was read from and written to
+sector 30736 of the member disks instead of sector 16, and a 1 MiB
+region of the array no longer matched the data written before.
 
-Note that this issue only exists if new_data_offset doesn't match
-data_offset.
+Fix this problem by passing the device sector of the PPL header and of
+the logged partial parity to sync_page_io_at(), with 0 as the data
+offset, so that the sector is used as given. sync_page_io_at() is added
+by the earlier patch "md: add sync_page_io_at()" in this series.
 
-Fixes: f8c9e74ff083 ("md/raid10: Introduce 'prev' geometry to support reshape.")
+Fixes: 4536bf9ba2d0 ("raid5-ppl: load and recover the log")
 Cc: stable@vger.kernel.org
 Signed-off-by: Li Youhong <liyouhong@kylinos.cn>
 ---
- drivers/md/md.h     | 45 +++++++++++++++++---------
- drivers/md/raid10.c | 79 +++++++++++++++++++++++++++++++++------------
- drivers/md/raid10.h |  4 +++
- 3 files changed, 92 insertions(+), 36 deletions(-)
+ drivers/md/raid5-ppl.c | 25 ++++++++++++-------------
+ 1 file changed, 12 insertions(+), 13 deletions(-)
 
-diff --git a/drivers/md/md.h b/drivers/md/md.h
-index d31211d2b210..2da3398c1881 100644
---- a/drivers/md/md.h
-+++ b/drivers/md/md.h
-@@ -296,36 +296,49 @@ enum flag_bits {
- 	Nonrot,			/* non-rotational device (SSD) */
- };
+diff --git a/drivers/md/raid5-ppl.c b/drivers/md/raid5-ppl.c
+index 2e459d4c65e5..083a62ad60d4 100644
+--- a/drivers/md/raid5-ppl.c
++++ b/drivers/md/raid5-ppl.c
+@@ -905,10 +905,10 @@ static int ppl_recover_entry(struct ppl_log *log, struct ppl_header_entry *e,
+ 			pr_debug("%s:%*s reading pp disk sector %llu\n",
+ 				 __func__, indent, "",
+ 				 (unsigned long long)(ppl_sector + i));
+-			if (!sync_page_io(log->rdev,
+-					ppl_sector - log->rdev->data_offset + i,
+-					block_size, page2, REQ_OP_READ,
+-					false)) {
++			if (!sync_page_io_at(log->rdev,
++					     ppl_sector + i,
++					     block_size, page2, REQ_OP_READ,
++					     0)) {
+ 				pr_debug("%s:%*s read failed!\n", __func__,
+ 					 indent, "");
+ 				md_error(mddev, log->rdev);
+@@ -983,8 +983,8 @@ static int ppl_recover(struct ppl_log *log, struct ppl_header *pplhdr,
+ 		while (pp_size) {
+ 			int s = pp_size > PAGE_SIZE ? PAGE_SIZE : pp_size;
  
--static inline int is_badblock(struct md_rdev *rdev, sector_t s, sector_t sectors,
--			      sector_t *first_bad, sector_t *bad_sectors)
-+static inline int is_badblock_at(struct md_rdev *rdev, sector_t s,
-+				 sector_t sectors, int is_new,
-+				 sector_t *first_bad, sector_t *bad_sectors)
- {
- 	if (unlikely(rdev->badblocks.count)) {
--		sector_t data_offset = READ_ONCE(rdev->data_offset);
--		int rv;
--
--		rv = badblocks_check(&rdev->badblocks, data_offset + s,
--				    sectors,
--				    first_bad, bad_sectors);
-+		sector_t offset = is_new ? READ_ONCE(rdev->new_data_offset)
-+				 : READ_ONCE(rdev->data_offset);
-+		int rv = badblocks_check(&rdev->badblocks, offset + s,
-+					sectors,
-+					first_bad, bad_sectors);
- 		if (rv) {
--			/* The bad range can start before data_offset */
--			if (*first_bad < data_offset) {
--				*bad_sectors -= data_offset - *first_bad;
--				*first_bad = data_offset;
-+			/* The bad range can start before offset */
-+			if (*first_bad < offset) {
-+				*bad_sectors -= offset - *first_bad;
-+				*first_bad = offset;
- 			}
--			*first_bad -= data_offset;
-+			*first_bad -= offset;
- 		}
- 		return rv;
+-			if (!sync_page_io(rdev, sector - rdev->data_offset,
+-					s, page, REQ_OP_READ, false)) {
++			if (!sync_page_io_at(rdev, sector, s,
++					     page, REQ_OP_READ, 0)) {
+ 				md_error(mddev, rdev);
+ 				ret = -EIO;
+ 				goto out;
+@@ -1046,9 +1046,9 @@ static int ppl_write_empty_header(struct ppl_log *log)
+ 	pplhdr->signature = cpu_to_le32(log->ppl_conf->signature);
+ 	pplhdr->checksum = cpu_to_le32(~crc32c(~0, pplhdr, PAGE_SIZE));
+ 
+-	if (!sync_page_io(rdev, rdev->ppl.sector - rdev->data_offset,
+-			  PPL_HEADER_SIZE, page, REQ_OP_WRITE | REQ_SYNC |
+-			  REQ_FUA, false)) {
++	if (!sync_page_io_at(rdev, rdev->ppl.sector,
++			      PPL_HEADER_SIZE, page, REQ_OP_WRITE | REQ_SYNC |
++			      REQ_FUA, 0)) {
+ 		md_error(rdev->mddev, rdev);
+ 		ret = -EIO;
  	}
- 	return 0;
- }
+@@ -1083,10 +1083,9 @@ static int ppl_load_distributed(struct ppl_log *log)
  
--static inline int rdev_has_badblock(struct md_rdev *rdev, sector_t s,
--				    sector_t sectors)
-+static inline int is_badblock(struct md_rdev *rdev, sector_t s, sector_t sectors,
-+			      sector_t *first_bad, sector_t *bad_sectors)
-+{
-+	return is_badblock_at(rdev, s, sectors, 0, first_bad, bad_sectors);
-+}
-+
-+static inline int rdev_has_badblock_at(struct md_rdev *rdev, sector_t s,
-+				       sector_t sectors, int is_new)
- {
- 	sector_t first_bad;
- 	sector_t bad_sectors;
- 
--	return is_badblock(rdev, s, sectors, &first_bad, &bad_sectors);
-+	return is_badblock_at(rdev, s, sectors, is_new, &first_bad,
-+			      &bad_sectors);
-+}
-+
-+static inline int rdev_has_badblock(struct md_rdev *rdev, sector_t s,
-+				    sector_t sectors)
-+{
-+	return rdev_has_badblock_at(rdev, s, sectors, 0);
- }
- 
- extern bool rdev_set_badblocks(struct md_rdev *rdev, sector_t s, sector_t sectors,
-diff --git a/drivers/md/raid10.c b/drivers/md/raid10.c
-index 5b6207e3c43d..9380e60b8584 100644
---- a/drivers/md/raid10.c
-+++ b/drivers/md/raid10.c
-@@ -71,6 +71,7 @@ static void allow_barrier(struct r10conf *conf);
- static void lower_barrier(struct r10conf *conf);
- static int _enough(struct r10conf *conf, int previous, int ignore);
- static int enough(struct r10conf *conf, int ignore);
-+static int r10_bio_is_new(struct r10bio *r10_bio);
- static sector_t reshape_request(struct mddev *mddev, sector_t sector_nr,
- 				int *skipped);
- static void reshape_request_write(struct mddev *mddev, struct r10bio *r10_bio);
-@@ -539,8 +540,9 @@ static void raid10_end_write_request(struct bio *bio)
- 			set_bit(R10BIO_Uptodate, &r10_bio->state);
- 
- 		/* Maybe we can clear some bad blocks. */
--		if (rdev_has_badblock(rdev, r10_bio->devs[slot].addr,
--				      r10_bio->sectors) &&
-+		if (rdev_has_badblock_at(rdev, r10_bio->devs[slot].addr,
-+					 r10_bio->sectors,
-+					 r10_bio_is_new(r10_bio)) &&
- 		    !ignore_error) {
- 			bio_put(bio);
- 			if (repl)
-@@ -664,6 +666,18 @@ static void raid10_find_phys(struct r10conf *conf, struct r10bio *r10bio)
- 	} else
- 		clear_bit(R10BIO_Previous, &r10bio->state);
- 
-+	/*
-+	 * Record which data offset the IO uses, so that the same offset
-+	 * is used for the bad blocks when the IO completes, even if the
-+	 * reshape state changes in between.
-+	 */
-+	if (!test_bit(R10BIO_Previous, &r10bio->state) &&
-+	    (conf->reshape_progress != MaxSector ||
-+	     test_bit(MD_RECOVERY_RESHAPE, &conf->mddev->recovery)))
-+		set_bit(R10BIO_NewDataOffset, &r10bio->state);
-+	else
-+		clear_bit(R10BIO_NewDataOffset, &r10bio->state);
-+
- 	__raid10_find_phys(geo, r10bio);
- }
- 
-@@ -783,8 +797,9 @@ static struct md_rdev *read_balance(struct r10conf *conf,
- 			continue;
- 
- 		dev_sector = r10_bio->devs[slot].addr;
--		if (is_badblock(rdev, dev_sector, sectors,
--				&first_bad, &bad_sectors)) {
-+		if (is_badblock_at(rdev, dev_sector, sectors,
-+				   r10_bio_is_new(r10_bio),
-+				   &first_bad, &bad_sectors)) {
- 			if (best_dist < MaxSector)
- 				/* Already have a better slot */
- 				continue;
-@@ -1077,6 +1092,17 @@ static sector_t choose_data_offset(struct r10bio *r10_bio,
- 		return rdev->new_data_offset;
- }
- 
-+/*
-+ * Whether the data of an IO is at rdev->new_data_offset.  raid10_find_phys()
-+ * recorded this when the IO was submitted.  It must not be calculated again
-+ * from the reshape state when the IO completes, because the state can have
-+ * changed in between.
-+ */
-+static int r10_bio_is_new(struct r10bio *r10_bio)
-+{
-+	return test_bit(R10BIO_NewDataOffset, &r10_bio->state);
-+}
-+
- static void raid10_unplug(struct blk_plug_cb *cb, bool from_schedule)
- {
- 	struct raid1_plug_cb *plug = container_of(cb, struct raid1_plug_cb, cb);
-@@ -1290,8 +1316,9 @@ static bool wait_blocked_dev(struct mddev *mddev, struct r10bio *r10_bio)
- 			 */
- 			if (test_bit(WriteErrorSeen, &rdev->flags) &&
- 			    r10_bio->sectors &&
--			    rdev_has_badblock(rdev, dev_sector,
--					      r10_bio->sectors) < 0)
-+			    rdev_has_badblock_at(rdev, dev_sector,
-+						 r10_bio->sectors,
-+						 r10_bio_is_new(r10_bio)) < 0)
- 				/*
- 				 * Mustn't write here until the bad
- 				 * block is acknowledged
-@@ -1412,8 +1439,9 @@ static bool raid10_write_request(struct mddev *mddev, struct bio *bio,
- 			sector_t bad_sectors;
- 			int is_bad;
- 
--			is_bad = is_badblock(rdev, dev_sector, max_sectors,
--					     &first_bad, &bad_sectors);
-+			is_bad = is_badblock_at(rdev, dev_sector, max_sectors,
-+						r10_bio_is_new(r10_bio),
-+						&first_bad, &bad_sectors);
- 			if (is_bad && first_bad <= dev_sector) {
- 				/* Cannot write here at all */
- 				bad_sectors -= (dev_sector - first_bad);
-@@ -2500,13 +2528,17 @@ static void fix_recovery_read_error(struct r10bio *r10_bio)
- 			 * it really is bad so there is no loss in not
- 			 * recording it yet
- 			 */
--			rdev_set_badblocks(rdev, addr, s, 0);
-+			rdev_set_badblocks(rdev, addr, s,
-+					   r10_bio_is_new(r10_bio));
- 
- 			if (rdev != conf->mirrors[dw].rdev) {
- 				/* need bad block on destination too */
- 				struct md_rdev *rdev2 = conf->mirrors[dw].rdev;
-+				int is_new;
-+
-+				is_new = r10_bio_is_new(r10_bio);
- 				addr = r10_bio->devs[1].addr + sect;
--				ok = rdev_set_badblocks(rdev2, addr, s, 0);
-+				ok = rdev_set_badblocks(rdev2, addr, s, is_new);
- 				if (!ok) {
- 					/* just abort the recovery */
- 					pr_notice("md/raid10:%s: recovery aborted due to read error\n",
-@@ -2567,7 +2599,9 @@ static int r10_sync_page_io(struct md_rdev *rdev, sector_t sector,
- 			    int sectors, struct page *page, enum req_op op,
- 			    sector_t data_offset)
- {
--	if (rdev_has_badblock(rdev, sector, sectors) &&
-+	int is_new = data_offset != rdev->data_offset;
-+
-+	if (rdev_has_badblock_at(rdev, sector, sectors, is_new) &&
- 	    (op == REQ_OP_READ || test_bit(WriteErrorSeen, &rdev->flags)))
- 		return -1;
- 	if (sync_page_io_at(rdev, sector, sectors << 9, page, op,
-@@ -2578,7 +2612,7 @@ static int r10_sync_page_io(struct md_rdev *rdev, sector_t sector,
- 		rdev_record_write_error(rdev);
- 	}
- 	/* need to record an error - either for the block or the device */
--	rdev_set_badblocks(rdev, sector, sectors, 0);
-+	rdev_set_badblocks(rdev, sector, sectors, is_new);
- 	return 0;
- }
- 
-@@ -2627,9 +2661,10 @@ static void fix_read_error(struct r10conf *conf, struct mddev *mddev, struct r10
- 			if (rdev &&
- 			    test_bit(In_sync, &rdev->flags) &&
- 			    !test_bit(Faulty, &rdev->flags) &&
--			    rdev_has_badblock(rdev,
--					      r10_bio->devs[sl].addr + sect,
--					      s) == 0) {
-+			    rdev_has_badblock_at(rdev,
-+						 r10_bio->devs[sl].addr + sect,
-+						 s,
-+						 r10_bio_is_new(r10_bio)) == 0) {
- 				atomic_inc(&rdev->nr_pending);
- 				success = sync_page_io_at(rdev,
- 							  r10_bio->devs[sl].addr +
-@@ -2659,7 +2694,7 @@ static void fix_read_error(struct r10conf *conf, struct mddev *mddev, struct r10
- 				    rdev,
- 				    r10_bio->devs[slot].addr
- 				    + sect,
--				    s, 0)) {
-+				    s, r10_bio_is_new(r10_bio))) {
- 				r10_bio->devs[slot].bio
- 					= IO_BLOCKED;
- 			}
-@@ -2786,11 +2821,13 @@ static void narrow_write_error(struct r10bio *r10_bio, int i)
- 		bio_trim(wbio, sector - bio->bi_iter.bi_sector, sectors);
- 		wsector = r10_bio->devs[i].addr + (sector - r10_bio->sector);
- 		wbio->bi_iter.bi_sector = wsector +
--				   choose_data_offset(r10_bio, rdev);
-+				   (r10_bio_is_new(r10_bio) ?
-+				    rdev->new_data_offset : rdev->data_offset);
- 		wbio->bi_opf = REQ_OP_WRITE;
- 
- 		if (submit_bio_wait(wbio) &&
--		    !rdev_set_badblocks(rdev, wsector, sectors, 0)) {
-+		    !rdev_set_badblocks(rdev, wsector, sectors,
-+					r10_bio_is_new(r10_bio))) {
- 			/*
- 			 * Badblocks set failed, disk marked Faulty.
- 			 * No further operations needed.
-@@ -2898,7 +2935,8 @@ static void handle_write_completed(struct r10conf *conf, struct r10bio *r10_bio)
- 				rdev_clear_badblocks(
- 					rdev,
- 					r10_bio->devs[m].addr,
--					r10_bio->sectors, 0);
-+					r10_bio->sectors,
-+					r10_bio_is_new(r10_bio));
- 				rdev_dec_pending(rdev, conf->mddev);
- 			} else if (bio != NULL && bio->bi_status) {
- 				fail = true;
-@@ -2911,7 +2949,8 @@ static void handle_write_completed(struct r10conf *conf, struct r10bio *r10_bio)
- 				rdev_clear_badblocks(
- 					rdev,
- 					r10_bio->devs[m].addr,
--					r10_bio->sectors, 0);
-+					r10_bio->sectors,
-+					r10_bio_is_new(r10_bio));
- 				rdev_dec_pending(rdev, conf->mddev);
- 			}
- 		}
-diff --git a/drivers/md/raid10.h b/drivers/md/raid10.h
-index b711626a5db7..347c9939f2ed 100644
---- a/drivers/md/raid10.h
-+++ b/drivers/md/raid10.h
-@@ -172,6 +172,10 @@ enum r10bio_state {
-  * flag is set
-  */
- 	R10BIO_Previous,
-+	/* The data of this IO is at rdev->new_data_offset, see
-+	 * r10_bio_is_new()
-+	 */
-+	R10BIO_NewDataOffset,
- /* failfast devices did receive failfast requests. */
- 	R10BIO_FailFast,
- 	R10BIO_Discard,
+ 	/* searching ppl area for latest ppl */
+ 	while (pplhdr_offset < rdev->ppl.size - (PPL_HEADER_SIZE >> 9)) {
+-		if (!sync_page_io(rdev,
+-				  rdev->ppl.sector - rdev->data_offset +
+-				  pplhdr_offset, PAGE_SIZE, page, REQ_OP_READ,
+-				  false)) {
++		if (!sync_page_io_at(rdev,
++				     rdev->ppl.sector + pplhdr_offset,
++				     PAGE_SIZE, page, REQ_OP_READ, 0)) {
+ 			md_error(mddev, rdev);
+ 			ret = -EIO;
+ 			/* if not able to read - don't recover any PPL */
 
