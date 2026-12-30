@@ -1,58 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.2
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798624634;
-	b=TJGAadgfdF5dO/5hnrjejntjS0Q5WXHWOzAMj3sYBKwrhonAtQ+wJceACdYarmvvot3J
-	 AAHkCKp+Vz0+lGRHr96tvUsuKCzY76qCirDjZLvB3L6+dS9gtQ0U9Xio3/gp8fMbb/0y7
-	 QtVR4EhjY3Jg0l6qgLcCm2izJZSkZSHzd9zqcSez5UJCyFaBQdEP6cFpc0kVuvozQzYCc
-	 HMrrfhW+Ww0ICFBGbBPP3DXlwXWlKzl0tY9QVHLkbLsBBj8ZvptmMHGQFlLZCoFsYZC4I
-	 ulkZ7dLNUeLdpQWn+dp0tsC/xHeJutFTggKiNwrNt8ukWv70OiPW8oA2h1aEgIxzXLA==
+	t=1798624635;
+	b=c17GXPBUvcXO3PQ1bAhgJFcm21Dvr8cozE9AaC7599AcXO+Tcg3r8Wg91QI+KSuxzefK
+	 ICslWxXEQ0KacZehdd7akhfbjOouOM8BmYVk339qDL1O8EFtxpWA/x8OpxLuuOd7oNXlZ
+	 ++M2n9rq3EndqVtE8CO2TBdG5tHYyUBuC0SOz677betCMky5EFcATFgkX59ahFzo2+E9o
+	 F/wav+8Ykhnddj0rZ9Oq7zjIxdgoiy11LLDFJ1Xbx7YAbG2WkfPVA3Y1kyhqCYKfAFIes
+	 Xa73Nie6jjZZEVEcFlegu7pb8XjehxmqaCDKEWEL3Yh6U5wuFIo5vYJ8cYAJ7+fCZ9Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798624634;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798624635;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
 	 X-CM-SenderInfo;
-	bh=l4dtsXKm4/lC6Gc579050NCW6qK6umzEGdI2C0FlcMw=;
-	b=h9/tTa5xGJHun6/evOKJC6B+LXHWPKkoEShdt+U3u3H43NuJmql7bZ+bzUnDgbMsbgVU
-	 ha+3HYZv14ds2NDJDDgW4J5SRIf7gy6XxokepaU/u1q6g4Nnjx3Exg0kqNvNZU/UUsOQw
-	 7Fit73Q0zlMLs3sbE9mQn5pBMFHYOFyBvQWjTDCWp/zShu3dI3Jt89itA3bzdG2RG9lPR
-	 H0hcahnhnMH2OQ42aYozUxkwNtfvv0fNM2Qz+Zq8H6fCuu+OivVUp2ej9XgkBabr4TbJM
-	 NU+PhExvXl13Nk+AnVymqK71G/C9ghbNh3p8ZwIJYfLAJxRtJxVkHN7gciOEJU2EgEQ==
+	bh=JoaEIBVv3xMtNk4Ps4n09MbkvDyBqwr5So6m9Ah6G+k=;
+	b=sZsbWN/b5+2+aU9Er0+TeoNA4TObyA7nSttyY1Aa56YQem3jFZnNcMRGem+xXLxZf+L0
+	 SZNVpevRSGEYdq2L6gvPH0HXbLA5GiqC9HwFp2rh6SxsLfm8uVfFL2A32Wddvz7gl3t7H
+	 4w83gu1OzgGQAFsaS8TB6WbFLYtxTXHFft6n5t59cmNrxQNjawH1f2JUGW7jSpmz1j1/T
+	 K3g9mJkbnhHdQ4vklXhGtgwMpZIzLinpRZFmbz9oVfBQRkIjI+29sKacBxhEsYR/mDG59
+	 Ae1lHXBZFsyum4dr7WBxr2jkzyeRZ5Rgt0ssM6cQBDY8ny+tKVn3ZM7UfFEAFEnMVVQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=lleiqLCt;
-	arc=none smtp.remote-ip=220.197.31.4
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=IBX6g2qL;
+	arc=none smtp.remote-ip=220.197.31.2
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 260FF606A335
-	for <linux-raid@vger.kernel.org>; Wed, 30 Dec 2026 09:57:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 260FF606A335
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBB6E606A684;
+	Wed, 30 Dec 2026 09:57:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EBB6E606A684
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=lleiqLCt
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=IBX6g2qL
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=l4
-	dtsXKm4/lC6Gc579050NCW6qK6umzEGdI2C0FlcMw=; b=lleiqLCtU9qahs5LhW
-	JmOPM7CF39R3UOqCIJ41Yhg/a2Duijpr6L90ExqYPp5DypZUFx1CscKF81O9zvLQ
-	G8S/cCuBuLKrITxu5bkGUml4S2E+vhZpPvt6i3YgJPlt/Sj4JLu5yx95LvYLZqdc
-	I/TlMGftqjMLhTjNSF5/yofv8=
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=Jo
+	aEIBVv3xMtNk4Ps4n09MbkvDyBqwr5So6m9Ah6G+k=; b=IBX6g2qLL0TkFaEWmD
+	60YHPnmWl1scL8eGji4pZ03sLUtrRLRQKDFf2yQ30Z9q3m/hckdvOZz/6HMSmV7b
+	QzzbwYIkeZy8Xr2qXCFs46dAQOHq+4ZVq2DdIaTeoXUNrNcf2boLexheHmHRUs2H
+	qzTu6che0/sgZZpqq7wU+3Lx8=
 Received: from localhost.localdomain (unknown [])
-	by gzga-smtp-mtada-g1-4 (Coremail) with SMTP id _____wD3H9Vd1TRrjJNfSA--.47830S8;
-	Wed, 30 Dec 2026 17:56:54 +0800 (CST)
+	by gzga-smtp-mtada-g1-4 (Coremail) with SMTP id _____wD3H9Vd1TRrjJNfSA--.47830S10;
+	Wed, 30 Dec 2026 17:56:56 +0800 (CST)
 From: "Li Youhong" <dayou5941@163.com>
 To: song@kernel.org,
 	yukuai@fygo.io
 Cc: magiclinan@didiglobal.com,
 	xiao@kernel.org,
 	linux-raid@vger.kernel.org,
-	Li Youhong <liyouhong@kylinos.cn>
-Subject: [PATCH v5 6/14] md: add sync_page_io_at()
-Date: Wed, 30 Dec 2026 17:56:35 +0800
-Message-Id: <20261230095643.801655-7-dayou5941@163.com>
+	Li Youhong <liyouhong@kylinos.cn>,
+	stable@vger.kernel.org
+Subject: [PATCH v5 8/14] md/raid10: fix wrong page address for reshape read error
+Date: Wed, 30 Dec 2026 17:56:37 +0800
+Message-Id: <20261230095643.801655-9-dayou5941@163.com>
 X-Mailer: git-send-email 2.25.1
 In-Reply-To: <20261230095643.801655-1-dayou5941@163.com>
 References: <20261230095643.801655-1-dayou5941@163.com>
@@ -66,124 +67,41 @@ List-Owner: <mailto:linux-raid+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3H9Vd1TRrjJNfSA--.47830S8
-X-Coremail-Antispam: 1Uf129KBjvJXoWxGF1UJr4DWFW5uFy3KFyrXrb_yoWrCr43pa
-	45JFyfA3y5Zr4fXw17XFn7uasYqasa9rWUtry3C34fZw1xKryvyF4UtFy09FyDGF98Cr47
-	t3yjqFW3u3Z3W3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07URCJQUUUUU=
-X-CM-SenderInfo: 5gd103ivzuiqqrwthudrp/xtbC3gZ2JWs01WaiwQAA3E
+X-CM-TRANSID:_____wD3H9Vd1TRrjJNfSA--.47830S10
+X-Coremail-Antispam: 1Uf129KBjvdXoWrtFWDGry5KrW3Jw17JFW5KFg_yoWkXFbE93
+	Z5ZrZIqr1IkF1Sgr1ruw1a9rW2v3W8uryxGF4vqFZIv3yrZrn7ur45ury8tw1DCrWUXF98
+	Crn8Ww12yF1DAjkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
+	9fnUUvcSsGvfC2KfnxnUUI43ZEXa7IU0eRRtUUUUU==
+X-CM-SenderInfo: 5gd103ivzuiqqrwthudrp/xtbC3Qh3Jms01WimCgAA3K
 
 From: Li Youhong <liyouhong@kylinos.cn>
 
-sync_page_io() chooses between rdev->data_offset and rdev->new_data_offset
-by comparing the sector it is given with mddev->reshape_position, which is
-an array sector. A caller that passes a sector that is not an array
-sector can't use that choice and needs to give the data offset itself.
+handle_reshape_read_error() calculates the address of each page with
+'idx * PAGE_SIZE', however idx is the index of the page and the
+address is in sector, as a result, data of other blocks will be read
+and written to all copies by reshape for pages other than the first
+one. Fix this problem by calculating the address of each page with
+'idx * (PAGE_SIZE >> 9)'.
 
-Add sync_page_io_at() for such callers. It takes the data offset as an
-argument and uses it as given. Both functions submit the IO through the
-same helper, __sync_page_io(), and sync_page_io() keeps its behavior.
-
-This patch doesn't change any behavior. The next patch uses the new
-helper to fix raid10, and the raid5-ppl fix in this series uses it as
-well, so they depend on it.
-
+Fixes: 3ea7daa5d7fd ("md/raid10: add reshape support")
+Cc: stable@vger.kernel.org
 Signed-off-by: Li Youhong <liyouhong@kylinos.cn>
 ---
- drivers/md/md.c | 54 ++++++++++++++++++++++++++++++++++++++++---------
- drivers/md/md.h |  3 +++
- 2 files changed, 48 insertions(+), 9 deletions(-)
+ drivers/md/raid10.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/md/md.c b/drivers/md/md.c
-index 93d1e08f069d..31f953248482 100644
---- a/drivers/md/md.c
-+++ b/drivers/md/md.c
-@@ -1188,8 +1188,9 @@ int md_super_wait(struct mddev *mddev)
- 	return 0;
- }
+diff --git a/drivers/md/raid10.c b/drivers/md/raid10.c
+index dfefc4373f93..95b6fc5fb877 100644
+--- a/drivers/md/raid10.c
++++ b/drivers/md/raid10.c
+@@ -4960,7 +4960,8 @@ static int handle_reshape_read_error(struct mddev *mddev,
+ 			    !test_bit(In_sync, &rdev->flags))
+ 				goto failed;
  
--int sync_page_io(struct md_rdev *rdev, sector_t sector, int size,
--		 struct page *page, blk_opf_t opf, bool metadata_op)
-+static int __sync_page_io(struct md_rdev *rdev, sector_t sector, int size,
-+			  struct page *page, blk_opf_t opf, bool metadata_op,
-+			  sector_t data_offset)
- {
- 	struct bio bio;
- 	struct bio_vec bvec;
-@@ -1199,19 +1200,54 @@ int sync_page_io(struct md_rdev *rdev, sector_t sector, int size,
- 	else
- 		bio_init(&bio, rdev->bdev, &bvec, 1, opf);
- 
-+	bio.bi_iter.bi_sector = sector + data_offset;
-+	__bio_add_page(&bio, page, size, 0);
-+
-+	submit_bio_wait(&bio);
-+
-+	return !bio.bi_status;
-+}
-+
-+/**
-+ * sync_page_io_at - synchronously submit a page of IO to a device with
-+ *		     the given data offset.
-+ * @rdev:		device to write/read
-+ * @sector:		sector to write/read (in 512-byte sectors), relative
-+ *			to @data_offset
-+ * @size:		size of the page, bytes
-+ * @page:		page to write/read
-+ * @opf:		operation flags (e.g. REQ_OP_READ)
-+ * @data_offset:	data offset of @sector in @rdev
-+ *
-+ * Same as sync_page_io(), except that the data offset is provided by the
-+ * caller. This must be used if @sector is not an array sector, because
-+ * sync_page_io() chooses the data offset by comparing @sector with
-+ * mddev->reshape_position, which is an array sector.
-+ */
-+int sync_page_io_at(struct md_rdev *rdev, sector_t sector, int size,
-+		    struct page *page, blk_opf_t opf, sector_t data_offset)
-+{
-+	return __sync_page_io(rdev, sector, size, page, opf, false,
-+			      data_offset);
-+}
-+EXPORT_SYMBOL_GPL(sync_page_io_at);
-+
-+int sync_page_io(struct md_rdev *rdev, sector_t sector, int size,
-+		 struct page *page, blk_opf_t opf, bool metadata_op)
-+{
-+	sector_t data_offset;
-+
- 	if (metadata_op)
--		bio.bi_iter.bi_sector = sector + rdev->sb_start;
-+		data_offset = rdev->sb_start;
- 	else if (rdev->mddev->reshape_position != MaxSector &&
- 		 (rdev->mddev->reshape_backwards ==
- 		  (sector >= rdev->mddev->reshape_position)))
--		bio.bi_iter.bi_sector = sector + rdev->new_data_offset;
-+		data_offset = rdev->new_data_offset;
- 	else
--		bio.bi_iter.bi_sector = sector + rdev->data_offset;
--	__bio_add_page(&bio, page, size, 0);
-+		data_offset = rdev->data_offset;
- 
--	submit_bio_wait(&bio);
--
--	return !bio.bi_status;
-+	return __sync_page_io(rdev, sector, size, page, opf, metadata_op,
-+			      data_offset);
- }
- EXPORT_SYMBOL_GPL(sync_page_io);
- 
-diff --git a/drivers/md/md.h b/drivers/md/md.h
-index 6440da292105..a42d1ae60031 100644
---- a/drivers/md/md.h
-+++ b/drivers/md/md.h
-@@ -937,6 +937,9 @@ void md_write_metadata(struct mddev *mddev, struct md_rdev *rdev,
- extern int md_super_wait(struct mddev *mddev);
- extern int sync_page_io(struct md_rdev *rdev, sector_t sector, int size,
- 		struct page *page, blk_opf_t opf, bool metadata_op);
-+extern int sync_page_io_at(struct md_rdev *rdev, sector_t sector, int size,
-+			   struct page *page, blk_opf_t opf,
-+			   sector_t data_offset);
- extern void md_do_sync(struct md_thread *thread);
- extern void md_new_event(void);
- extern void md_allow_write(struct mddev *mddev);
+-			addr = r10b->devs[slot].addr + idx * PAGE_SIZE;
++			addr = r10b->devs[slot].addr +
++				idx * (PAGE_SIZE >> 9);
+ 			atomic_inc(&rdev->nr_pending);
+ 			success = sync_page_io_at(rdev,
+ 						  addr,
 
