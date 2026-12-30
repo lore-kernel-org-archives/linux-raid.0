@@ -1,48 +1,48 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798624639;
-	b=J88vjegpSQMe+aPyaUOLmxli2/uVm2gy/j70As+OxfScoxIygXMnqVDq6M2Bxk42EYVr
-	 NRb45Ux2GuSF7RSLOC5RePaS4deEAqOkXDN8d4JAgmP7LFGBfXI9h2kIeNsEumajvvPTY
-	 Qolu9+wayPdoa4CNMjxAMsb4ocX4Gw5nL4eZZ+H1zi7zJhGAs1bPxW0FG3vdgzL5XEJqM
-	 40H0FjfuhckwONF8tEXr1K9DLj4j+7kB4olTqoKB1dTVfXRTOtQ8zn0fxFLlaxgcNn7xv
-	 wkSme9eIklWAbLWRFvZBDMZLA3fl3iOwmk/IegHTMbyqY8Iu/WFjR4U5/FJaJdaQfZA==
+	t=1798624634;
+	b=W+8oZZuNt133Jmg1diFERck/64ziT1Xal1U7bJRfB6oXLURDc7IENG84+7s9E/ULKnO4
+	 s+C9AUqkae4c64DdD7Wbfp1C0tAe0aCXM9P5A3hhHRb9U0CYP94Li2F0mreQf8j2DYlK+
+	 B/bw36UeDSoz6XBDhz847ghjW6gJoiCYQANP6NtgRMVf6fi7QP5oaO5qoNLgYP39NPhhO
+	 DfyYGYlQD40nEIrKQOxAmq/hKfZqi/KKZ27LpKJZdIlHiec0ukuap5mMnL/oCJe/5c1nC
+	 /t5UPlOLlLsEc4qVqzGbcphliAzN+LzS98OW2XXt9YCEMcFfuDoCUvEl59EPjWywnBg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798624639;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798624634;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
 	 X-CM-SenderInfo;
-	bh=b/ljEQgqgah2y1+groE8uK6228dAX+3uQIQJvGClhUU=;
-	b=KeV0hZ95RGyK32fALBxfabH2dgFwvBMvFYYhETL+hllbEDONdN7u2Su7knFmol3nrzer
-	 3maPlHS/yQ+qFIaDH9bPnTzCNd8dKmuhUA5DXpSmZh0DuLaj6ppmVSCosz8Up4RfBB6Zk
-	 +z2Rj97HMsYXX8n7qjU5PKvMt277QWMAunIGdAlEZ1GLTPa677b+EpRAgvuSk4mWNHT+/
-	 oL6pcnrv+Q8vi9UcO7CsMwdTvG4Jrwc9hbM9Wz4e/bt4Lbrs6+B5v1uXSzQ9s9Dsfd5Q4
-	 EoUVapzDsoqR40fNEfyyTKxyAgVN1l49NQbOJabeYBl5rt/MsZBk7VN4zzd791ur5Sg==
+	bh=d0ehtZQmXSajaYjhr6dIFBGfDsEvEabyuEvKjRIJKbA=;
+	b=W4GVzAlzgpGFUTHhn9w4Zkp/Ffg3GqR4CGs2QG0Cl74WiAtJgknXVH74SO5T3qt4ZuAI
+	 A7RnrevUzFUd6kM7HqPm4idujB6ebHt62zMStDmse/FmHILngo1o6OS5mg6h1YJUbuw7s
+	 0v7Htr13NYO0dU7I+iRHtd+eHQJyecekh4x4kanRHFJhCdVNoT1hzCln9zcfp6A/0TvCK
+	 uhSattis0r0e5TMGV5pN+ABXgrlXf0KtDEG1sCZ3ghV5KMaJE1VP9Tx75n1tRmKSzVIYl
+	 1N14rYVvXaCSr8jj3B2uh9nfb4mBbSZG734xBhS2haPaQjcJyc8/DPrV5TefYJ1zx9Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=BgK8m36r;
-	arc=none smtp.remote-ip=220.197.31.5
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.5])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=nDnMUta5;
+	arc=none smtp.remote-ip=220.197.31.4
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18920606A335;
-	Wed, 30 Dec 2026 09:57:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 18920606A335
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A1B3606A682;
+	Wed, 30 Dec 2026 09:57:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3A1B3606A682
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=BgK8m36r
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=nDnMUta5
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=b/
-	ljEQgqgah2y1+groE8uK6228dAX+3uQIQJvGClhUU=; b=BgK8m36r8/Tvfwsw6Q
-	8alzCuV47bue1U8P0eeeVc9qkvowqJ6D0dH0kfTyVGJp4+IOlW6+1/hLWEkWI5qV
-	ikNvKwyJ1tCc4+tQoEcBpLOKju1iWgZmcD3oSImORs5akRwDuqV/MX8hr0Mrzbu5
-	HjXIcBAqqwJq5zA7hQzdNHaR8=
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=d0
+	ehtZQmXSajaYjhr6dIFBGfDsEvEabyuEvKjRIJKbA=; b=nDnMUta57qQXE9946q
+	Ffi08R4S7nlJZCHJW2g22muRDiDku9rd5TCos3SMJqXz3HTHZDQLBZIBuBUJhhnw
+	+8uh0DvZwnCDC68iX6iCpAIMTpNqr/FvYErye8kydGUOA02Q6O5vAOyK0ShZRSqV
+	Hr4B216Gotpp75mead2KhXB1k=
 Received: from localhost.localdomain (unknown [])
-	by gzga-smtp-mtada-g1-4 (Coremail) with SMTP id _____wD3H9Vd1TRrjJNfSA--.47830S6;
-	Wed, 30 Dec 2026 17:56:52 +0800 (CST)
+	by gzga-smtp-mtada-g1-4 (Coremail) with SMTP id _____wD3H9Vd1TRrjJNfSA--.47830S5;
+	Wed, 30 Dec 2026 17:56:51 +0800 (CST)
 From: "Li Youhong" <dayou5941@163.com>
 To: song@kernel.org,
 	yukuai@fygo.io
@@ -51,9 +51,9 @@ Cc: magiclinan@didiglobal.com,
 	linux-raid@vger.kernel.org,
 	Li Youhong <liyouhong@kylinos.cn>,
 	stable@vger.kernel.org
-Subject: [PATCH v5 4/14] md/raid10: reject discard when reshape is frozen
-Date: Wed, 30 Dec 2026 17:56:33 +0800
-Message-Id: <20261230095643.801655-5-dayou5941@163.com>
+Subject: [PATCH v5 3/14] md/raid10: checkpoint reshape before write when reshape is frozen
+Date: Wed, 30 Dec 2026 17:56:32 +0800
+Message-Id: <20261230095643.801655-4-dayou5941@163.com>
 X-Mailer: git-send-email 2.25.1
 In-Reply-To: <20261230095643.801655-1-dayou5941@163.com>
 References: <20261230095643.801655-1-dayou5941@163.com>
@@ -67,78 +67,60 @@ List-Owner: <mailto:linux-raid+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3H9Vd1TRrjJNfSA--.47830S6
-X-Coremail-Antispam: 1Uf129KBjvJXoWxCF1Dtw15Xr45XF17Ar4rAFb_yoW5XF47pa
-	95tFn0gr48A34Yq3yDt34UtFWYk34UJ345AFZIgayUA3ZxJFWfAFyY9r47KFWDZ3s5Xay7
-	X3Z5JFW7CFWjgaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jcnYrUUUUU=
-X-CM-SenderInfo: 5gd103ivzuiqqrwthudrp/xtbC+gR2JWs01WSayAAA3R
+X-CM-TRANSID:_____wD3H9Vd1TRrjJNfSA--.47830S5
+X-Coremail-Antispam: 1Uf129KBjvJXoW7WFy5Wr1kXFW8KrWxWFWfKrg_yoW8tr4Dpa
+	9FkF95ZrWDAws0qa1Dta4xKry5C3yDJry3tw1DW34UArn5tFyIyF4YqFWqkFWDZr95Xr4Y
+	qa1DAFWUCF1j9a7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jlNtsUUUUU=
+X-CM-SenderInfo: 5gd103ivzuiqqrwthudrp/xtbC3gN1JGs01WOingAA3Z
 
 From: Li Youhong <liyouhong@kylinos.cn>
 
-raid10_handle_discard() maps a discard with the new geometry, and the
-r10_bio does not go through raid10_find_phys(), so R10BIO_Previous is
-not set. Discard is therefore rejected while a reshape is running, and
-the bio is handled by raid10_write_request() instead:
+During a reshape, a write between reshape_safe and reshape_progress
+lands on the new layout. raid10_write_request() first updates
+mddev->reshape_position and waits for the superblock write, so that a
+crash cannot restart reshape from the old position and overwrite the
+write with the old data.
 
-	if (test_bit(MD_RECOVERY_RESHAPE, &mddev->recovery))
-		return -EAGAIN;
+This checkpoint is skipped unless MD_RECOVERY_RESHAPE is set:
 
-	wait_barrier(conf);
-
-	/* Check reshape again to avoid reshape happens after checking
-	 * MD_RECOVERY_RESHAPE and before wait_barrier
-	 */
-	if (test_bit(MD_RECOVERY_RESHAPE, &mddev->recovery))
-		goto out;
+	if (test_bit(MD_RECOVERY_RESHAPE, &mddev->recovery) &&
+	    ...)
 
 MD_RECOVERY_RESHAPE means a reshape is running by the sync thread, and
 it's cleared once the sync thread is stopped, for example by writing
 'frozen' to sync_action. The reshape is not finished in this case,
-conf->reshape_progress is still valid and normal IO can continue. A
-discard can then be mapped with the new geometry and submitted to the
-wrong data offset, and the data of the old or the new location can be
-discarded by mistake.
+conf->reshape_progress and conf->reshape_safe are still valid, and
+normal writes can continue. A write to the already moved region can
+then go to new_data_offset without updating reshape_position. After a
+crash, reshape restarts from the old reshape_position and copies the
+old data over that write.
 
 Fix this problem by checking conf->reshape_progress instead of
-MD_RECOVERY_RESHAPE, so that discard is still rejected while the
-reshape is incomplete.
+MD_RECOVERY_RESHAPE. Also skip the checkpoint when reshape_safe equals
+reshape_progress: reshape_position is already up to date in this case.
+Otherwise a bio that crosses reshape_progress would keep writing the
+superblock repeatedly.
 
-Also keep the MD_RECOVERY_RESHAPE check. end_reshape() sets
-conf->reshape_progress to MaxSector before raid10_finish_reshape()
-updates mddev->chunk_sectors, and the flag is cleared later by
-md_reap_sync_thread(). Discard uses geo->chunk_shift together with
-mddev->chunk_sectors, so it must stay rejected in that window.
-
-Fixes: d30588b2731f ("md/raid10: improve raid10 discard request")
+Fixes: 3ea7daa5d7fd ("md/raid10: add reshape support")
 Cc: stable@vger.kernel.org
 Signed-off-by: Li Youhong <liyouhong@kylinos.cn>
 ---
- drivers/md/raid10.c | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ drivers/md/raid10.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
 diff --git a/drivers/md/raid10.c b/drivers/md/raid10.c
-index 62ba8442727a..ce768771e1bf 100644
+index 8a3bfd0421d3..62ba8442727a 100644
 --- a/drivers/md/raid10.c
 +++ b/drivers/md/raid10.c
-@@ -1583,7 +1583,8 @@ static int raid10_handle_discard(struct mddev *mddev, struct bio *bio)
- 	unsigned int end_disk_index;
- 	unsigned int remainder;
+@@ -1344,7 +1344,8 @@ static bool raid10_write_request(struct mddev *mddev, struct bio *bio,
+ 	sectors = r10_bio->sectors;
+ 	regular_request_wait(mddev, conf, bio, sectors);
  
--	if (test_bit(MD_RECOVERY_RESHAPE, &mddev->recovery))
-+	if (test_bit(MD_RECOVERY_RESHAPE, &mddev->recovery) ||
-+	    conf->reshape_progress != MaxSector)
- 		return -EAGAIN;
- 
- 	wait_barrier(conf);
-@@ -1592,7 +1593,8 @@ static int raid10_handle_discard(struct mddev *mddev, struct bio *bio)
- 	 * Check reshape again to avoid reshape happens after checking
- 	 * MD_RECOVERY_RESHAPE and before wait_barrier
- 	 */
--	if (test_bit(MD_RECOVERY_RESHAPE, &mddev->recovery))
-+	if (test_bit(MD_RECOVERY_RESHAPE, &mddev->recovery) ||
-+	    conf->reshape_progress != MaxSector)
- 		goto out;
- 
- 	if (geo->near_copies)
+-	if (test_bit(MD_RECOVERY_RESHAPE, &mddev->recovery) &&
++	if (conf->reshape_progress != MaxSector &&
++	    conf->reshape_safe != conf->reshape_progress &&
+ 	    (mddev->reshape_backwards
+ 	     ? (bio->bi_iter.bi_sector < conf->reshape_safe &&
+ 		bio->bi_iter.bi_sector + sectors > conf->reshape_progress)
 
