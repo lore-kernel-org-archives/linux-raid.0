@@ -1,31 +1,31 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798827198;
-	b=PoA9p5eqM2e0MoH2Noa8C23qBoXjwQoILp6gt4R4OCqVgaHSRBLFdkd3SLezTm3nEss9
-	 day82dfSclsUzBJNqwW5T+w5fsr7rUo+84YCDBAHDRg+fJAJLGs3qzasFBRvExYfWd2nM
-	 g+18x3B/4y76EyVniArHN54Kjy+UA0DfAbXYrbfENPW9wzUBmt9XncuWt61jZGuqgIHvE
-	 whyZzx7CTSGptMeLPy1AWMZpXzIp0AVlVQDVGm/Yh7qJhroecGIJ0lplCqyrHYEcH0I6T
-	 D+MC67ZDttj9got7GpVD+Y3R5lbw4quYJXp430khsthQ5xRrKnIWGRHGqtC3uNvrszg==
+	t=1798827208;
+	b=PCH6+imo6ciQxVmqMXRaxEuCWqaNixAvbXXCq61IfI1CGKNb+4vM65cNboxYWceattM2
+	 XkgrW4+5bkDhUIGkEbc0o+3RXSLjJLfJy/j6dfxOOv2eOr775WZ71yMasoSNUNBUJptEu
+	 rDWiU0G1as//i6+PNjhUG50q6w4BqaSAZrGuAw7weje/khpePWnUJx8bi5S4q0HFKxDHa
+	 sw/ngWM5HxlzRYtVvb+TFsGFiHzyW1ChRM2c44yFUn/aY7aTADj5Eskmp3Qi6wIYJGVeu
+	 KIszZlvC/SAmUGV4Ca2yf8/lJ89LBmIVh23x3kxhOlfUHsBEwGpXyNs0Omd5aWJYXJg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798827198;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798827208;
 	h=Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
 	 References:MIME-Version:Content-Transfer-Encoding;
-	bh=OQyyMKpULz3o0YwvlRnsgyZPoFn8Ltokimy8izIvyt8=;
-	b=DvtVePt6BPTeqxX5o+NeyEQ4l2KbOR3yEbK+BV5ye26l2VlobJnSRzmHXsiXysz5FP3t
-	 zkXfs6xYD8aXrf+GSmLFAEKn0Kd+pzjaAHjtE4740YmanL3eKr+m+bQ3lh0nQ6FO7csYK
-	 D9uZw6BxaeDfR1coOH1xu8GteVX9uKMpSyFWiQDFc+YYOwZSZIgIwopF00TY5wTi1r1qL
-	 QqIH54z9SkdFF51JzzCObihLnJD0QXG9otABi1nKFc3293C+8NFz4L2DaMJizA+Vw6/yH
-	 HgEPfWPLM1o+KIFrPakbRaRUNIQpL5JMmLMJIqzFnk6fCZxKGaENAtYWhKVZawOcoUA==
+	bh=bep+68jdCz/QVnLElF6jBT0MeaHBjPHX7rCIdICymt0=;
+	b=HFKDPwR/IpJpIrfz43A5Xkhl08nIZZu7YxPtncBLCXokjFSWpYGjTg+wWoefRh4yRJSS
+	 ETAAy+xYlbgTPUGJM5GnLlJHXiFK7a2MtSFrjF7NYiFWYLqzNiaW4juBui00kXbkIYdQZ
+	 vQ2j+yFcR5gL2uDy5FQfDC/vVfueoaDNTdLI/uVGyfrMo/ziIfCjPDdzvPI2P15TKno/Y
+	 XPKs0bX1YBqoNGp+GILuuHTZIkUXvKeuGS8qSrpKEXRKUAEXsuUzVtGgKyGgAeh4qx3Mf
+	 mkYIpAkfx/gdhbezVXYpbez9jmihhzLQvh4WvG5lL970qGuGoWSBuyMKBvulqPDVy5A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B301060A2604;
-	Fri,  1 Jan 2027 18:13:18 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DA93F1F000D1;
-	Fri,  1 Jan 2027 18:13:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58064606A6B1;
+	Fri,  1 Jan 2027 18:13:28 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 708F01F000D0;
+	Fri,  1 Jan 2027 18:13:25 +0000 (UTC)
 From: Coly Li <colyli@fygo.io>
 To: linux-block@vger.kernel.org,
 	linux-raid@vger.kernel.org,
@@ -39,9 +39,9 @@ Cc: Jens Axboe <axboe@kernel.dk>,
 	Vishal Verma <vishal@kernel.org>,
 	Shin'ichiro Kawasaki <shinichiro.kawasaki@wdc.com>,
 	Hannes Reinecke <hare@kernel.org>
-Subject: [PATCH v2 29/32] null_blk: avoid spurious -EIO when reading badblocks via configfs
-Date: Sat,  2 Jan 2027 02:11:38 +0800
-Message-ID: <20270101181141.463524-30-colyli@fygo.io>
+Subject: [PATCH v2 32/32] MAINTAINERS: Add Coly Li as maintainer for badblocks
+Date: Sat,  2 Jan 2027 02:11:41 +0800
+Message-ID: <20270101181141.463524-33-colyli@fygo.io>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20270101181141.463524-1-colyli@fygo.io>
 References: <20270101181141.463524-1-colyli@fygo.io>
@@ -56,48 +56,46 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The null_blk badblocks attribute is a normal (text) configfs
-attribute. Normal attributes have a fixed read limit of 4096
-bytes (SIMPLE_ATTR_SIZE).
+I rewrote most of the badblocks code several years ago. Since then,
+I have continued to maintain the code and tried to respond promptly
+to bug reports and patches on the linux-block mailing list.
 
-On systems with pages larger than 4 KiB, badblocks_show() can write
-more than 4096 bytes of text into the PAGE_SIZE buffer supplied by
-configfs without overflowing it. When nullb_device_badblocks_show()
-returns that byte count, configfs warns and returns -EIO because
-the count exceeds the 4096-byte limit for normal attributes.
+Recently, I have been slow to respond to some badblocks bug reports
+and fixes because I was not on the To: list. One reason is that
+contributors do not always know who to send badblocks patches to.
 
-This patch limits the length returned by nullb_device_badblocks_show()
-to SZ_4K so userspace can read the first 4096 bytes of a longer
-list instead of getting -EIO. Truncation at this boundary is
-expected and may leave the last output line incomplete.
+This patch adds a BADBLOCKS entry to MAINTAINERS and lists me as
+the maintainer. Contributors can then find my current email address
+and send bug reports and patches directly to me so I can respond
+promptly.
 
-Fixes: 2f54a613c942 ("nullb: badbblocks support")
-Cc: <stable@vger.kernel.org> # 4.14+
 Signed-off-by: Coly Li <colyli@fygo.io>
 ---
- drivers/block/null_blk/main.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ MAINTAINERS | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/drivers/block/null_blk/main.c b/drivers/block/null_blk/main.c
-index d3eef8d3bc46..f1444bc9f18e 100644
---- a/drivers/block/null_blk/main.c
-+++ b/drivers/block/null_blk/main.c
-@@ -531,12 +531,14 @@ static ssize_t nullb_device_power_store(struct config_item *item,
- CONFIGFS_ATTR(nullb_device_, power);
+diff --git a/MAINTAINERS b/MAINTAINERS
+index f5e41ccacbdb..8284cf959884 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -4750,10 +4750,17 @@ F:	Documentation/ABI/testing/sysfs-class-backlight
+ F:	Documentation/devicetree/bindings/leds/backlight
+ F:	drivers/video/backlight/
+ F:	include/linux/backlight.h
+ F:	include/linux/pwm_backlight.h
  
- static ssize_t nullb_device_badblocks_show(struct config_item *item, char *page)
- {
- 	struct nullb_device *t_dev = to_nullb_device(item);
-+	ssize_t len;
- 
--	return badblocks_show(&t_dev->badblocks, page, 0);
-+	len = badblocks_show(&t_dev->badblocks, page, 0);
-+	return min_t(ssize_t, len, SZ_4K);
- }
- 
- static ssize_t nullb_device_badblocks_store(struct config_item *item,
- 				     const char *page, size_t count)
- {
++BADBLOCKS
++M:	Coly Li <colyli@fygo.io>
++L:	linux-block@vger.kernel.org
++S:	Maintained
++F:	block/badblocks.c
++F:	include/linux/badblocks.h
++
+ BARCO P50 GPIO DRIVER
+ M:	Santosh Kumar Yadav <santoshkumar.yadav@barco.com>
+ M:	Peter Korsgaard <peter.korsgaard@barco.com>
+ S:	Maintained
+ F:	drivers/platform/x86/barco-p50-gpio.c
 -- 
 2.47.3
 
