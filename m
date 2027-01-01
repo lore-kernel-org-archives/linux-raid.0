@@ -1,57 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798770870;
-	b=yrhrNI7Cw73cx6mkdHgV7yxYS23ugPDZUhEY29EASMkW1NHSSZQecZ40r0KBX5KbMo30
-	 pl67JwEx8A+3d/Mys0EJ3N8Uf44eVpIM22wnUDHIXxI948c9sZ78fEdTxGaKmVysOCSts
-	 c9a/qi1y97q7O8s0GyvHeCzUCzMWx6z2oSFDQAL2zLHelvUCETB/pw4XsA5Ioq6OEyATB
-	 Vd0CRF2ekfVwjL52AJ9pola6qMKeLybOL3KztbXWU7seOUP8pR/jytgZNdVXVeq9lMy2N
-	 dHvBT3qgCszIae41pfvwG9IGnEdVIehHrhAAZ07s00uzB0INlN9ThiS67mglTNme1Lw==
+	t=1798771908;
+	b=GFts07mitVJulHD+TtjIPuM3qMY2v3ykrxBLOotModWssqQdGEkAGLUJg8VPwVBwy4uO
+	 xSYjnxtLo2X5mJOvl/ci9jvSXFpQAB0ssze/Z/SWM7KH4uVoBSMbXIRJc92qHR+nPFqKG
+	 NsH3qcRuiS80pjL5OYvoqImgE/fyC0tsfIj8gOttiStCv05lhZCUz40UF9L19EvVqXkY3
+	 6NYRhapDz996g+d+VwxEYWYtVsIS/Aszhl3hNEfLv1ncj+BxH8VhwFayEg4BKvgZ8IVwy
+	 +RzuusO8DznjbNwpscM17tC68IWnjs1UJqfZNdoRg9hUH0zW+ser6KlVItkgpJKp/zw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798770870;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=JxxGmiy7PiVstZvse9d492+a4wmlsHE9578xRJjJ2R4=;
-	b=4ouKFOJVuqtAZLm8wAPVSMJXkrNcokBEi2MKr45fV2LgNb03ClRpvk2U5MhiL57kxriU
-	 qZexbnl8RrxTvzWeNep/6jYr4dv4jRN7Q0MlT4wzJ4PaoyJ04jqU0G/YbuPx/kSlCwyBF
-	 C4IgwZLxsVSbiXIflV+yd6sMBswBikeu0NGuFcbb025SED2aGBBonYVler3lGdpnLiraV
-	 WJmX5PIDqIddNcvIxuhK16nA/C/aafDrwK2cxiqqmH7tb98Xci0VukrRgisgnzpaPLx4T
-	 cUL0fkETgALf6pCMasI+C/9EhQtzHBS/RL3mhcPWSrmPy00ZoxdZuJsfxHQNzBn82pQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798771908;
+	h=DMARC-Filter:DKIM-Signature:Date:From:To:Cc:Subject:X-Priority:
+	 X-Mailer:In-Reply-To:References:X-NTES-SC:Content-Transfer-Encoding:
+	 Content-Type:MIME-Version:Message-ID:X-Coremail-Locale:X-CM-TRANSID:
+	 X-CM-SenderInfo:X-Coremail-Antispam;
+	bh=YXI/GranTx+biK5CaYhFdMU4LnuMJnMTvs9raWWXhkI=;
+	b=tPMtcuAbL+OQJCAVyu+rtiAQSv/84FbUht3l2MRoYoWheIFiYa3APHlXj3qFs2ne46b/
+	 3Za0Ar7toAYUHqxblaroebuTHQeJ8jnvcahCRfeeYz+YoDFrOaWHpTBpAqr8smy/Y9Kif
+	 tjC9ZYAmD+wdR36RiW0+EIlNYKIfL/JjYe47bwI2LDxdOjeR9CzH1OiEnoO9dOlmx/1K/
+	 gB33KImPxfRraGIDxg6C+EV0BPT+R5kteFOBZu+RUC2Ag+dOT6W6p/uc5RlzRw6Pbc6sN
+	 tfjzfEwsk/xIgICUyfXGdqN/8Nrq94ECdS9powcu50eI1vFqq2vAiBh3XxUR6H5EZgg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cSqru3Zd;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=JSJwY5F+;
+	arc=none smtp.remote-ip=220.197.31.5
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D126D606A31F
-	for <linux-raid@vger.kernel.org>; Fri,  1 Jan 2027 02:34:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9ED3A606A683
+	for <linux-raid@vger.kernel.org>; Fri,  1 Jan 2027 02:51:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9ED3A606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cSqru3Zd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 375C31F000C4;
-	Fri,  1 Jan 2027 02:34:30 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798770870;
-	bh=JxxGmiy7PiVstZvse9d492+a4wmlsHE9578xRJjJ2R4=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=cSqru3Zd5jI4kEghyc45cmRLR26O6n0+PJD1TvGM546jkk2wn7adYMw2KWIjLR7C3
-	 TW4HgA/6/A8vRT/U39/J9lx8aWYJJQC0fE1uaDWF7Ty84F7UbESaedMdpXp/Vql7P0
-	 hyYTDRIdcrozfXnrwwGHlkeCwf2DqcckkbXehBlM742v2wfaCFU9aOdjfYycYXe3Nq
-	 hWWfIp9c1p4+wLWfP9EqRUG5kboqO+9L8A9G2g/q8YSkmoLOmY59YLlpdJPm72A8AC
-	 GMDlrygFEMJv6gUbOM/teOEU4HEsoIxGQ4Hm6jp7bF10wOkagpa/QXpMgZU2NU3J10
-	 JAscDmm1eRYTw==
-Message-ID: <sashiko-outbox-294477@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v6 10/12] md/raid10: fix lost write for write IO that
- waits for blocked rdev
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Li Youhong" <dayou5941@163.com>
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=JSJwY5F+
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=Date:From:To:Subject:Content-Type:MIME-Version:
+	Message-ID; bh=YXI/GranTx+biK5CaYhFdMU4LnuMJnMTvs9raWWXhkI=; b=J
+	SJwY5F+k+pwcIFJHj37xLU0LNcRxZ59dreq6WKdHrwhHQlFngA4mn7ADZFPbU8YA
+	B+AeWM7b1KemEaiT760wKlBH3Sh431YYAIZypSLNWfRgLD31ZID+FQKRV2o8Heyy
+	C6HyGEpkWtx1oxQ/4CtlBVoDuYlskz0JcJ2WwMXbtY=
+Date: Fri, 1 Jan 2027 10:51:26 +0800 (CST)
+From: =?GBK?B?wO7T07roIA==?= <dayou5941@163.com>
+To: sashiko-reviews@lists.linux.dev
 Cc: linux-raid@vger.kernel.org, yukuai@fygo.io
-In-Reply-To: <20270101015837.38477-11-dayou5941@163.com>
+Subject: Re:Re: [PATCH v6 5/12] md/raid10: fix wrong data offset for frozen
+ reshape
+X-Priority: 3
+X-Mailer: Coremail Webmail Server Version 2023.4-cmXT build
+ 20260511(2e539873) Copyright (c) 2002-2027 www.mailtech.cn 163com
+In-Reply-To: <sashiko-outbox-294470@kernel.org>
 References: <20270101015837.38477-1-dayou5941@163.com>
- <20270101015837.38477-11-dayou5941@163.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+ <20270101015837.38477-6-dayou5941@163.com>
+ <sashiko-outbox-294470@kernel.org>
+X-NTES-SC: AL_Qu2SCvucvkAj4CCZZukckk4Wjug8Wcexufwj34NTc+MGpTvx3AAGeV9YE0nd8eCMMj+jsDqZVTle1O9jZLB47R+A3EtpRhtri9u9tpck+g==
+Content-Transfer-Encoding: base64
+Content-Type: text/plain; charset=GBK
 X-Mailing-List: linux-raid@vger.kernel.org
 List-Id: <linux-raid.vger.kernel.org>
 List-Post: <mailto:linux-raid@vger.kernel.org>
@@ -61,88 +65,72 @@ List-Unsubscribe: <mailto:linux-raid+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-raid+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 01 Jan 2027 02:34:29 +0000
+Message-ID: <2f1f8831.567.1a2cf28c7c5.Coremail.dayou5941@163.com>
+X-Coremail-Locale: zh_CN
+X-CM-TRANSID:lSgvCgD3f+OuFDdrve2OAA--.34823W
+X-CM-SenderInfo: 5gd103ivzuiqqrwthudrp/xtbC+g7Yh2s3FK6svQAA3c
+X-Coremail-Antispam: 1U5529EdanIXcx71UUUUU7vcSsGvfC2KfnxnUU==
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [High] md/raid10: retry in raid10_write_request() loses writes on
-  frozen mid-bio reshape
---
-
-commit 6f3e978049e0c06a0f21bbe0444f3683d03c7087
-Author: Li Youhong <liyouhong@kylinos.cn>
-
-md/raid10: fix lost write for write IO that waits for blocked rdev
-
-This patch changes wait_blocked_dev() to return true for non-discard
-requests after waiting on a blocked rdev, and adds a retry label in
-raid10_write_request() so writes re-check cluster resync and recalculate
-their layout after the wait.
-
-> diff --git a/drivers/md/raid10.c b/drivers/md/raid10.c
-> index 45affad2b9364..7ef6dbcadfdca 100644
-> --- a/drivers/md/raid10.c
-> +++ b/drivers/md/raid10.c
-
-[ ... ]
-
-> @@ -1334,6 +1338,7 @@ static bool raid10_write_request(struct mddev *mdde=
-v, struct bio *bio,
->  	int max_sectors;
->  	bool atomic =3D bio->bi_opf & REQ_ATOMIC;
-> =20
-> +retry:
->  	if ((mddev_is_clustered(mddev) &&
->  	     mddev->cluster_ops->area_resyncing(mddev, WRITE,
->  						bio->bi_iter.bi_sector,
-> @@ -1380,7 +1385,8 @@ static bool raid10_write_request(struct mddev *mdde=
-v, struct bio *bio,
->  	r10_bio->read_slot =3D -1; /* make sure repl_bio gets freed */
->  	raid10_find_phys(conf, r10_bio);
-> =20
-> -	wait_blocked_dev(mddev, r10_bio);
-> +	if (wait_blocked_dev(mddev, r10_bio))
-> +		goto retry;
-> =20
->  	max_sectors =3D r10_bio->sectors;
-
-[Severity: High]
-Can jumping to retry: inside raid10_write_request() still lose writes if a
-reshape advances into the middle of the bio and is then paused?
-
-The retry target sits after raid10_make_request(), so a bio that ends up
-straddling conf->reshape_progress is never split.  Because
-reshape_request() advances conf->reshape_progress in 128-sector increments,
-a larger single-chunk write can be caught mid-bio while waiting:
-
-CPU0 (write [0, 256))             CPU1 (reshape / sysfs pause)
-raid10_make_request()
-  (reshape_progress =3D=3D 0)
-  raid10_write_request()
-    wait_blocked_dev()
-      allow_barrier(conf)
-      md_wait_for_blocked_rdev()
-                                  reshape_request()
-                                    reshape_progress =3D 128
-                                  md_reap_sync_thread()
-                                    clear_bit(MD_RECOVERY_RESHAPE, ...)
-    goto retry
-    regular_request_wait()
-    raid10_find_phys()            <-- maps all [0, 256) to new layout
-
-Once md_reap_sync_thread() clears MD_RECOVERY_RESHAPE,
-regular_request_wait() does not wait and raid10_find_phys() picks the
-layout from r10bio->sector alone.  The unreshaped tail [128, 256) is
-written to new_data_offset, losing that part of the write.
-
-If llbitmap is active and mddev->reshape_position was checkpointed at that
-boundary, md_account_bio() -> llbitmap_map_previous() also triggers
-WARN_ON_ONCE().
-
-Splitting a straddling bio at conf->reshape_progress on retry (or
-returning to raid10_make_request() to re-split) would avoid writing across
-the reshape boundary.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20270101015837.3847=
-7-1-dayou5941@163.com?part=3D10
+CgoKCgoKCgoKCgoKCgoKCgpBdCAyMDI3LTAxLTAxIDEwOjI0OjAxLCBzYXNoaWtvLWJvdEBrZXJu
+ZWwub3JnIHdyb3RlOgo+VGhhbmsgeW91IGZvciB5b3VyIGNvbnRyaWJ1dGlvbiEgU2FzaGlrbyBB
+SSByZXZpZXcgZm91bmQgMSBwb3RlbnRpYWwKPmlzc3VlIHRvIGNvbnNpZGVyOgo+LSBbTWVkaXVt
+XSBtZC9yYWlkMTA6IG1pc3Npbmcgc21wX3JtYigpIGluIGNob29zZV9kYXRhX29mZnNldCgpIGFu
+ZAo+ICBwbGFpbiByZXNoYXBlX3Byb2dyZXNzIHN0b3Jlcwo+LS0KPgo+Y29tbWl0IDllNzRiYWZi
+MDEwYTY3YjVhNDBiMWM4ZDE1OGRmZTFiNDk5OTQ3ZGQKPkF1dGhvcjogTGkgWW91aG9uZyA8bGl5
+b3Vob25nQGt5bGlub3MuY24+Cj4KPm1kL3JhaWQxMDogZml4IHdyb25nIGRhdGEgb2Zmc2V0IGZv
+ciBmcm96ZW4gcmVzaGFwZQo+Cj5UaGlzIGNvbW1pdCB1cGRhdGVzIGNob29zZV9kYXRhX29mZnNl
+dCgpIHRvIGFsc28gY2hlY2sgY29uZi0+cmVzaGFwZV9wcm9ncmVzcwo+YWdhaW5zdCBNYXhTZWN0
+b3IsIHNvIHRoYXQgSS9PIHRvIGFscmVhZHktbW92ZWQgYmxvY2tzIGNvbnRpbnVlcyB0byB1c2UK
+Pm5ld19kYXRhX29mZnNldCB3aGVuIGEgcmVzaGFwZSBpcyBmcm96ZW4uCj4KPj4gZGlmZiAtLWdp
+dCBhL2RyaXZlcnMvbWQvcmFpZDEwLmMgYi9kcml2ZXJzL21kL3JhaWQxMC5jCj4+IGluZGV4IDMy
+ZTU1M2I0NzBjMzcuLmIzZjlmNzQ3MmMxNjggMTAwNjQ0Cj4+IC0tLSBhL2RyaXZlcnMvbWQvcmFp
+ZDEwLmMKPj4gKysrIGIvZHJpdmVycy9tZC9yYWlkMTAuYwo+PiBAQCAtMTA2Nyw3ICsxMDY3LDEw
+IEBAIHN0YXRpYyB2b2lkIHVuZnJlZXplX2FycmF5KHN0cnVjdCByMTBjb25mICpjb25mKQo+PiAg
+c3RhdGljIHNlY3Rvcl90IGNob29zZV9kYXRhX29mZnNldChzdHJ1Y3QgcjEwYmlvICpyMTBfYmlv
+LAo+PiAgCQkJCSAgIHN0cnVjdCBtZF9yZGV2ICpyZGV2KQo+PiAgewo+PiAtCWlmICghdGVzdF9i
+aXQoTURfUkVDT1ZFUllfUkVTSEFQRSwgJnJkZXYtPm1kZGV2LT5yZWNvdmVyeSkgfHwKPj4gKwlz
+dHJ1Y3QgcjEwY29uZiAqY29uZiA9IHJkZXYtPm1kZGV2LT5wcml2YXRlOwo+PiArCj4+ICsJaWYg
+KCghdGVzdF9iaXQoTURfUkVDT1ZFUllfUkVTSEFQRSwgJnJkZXYtPm1kZGV2LT5yZWNvdmVyeSkg
+JiYKPj4gKwkgICAgIFJFQURfT05DRShjb25mLT5yZXNoYXBlX3Byb2dyZXNzKSA9PSBNYXhTZWN0
+b3IpIHx8Cj4+ICAJICAgIHRlc3RfYml0KFIxMEJJT19QcmV2aW91cywgJnIxMF9iaW8tPnN0YXRl
+KSkKPj4gIAkJcmV0dXJuIHJkZXYtPmRhdGFfb2Zmc2V0Owo+PiAgCWVsc2UKPgo+W1NldmVyaXR5
+OiBNZWRpdW1dCj5Eb2VzIGNob29zZV9kYXRhX29mZnNldCgpIG5lZWQgYW4gc21wX3JtYigpIGJl
+Zm9yZSByZWFkaW5nIHJkZXYtPmRhdGFfb2Zmc2V0Pwo+Cj5BdCByZXNoYXBlIGNvbXBsZXRpb24s
+IGVuZF9yZXNoYXBlKCkgdXBkYXRlcyByZGV2LT5kYXRhX29mZnNldCB2aWEKPm1kX2ZpbmlzaF9y
+ZXNoYXBlKCksIGlzc3VlcyBzbXBfd21iKCksIGFuZCBzZXRzIGNvbmYtPnJlc2hhcGVfcHJvZ3Jl
+c3MgdG8KPk1heFNlY3RvciB3aXRob3V0IHN1c3BlbmRpbmcgSS9POyBtZF9yZWFwX3N5bmNfdGhy
+ZWFkKCkgdGhlbiBjbGVhcnMKPk1EX1JFQ09WRVJZX1JFU0hBUEUuCj4KPkJvdGggdGVzdF9iaXQo
+KSBhbmQgUkVBRF9PTkNFKGNvbmYtPnJlc2hhcGVfcHJvZ3Jlc3MpIGFyZSByZWxheGVkIGxvYWRz
+LCBhbmQKPmFuIGlmLWJyYW5jaCBkb2VzIG5vdCBwcmV2ZW50IGxvYWQtbG9hZCByZW9yZGVyaW5n
+IGJ5IHRoZSBjb21waWxlciBvciBvbgo+d2Vha2x5IG9yZGVyZWQgQ1BVczoKPgo+Q1BVMCAobm9y
+bWFsIEkvTykgICAgICAgICAgICAgICAgIENQVTEgKHJlc2hhcGUgY29tcGxldGlvbikKPmNob29z
+ZV9kYXRhX29mZnNldCgpCj4gIFtyZW9yZGVyZWRdIHJkZXYtPmRhdGFfb2Zmc2V0Cj4gICAgICAg
+ICAgICAgICAgICAgICAgICAgICAgICAgICAgZW5kX3Jlc2hhcGUoKQo+ICAgICAgICAgICAgICAg
+ICAgICAgICAgICAgICAgICAgICAgbWRfZmluaXNoX3Jlc2hhcGUoKQo+ICAgICAgICAgICAgICAg
+ICAgICAgICAgICAgICAgICAgICAgICByZGV2LT5kYXRhX29mZnNldCA9IG5ld19kYXRhX29mZnNl
+dAo+ICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgc21wX3dtYigpCj4gICAgICAg
+ICAgICAgICAgICAgICAgICAgICAgICAgICAgICBjb25mLT5yZXNoYXBlX3Byb2dyZXNzID0gTWF4
+U2VjdG9yCj4gICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgbWRfcmVhcF9zeW5jX3Ro
+cmVhZCgpCj4gICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICBjbGVhcl9iaXQoTURf
+UkVDT1ZFUllfUkVTSEFQRSwgLi4uKQo+ICAhdGVzdF9iaXQoTURfUkVDT1ZFUllfUkVTSEFQRSkK
+PiAgUkVBRF9PTkNFKHJlc2hhcGVfcHJvZ3Jlc3MpCj4gIHJldHVybiBzdGFsZSBkYXRhX29mZnNl
+dCAgPC0tIHdyb25nIHBoeXNpY2FsIHNlY3Rvcgo+Cj5BZGRpbmcgYW4gc21wX3JtYigpIGFmdGVy
+IHJlYWRpbmcgY29uZi0+cmVzaGFwZV9wcm9ncmVzcyAobWF0Y2hpbmcKPnVzZV9uZXdfb2Zmc2V0
+KCkgaW4gZHJpdmVycy9tZC9yYWlkNS5jKSB3b3VsZCBwYWlyIHdpdGggZW5kX3Jlc2hhcGUoKSdz
+Cj5zbXBfd21iKCkgYW5kIHByZXZlbnQgZGlyZWN0aW5nIEkvTyB0byB0aGUgc3RhbGUgcHJlLXJl
+c2hhcGUgb2Zmc2V0Lgo+Cj5BbHNvLCB3cml0ZXJzIHRvIGNvbmYtPnJlc2hhcGVfcHJvZ3Jlc3Mg
+c3VjaCBhcyBlbmRfcmVzaGFwZSgpIGFuZAo+cmFpZDEwX3VwZGF0ZV9yZXNoYXBlX3BvcygpIHN0
+aWxsIHVzZSBwbGFpbiBzdG9yZXMsIGxlYXZpbmcgYSBLQ1NBTiBkYXRhIHJhY2UKPndpdGggdGhp
+cyBSRUFEX09OQ0UoKSB1bmxlc3MgdGhleSBhcmUgdXBkYXRlZCB0byBXUklURV9PTkNFKCkuCgo+
+CgoKVGhhbmtzIGZvciB0aGUgcmV2aWV3LgoKVGhlIHBvdGVudGlhbCBtZW1vcnkgb3JkZXJpbmcg
+aXNzdWUgYXBwZWFycyB0byBwcmVkYXRlIHRoaXMKcGF0Y2guIFByZXZpb3VzbHksIGNob29zZV9k
+YXRhX29mZnNldCgpIHJlbGllZCBvbiB0ZXN0X2JpdCgpCm9mIE1EX1JFQ09WRVJZX1JFU0hBUEUg
+YmVmb3JlIHJlYWRpbmcgcmRldi0+ZGF0YV9vZmZzZXQsCndpdGhvdXQgYW55IHJlYWQgbWVtb3J5
+IGJhcnJpZXIgZWl0aGVyLgoKVGhpcyBwYXRjaCBhZGRzIHRoZSByZXNoYXBlX3Byb2dyZXNzIGNo
+ZWNrIHRvIGhhbmRsZSBhIGZyb3plbgpyZXNoYXBlIGFuZCBkb2VzIG5vdCB3ZWFrZW4gdGhlIGV4
+aXN0aW5nIG9yZGVyaW5nIGd1YXJhbnRlZXMuCgpJIHRoaW5rIHRoZSBtZW1vcnkgb3JkZXJpbmcg
+aXNzdWUgYXQgcmVzaGFwZSBjb21wbGV0aW9uIHNob3VsZApiZSBhZGRyZXNzZWQgc2VwYXJhdGVs
+eSwgdG9nZXRoZXIgd2l0aCBhIHJldmlldyBvZiB0aGUKY29ycmVzcG9uZGluZyBhY2Nlc3NlcyB0
+byByZXNoYXBlX3Byb2dyZXNzLgoKVGhhbmtzo6wKTGkgWW91aG9uZwoKPi0tIAo+U2FzaGlrbyBB
+SSByZXZpZXcgoaQgaHR0cHM6Ly9zYXNoaWtvLmRldi8jL3BhdGNoc2V0LzIwMjcwMTAxMDE1ODM3
+LjM4NDc3LTEtZGF5b3U1OTQxQDE2My5jb20/cGFydD01Cg==
