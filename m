@@ -1,48 +1,48 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.2
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798768770;
-	b=yX/3wW1WbXfhGRVHYr26TULcJK3n8Iz4jOfxBKc5QH+a1fNX+epPR0Jf6e8DEyM/F2Rg
-	 FkBZM7se2LdSGs/pvPizFdhL3KJ8ga1O3AYVPpo7isqR1KRJ+70J3KPzvhRmNqwT1fBP/
-	 uuPF8lyPXoc1m/M+/94+ZYf/d9yMnvmP3GJdW1O0tWZsiQ3WinBgaZD9STbJ7fnE1wWEo
-	 64ra3nz5Y3aOgYH0TKGcI29jjjANrMOdaE8ylvHkMoqxKDpAAI8dy+1xnFziWbFgH2720
-	 m2X/64w3d46fU1sYyg6QVZEtnccVHLsrzCE6zkcErB/SC2Jo36osIEyg8vZ7/CoiZgA==
+	t=1798769048;
+	b=oN4d8GzTzO8Df9LcyVi5YL2B5k5wEF5T0H1r92QV9pHWAfcghqnLSP3pn9ai01BZjoee
+	 fpKvyo/p5J3AjOYTP2EUngFw0TiwI4C4aXxMWeJ1EwCdzwfPtaCABG7D569eWkAQeIxxt
+	 t/ON/tU6fVBHLzYRGbfgVpYuomHR0TyP+HJNXL8dz3P7xqu4dFdR70rJ29+FzZSLUzu1n
+	 6SCm5FJR9sCGHMKdWwcHkuqEMzegD5NAxHxJk7C/qjqYmP9y2eK3vHcVZMiE4MEB659nI
+	 NBZr1kiIkzcCrqNWWOvgwMmSluQaQC/yqLIUj9h1ZRo2csMm12ykuNSJlXN9V9Cfzbg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798768770;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798769048;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
 	 X-CM-SenderInfo;
-	bh=pqe/pyZ7QqlWinCGNa+SHQLe2cI8MlJ5/uWUYkq/Ctg=;
-	b=ktrniW+7pTtw8F+1Mik+vlyJE8L5AvoNaTZxIQGa8HI+JpquX8u9g7K4VzCduTylMjrA
-	 SUNTiXQhQWDdHlP8fE+iLP572zr+Xpw1UpoJz7Fa70sv+joghz/8hSFtzDhv9BSUSneT0
-	 x4+4ZdpVjqINgS3Mh8HGZoeEq6L52vUUnjInLDumaBcVHrWta14tN3fF+QT+Eym7l9bRW
-	 GVgup6juIC6hDF0ezf1ipIblKsYsgX9MA6aCwqZbow+mrgnik4rUxja45uxdaMyg5DI5O
-	 xFi/m7Md1TFxBKSBMukykhPq9pm8NXagpb6mlGdukVxwiX5VI1PIo6hQ0JKUGQXKDkw==
+	bh=i6WyfbrHlUj2xEIPRImu9D4iqIy3UWqiAdjEvvur5sI=;
+	b=OHBYka5nhXBhmgk0hfC0wobGdRoSenqNJLlt5gTikMXC9Xw0MJFc0ETRek4pSocVEjPb
+	 xw5ZllKXalKQMaGCA86vYJBjYWWQjq04xOl3x+Et5vGtAX53ft5YlJfu2GuSXJ596iHuz
+	 g8Y783iW5Zlr1U5uXVyV0M9cx9cOUTz2A8aqNnZ5vDFx7CYNcWXpIHWy2AS2av5PLBeZu
+	 a/QssEf8siicZ12uuLcKmDQyLrEELMWCqefuXQAvQ2Euyx1tVUSZKvMF2iWpIgEWcUwFr
+	 WZIHxtnDWAQsP27Hpxjh9cdqMo7cIpok5TOjG2OvEqnt3kaUCAeO08q6aV7sTIXuHGA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b="hRzGhZN/";
-	arc=none smtp.remote-ip=117.135.210.2
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=gTDL6NWK;
+	arc=none smtp.remote-ip=220.197.31.4
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10C3A606A683;
-	Fri,  1 Jan 2027 01:59:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 10C3A606A683
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F66B606A31F;
+	Fri,  1 Jan 2027 02:04:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4F66B606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=hRzGhZN/
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=gTDL6NWK
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=pq
-	e/pyZ7QqlWinCGNa+SHQLe2cI8MlJ5/uWUYkq/Ctg=; b=hRzGhZN/icj+55dqRF
-	FpBbL7d4tc42OpmXztdbHgiHNXr28AYn65gibTBPen5BGihAwKbs2wC1Bx3TWQkc
-	CNES767FV/VOuC6dTyqEzZpPJ/CBhIGtHsjkeVBot5l6l9T9Vlj5xRYcRKSIDt1J
-	aG/z57wU38Vvc6MGTMkaGRHV4=
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=i6
+	WyfbrHlUj2xEIPRImu9D4iqIy3UWqiAdjEvvur5sI=; b=gTDL6NWK3h3MNqgDy5
+	7BasyxBzvDN1zDFvtLLZRyVxu74TfG0bOONDukZ6m2iXu7DOl/SKqKBfGX93Ka3z
+	NFdPTa7iDWdF2n8VuXZDqJItWzbT2RtGiKbp78x2rAdXmwHvApyfK/GIgAItD6oh
+	wX6SnOmbBlEVcjQBCN8g1EHaU=
 Received: from localhost.localdomain (unknown [])
-	by gzsmtp4 (Coremail) with SMTP id PygvCgAnlYJQCDdri4ysPA--.21995S6;
-	Fri, 01 Jan 2027 09:58:50 +0800 (CST)
+	by gzga-smtp-mtada-g0-3 (Coremail) with SMTP id _____wD3H4WBCTdrgLAKTA--.48442S2;
+	Fri, 01 Jan 2027 10:03:47 +0800 (CST)
 From: "Li Youhong" <dayou5941@163.com>
 To: song@kernel.org,
 	yukuai@fygo.io
@@ -51,9 +51,9 @@ Cc: magiclinan@didiglobal.com,
 	linux-raid@vger.kernel.org,
 	Li Youhong <liyouhong@kylinos.cn>,
 	stable@vger.kernel.org
-Subject: [PATCH v6 4/12] md/raid10: reject discard when reshape is frozen
-Date: Fri,  1 Jan 2027 09:58:29 +0800
-Message-Id: <20270101015837.38477-5-dayou5941@163.com>
+Subject: [PATCH v6 11/12] md/raid5-ppl: fix wrong device sector for PPL IO during reshape
+Date: Fri,  1 Jan 2027 10:03:40 +0800
+Message-Id: <20270101020341.53725-1-dayou5941@163.com>
 X-Mailer: git-send-email 2.25.1
 In-Reply-To: <20270101015837.38477-1-dayou5941@163.com>
 References: <20270101015837.38477-1-dayou5941@163.com>
@@ -67,78 +67,117 @@ List-Owner: <mailto:linux-raid+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:PygvCgAnlYJQCDdri4ysPA--.21995S6
-X-Coremail-Antispam: 1Uf129KBjvJXoWxCF1Dtw15Xr45XF17Ar4rAFb_yoW5XFW3pa
-	95tFn0gr48Aw1Yq3yDta4UtFWYk34UJ343AFZIgayUA3Z3tFWfAFyY9rW7KFWDZ3s5Xay7
-	Xwn5JFW7AFyYgaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07j2RRiUUUUU=
-X-CM-SenderInfo: 5gd103ivzuiqqrwthudrp/xtbC+hrAb2s3CFoDtgAA30
+X-CM-TRANSID:_____wD3H4WBCTdrgLAKTA--.48442S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxXw43uw1UXF4UCw45Kw1rJFb_yoWrZw1fp3
+	95ta4SyrZ8Xry5Jw47JFWkCFWFq3s5G3yUt343G34I9w4fKryvyayUJFW8WFy0yr95Cw47
+	J3y5trW5uFnagFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07joWlkUUUUU=
+X-CM-SenderInfo: 5gd103ivzuiqqrwthudrp/xtbC3QMLuWs3CYM1vQAA3y
 
 From: Li Youhong <liyouhong@kylinos.cn>
 
-raid10_handle_discard() maps a discard with the new geometry, and the
-r10_bio does not go through raid10_find_phys(), so R10BIO_Previous is
-not set. Discard is therefore rejected while a reshape is running, and
-the bio is handled by raid10_write_request() instead:
+raid5-ppl passes the location of the PPL header and of the logged
+partial parity to sync_page_io() as rdev->ppl.sector - rdev->data_offset,
+so that sync_page_io() adds the data offset back and the bio reaches
+rdev->ppl.sector. The PPL is stored before the data area, so this sector
+is negative.
 
-	if (test_bit(MD_RECOVERY_RESHAPE, &mddev->recovery))
-		return -EAGAIN;
+sync_page_io() compares the sector it receives with
+mddev->reshape_position to choose between rdev->data_offset and
+rdev->new_data_offset. That comparison only makes sense for an array
+sector. Once a reshape that increases the data offset is configured,
+mddev->reshape_position is not MaxSector and mddev->reshape_backwards is
+set. The comparison then holds for the negative PPL sector, and
+new_data_offset is used. The PPL header is read from and written to
+rdev->ppl.sector - data_offset + new_data_offset.
 
-	wait_barrier(conf);
+RAID5 with PPL can not run a reshape, check_reshape() rejects it, but a
+reshape can still be configured:
 
-	/* Check reshape again to avoid reshape happens after checking
-	 * MD_RECOVERY_RESHAPE and before wait_barrier
-	 */
-	if (test_bit(MD_RECOVERY_RESHAPE, &mddev->recovery))
-		goto out;
+	mdadm --grow /dev/md0 --data-offset=<new offset>
 
-MD_RECOVERY_RESHAPE means a reshape is running by the sync thread, and
-it's cleared once the sync thread is stopped, for example by writing
-'frozen' to sync_action. The reshape is not finished in this case,
-conf->reshape_progress is still valid and normal IO can continue. A
-discard can then be mapped with the new geometry and submitted to the
-wrong data offset, and the data of the old or the new location can be
-discarded by mistake.
+The reshape stays configured and never runs. The array is started with
+mddev->reshape_position set each time, and at each start:
 
-Fix this problem by checking conf->reshape_progress instead of
-MD_RECOVERY_RESHAPE, so that discard is still rejected while the
-reshape is incomplete.
+- ppl_load_distributed() does not find the PPL header, so the entries
+  of the log are not recovered.
+- ppl_write_empty_header() zeroes the PPL space, then writes the header
+  to the wrong sector, which is in the data that still lives at
+  rdev->data_offset, and corrupts the array.
 
-Also keep the MD_RECOVERY_RESHAPE check. end_reshape() sets
-conf->reshape_progress to MaxSector before raid10_finish_reshape()
-updates mddev->chunk_sectors, and the flag is cleared later by
-md_reap_sync_thread(). Discard uses geo->chunk_shift together with
-mddev->chunk_sectors, so it must stay rejected in that window.
+This was reproduced with a 3 disk raid5 with PPL enabled, a data offset
+of 4096 sectors and a new data offset of 34816 sectors. After the array
+was stopped and assembled again, the header was read from and written to
+sector 30736 of the member disks instead of sector 16, and a 1 MiB
+region of the array no longer matched the data written before.
 
-Fixes: d30588b2731f ("md/raid10: improve raid10 discard request")
+Fix this problem by passing the device sector of the PPL header and of
+the logged partial parity to sync_page_io_at(), with 0 as the data
+offset, so that the sector is used as given. sync_page_io_at() is added
+by the earlier patch "md: add sync_page_io_at()" in this series.
+
+Fixes: 4536bf9ba2d0 ("raid5-ppl: load and recover the log")
 Cc: stable@vger.kernel.org
 Signed-off-by: Li Youhong <liyouhong@kylinos.cn>
 ---
- drivers/md/raid10.c | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ drivers/md/raid5-ppl.c | 25 ++++++++++++-------------
+ 1 file changed, 12 insertions(+), 13 deletions(-)
 
-diff --git a/drivers/md/raid10.c b/drivers/md/raid10.c
-index 62ba8442727a..32e553b470c3 100644
---- a/drivers/md/raid10.c
-+++ b/drivers/md/raid10.c
-@@ -1583,7 +1583,8 @@ static int raid10_handle_discard(struct mddev *mddev, struct bio *bio)
- 	unsigned int end_disk_index;
- 	unsigned int remainder;
+diff --git a/drivers/md/raid5-ppl.c b/drivers/md/raid5-ppl.c
+index 2e459d4c65e5..083a62ad60d4 100644
+--- a/drivers/md/raid5-ppl.c
++++ b/drivers/md/raid5-ppl.c
+@@ -905,10 +905,10 @@ static int ppl_recover_entry(struct ppl_log *log, struct ppl_header_entry *e,
+ 			pr_debug("%s:%*s reading pp disk sector %llu\n",
+ 				 __func__, indent, "",
+ 				 (unsigned long long)(ppl_sector + i));
+-			if (!sync_page_io(log->rdev,
+-					ppl_sector - log->rdev->data_offset + i,
+-					block_size, page2, REQ_OP_READ,
+-					false)) {
++			if (!sync_page_io_at(log->rdev,
++					     ppl_sector + i,
++					     block_size, page2, REQ_OP_READ,
++					     0)) {
+ 				pr_debug("%s:%*s read failed!\n", __func__,
+ 					 indent, "");
+ 				md_error(mddev, log->rdev);
+@@ -983,8 +983,8 @@ static int ppl_recover(struct ppl_log *log, struct ppl_header *pplhdr,
+ 		while (pp_size) {
+ 			int s = pp_size > PAGE_SIZE ? PAGE_SIZE : pp_size;
  
--	if (test_bit(MD_RECOVERY_RESHAPE, &mddev->recovery))
-+	if (test_bit(MD_RECOVERY_RESHAPE, &mddev->recovery) ||
-+	    READ_ONCE(conf->reshape_progress) != MaxSector)
- 		return -EAGAIN;
+-			if (!sync_page_io(rdev, sector - rdev->data_offset,
+-					s, page, REQ_OP_READ, false)) {
++			if (!sync_page_io_at(rdev, sector, s,
++					     page, REQ_OP_READ, 0)) {
+ 				md_error(mddev, rdev);
+ 				ret = -EIO;
+ 				goto out;
+@@ -1046,9 +1046,9 @@ static int ppl_write_empty_header(struct ppl_log *log)
+ 	pplhdr->signature = cpu_to_le32(log->ppl_conf->signature);
+ 	pplhdr->checksum = cpu_to_le32(~crc32c(~0, pplhdr, PAGE_SIZE));
  
- 	wait_barrier(conf);
-@@ -1592,7 +1593,8 @@ static int raid10_handle_discard(struct mddev *mddev, struct bio *bio)
- 	 * Check reshape again to avoid reshape happens after checking
- 	 * MD_RECOVERY_RESHAPE and before wait_barrier
- 	 */
--	if (test_bit(MD_RECOVERY_RESHAPE, &mddev->recovery))
-+	if (test_bit(MD_RECOVERY_RESHAPE, &mddev->recovery) ||
-+	    READ_ONCE(conf->reshape_progress) != MaxSector)
- 		goto out;
+-	if (!sync_page_io(rdev, rdev->ppl.sector - rdev->data_offset,
+-			  PPL_HEADER_SIZE, page, REQ_OP_WRITE | REQ_SYNC |
+-			  REQ_FUA, false)) {
++	if (!sync_page_io_at(rdev, rdev->ppl.sector,
++			      PPL_HEADER_SIZE, page, REQ_OP_WRITE | REQ_SYNC |
++			      REQ_FUA, 0)) {
+ 		md_error(rdev->mddev, rdev);
+ 		ret = -EIO;
+ 	}
+@@ -1083,10 +1083,9 @@ static int ppl_load_distributed(struct ppl_log *log)
  
- 	if (geo->near_copies)
+ 	/* searching ppl area for latest ppl */
+ 	while (pplhdr_offset < rdev->ppl.size - (PPL_HEADER_SIZE >> 9)) {
+-		if (!sync_page_io(rdev,
+-				  rdev->ppl.sector - rdev->data_offset +
+-				  pplhdr_offset, PAGE_SIZE, page, REQ_OP_READ,
+-				  false)) {
++		if (!sync_page_io_at(rdev,
++				     rdev->ppl.sector + pplhdr_offset,
++				     PAGE_SIZE, page, REQ_OP_READ, 0)) {
+ 			md_error(mddev, rdev);
+ 			ret = -EIO;
+ 			/* if not able to read - don't recover any PPL */
 
