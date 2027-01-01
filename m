@@ -1,31 +1,31 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798827195;
-	b=p0YehOUE2ZwaSbsuLC8Hxb4T6BIbIWh4tSFGDenMylWqC9HfYHdIF8xuKXUkdEV2CwS/
-	 l4jlgAdE66b2lnuT0GPlciZroNEnbRfN4IBoHxhnWiNVaLP9rRZnsH+g10btfZ+toIWdx
-	 OVYJR7ShHLoAC+R9xBvhl3nL4xbCEcC7/O0uJIZC2G9lGGi0nAvqqJwlDa6k+6am0wIsz
-	 yKsLdS4i1n2/bh7Cy9L7oRQYr/kdXBkpPlM0oafYMDtxVHzQ1g7ShhRLYwGYRnzNSmLPH
-	 Nb9NdaBMYo378PQ0l+9VbCo5qE7wb0V64abOZi9gzRb9WR/IZhl5r0HW9Lt0uanW2Ew==
+	t=1798827201;
+	b=GjNJT72FmVtIlaD9mRZnywQuDeAFMLt+BSxo0WINhtu6JFSo649RgzFhvUCz9D8gmrih
+	 dFE//San/QWpfMgoy9cpslrm6ymWjIXsK8xXW7SVFi/0wE6GQt7umnNZm96u/0wGZTwFV
+	 XLFjQTIGORFQithFWTU4Hym2SK/0jqJy4VKKiM/eI771BIhFEXZOYd8RZF9B10tR6n7S7
+	 VLL9mbwHOzNX5OtF3O0G4Y10OHDUhENDlbHnC1py98vWsHInNT0MRVCNM1cHMJ1F1MdRv
+	 9Dyizge+cQij5bpg+qfh+Z0XK4EXVMs9fs4EyeYnu8JY5rD5dU0ZIRrnSrhWtU32d9Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798827195;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798827201;
 	h=Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
 	 References:MIME-Version:Content-Transfer-Encoding;
-	bh=1FSRuMFNtHFc4Y2ZfitSN9DuU7VuSAYBpCVAjQD/KHs=;
-	b=Svs9cSR4Hu737jj7lAHqiABdxyjxBTIFF1Fj5qia14rGcnEJitOyQiKPnsFySDrfzzi/
-	 2/TwUMxrWXl8dtrZHG0JbOW7YOZnmwz3yDq8+lobFumjLP+h6wweqY92S4FSUorJUVZAa
-	 LqHLz0fq14SWgWTU2EyaurQZM5/aDFZnW3eHyuNUEW+d05lV4S28USdbjUv1DLI8D4Yym
-	 qojNu2ktJwxkJMYrMaJyU0Cs0fMfSkPTTlwRhm4OzuwdXC0EyDZI4dDkjt8enrIpIiHEo
-	 qB/ZDfoWPZj8vUVi16avEr8g5c1FWVoD6ICxHUZM78jYf4UsRvpT1c60+/8SGuIxwog==
+	bh=gKuOUH9NmsLVqIDHsY/TMYQXI5E6VFLLA+z+zWg1Mb0=;
+	b=lZ1Bpxb1sIvj0XmqIEQaI5PzzhV8vGJn760F3PiXb1uS3c/JLHCx9oc8Rh7Xjdw9fHJ3
+	 D5Hdm3t9zh8e2pCMoi61w10Wa9V35X3G7mDJPwY1eW6pqXzizEzx4bWdF2Xb8EaArAzoe
+	 Ka83VGq/+ch+RG/YaxvtCaQ70PyvPLMJNqzrAIE1PqN/3cwzPcLDRAw3mI3ok5bTFr/QW
+	 aGJ4lVfdfLGI+C8DIsZOtTu7ztflz5WoeQCGI+OQ1mWVYglpmk0JwXlJ/9Anc/ZO29fO3
+	 8BXz9Gib3QQB98+BbEeVUwjFIvPZmqm6P/6joywriq8KtKBZQoPzMSzI5s6kYLW5Alw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2917606A689;
-	Fri,  1 Jan 2027 18:13:15 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AD5F71F000C4;
-	Fri,  1 Jan 2027 18:13:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0C24606A6AD;
+	Fri,  1 Jan 2027 18:13:21 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1441F1F000CA;
+	Fri,  1 Jan 2027 18:13:18 +0000 (UTC)
 From: Coly Li <colyli@fygo.io>
 To: linux-block@vger.kernel.org,
 	linux-raid@vger.kernel.org,
@@ -39,9 +39,9 @@ Cc: Jens Axboe <axboe@kernel.dk>,
 	Vishal Verma <vishal@kernel.org>,
 	Shin'ichiro Kawasaki <shinichiro.kawasaki@wdc.com>,
 	Hannes Reinecke <hare@kernel.org>
-Subject: [PATCH v2 28/32] badblocks: avoid marking the table changed for a no-op front merge
-Date: Sat,  2 Jan 2027 02:11:37 +0800
-Message-ID: <20270101181141.463524-29-colyli@fygo.io>
+Subject: [PATCH v2 30/32] pmem: fix DAX recovery stride around poisoned pages
+Date: Sat,  2 Jan 2027 02:11:39 +0800
+Message-ID: <20270101181141.463524-31-colyli@fygo.io>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20270101181141.463524-1-colyli@fygo.io>
 References: <20270101181141.463524-1-colyli@fygo.io>
@@ -56,73 +56,70 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-_badblocks_set() increments added in two cases where neither the
-recorded bad ranges nor their acknowledgment states change:
+When a DAX recovery write starts inside a bad range, recovery should
+proceed one page at a time because firmware may not reliably clear
+poison for large requests.
 
-1) front_combine() merges two existing records covering adjacent
-   ranges with the same ACK state without processing the request.
-2) front_merge() returns the number of overlapping blocks without
-   modifying the record when the request starts within its range
-   and has the same ACK state.
+__pmem_direct_access() calculates the recovery stride from the
+distance to the first bad sector. Since badblocks_check() reports
+the entire first overlapping bad range, first_bad can be less than
+sector, causing the unsigned subtraction first_bad - sector to
+underflow.
 
-If the entire request is already covered, setting bb->changed in
-these cases can cause MD to rewrite the bad block log unnecessarily.
+If the bad range starts at least one page before the request, the
+underflow can produce a bogus huge page count. As a result, the
+clear-poison request may span multiple pages instead of one,
+causing the DAX recovery write to fail.
 
-This patch removes the increment after front_combine() and increments
-added only if front_merge() changes the record. The returned length
-still advances the request past the overlap.
+Even when first_bad is greater than sector, PAGE_ALIGN() rounds the
+distance up and includes the first poisoned page if the bad range
+starts partway through it. For example, with 4 KiB pages, a write
+starting at sector 0 with the first bad sector at 18 would try to
+clear poison on three pages, although the first two are healthy.
 
-Fixes: 2230dfe4ccc3 ("md: beginnings of bad block management.")
-Cc: <stable@vger.kernel.org> # 3.1+
+Return 1 before the subtraction when first_bad <= sector. Otherwise,
+use PHYS_PFN() directly to count only complete pages before the first
+bad sector. Keep the one-page fallback when the first page contains
+poison.
+
+Fixes: f42e8e5088b9 ("pmem: implement pmem_recovery_write()")
+Cc: <stable@vger.kernel.org> # 5.19+
 Signed-off-by: Coly Li <colyli@fygo.io>
 ---
- block/badblocks.c | 20 +++++++++++++++++---
- 1 file changed, 17 insertions(+), 3 deletions(-)
+ drivers/nvdimm/pmem.c | 15 ++++++++++-----
+ 1 file changed, 10 insertions(+), 5 deletions(-)
 
-diff --git a/block/badblocks.c b/block/badblocks.c
-index 90f5b55ec880..a9b2d2c7b70a 100644
---- a/block/badblocks.c
-+++ b/block/badblocks.c
-@@ -938,22 +938,36 @@ static bool _badblocks_set(struct badblocks *bb, sector_t s, sector_t sectors,
- 		added++;
- 		hint = ++prev;
- 		goto update_sectors;
- 	}
+diff --git a/drivers/nvdimm/pmem.c b/drivers/nvdimm/pmem.c
+index d7e161e10671..a2de69a827f8 100644
+--- a/drivers/nvdimm/pmem.c
++++ b/drivers/nvdimm/pmem.c
+@@ -276,16 +276,21 @@ __weak long __pmem_direct_access(struct pmem_device *pmem, pgoff_t pgoff,
  
--	/* in case p[prev-1] can be merged with p[prev] */
-+	/*
-+	 * Increment 'added' only when the recorded bad ranges or
-+	 * their acknowledgment states change. Merging existing
-+	 * records alone does not change the recorded bad ranges.
-+	 */
- 	if (can_combine_front(bb, prev, &bad)) {
- 		front_combine(bb, prev);
- 		bb->count--;
--		added++;
- 		hint = prev;
- 		goto update_sectors;
- 	}
+ 		if (mode != DAX_RECOVERY_WRITE)
+ 			return -EHWPOISON;
  
- 	if (can_merge_front(bb, prev, &bad)) {
-+		u64 old = p[prev];
+ 		/*
+-		 * Set the recovery stride is set to kernel page size because
+-		 * the underlying driver and firmware clear poison functions
+-		 * don't appear to handle large chunk(such as 2MiB) reliably.
++		 * Limit recovery to a kernel page. Firmware clear-poison paths
++		 * are not reliable for large chunks (e.g. 2MiB).
++		 * badblocks_check() reports the entire overlapping bad
++		 * range, which may start before @sector. In this case
++		 * the request already starts inside the bad range, so
++		 * recover one page.
+ 		 */
+-		actual_nr = PHYS_PFN(
+-			PAGE_ALIGN((first_bad - sector) << SECTOR_SHIFT));
++		if (first_bad <= sector)
++			return 1;
 +
- 		len = front_merge(bb, prev, &bad);
--		added++;
-+		/*
-+		 * If the request starts in p[prev] and has the same ACK
-+		 * state, front_merge() returns the number of overlapping
-+		 * blocks without modifying p[prev]. In this case, avoid
-+		 * incrementing 'added'. Otherwise, bb->changed may be
-+		 * unnecessarily set even when the entire request is
-+		 * already covered by existing bad block records.
-+		 */
-+		if (p[prev] != old)
-+			added++;
- 		hint = prev;
- 		goto update_sectors;
- 	}
- 
- 	if (overlap_front(bb, prev, &bad)) {
++		actual_nr = PHYS_PFN((first_bad - sector) << SECTOR_SHIFT);
+ 		dev_dbg(pmem->bb.dev, "start sector(%llu), nr_pages(%ld), first_bad(%llu), actual_nr(%ld)\n",
+ 				sector, nr_pages, first_bad, actual_nr);
+ 		if (actual_nr)
+ 			return actual_nr;
+ 		return 1;
 -- 
 2.47.3
 
