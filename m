@@ -1,61 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.2
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798768402;
-	b=pFmjkNIymy0VxL7ptl9+oLWpxB7fGHBYtMNNjpSxs6nH0fGzuB9FhcRrW4hfynRqre5N
-	 Nzp2BcWfWTc+zZX2Ud61GMyLa5tb5yOQmvKUIMKqEosWVc6rutpGp2Pf84uPYnEfX1M6i
-	 PZISuvmL6qQ+URX7t8JDs3Fqi32wx1MOITQk0HO1q4/uVHpmMgsNv93D2F3qxpEH/QcQL
-	 iTA+LLxCQFA471ErvMI6slvUmGe8ni98u4gEvxbfx+a2v0OzG5u8PwUzt1w0s86SO6R43
-	 TcDko45JBEFgTH69Q+t0LOPlGUusgFo98eOugnjEWE9HWIW2Tx9QG1Bfr2DDhqhOPRw==
+	t=1798768746;
+	b=vn7liGUEA0bX7QuCfpG2UoIC5C1UVhIMAsO97ZI1Jn/abmgneJeI5ZiJPx1AL2/LOxJk
+	 vfLSP+2obhf5aW1v0Xfz338EK3HHdxrZDKvzUjEL6ieRr5dZeYg7nhzALHQgwsowORtCj
+	 asEvyw4X3V2iTsTaU1qON4edUaEDMCkTy60IhIY/oIggNJvfxqog7Ke+W0qMEF3N030je
+	 IeH1M7hKd+ymDOEn1X00h2cCMKKG2LFtMriXkPtwQMLOg71/lWQVNiiRU7jVLNmmaXu1q
+	 Nqoa8vJL7oydqbpFUWLXqn+dxfGXCOqDm7JOeGSDlSmxB6rGFQFPrTTrHpVM7USQYUA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798768402;
-	h=DMARC-Filter:DKIM-Signature:Date:From:To:Cc:Subject:X-Priority:
-	 X-Mailer:In-Reply-To:References:X-NTES-SC:Content-Transfer-Encoding:
-	 Content-Type:MIME-Version:Message-ID:X-Coremail-Locale:X-CM-TRANSID:
-	 X-CM-SenderInfo:X-Coremail-Antispam;
-	bh=wJejf/BFwU/ZLDOzFjtgHUwbT3LDkVfTbH+YNv5jJZI=;
-	b=yl8CpUsTQ5KhNW+PaowbronDBqQeetDX+hHRhhOn0OfSiCJW4PpbOkEtifxRghUhSyjE
-	 s2Ric9Z9KWokEwDX2QahPeSGXq1WYhJDPjDOBiWEcl4Iz/f4uEz+/w9ygXbHRVpR8g6C+
-	 K/4Orj5Yfbkuy9avnaYzyjthkVBTun5J+bIj53ndElm7395Y4AMdiPk9HkdujLErxfB8O
-	 Ju5G2DuaionUOO4L0+qIxxShHK2WkeaaGeaNCwxOxfP9g0SxFxHuV4nryrR3gN+DyQlbU
-	 EUG1AfkVHjapfTbul/I0Y87OS4CLhtoUJOPqtyp0+dKCeXLtuAyddu9Rs/h//t6vAtQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798768746;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=0a/wEbKIawdDWrRBYuH1vLeZ7sowlcxA+mNtQUY0OMQ=;
+	b=DwafkzYbI7lqzD+JqiAE8J50xb0kBCCOYyx8H6NDv6Z00Cvag/JNyc1RlwwAfNcnL1PF
+	 paXRxS/p9RrJW8GbfLIbowhi8Vr0REL9mqeduyZtVviMHa6elRoJErW4JVglPA15nxndJ
+	 E6aS/xf/Yk4D9c/jXNoNuDBhI1C0oKqnDAXhQglfy3IeBaZcuZkG7zMTfadtMFzEvzTXf
+	 xYGGApihu2D+Wk+9nOdRR3cN36mgn/Wu8KnOwgq9sSQLPfQF1QG708Z+IrD5qOVJJf1xk
+	 i2xa9pk1PRW8B9mSayDBuoqMRyml0YUG3TTAZYxBJAWtU3YZK/MgFaxUpalk4fk7V/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=niLamUgU;
-	arc=none smtp.remote-ip=220.197.31.2
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.2])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=lYthYO5N;
+	arc=none smtp.remote-ip=117.135.210.4
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF30C606A31F
-	for <linux-raid@vger.kernel.org>; Fri,  1 Jan 2027 01:53:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BF30C606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0FCD606A31F;
+	Fri,  1 Jan 2027 01:59:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F0FCD606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=niLamUgU
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=lYthYO5N
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=Date:From:To:Subject:Content-Type:MIME-Version:
-	Message-ID; bh=wJejf/BFwU/ZLDOzFjtgHUwbT3LDkVfTbH+YNv5jJZI=; b=n
-	iLamUgU0FmXBTffNUtd89wpzdQ3C/OURTkj7d9+inMVr6yzQHGj8ykljVfXAbqFk
-	sKMmGAXF7VvYScOZr2k/DSODlfpUKU/4OktNMZ6z6Ei6sCrKYqXZ5KqRbkytqVoc
-	AUSfxAZEWSA5SeCF5nFHxnl/Rx6EQ7qd9ID3dzf688=
-Date: Fri, 1 Jan 2027 09:53:04 +0800 (CST)
-From: =?GBK?B?wO7T07roIA==?= <dayou5941@163.com>
-To: sashiko-reviews@lists.linux.dev
-Cc: linux-raid@vger.kernel.org, yukuai@fygo.io
-Subject: Re:Re: [PATCH v5 14/14] md/raid10: release the barrier while
- waiting for reshape metadata
-X-Priority: 3
-X-Mailer: Coremail Webmail Server Version 2023.4-cmXT build
- 20260511(2e539873) Copyright (c) 2002-2027 www.mailtech.cn 163com
-In-Reply-To: <sashiko-outbox-292687@kernel.org>
-References: <20261230095643.801655-1-dayou5941@163.com>
- <20261230100044.814590-4-dayou5941@163.com>
- <sashiko-outbox-292687@kernel.org>
-X-NTES-SC: AL_Qu2SCvudt0sj4iiYYOkckk4Wjug8Wcexufwj34NTc+MGpTvx3AAGeV9YE0nd8eCMMj+jsDqZVTle1O9jZLB4AxasO1v10rmOcIPgKrkqWQ==
-Content-Transfer-Encoding: base64
-Content-Type: text/plain; charset=GBK
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=0a
+	/wEbKIawdDWrRBYuH1vLeZ7sowlcxA+mNtQUY0OMQ=; b=lYthYO5NHCddpivxAH
+	ZEDbseiJ8eAedAQ/noHq8OmBfXDB+gItRgkcmRWZAjnXABrRz2F1oC4a+VrE8/KP
+	74PLHBg1zypH9jbDbA54uQJ3Y7PiDQgypDDtPfCR8HUUJ343uoF91XWvm+kCjBYT
+	d3RTP/eXbCRTnty6JXFaXPrPw=
+Received: from localhost.localdomain (unknown [])
+	by gzsmtp4 (Coremail) with SMTP id PygvCgAnlYJQCDdri4ysPA--.21995S4;
+	Fri, 01 Jan 2027 09:58:46 +0800 (CST)
+From: "Li Youhong" <dayou5941@163.com>
+To: song@kernel.org,
+	yukuai@fygo.io
+Cc: magiclinan@didiglobal.com,
+	xiao@kernel.org,
+	linux-raid@vger.kernel.org,
+	Li Youhong <liyouhong@kylinos.cn>,
+	stable@vger.kernel.org
+Subject: [PATCH v6 2/12] md/llbitmap: wake up IOs waiting for the page if suspend timed out
+Date: Fri,  1 Jan 2027 09:58:27 +0800
+Message-Id: <20270101015837.38477-3-dayou5941@163.com>
+X-Mailer: git-send-email 2.25.1
+In-Reply-To: <20270101015837.38477-1-dayou5941@163.com>
+References: <20270101015837.38477-1-dayou5941@163.com>
 X-Mailing-List: linux-raid@vger.kernel.org
 List-Id: <linux-raid.vger.kernel.org>
 List-Post: <mailto:linux-raid@vger.kernel.org>
@@ -65,138 +66,57 @@ List-Unsubscribe: <mailto:linux-raid+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-raid+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-ID: <4af33c01.346.1a2cef35b30.Coremail.dayou5941@163.com>
-X-Coremail-Locale: zh_CN
-X-CM-TRANSID:lSgvCgD3H_4ABzdrxOqOAA--.31828W
-X-CM-SenderInfo: 5gd103ivzuiqqrwthudrp/xtbC3gBqGWs3BwAOkQAA3p
-X-Coremail-Antispam: 1U5529EdanIXcx71UUUUU7vcSsGvfC2KfnxnUU==
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:PygvCgAnlYJQCDdri4ysPA--.21995S4
+X-Coremail-Antispam: 1Uf129KBjvJXoW7KFy5Gr4kuw4xGFyfKw1kuFg_yoW8AFykpF
+	WfGr4FkFs5JF42ga1UAwsxZF1Yvan7trZ3Cry8Aas5Za15KFZ5tw48GFW0q3Z7Crn5JF98
+	tw45Wa93Ga4UCrJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jq0PfUUUUU=
+X-CM-SenderInfo: 5gd103ivzuiqqrwthudrp/xtbC+Ra-bms3CFYAPAAA3A
 
-CgoKCgoKCgoKCgoKCgoKCgpBdCAyMDI2LTEyLTMwIDE4OjI0OjI5LCBzYXNoaWtvLWJvdEBrZXJu
-ZWwub3JnIHdyb3RlOgo+VGhhbmsgeW91IGZvciB5b3VyIGNvbnRyaWJ1dGlvbiEgU2FzaGlrbyBB
-SSByZXZpZXcgZm91bmQgMyBwb3RlbnRpYWwKPmlzc3VlcyB0byBjb25zaWRlcjoKPi0gW0hpZ2hd
-IG1kL3JhaWQxMDogdW5sb2NrZWQgcmVzaGFwZV9wb3NpdGlvbiBhbmQgY29uZi0+cmVzaGFwZV9z
-YWZlCj4gIHJhY2VzCj4tIFtNZWRpdW1dIG1kL3JhaWQxMDogcmVkdW5kYW50IGFsbG93X2JhcnJp
-ZXIoKSBiZWZvcmUgcmV0cnkgaW4KPiAgcmFpZDEwX3dyaXRlX3JlcXVlc3QoKQo+LSBbTWVkaXVt
-XSBtZC9yYWlkMTA6IGNvbmN1cnJlbnQgc2Jfd2FpdCB3cml0ZXMgc3RhcnZlIG1kX3VwZGF0ZV9z
-YigpIGluCj4gIHJlcGVhdCBsb29wcwo+LS0KPgo+Y29tbWl0IGVkMTQ5OGI2NDE4YTk1MDc2NTll
-NzhlNjgwNDNkNzFlYjc0NTQ5NzkKPkF1dGhvcjogTGkgWW91aG9uZyA8bGl5b3Vob25nQGt5bGlu
-b3MuY24+Cj4KPm1kL3JhaWQxMDogcmVsZWFzZSB0aGUgYmFycmllciB3aGlsZSB3YWl0aW5nIGZv
-ciByZXNoYXBlIG1ldGFkYXRhCj4KPlRoaXMgcGF0Y2ggcmVsZWFzZXMgdGhlIFJBSUQxMCBiYXJy
-aWVyIHdoaWxlIHdhaXRpbmcgZm9yIHN1cGVyYmxvY2sgbWV0YWRhdGEKPnVwZGF0ZXMgaW4gcmFp
-ZDEwX3dyaXRlX3JlcXVlc3QoKSBhbmQgcmVzaGFwZV9yZXF1ZXN0KCkgdG8gYXZvaWQgZGVhZGxv
-Y2tpbmcKPndpdGggcmFpZDEwZCBpbiBmcmVlemVfYXJyYXkoKSwgYW5kIHJldHJpZXMgdGhlIHdy
-aXRlIHJlcXVlc3QgYWZ0ZXIgdXBkYXRpbmcKPmNvbmYtPnJlc2hhcGVfc2FmZS4KPgo+PiBkaWZm
-IC0tZ2l0IGEvZHJpdmVycy9tZC9yYWlkMTAuYyBiL2RyaXZlcnMvbWQvcmFpZDEwLmMKPj4gaW5k
-ZXggOTM4MGU2MGI4NTg0NS4uNmE1NWY2MGMxODQzNSAxMDA2NDQKPj4gLS0tIGEvZHJpdmVycy9t
-ZC9yYWlkMTAuYwo+PiArKysgYi9kcml2ZXJzL21kL3JhaWQxMC5jCj4KPlsgLi4uIF0KPgo+PiBA
-QCAtMTM4NywxNiArMTM4OCwzMyBAQCBzdGF0aWMgYm9vbCByYWlkMTBfd3JpdGVfcmVxdWVzdChz
-dHJ1Y3QgbWRkZXYgKm1kZGV2LCBzdHJ1Y3QgYmlvICpiaW8sCj4+ICAJICAgICA6IChiaW8tPmJp
-X2l0ZXIuYmlfc2VjdG9yICsgc2VjdG9ycyA+IGNvbmYtPnJlc2hhcGVfc2FmZSAmJgo+PiAgCQli
-aW8tPmJpX2l0ZXIuYmlfc2VjdG9yIDwgY29uZi0+cmVzaGFwZV9wcm9ncmVzcykpKSB7Cj4+ICAJ
-CS8qIE5lZWQgdG8gdXBkYXRlIHJlc2hhcGVfcG9zaXRpb24gaW4gbWV0YWRhdGEgKi8KPj4gLQkJ
-bWRkZXYtPnJlc2hhcGVfcG9zaXRpb24gPSBjb25mLT5yZXNoYXBlX3Byb2dyZXNzOwo+PiArCQly
-ZXNoYXBlX3Bvc2l0aW9uID0gY29uZi0+cmVzaGFwZV9wcm9ncmVzczsKPj4gKwkJbWRkZXYtPnJl
-c2hhcGVfcG9zaXRpb24gPSByZXNoYXBlX3Bvc2l0aW9uOwo+PiAgCQlzZXRfbWFza19iaXRzKCZt
-ZGRldi0+c2JfZmxhZ3MsIDAsCj4+ICAJCQkgICAgICBCSVQoTURfU0JfQ0hBTkdFX0RFVlMpIHwg
-QklUKE1EX1NCX0NIQU5HRV9QRU5ESU5HKSk7Cj4+ICAJCW1kX3dha2V1cF90aHJlYWQobWRkZXYt
-PnRocmVhZCk7Cj4+ICAJCW1kZGV2X2FkZF90cmFjZV9tc2coY29uZi0+bWRkZXYsCj4+ICAJCQki
-cmFpZDEwIHdhaXQgcmVzaGFwZSBtZXRhZGF0YSIpOwo+PiArCQlhbGxvd19iYXJyaWVyKGNvbmYp
-Owo+PiAgCQl3YWl0X2V2ZW50KG1kZGV2LT5zYl93YWl0LAo+PiAgCQkJICAgIXRlc3RfYml0KE1E
-X1NCX0NIQU5HRV9QRU5ESU5HLCAmbWRkZXYtPnNiX2ZsYWdzKSk7Cj4KPltTZXZlcml0eTogTWVk
-aXVtXQo+Q2FuIHJlbGVhc2luZyB0aGUgYmFycmllciBiZWZvcmUgc2xlZXBpbmcgb24gbWRkZXYt
-PnNiX3dhaXQgc3RhcnZlCj5tZF91cGRhdGVfc2IoKSBpbiBhIHJlcGVhdCBsb29wIHVuZGVyIGNv
-bmN1cnJlbnQgd3JpdGVzPwo+Cj5XaXRoIGNvbmYtPm5yX3BlbmRpbmcgZHJvcHBlZCwgcmVzaGFw
-ZV9yZXF1ZXN0KCkgY29udGludWVzIHdpZGVuaW5nIHRoZQo+dW5jaGVja3BvaW50ZWQgW2NvbmYt
-PnJlc2hhcGVfc2FmZSwgY29uZi0+cmVzaGFwZV9wcm9ncmVzcykgd2luZG93IHVwIHRvCj5jb25m
-LT5vZmZzZXRfZGlmZiwgYW5kIGluY29taW5nIHdyaXRlcyBwYXNzIHdhaXRfYmFycmllcigpIChl
-c3BlY2lhbGx5IG9uY2UKPnJlc2hhcGVfcmVxdWVzdCgpIGhpdHMgbmVlZF9mbHVzaCBhbmQgZHJv
-cHMgdGhlIGJhcnJpZXIgaXRzZWxmKS4gIEVhY2ggd3JpdGVyCj51bmNvbmRpdGlvbmFsbHkgcmUt
-c2V0cyBNRF9TQl9DSEFOR0VfREVWUyB3aGlsZSBhIHN1cGVyYmxvY2sgd3JpdGUgaXMgaW4KPmZs
-aWdodCBpbiBtZF9zdXBlcl93YWl0KCk6Cj4KPmRyaXZlcnMvbWQvbWQuYzptZF91cGRhdGVfc2Io
-KSB7Cj4JLi4uCj4JaWYgKG1kZGV2LT5pbl9zeW5jICE9IHN5bmNfcmVxIHx8Cj4JICAgICFiaXRf
-Y2xlYXJfdW5sZXNzKCZtZGRldi0+c2JfZmxhZ3MsIEJJVChNRF9TQl9DSEFOR0VfUEVORElORyks
-Cj4JCQkgICAgICAgQklUKE1EX1NCX0NIQU5HRV9ERVZTKSB8IEJJVChNRF9TQl9DSEFOR0VfQ0xF
-QU4pKSkKPgkJLyogaGF2ZSB0byB3cml0ZSBpdCBvdXQgYWdhaW4gKi8KPgkJZ290byByZXBlYXQ7
-Cj4Jd2FrZV91cCgmbWRkZXYtPnNiX3dhaXQpOwo+fQo+Cj5CZWNhdXNlIE1EX1NCX0NIQU5HRV9E
-RVZTIGlzIHNldCBhZ2FpbiwgbWRfdXBkYXRlX3NiKCkganVtcHMgdG8gcmVwZWF0Cj53aXRob3V0
-IGNsZWFyaW5nIE1EX1NCX0NIQU5HRV9QRU5ESU5HIG9yIHdha2luZyBtZGRldi0+c2Jfd2FpdC4g
-IENvbmN1cnJlbnQKPndyaXRlcnMgaW50byB0aGUgdW5jaGVja3BvaW50ZWQgd2luZG93IGNhbiBj
-aGFpbiBiYWNrLXRvLWJhY2sgc3VwZXJibG9jawo+d3JpdGVzIGFjcm9zcyBhbGwgbWVtYmVyIGRp
-c2tzIHdoaWxlIGtlZXBpbmcgY29uZi0+cmVzaGFwZV9zYWZlIHN0YWxlIGFuZAo+c3RhbGxpbmcg
-Ym90aCB3YWl0aW5nIHdyaXRlcnMgYW5kIHJlc2hhcGVfcmVxdWVzdCgpLgo+Cj4+ICsJCXdhaXRf
-YmFycmllcihjb25mKTsKPj4gIAo+PiAtCQljb25mLT5yZXNoYXBlX3NhZmUgPSBtZGRldi0+cmVz
-aGFwZV9wb3NpdGlvbjsKPj4gKwkJLyoKPj4gKwkJICogcmVzaGFwZV9wb3NpdGlvbiBpcyB3cml0
-dGVuIG5vdy4gIHJlc2hhcGVfcmVxdWVzdCgpIGNhbgo+PiArCQkgKiBoYXZlIGFkdmFuY2VkIG1k
-ZGV2LT5yZXNoYXBlX3Bvc2l0aW9uIHdoaWxlIHRoZSBiYXJyaWVyCj4+ICsJCSAqIHdhcyByZWxl
-YXNlZCwgYW5kIHRoYXQgdmFsdWUgaXMgbm90IG5lY2Vzc2FyaWx5IHdyaXR0ZW4KPj4gKwkJICog
-eWV0LCBzbyBvbmx5IG1vdmUgcmVzaGFwZV9zYWZlIHRvIHRoZSBwb3NpdGlvbiB0aGF0IHRoaXMK
-Pj4gKwkJICogd3JpdGUgYXNrZWQgZm9yLgo+PiArCQkgKi8KPj4gKwkJaWYgKGNvbmYtPnJlc2hh
-cGVfcHJvZ3Jlc3MgIT0gTWF4U2VjdG9yICYmCj4+ICsJCSAgICAobWRkZXYtPnJlc2hhcGVfYmFj
-a3dhcmRzCj4+ICsJCSAgICAgPyByZXNoYXBlX3Bvc2l0aW9uIDwgY29uZi0+cmVzaGFwZV9zYWZl
-Cj4+ICsJCSAgICAgOiByZXNoYXBlX3Bvc2l0aW9uID4gY29uZi0+cmVzaGFwZV9zYWZlKSkKPj4g
-KwkJCWNvbmYtPnJlc2hhcGVfc2FmZSA9IHJlc2hhcGVfcG9zaXRpb247Cj4KPltTZXZlcml0eTog
-SGlnaF0KPkNhbiBjb25jdXJyZW50IHdyaXRlcnMgcmFjZSBvbiBtZGRldi0+cmVzaGFwZV9wb3Np
-dGlvbiBhbmQgYWR2YW5jZQo+Y29uZi0+cmVzaGFwZV9zYWZlIGFoZWFkIG9mIHdoYXQgd2FzIGFj
-dHVhbGx5IHdyaXR0ZW4gdG8gZGlzaz8KPgo+cmVzaGFwZV9yZXF1ZXN0KCkgY2FsbHMgbG93ZXJf
-YmFycmllcihjb25mKSBiZWZvcmUgdXBkYXRpbmcKPmNvbmYtPnJlc2hhcGVfcHJvZ3Jlc3MsIGFu
-ZCB3YWl0X2JhcnJpZXIoY29uZikgZG9lcyBub3Qgc2VyaWFsaXplIGNvbmN1cnJlbnQKPndyaXRl
-cnMuICBJbiBhIGZvcndhcmQgcmVzaGFwZSB3aXRoIGNvbmYtPnJlc2hhcGVfc2FmZSA9PSAwIGFu
-ZAo+Y29uZi0+cmVzaGFwZV9wcm9ncmVzcyA9PSAxMDAwOgo+Cj5DUFUwICh3cml0ZSAxKSAgICAg
-ICAgICAgICAgICAgIENQVTEgKHdyaXRlIDIpCj5yZXNoYXBlX3Bvc2l0aW9uID0gMTAwMAo+ICAg
-ICAgICAgICAgICAgICAgICAgICAgICAgICAgICAvKiByZXNoYXBlX3Byb2dyZXNzIGJlY29tZXMg
-MjAwMCAqLwo+ICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICByZXNoYXBlX3Bvc2l0aW9u
-ID0gMjAwMAo+ICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICBtZGRldi0+cmVzaGFwZV9w
-b3NpdGlvbiA9IDIwMDAKPiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgYWxsb3dfYmFy
-cmllcihjb25mKQo+ICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICB3YWl0X2V2ZW50KG1k
-ZGV2LT5zYl93YWl0LCAuLi4pCj5tZGRldi0+cmVzaGFwZV9wb3NpdGlvbiA9IDEwMDAKPmFsbG93
-X2JhcnJpZXIoY29uZikKPndhaXRfZXZlbnQobWRkZXYtPnNiX3dhaXQsIC4uLikKPiAgLyogcmFp
-ZDEwZCB3cml0ZXMgMTAwMCB0byBkaXNrIGFuZCB3YWtlcyBzYl93YWl0ICovCj4gICAgICAgICAg
-ICAgICAgICAgICAgICAgICAgICAgIGNvbmYtPnJlc2hhcGVfc2FmZSA9IDIwMDAgIDwtLSBhaGVh
-ZCBvZiBkaXNrCj4KPkJlY2F1c2UgY29uZi0+cmVzaGFwZV9zYWZlIG1vdmVzIHRvIDIwMDAgd2hp
-bGUgb25seSAxMDAwIHJlYWNoZWQgZGlzaywgbGF0ZXIKPndyaXRlcyB0byBbMTAwMCwgMjAwMCkg
-YnlwYXNzIGNoZWNrcG9pbnRpbmcgYW5kIHJlc2hhcGVfcmVxdWVzdCgpIGNhbgo+b3ZlcndyaXRl
-IG9sZC1sYXlvdXQgc2VjdG9ycyBzdGlsbCBuZWVkZWQgb24gY3Jhc2ggcmVzdGFydCwgY2F1c2lu
-ZyBzaWxlbnQKPmRhdGEgY29ycnVwdGlvbi4KPgo+SW4gYWRkaXRpb24sIHdhaXRfYmFycmllcihj
-b25mKSBkb2VzIG5vdCBzZXJpYWxpemUgY29uZi0+cmVzaGFwZV9zYWZlIGFnYWluc3QKPmVuZF9y
-ZXNoYXBlKCkgKHdoaWNoIG9ubHkgdGFrZXMgY29uZi0+ZGV2aWNlX2xvY2spIG9yIGNvbmN1cnJl
-bnQgdXBkYXRlcnMsIHNvCj5hIHdha2luZyB3cml0ZXIgY2FuIHBhc3MgY29uZi0+cmVzaGFwZV9w
-cm9ncmVzcyAhPSBNYXhTZWN0b3IgYW5kIHRoZW4gY2xvYmJlcgo+Y29uZi0+cmVzaGFwZV9zYWZl
-IGJhY2sgZnJvbSBNYXhTZWN0b3IsIG1vdmUgaXQgYmFja3dhcmRzLCBvciB0ZWFyIDY0LWJpdAo+
-c2VjdG9yX3QgYWNjZXNzZXMgb24gMzItYml0IHBsYXRmb3Jtcy4KPgo+RmluYWxseSwgcmVzaGFw
-ZV9yZXF1ZXN0KCkgdGFrZXMgd2FpdF9iYXJyaWVyKGNvbmYpIGJlZm9yZSBjaGVja2luZwo+TURf
-UkVDT1ZFUllfSU5UUiBvbmx5IHRvIGltbWVkaWF0ZWx5IGRyb3AgaXQgYW5kIHJldHVybiwgc3Rh
-bGxpbmcgYW4gYWJvcnRpbmcKPnJlc2hhcGUgZHVyaW5nIGZyZWV6ZV9hcnJheSgpLCBhbmQgYWxz
-byB1cGRhdGVzIGNvbmYtPnJlc2hhcGVfc2FmZSB3aXRob3V0Cj5jb25mLT5kZXZpY2VfbG9jay4g
-IFNlcmlhbGl6aW5nIG1kZGV2LT5yZXNoYXBlX3Bvc2l0aW9uIGFuZAo+Y29uZi0+cmVzaGFwZV9z
-YWZlIHVwZGF0ZXMgdW5kZXIgY29uZi0+ZGV2aWNlX2xvY2sgKGFuZCBjaGVja2luZwo+TURfUkVD
-T1ZFUllfSU5UUiBiZWZvcmUgd2FpdF9iYXJyaWVyKGNvbmYpIGluIHJlc2hhcGVfcmVxdWVzdCgp
-KSB3b3VsZCBjbG9zZQo+dGhlc2UgcmFjZXMuCj4KPj4gKwo+PiArCQlhbGxvd19iYXJyaWVyKGNv
-bmYpOwo+PiArCQlnb3RvIHJldHJ5Owo+PiAgCX0KPgo+W1NldmVyaXR5OiBNZWRpdW1dCj5JcyBh
-bGxvd19iYXJyaWVyKGNvbmYpIG5lZWRlZCBiZWZvcmUgZ290byByZXRyeSBvbiBub24tY2x1c3Rl
-cmVkIGFycmF5cz8KPgo+Q29tcGxldGluZyB3YWl0X2JhcnJpZXIoY29uZikgYWJvdmUgZGVjcmVt
-ZW50cyBjb25mLT5ucl93YWl0aW5nIGFuZCB3YWtlcwo+cmFpc2VfYmFycmllcigpIGluIHJlc2hh
-cGVfcmVxdWVzdCgpLCB3aGljaCBpbmNyZW1lbnRzIGNvbmYtPmJhcnJpZXIgYW5kCj53YWl0cyBm
-b3IgY29uZi0+bnJfcGVuZGluZyB0byByZWFjaCB6ZXJvLiAgRHJvcHBpbmcgdGhlIGJhcnJpZXIg
-aGVyZSBsZXRzCj5yZXNoYXBlX3JlcXVlc3QoKSBzdGFydCBhbm90aGVyIGNodW5rIHdpdGggY29u
-Zi0+YmFycmllciByYWlzZWQsIHNvIHRoZQo+aW1tZWRpYXRlIHJlZ3VsYXJfcmVxdWVzdF93YWl0
-KCkgLT4gd2FpdF9iYXJyaWVyKGNvbmYpIGFmdGVyIGdvdG8gcmV0cnkKPmJsb2NrcyB0aGUgd3Jp
-dGUgZm9yIGEgc2Vjb25kIGZ1bGwgcmVzaGFwZSBjaHVuayBJL08gY3ljbGUuCj4KPktlZXBpbmcg
-dGhlIGJhcnJpZXIgYWNyb3NzIHRoZSByZXRyeSBvbiBub24tY2x1c3RlcmVkIGFycmF5cyAob25s
-eSBkcm9wcGluZwo+aXQgd2hlbiBjbHVzdGVyZWQgYXJlYV9yZXN5bmNpbmcoKSBtdXN0IGJlIGNo
-ZWNrZWQgb3Igd2FpdF9iYXJyaWVyKCkgaXMKPmFjdHVhbGx5IG5lZWRlZCBhZ2Fpbikgd291bGQg
-YXZvaWQgdGhpcyBleHRyYSBzdGFsbC4KCj4KCgpUaGFua3MgZm9yIHRoZSByZXZpZXcuCgpUaGUg
-cmFjZSBiZXR3ZWVuIGNvbmN1cnJlbnQgd3JpdGVycyB1cGRhdGluZwptZGRldi0+cmVzaGFwZV9w
-b3NpdGlvbiBhcHBlYXJzIHRvIGV4aXN0IGV2ZW4gd2l0aG91dCB0aGlzCnBhdGNoLCBzaW5jZSB3
-YWl0X2JhcnJpZXIoKSBkb2VzIG5vdCBzZXJpYWxpemUgbm9ybWFsIHdyaXRlcwphbmQgcmVzaGFw
-ZV9yZXF1ZXN0KCkgY2FsbHMgbG93ZXJfYmFycmllcigpIGJlZm9yZSB1cGRhdGluZwpjb25mLT5y
-ZXNoYXBlX3Byb2dyZXNzLgoKSG93ZXZlciwgdGhpcyBwYXRjaCBpbnRyb2R1Y2VzIGFub3RoZXIg
-cHJvYmxlbSBieSB1c2luZyB0aGUKbG9jYWxseSBzYXZlZCByZXNoYXBlIHBvc2l0aW9uIHRvIHVw
-ZGF0ZSBjb25mLT5yZXNoYXBlX3NhZmUuCgpJZiBhbiBlYXJsaWVyIHJlc2hhcGUgcG9zaXRpb24g
-b3ZlcndyaXRlcyBhIG5ld2VyIG9uZSBiZWZvcmUKdGhlIHN1cGVyYmxvY2sgaXMgd3JpdHRlbiwg
-dGhlIHdyaXRlciB0aGF0IHNhdmVkIHRoZSBuZXdlcgpwb3NpdGlvbiBjYW4gYWR2YW5jZSBjb25m
-LT5yZXNoYXBlX3NhZmUgYmV5b25kIHRoZSBwb3NpdGlvbgphY3R1YWxseSB3cml0dGVuIHRvIGRp
-c2suCgpJdCBsb29rcyBsaWtlIHRoZSBleGlzdGluZyByYWNlIG5lZWRzIHRvIGJlIGFkZHJlc3Nl
-ZCBmaXJzdC4KCkkgd2lsbCBkcm9wIHRoaXMgcGF0Y2ggZnJvbSB2NiBhbmQgYWRkcmVzcyB0aGVz
-ZSBpc3N1ZXMgaW4gYQpzZXBhcmF0ZSBzZXJpZXMuCgpUaGFua3MsCkxpIFlvdWhvbmcKCj4tLSAK
-PlNhc2hpa28gQUkgcmV2aWV3IKGkIGh0dHBzOi8vc2FzaGlrby5kZXYvIy9wYXRjaHNldC8yMDI2
-MTIzMDA5NTY0My44MDE2NTUtMS1kYXlvdTU5NDFAMTYzLmNvbT9wYXJ0PTE0Cg==
+From: Li Youhong <liyouhong@kylinos.cn>
+
+llbitmap_suspend_timeout() kills the percpu reference of a page and
+waits for in-flight writes to be done, so that daemon can clear dirty
+bits for the page. If it times out, the percpu reference is resurrected
+and the page is skipped.
+
+However, IOs that hit the page while the reference was dying are waiting
+in llbitmap_raise_barrier():
+
+	wait_event(pctl->wait, !percpu_ref_is_dying(&pctl->active));
+
+percpu_ref_resurrect() doesn't wake them up, and if no other page is
+dirty but not expired, the daemon timer will not be armed again, in
+this case, the IOs will hang forever. And since those IOs hold the
+reference of mddev->active_io, mddev_suspend() will hang as well.
+
+Fix this problem by waking up the waiting IOs after the reference is
+resurrected.
+
+Fixes: d119bd2e1643 ("md/md-llbitmap: fix percpu_ref not resurrected on suspend timeout")
+Cc: stable@vger.kernel.org
+Signed-off-by: Li Youhong <liyouhong@kylinos.cn>
+---
+ drivers/md/md-llbitmap.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/drivers/md/md-llbitmap.c b/drivers/md/md-llbitmap.c
+index 1c9fcc746ec6..8af29a06e5c9 100644
+--- a/drivers/md/md-llbitmap.c
++++ b/drivers/md/md-llbitmap.c
+@@ -1112,7 +1112,13 @@ static int llbitmap_suspend_timeout(struct llbitmap *llbitmap, int page_idx)
+ 
+ 	if (!wait_event_timeout(pctl->wait, percpu_ref_is_zero(&pctl->active),
+ 			llbitmap->mddev->bitmap_info.daemon_sleep * HZ)) {
++		/*
++		 * IOs that hit this page while the reference was dying are
++		 * waiting on pctl->wait, wake them up after the reference is
++		 * resurrected, otherwise they will never be woken up.
++		 */
+ 		percpu_ref_resurrect(&pctl->active);
++		wake_up(&pctl->wait);
+ 		return -ETIMEDOUT;
+ 	}
+ 
+
