@@ -1,31 +1,31 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798827147;
-	b=pJ8/yjzfLRFDGRu6YZ6v1qwEQ3CrK0qUZVkk0EphP4XPuf4/XlycPWEcFT4I2ktpmZGp
-	 O0PpKNVIPF9mx0F74jeIFxngOM34jUk7LL7BKNOOuSuGRxIhqI6PmPa6yPi39T5mVfcum
-	 PDa9eKO8eKbyH/3TDU66wOTN4mxCvuxdKqsWiSeGbaOMRQjKFf8ys+ZBF/3qutaFiTWI5
-	 p7IRW5KibEoo7hQKTFtN3PEbmWD41bi++lezG+9xpoyoT57UBXO7JQTqJUGKs+8Irm5/T
-	 lHQVsBNkRznxkiYnbowd9e3g6qO0yi5NTFnqruiJGxDjTQD1Xya9sYJvvsAoFdz1dsQ==
+	t=1798827150;
+	b=rE+wMae1edxCM1fPR9qXqAYqClTEqYGJe1sZzKxHR97TsxNk1Fn3y6R+YIzFQC8zYwPz
+	 hRXwgELkHr9dpwUCjnUDo7z8cQwXpwtsGBCAMXET30WJXrAGfhj5EPBcnxLCTFHiTVvEu
+	 HggmNUHhdsR3yUIq5MraejldBsis67h2/3f0GT2+owCPTwHEjELMIRM6r2qhHxUZga1G9
+	 GvLEt7PxMYGAt0n/aWyCZM/ZSc/zoUuYPTOATwZQKX/yQ8NUtMCn3j0JASNky+mNbC49y
+	 znQE4+H2t7/hoQZcpiaNxkcIJV43T5V7uHiZbe/XvyKi0O6X2OsPyyKmY5F++ooyCuA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798827147;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798827150;
 	h=Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
 	 References:MIME-Version:Content-Transfer-Encoding;
-	bh=vhF5ZhHTIcYyuVfrcg/8YuHauj1xYBw+fzaWGi2i9z0=;
-	b=H1YNiyyqVJE4IibNYDKJXtfz969unPZGVoZIT9Wt7UChp1l/ZJaq6z1FR0kcRzwSrD9O
-	 BGAiRtK9VGWtlhA/xvTK02/gIJEaN1X7cTnGOZY+S2gmUrIkrax0NOW1tWkmSxXzTTfsT
-	 0UXVpEWRZZZ8hi87xlCVrYZ+dMcph0njiA5rY+9ytV12f7gkOUl4w8jlKcoA/odJ+JNaU
-	 YZMbui0bGP0+c49st860RNRZ51P4DojFcTk5EWTv8Bo1ot++RyzXRTOJ6RX/6VER8N2up
-	 xtnL/mrYHiQOHq0nLr0yvyukT4CXLDDsLPGgZEJWKW1+ugHcHBeEnNyum9HUT9oLJtg==
+	bh=lS+MKxrJj+8i9/Gnib4nod4ya0TTs2awE3wheknB/Uo=;
+	b=WAGcWcbfPRKLc5I8FOC6MQIpmLR6tJpg3fWqQ5Jj+4DbCmnxQmnHvOSaU8ky5umOTv9B
+	 pe1IE/P4vIhfBJ38CGAghyMIraVJZLPKapfbbx4Ftcxr+JSDDnRqcniAVEHDDsn7PUo8R
+	 MafNA8anTpOOv1iT/CT+2Xheq3cP6cHyMSqmO1mgb207WUu8jm10fkXSHuGhVfnvjoG5Q
+	 41OhX8meiv5bGl+v1IxywpoQKBZagrw6VeVef1nogbZWhvOiWQirwRk7mawKTCWIHwjD0
+	 q/8cI3cVCXHqhb4TkQ014N7iAFru7jO2qjybuLuFGOjVAtnYakN14c1mNN7YHd3OJEQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8C9E606A683;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E28AF606A684;
+	Fri,  1 Jan 2027 18:12:30 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 148C71F000C4;
 	Fri,  1 Jan 2027 18:12:27 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DB2A91F000C4;
-	Fri,  1 Jan 2027 18:12:24 +0000 (UTC)
 From: Coly Li <colyli@fygo.io>
 To: linux-block@vger.kernel.org,
 	linux-raid@vger.kernel.org,
@@ -39,9 +39,9 @@ Cc: Jens Axboe <axboe@kernel.dk>,
 	Vishal Verma <vishal@kernel.org>,
 	Shin'ichiro Kawasaki <shinichiro.kawasaki@wdc.com>,
 	Hannes Reinecke <hare@kernel.org>
-Subject: [PATCH v2 13/32] md/raid1-10: fix block size overflow when narrowing write errors
-Date: Sat,  2 Jan 2027 02:11:22 +0800
-Message-ID: <20270101181141.463524-14-colyli@fygo.io>
+Subject: [PATCH v2 14/32] md/raid1: fix bad range length truncation during resync
+Date: Sat,  2 Jan 2027 02:11:23 +0800
+Message-ID: <20270101181141.463524-15-colyli@fygo.io>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20270101181141.463524-1-colyli@fygo.io>
 References: <20270101181141.463524-1-colyli@fygo.io>
@@ -56,111 +56,49 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-RAID1 and RAID10 retry a failed write one bad block at a time.
-rdev_bb_block_sectors() calculates the block size in sectors with
-1 << shift. At shift 31 the result no longer fits in a signed int,
-and at shift 32 or higher the shift count is out of range.
+raid1_sync_request() uses min_bad to track how many sectors starting
+at sector_nr are bad on all in-sync devices. Although is_badblock()
+checks at most RESYNC_SECTORS sectors, it returns the full length
+of the first overlapping bad range. This length can exceed INT_MAX.
 
-Widening the helper alone is not enough. For example, at shift 32
-an aligned write starts 4294967296 sectors before the next block
-boundary. Storing that distance in an int gives zero before
-narrow_write_error() can limit it to the remaining sectors in the
-bio, so the retry loop makes no progress.
+For example, with a bad block log shift of 23, a 512-block record
+covers 4294967296 sectors. If resync starts at the beginning of
+that range, assigning bad_sectors to min_bad truncates it to zero.
+If the only in-sync device has this range marked bad, RAID1 skips
+marking the range bad on the recovery target.
 
-Read the shift once and use 1ULL for the shift operation. Use
-round_up() since the logical block size is a power of two and
-roundup() would require 64-bit division on 32-bit systems. Keep
-the block size and retry counts in sector_t in both drivers.
+Use sector_t for min_bad to preserve the full sector count.
 
-rdev_bb_block_sectors() only uses the shift to choose the retry
-size. It does not read any badblocks table entries. READ_ONCE()
-pairs with WRITE_ONCE() in md_set_badblocks_shift() and ensures
-the same value is used for the negative check and the shift.
-A seqlock read would not prevent the shift from changing after
-the check and before the retry. If the retry fails, badblocks_set()
-converts the failed sector range using the current shift under the
-write seqlock.
+Keep this fix separate from the resync range check because they
+target different stable kernels. The truncation was introduced in
+v6.15 when bad_sectors changed from int to sector_t but min_bad
+remained an int. The missing range check dates back to v3.1 and
+also affects kernels where both variables are int.
 
-Fixes: cd5ff9a16f08 ("md/raid1:  Handle write errors by updating badblock log.")
-Fixes: bd870a16c594 ("md/raid10:  Handle write errors by updating badblock log.")
-Cc: <stable@vger.kernel.org> # 3.1+
+Fixes: d301f164c3fb ("badblocks: use sector_t instead of int to avoid truncation of badblocks length")
+Cc: <stable@vger.kernel.org> # 6.15+
 Signed-off-by: Coly Li <colyli@fygo.io>
 ---
- drivers/md/raid1-10.c | 7 ++++---
- drivers/md/raid1.c    | 6 +++---
- drivers/md/raid10.c   | 6 +++---
- 3 files changed, 10 insertions(+), 9 deletions(-)
+ drivers/md/raid1.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/md/raid1-10.c b/drivers/md/raid1-10.c
-index 341a9785e3f2..1fd0a1229940 100644
---- a/drivers/md/raid1-10.c
-+++ b/drivers/md/raid1-10.c
-@@ -154,17 +154,18 @@ static inline bool raid1_add_bio_to_plug(struct mddev *mddev, struct bio *bio,
- 
- 	return true;
- }
- 
- /* Block size used when narrowing a write error down to badblocks granularity. */
--static inline int rdev_bb_block_sectors(struct md_rdev *rdev)
-+static inline sector_t rdev_bb_block_sectors(struct md_rdev *rdev)
- {
- 	int lbs = bdev_logical_block_size(rdev->bdev) >> 9;
-+	int shift = READ_ONCE(rdev->badblocks.shift);
- 
--	if (rdev->badblocks.shift < 0)
-+	if (shift < 0)
- 		return lbs;
--	return roundup(1 << rdev->badblocks.shift, lbs);
-+	return round_up(1ULL << shift, lbs);
- }
- 
- /*
-  * current->bio_list will be set under submit_bio() context, in this case bitmap
-  * io will be added to the list and wait for current io submission to finish,
 diff --git a/drivers/md/raid1.c b/drivers/md/raid1.c
-index 95f2d78e434e..52485e92afcb 100644
+index 52485e92afcb..c644b8b682c1 100644
 --- a/drivers/md/raid1.c
 +++ b/drivers/md/raid1.c
-@@ -2448,14 +2448,14 @@ static void narrow_write_error(struct r1bio *r1_bio, int i)
- 	 * blocks.  We must handle this somehow.
- 	 *
- 	 * We currently own a reference on the rdev.
- 	 */
+@@ -2724,11 +2724,11 @@ static sector_t raid1_sync_request(struct mddev *mddev, sector_t sector_nr,
+ 	int wonly = -1;
+ 	int write_targets = 0, read_targets = 0;
+ 	sector_t sync_blocks;
+ 	bool still_degraded = false;
+ 	int good_sectors = RESYNC_SECTORS;
+-	int min_bad = 0; /* number of sectors that are bad in all devices */
++	sector_t min_bad = 0; /* number of sectors that are bad in all devices */
+ 	int idx = sector_to_idx(sector_nr);
+ 	int page_idx = 0;
  
--	int block_sectors = rdev_bb_block_sectors(rdev);
-+	sector_t block_sectors = rdev_bb_block_sectors(rdev);
- 	sector_t sector;
--	int sectors;
--	int sect_to_write = r1_bio->sectors;
-+	sector_t sectors;
-+	sector_t sect_to_write = r1_bio->sectors;
- 
- 	sector = r1_bio->sector;
- 	sectors = ((sector + block_sectors)
- 		   & ~(sector_t)(block_sectors - 1))
- 		- sector;
-diff --git a/drivers/md/raid10.c b/drivers/md/raid10.c
-index 8a3bfd0421d3..acb006fd8dc4 100644
---- a/drivers/md/raid10.c
-+++ b/drivers/md/raid10.c
-@@ -2744,14 +2744,14 @@ static void narrow_write_error(struct r10bio *r10_bio, int i)
- 	 * blocks.  We must handle this.
- 	 *
- 	 * We currently own a reference to the rdev.
- 	 */
- 
--	int block_sectors = rdev_bb_block_sectors(rdev);
-+	sector_t block_sectors = rdev_bb_block_sectors(rdev);
- 	sector_t sector;
--	int sectors;
--	int sect_to_write = r10_bio->sectors;
-+	sector_t sectors;
-+	sector_t sect_to_write = r10_bio->sectors;
- 
- 	sector = r10_bio->sector;
- 	sectors = ((r10_bio->sector + block_sectors)
- 		   & ~(sector_t)(block_sectors - 1))
- 		- sector;
+ 	if (!mempool_initialized(&conf->r1buf_pool))
+ 		if (init_resync(conf))
 -- 
 2.47.3
 
