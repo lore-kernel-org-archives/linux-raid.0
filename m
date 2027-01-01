@@ -1,47 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798769048;
-	b=oN4d8GzTzO8Df9LcyVi5YL2B5k5wEF5T0H1r92QV9pHWAfcghqnLSP3pn9ai01BZjoee
-	 fpKvyo/p5J3AjOYTP2EUngFw0TiwI4C4aXxMWeJ1EwCdzwfPtaCABG7D569eWkAQeIxxt
-	 t/ON/tU6fVBHLzYRGbfgVpYuomHR0TyP+HJNXL8dz3P7xqu4dFdR70rJ29+FzZSLUzu1n
-	 6SCm5FJR9sCGHMKdWwcHkuqEMzegD5NAxHxJk7C/qjqYmP9y2eK3vHcVZMiE4MEB659nI
-	 NBZr1kiIkzcCrqNWWOvgwMmSluQaQC/yqLIUj9h1ZRo2csMm12ykuNSJlXN9V9Cfzbg==
+	b=UKmMOqvqGFNHl8320ZX6W57o2l/b0XASScwk0MML4gZhYa2J7jhrNwbB1wkkRi1WZk97
+	 g3i3vF8mvibSrN02xDpYwFIA/dcp2MMgopHSEIuiHavsMmdawQ9Uh9zN8tb5aFX596BhE
+	 NA7ba/Lu82AIjxPasKqu9OuYq9z3yZekG1x/qZlFi1v1peJQQxnnoAhiMkVdfhOOQM/bR
+	 0PXosVY/3KHRRP2IanpPCu7a+fysytvUcsGpGZH8Rxk4t5+qiNMXDWHi00RpXQXQJ0sS5
+	 ULYLl+q2QNnKtR9X7/ydXtFwXOzp6BT4es869E0D6KUgFOovl7zRCSE1FRCQEVodEfw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798769048;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
 	 X-CM-SenderInfo;
-	bh=i6WyfbrHlUj2xEIPRImu9D4iqIy3UWqiAdjEvvur5sI=;
-	b=OHBYka5nhXBhmgk0hfC0wobGdRoSenqNJLlt5gTikMXC9Xw0MJFc0ETRek4pSocVEjPb
-	 xw5ZllKXalKQMaGCA86vYJBjYWWQjq04xOl3x+Et5vGtAX53ft5YlJfu2GuSXJ596iHuz
-	 g8Y783iW5Zlr1U5uXVyV0M9cx9cOUTz2A8aqNnZ5vDFx7CYNcWXpIHWy2AS2av5PLBeZu
-	 a/QssEf8siicZ12uuLcKmDQyLrEELMWCqefuXQAvQ2Euyx1tVUSZKvMF2iWpIgEWcUwFr
-	 WZIHxtnDWAQsP27Hpxjh9cdqMo7cIpok5TOjG2OvEqnt3kaUCAeO08q6aV7sTIXuHGA==
+	bh=lHCvCSW2RY4OJJi9AE1Wu8iTXiWtww59GitZvonBOsw=;
+	b=pB/ng/WA8VDwYcbp4fucwVpyT8HhlQNs9d2QA7xmg7z6DCD8cBOVgx3QBlfRpYLHhr0Z
+	 fzroz28JUVgixlvhWPK8LDGFISR0YOWyVm5gKn4BFZXc1NHOj+MQj3PeHMNH++jWCDn5x
+	 xW96RT1cG+25n5qMbkoEkvQpaM47PYptnh4Eg3xPmyAGGDNHdby6v4Y5iPq3pFM6Tp80A
+	 cxrngXITFppYEoxx+eRm5NblDRHoQbIiVws+SyfaXua1eH4KuuwAnGVkXjD9ZBdzax7LH
+	 1XUgmMuWiEi0/iE58EtdiGJB0cm+QqkC+kzuU7IOYe9coE6gr4sNlkO5Zw2HQ4HE6jg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=gTDL6NWK;
-	arc=none smtp.remote-ip=220.197.31.4
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=VMlIOYS+;
+	arc=none smtp.remote-ip=220.197.31.5
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F66B606A31F;
-	Fri,  1 Jan 2027 02:04:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4F66B606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7BB5606A683;
+	Fri,  1 Jan 2027 02:04:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C7BB5606A683
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=gTDL6NWK
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=VMlIOYS+
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=i6
-	WyfbrHlUj2xEIPRImu9D4iqIy3UWqiAdjEvvur5sI=; b=gTDL6NWK3h3MNqgDy5
-	7BasyxBzvDN1zDFvtLLZRyVxu74TfG0bOONDukZ6m2iXu7DOl/SKqKBfGX93Ka3z
-	NFdPTa7iDWdF2n8VuXZDqJItWzbT2RtGiKbp78x2rAdXmwHvApyfK/GIgAItD6oh
-	wX6SnOmbBlEVcjQBCN8g1EHaU=
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=lH
+	CvCSW2RY4OJJi9AE1Wu8iTXiWtww59GitZvonBOsw=; b=VMlIOYS+gVSS93Gl4p
+	JuFuP/f3IYecky/LWnFQVt7cNEauue7vYiiIYpX2OU+t8bxqgoJnhtIbQ0qwFYQg
+	j4C9flQ1igMfrSiRvOUk/KNqKyemyrtlLPmCfE51vyrvBhq998sr05se6OYE9Reg
+	cX7KuWNvrRQuob/cpy8z8RbRo=
 Received: from localhost.localdomain (unknown [])
-	by gzga-smtp-mtada-g0-3 (Coremail) with SMTP id _____wD3H4WBCTdrgLAKTA--.48442S2;
+	by gzga-smtp-mtada-g0-3 (Coremail) with SMTP id _____wD3H4WBCTdrgLAKTA--.48442S3;
 	Fri, 01 Jan 2027 10:03:47 +0800 (CST)
 From: "Li Youhong" <dayou5941@163.com>
 To: song@kernel.org,
@@ -51,9 +51,9 @@ Cc: magiclinan@didiglobal.com,
 	linux-raid@vger.kernel.org,
 	Li Youhong <liyouhong@kylinos.cn>,
 	stable@vger.kernel.org
-Subject: [PATCH v6 11/12] md/raid5-ppl: fix wrong device sector for PPL IO during reshape
-Date: Fri,  1 Jan 2027 10:03:40 +0800
-Message-Id: <20270101020341.53725-1-dayou5941@163.com>
+Subject: [PATCH v6 12/12] md: fix underflow for bad blocks that start before data_offset
+Date: Fri,  1 Jan 2027 10:03:41 +0800
+Message-Id: <20270101020341.53725-2-dayou5941@163.com>
 X-Mailer: git-send-email 2.25.1
 In-Reply-To: <20270101015837.38477-1-dayou5941@163.com>
 References: <20270101015837.38477-1-dayou5941@163.com>
@@ -67,117 +67,72 @@ List-Owner: <mailto:linux-raid+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3H4WBCTdrgLAKTA--.48442S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxXw43uw1UXF4UCw45Kw1rJFb_yoWrZw1fp3
-	95ta4SyrZ8Xry5Jw47JFWkCFWFq3s5G3yUt343G34I9w4fKryvyayUJFW8WFy0yr95Cw47
-	J3y5trW5uFnagFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07joWlkUUUUU=
-X-CM-SenderInfo: 5gd103ivzuiqqrwthudrp/xtbC3QMLuWs3CYM1vQAA3y
+X-CM-TRANSID:_____wD3H4WBCTdrgLAKTA--.48442S3
+X-Coremail-Antispam: 1Uf129KBjvJXoW7AryUWw4kXF4xAry8ury8Zrb_yoW8KFyDpF
+	ZrtFy3try3AF18Wws7ZrW7XFyrZwn3GrW5J3y7GasrW34rKwn2ga1UXr4UGFyDKry3Zr12
+	qayY9rW7uFyDuFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jzGQDUUUUU=
+X-CM-SenderInfo: 5gd103ivzuiqqrwthudrp/xtbC+gMLuWs3CYMcIAAA3h
 
 From: Li Youhong <liyouhong@kylinos.cn>
 
-raid5-ppl passes the location of the PPL header and of the logged
-partial parity to sync_page_io() as rdev->ppl.sector - rdev->data_offset,
-so that sync_page_io() adds the data offset back and the bio reaches
-rdev->ppl.sector. The PPL is stored before the data area, so this sector
-is negative.
+badblocks_check() returns the start of the whole bad range, which is not
+trimmed to the range that is checked. is_badblock() then subtracts
+rdev->data_offset from it, and the result underflows if the bad range
+starts before data_offset and ends after it.
 
-sync_page_io() compares the sector it receives with
-mddev->reshape_position to choose between rdev->data_offset and
-rdev->new_data_offset. That comparison only makes sense for an array
-sector. Once a reshape that increases the data offset is configured,
-mddev->reshape_position is not MaxSector and mddev->reshape_backwards is
-set. The comparison then holds for the negative PPL sector, and
-new_data_offset is used. The PPL header is read from and written to
-rdev->ppl.sector - data_offset + new_data_offset.
+This is possible after a reshape that increases the data offset, because
+bad blocks are recorded with the absolute sector of the disk, and a range
+that is recorded before the reshape can cross the new data offset.
 
-RAID5 with PPL can not run a reshape, check_reshape() rejects it, but a
-reshape can still be configured:
+The callers then consider that the bad range starts far behind the IO. For
+example, raid10_write_request() stores 'first_bad - dev_sector' in an int
+and gets a negative max_sectors, so the write is not limited to the part
+before the bad block and is issued to the known bad block as well.
 
-	mdadm --grow /dev/md0 --data-offset=<new offset>
+This was reproduced with a raid10 array whose member disk has a bad range
+that crosses data_offset, with WriteErrorSeen set on that disk and a write
+error at the location of the write. The write was sent to the bad block.
+When it failed, raid10d handled the error with the negative value, a
+WARNING was reported in bio_trim(), and the member disk was marked faulty.
 
-The reshape stays configured and never runs. The array is started with
-mddev->reshape_position set each time, and at each start:
+Fix this problem by trimming the bad range to data_offset.
 
-- ppl_load_distributed() does not find the PPL header, so the entries
-  of the log are not recovered.
-- ppl_write_empty_header() zeroes the PPL space, then writes the header
-  to the wrong sector, which is in the data that still lives at
-  rdev->data_offset, and corrupts the array.
-
-This was reproduced with a 3 disk raid5 with PPL enabled, a data offset
-of 4096 sectors and a new data offset of 34816 sectors. After the array
-was stopped and assembled again, the header was read from and written to
-sector 30736 of the member disks instead of sector 16, and a 1 MiB
-region of the array no longer matched the data written before.
-
-Fix this problem by passing the device sector of the PPL header and of
-the logged partial parity to sync_page_io_at(), with 0 as the data
-offset, so that the sector is used as given. sync_page_io_at() is added
-by the earlier patch "md: add sync_page_io_at()" in this series.
-
-Fixes: 4536bf9ba2d0 ("raid5-ppl: load and recover the log")
+Fixes: 2230dfe4ccc3 ("md: beginnings of bad block management.")
 Cc: stable@vger.kernel.org
 Signed-off-by: Li Youhong <liyouhong@kylinos.cn>
 ---
- drivers/md/raid5-ppl.c | 25 ++++++++++++-------------
- 1 file changed, 12 insertions(+), 13 deletions(-)
+ drivers/md/md.h | 19 ++++++++++++++-----
+ 1 file changed, 14 insertions(+), 5 deletions(-)
 
-diff --git a/drivers/md/raid5-ppl.c b/drivers/md/raid5-ppl.c
-index 2e459d4c65e5..083a62ad60d4 100644
---- a/drivers/md/raid5-ppl.c
-+++ b/drivers/md/raid5-ppl.c
-@@ -905,10 +905,10 @@ static int ppl_recover_entry(struct ppl_log *log, struct ppl_header_entry *e,
- 			pr_debug("%s:%*s reading pp disk sector %llu\n",
- 				 __func__, indent, "",
- 				 (unsigned long long)(ppl_sector + i));
--			if (!sync_page_io(log->rdev,
--					ppl_sector - log->rdev->data_offset + i,
--					block_size, page2, REQ_OP_READ,
--					false)) {
-+			if (!sync_page_io_at(log->rdev,
-+					     ppl_sector + i,
-+					     block_size, page2, REQ_OP_READ,
-+					     0)) {
- 				pr_debug("%s:%*s read failed!\n", __func__,
- 					 indent, "");
- 				md_error(mddev, log->rdev);
-@@ -983,8 +983,8 @@ static int ppl_recover(struct ppl_log *log, struct ppl_header *pplhdr,
- 		while (pp_size) {
- 			int s = pp_size > PAGE_SIZE ? PAGE_SIZE : pp_size;
- 
--			if (!sync_page_io(rdev, sector - rdev->data_offset,
--					s, page, REQ_OP_READ, false)) {
-+			if (!sync_page_io_at(rdev, sector, s,
-+					     page, REQ_OP_READ, 0)) {
- 				md_error(mddev, rdev);
- 				ret = -EIO;
- 				goto out;
-@@ -1046,9 +1046,9 @@ static int ppl_write_empty_header(struct ppl_log *log)
- 	pplhdr->signature = cpu_to_le32(log->ppl_conf->signature);
- 	pplhdr->checksum = cpu_to_le32(~crc32c(~0, pplhdr, PAGE_SIZE));
- 
--	if (!sync_page_io(rdev, rdev->ppl.sector - rdev->data_offset,
--			  PPL_HEADER_SIZE, page, REQ_OP_WRITE | REQ_SYNC |
--			  REQ_FUA, false)) {
-+	if (!sync_page_io_at(rdev, rdev->ppl.sector,
-+			      PPL_HEADER_SIZE, page, REQ_OP_WRITE | REQ_SYNC |
-+			      REQ_FUA, 0)) {
- 		md_error(rdev->mddev, rdev);
- 		ret = -EIO;
+diff --git a/drivers/md/md.h b/drivers/md/md.h
+index a42d1ae60031..d31211d2b210 100644
+--- a/drivers/md/md.h
++++ b/drivers/md/md.h
+@@ -300,11 +300,20 @@ static inline int is_badblock(struct md_rdev *rdev, sector_t s, sector_t sectors
+ 			      sector_t *first_bad, sector_t *bad_sectors)
+ {
+ 	if (unlikely(rdev->badblocks.count)) {
+-		int rv = badblocks_check(&rdev->badblocks, rdev->data_offset + s,
+-					sectors,
+-					first_bad, bad_sectors);
+-		if (rv)
+-			*first_bad -= rdev->data_offset;
++		sector_t data_offset = READ_ONCE(rdev->data_offset);
++		int rv;
++
++		rv = badblocks_check(&rdev->badblocks, data_offset + s,
++				    sectors,
++				    first_bad, bad_sectors);
++		if (rv) {
++			/* The bad range can start before data_offset */
++			if (*first_bad < data_offset) {
++				*bad_sectors -= data_offset - *first_bad;
++				*first_bad = data_offset;
++			}
++			*first_bad -= data_offset;
++		}
+ 		return rv;
  	}
-@@ -1083,10 +1083,9 @@ static int ppl_load_distributed(struct ppl_log *log)
- 
- 	/* searching ppl area for latest ppl */
- 	while (pplhdr_offset < rdev->ppl.size - (PPL_HEADER_SIZE >> 9)) {
--		if (!sync_page_io(rdev,
--				  rdev->ppl.sector - rdev->data_offset +
--				  pplhdr_offset, PAGE_SIZE, page, REQ_OP_READ,
--				  false)) {
-+		if (!sync_page_io_at(rdev,
-+				     rdev->ppl.sector + pplhdr_offset,
-+				     PAGE_SIZE, page, REQ_OP_READ, 0)) {
- 			md_error(mddev, rdev);
- 			ret = -EIO;
- 			/* if not able to read - don't recover any PPL */
+ 	return 0;
 
