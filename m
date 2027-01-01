@@ -1,48 +1,48 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.2
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798768747;
-	b=TfKoS+i0vPRpuRe1RFs5Q/1aJaRd4xn7vCmTunNS09ar3sk4iMTcaUPqcHuD6pD15VW3
-	 +UWARjfCMjNZ3dSZQKFI8ywzrSQGbyOrm4oJAEJvLEpaLhoYwdyC2hDcRkKRq0zG8I6l5
-	 ntEembhA1ND5vyFwvdBuOiG2fUuFFiWgVcLSeT+caUKaUtyKP2JDg8NCSuIWpa+tQSEUu
-	 FPVG6+xEqEJZAGDlapXWyUfI/cf5XjrtGgxVNP0+mJwEmcO1jJG1zAq0ts/Y+iYH61zds
-	 FASoyI+wfSV7GnAGVP0BQXZsnWLCNpsmX2nxN3jgThGpkKg4qobvPcvR60acy5d3pOw==
+	t=1798768749;
+	b=uJCEraDtxiMYS0UgwkwacnibpW65z/FlXG3v/AfIlQclemiB/mF0xi6Wr78QL1Xfh2LP
+	 X9oWsAc/BIVh1b4MI3h+hLGcOGJAc4whz2UnXpIGmut6PExTXLUIeCslMpIzojoc9Cbf7
+	 O9tzHDWxWZFQs5rD/ZB70LUmEsSfqp8SJV6kjwQCppHCyHQDV5nk/tnP6t5tiyz5wgN3p
+	 4TEb1yzPTM0C58T0GodD7bkbK+GqpNkAccuuvSZWYG0avJlpkivrHVQQE4nFIh58cfkEn
+	 VEQJr7d/7OFP3izlHo93ZbUDJ0pFAvfvgUX+c6zYD+homGGAP7VyZs1TZySS7KIMyrw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798768747;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798768749;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
 	 X-CM-SenderInfo;
-	bh=d0ehtZQmXSajaYjhr6dIFBGfDsEvEabyuEvKjRIJKbA=;
-	b=E2TRX2RvHkI9FUEAQNZ6rZnxCSdBPeluEoBxdKmjiMtRTrGD8gJ/CXYDiufISwR3Zdf/
-	 u+FM4WInzyrWa+eSrKs/lVVsCd3rXpdCNf8CVtvubYNCi/Vf2pkcdfM9EHK80nWeQABaS
-	 O8sVSaqhmdXhBYG6q5/sXqzskA9fyzQy2U1o9QRR1EbHcF5FvMzOd8OcfVKQtJIRWLmLW
-	 i3sId6ngfpg3lIhCKegwkT2CdM8jD3+rm7X352qYNukAjG7gthsf9vp5Hh2bHB2Aw0OFv
-	 zbx/ium5x5vtDPUZtht4hK6H4L8dULd20GRSsWlAp/pSVkcx5HXMz1QPLEwKvp+VYDQ==
+	bh=WhyyMWHJ4d50BNflC5Qv3Kl2fMy5m8MW4dZOCoB71zU=;
+	b=X5QrhI2fj25+bVeXjSz3Wo05ISG4ppUCNwrVkQT//noqBis7ApsWWWNFfzYJ3GUTq7Qt
+	 34VFlCp661FI7gvTVQymJIqgE05FHO96nkf+t689pjXQQf373TSFChEeAOHC5weUuLVd2
+	 Bhpr0XQ+G6HeukzhuHL5V7yON1rCR/v5cwpi8/z770V8gEBhG/kvhlYg536aVmUxmeTZc
+	 MHlLVkiCA8l2IoX6ySw6II0H9JYosenyh99j30Cs1zPnAKzn+v+wy/YlT3/gLVLQHzP+H
+	 Tmw+lYA3ChIsoojmStzWcWuoqho7zrA0FG5ZIQDjKu4MkMFeamm2n2KscT7zORRkbVA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=LErwGF9F;
-	arc=none smtp.remote-ip=220.197.31.2
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.2])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=oLUIj3mE;
+	arc=none smtp.remote-ip=220.197.31.4
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6D6E606A684;
-	Fri,  1 Jan 2027 01:59:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A6D6E606A684
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94122606A699;
+	Fri,  1 Jan 2027 01:59:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 94122606A699
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=LErwGF9F
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=oLUIj3mE
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=d0
-	ehtZQmXSajaYjhr6dIFBGfDsEvEabyuEvKjRIJKbA=; b=LErwGF9FL6LDaeRgc/
-	pCRTldJlsR+5BUuxO92BpgQrutgEOgim7RKPM1n1wuMcD4FAuxWVjLz8URpbgwSx
-	2Eq+Q110yFnfKTxvh1HjGC22fH59A8ciwoAtK2WG3qPPHgqZDSt4tnn84iQEPjCU
-	VN/8wr81wZWBfkdJdbOg4oKB0=
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=Wh
+	yyMWHJ4d50BNflC5Qv3Kl2fMy5m8MW4dZOCoB71zU=; b=oLUIj3mEYeskTLqcAZ
+	PUCQWxUALdC8k/Ctt1rDGQ3l+PO2rc9ISyfbC3asCGrfN+Novz1Qfsii2mW+VTMI
+	xu5jMJNIGW32eMarQuVfWSyDlE8d/lZmtIbp3G3iGlnlx/wX9udZDJeLD+551wRJ
+	SVXffdcZpqdMynINSzcAZqvY4=
 Received: from localhost.localdomain (unknown [])
-	by gzsmtp4 (Coremail) with SMTP id PygvCgAnlYJQCDdri4ysPA--.21995S5;
-	Fri, 01 Jan 2027 09:58:48 +0800 (CST)
+	by gzsmtp4 (Coremail) with SMTP id PygvCgAnlYJQCDdri4ysPA--.21995S9;
+	Fri, 01 Jan 2027 09:58:52 +0800 (CST)
 From: "Li Youhong" <dayou5941@163.com>
 To: song@kernel.org,
 	yukuai@fygo.io
@@ -51,9 +51,9 @@ Cc: magiclinan@didiglobal.com,
 	linux-raid@vger.kernel.org,
 	Li Youhong <liyouhong@kylinos.cn>,
 	stable@vger.kernel.org
-Subject: [PATCH v6 3/12] md/raid10: checkpoint reshape before write when reshape is frozen
-Date: Fri,  1 Jan 2027 09:58:28 +0800
-Message-Id: <20270101015837.38477-4-dayou5941@163.com>
+Subject: [PATCH v6 7/12] md/raid10: fix wrong data offset for read error with reshape
+Date: Fri,  1 Jan 2027 09:58:32 +0800
+Message-Id: <20270101015837.38477-8-dayou5941@163.com>
 X-Mailer: git-send-email 2.25.1
 In-Reply-To: <20270101015837.38477-1-dayou5941@163.com>
 References: <20270101015837.38477-1-dayou5941@163.com>
@@ -67,60 +67,164 @@ List-Owner: <mailto:linux-raid+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:PygvCgAnlYJQCDdri4ysPA--.21995S5
-X-Coremail-Antispam: 1Uf129KBjvJXoW7WFy5Wr1kXFW8KrWxWFWfKrg_yoW8tr4Dpa
-	9FkF95ZrWDAws0qa1Dta4xKry5C3yDJry3tw1DW34UArn5tFyIyF4YqFWqkFWDZr95Xr4Y
-	qa1DAFWUCF1j9a7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jlApnUUUUU=
-X-CM-SenderInfo: 5gd103ivzuiqqrwthudrp/xtbC3hjAb2s3CFgcYAAA3Z
+X-CM-TRANSID:PygvCgAnlYJQCDdri4ysPA--.21995S9
+X-Coremail-Antispam: 1Uf129KBjvJXoWxtr4ruF1Uury3ury8Gr4rZrb_yoW7Xry8p3
+	98tasayr98Ja43Xw1UAa4kCF1F934F9FWrt3srK3y29wn3Kr95ta4UGFWvgFykJF95ZF4U
+	X3yYqrZxuFnrtaUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07j2E_NUUUUU=
+X-CM-SenderInfo: 5gd103ivzuiqqrwthudrp/xtbC3h3BcGs3CF0clQAA3y
 
 From: Li Youhong <liyouhong@kylinos.cn>
 
-During a reshape, a write between reshape_safe and reshape_progress
-lands on the new layout. raid10_write_request() first updates
-mddev->reshape_position and waits for the superblock write, so that a
-crash cannot restart reshape from the old position and overwrite the
-write with the old data.
+sync_page_io() chooses the data offset by comparing the sector with
+mddev->reshape_position:
 
-This checkpoint is skipped unless MD_RECOVERY_RESHAPE is set:
+	else if (rdev->mddev->reshape_position != MaxSector &&
+		 (rdev->mddev->reshape_backwards ==
+		  (sector >= rdev->mddev->reshape_position)))
+		bio.bi_iter.bi_sector = sector + rdev->new_data_offset;
 
-	if (test_bit(MD_RECOVERY_RESHAPE, &mddev->recovery) &&
-	    ...)
+mddev->reshape_position is an array sector. However, raid10 passes
+device sector to sync_page_io() from fix_read_error(),
+fix_recovery_read_error(), r10_sync_page_io() and
+handle_reshape_read_error(), and device sector doesn't equal to array
+sector if copies is less than raid_disks.
 
-MD_RECOVERY_RESHAPE means a reshape is running by the sync thread, and
-it's cleared once the sync thread is stopped, for example by writing
-'frozen' to sync_action. The reshape is not finished in this case,
-conf->reshape_progress and conf->reshape_safe are still valid, and
-normal writes can continue. A write to the already moved region can
-then go to new_data_offset without updating reshape_position. After a
-crash, reshape restarts from the old reshape_position and copies the
-old data over that write.
+Take a 4 disks raid10 n2 array as an example, device sector is roughly
+half of array sector. For a block that array sector is in the range
+[reshape_position, 2 * reshape_position), data is not moved yet and
+should be read from data_offset. However, the device sector is less
+than reshape_position, hence new_data_offset is used instead. Then the
+stale data can be written to all copies by fix_read_error() or
+reshape.
 
-Fix this problem by checking conf->reshape_progress instead of
-MD_RECOVERY_RESHAPE. Also skip the checkpoint when reshape_safe equals
-reshape_progress: reshape_position is already up to date in this case.
-Otherwise a bio that crosses reshape_progress would keep writing the
-superblock repeatedly.
+Fix this problem by using sync_page_io_at(), which was added by the
+previous patch, for raid10, so that the data offset is always consistent
+with choose_data_offset().
 
-Fixes: 3ea7daa5d7fd ("md/raid10: add reshape support")
+Note that handle_reshape_read_error() reads the data from the old
+layout before it is moved, and the temporary r10bio in it doesn't have
+R10BIO_Previous set, so rdev->data_offset is used directly.
+
+Note that this issue only exists if new_data_offset doesn't match
+data_offset.
+
+Fixes: 1fdd6fc92f33 ("md: teach sync_page_io about new_data_offset.")
 Cc: stable@vger.kernel.org
 Signed-off-by: Li Youhong <liyouhong@kylinos.cn>
 ---
- drivers/md/raid10.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ drivers/md/raid10.c | 58 ++++++++++++++++++++++++++-------------------
+ 1 file changed, 33 insertions(+), 25 deletions(-)
 
 diff --git a/drivers/md/raid10.c b/drivers/md/raid10.c
-index 8a3bfd0421d3..62ba8442727a 100644
+index b3f9f7472c16..e32f0f1239ec 100644
 --- a/drivers/md/raid10.c
 +++ b/drivers/md/raid10.c
-@@ -1344,7 +1344,8 @@ static bool raid10_write_request(struct mddev *mddev, struct bio *bio,
- 	sectors = r10_bio->sectors;
- 	regular_request_wait(mddev, conf, bio, sectors);
+@@ -2470,19 +2470,21 @@ static void fix_recovery_read_error(struct r10bio *r10_bio)
  
--	if (test_bit(MD_RECOVERY_RESHAPE, &mddev->recovery) &&
-+	if (conf->reshape_progress != MaxSector &&
-+	    conf->reshape_safe != conf->reshape_progress &&
- 	    (mddev->reshape_backwards
- 	     ? (bio->bi_iter.bi_sector < conf->reshape_safe &&
- 		bio->bi_iter.bi_sector + sectors > conf->reshape_progress)
+ 		rdev = conf->mirrors[dr].rdev;
+ 		addr = r10_bio->devs[0].addr + sect;
+-		ok = sync_page_io(rdev,
+-				  addr,
+-				  s << 9,
+-				  pages[idx],
+-				  REQ_OP_READ, false);
++		ok = sync_page_io_at(rdev,
++				     addr,
++				     s << 9,
++				     pages[idx],
++				     REQ_OP_READ,
++				     choose_data_offset(r10_bio, rdev));
+ 		if (ok) {
+ 			rdev = conf->mirrors[dw].rdev;
+ 			addr = r10_bio->devs[1].addr + sect;
+-			ok = sync_page_io(rdev,
+-					  addr,
+-					  s << 9,
+-					  pages[idx],
+-					  REQ_OP_WRITE, false);
++			ok = sync_page_io_at(rdev,
++					     addr,
++					     s << 9,
++					     pages[idx],
++					     REQ_OP_WRITE,
++					     choose_data_offset(r10_bio, rdev));
+ 			if (!ok) {
+ 				rdev_record_write_error(rdev);
+ 			}
+@@ -2556,12 +2558,14 @@ static void recovery_request_write(struct mddev *mddev, struct r10bio *r10_bio)
+ }
+ 
+ static int r10_sync_page_io(struct md_rdev *rdev, sector_t sector,
+-			    int sectors, struct page *page, enum req_op op)
++			    int sectors, struct page *page, enum req_op op,
++			    sector_t data_offset)
+ {
+ 	if (rdev_has_badblock(rdev, sector, sectors) &&
+ 	    (op == REQ_OP_READ || test_bit(WriteErrorSeen, &rdev->flags)))
+ 		return -1;
+-	if (sync_page_io(rdev, sector, sectors << 9, page, op, false))
++	if (sync_page_io_at(rdev, sector, sectors << 9, page, op,
++			    data_offset))
+ 		/* success */
+ 		return 1;
+ 	if (op == REQ_OP_WRITE) {
+@@ -2621,12 +2625,13 @@ static void fix_read_error(struct r10conf *conf, struct mddev *mddev, struct r10
+ 					      r10_bio->devs[sl].addr + sect,
+ 					      s) == 0) {
+ 				atomic_inc(&rdev->nr_pending);
+-				success = sync_page_io(rdev,
+-						       r10_bio->devs[sl].addr +
+-						       sect,
+-						       s<<9,
+-						       conf->tmppage,
+-						       REQ_OP_READ, false);
++				success = sync_page_io_at(rdev,
++							  r10_bio->devs[sl].addr +
++							  sect,
++							  s<<9,
++							  conf->tmppage,
++							  REQ_OP_READ,
++							  choose_data_offset(r10_bio, rdev));
+ 				rdev_dec_pending(rdev, mddev);
+ 				if (success)
+ 					break;
+@@ -2672,7 +2677,8 @@ static void fix_read_error(struct r10conf *conf, struct mddev *mddev, struct r10
+ 			if (r10_sync_page_io(rdev,
+ 					     r10_bio->devs[sl].addr +
+ 					     sect,
+-					     s, conf->tmppage, REQ_OP_WRITE)
++					     s, conf->tmppage, REQ_OP_WRITE,
++					     choose_data_offset(r10_bio, rdev))
+ 			    == 0) {
+ 				/* Well, this device is dead */
+ 				pr_notice("md/raid10:%s: read correction write failed (%d sectors at %llu on %pg)\n",
+@@ -2704,7 +2710,8 @@ static void fix_read_error(struct r10conf *conf, struct mddev *mddev, struct r10
+ 			switch (r10_sync_page_io(rdev,
+ 					     r10_bio->devs[sl].addr +
+ 					     sect,
+-					     s, conf->tmppage, REQ_OP_READ)) {
++					     s, conf->tmppage, REQ_OP_READ,
++					     choose_data_offset(r10_bio, rdev))) {
+ 			case 0:
+ 				/* Well, this device is dead */
+ 				pr_notice("md/raid10:%s: unable to read back corrected sectors (%d sectors at %llu on %pg)\n",
+@@ -4955,11 +4962,12 @@ static int handle_reshape_read_error(struct mddev *mddev,
+ 
+ 			addr = r10b->devs[slot].addr + idx * PAGE_SIZE;
+ 			atomic_inc(&rdev->nr_pending);
+-			success = sync_page_io(rdev,
+-					       addr,
+-					       s << 9,
+-					       pages[idx],
+-					       REQ_OP_READ, false);
++			success = sync_page_io_at(rdev,
++						  addr,
++						  s << 9,
++						  pages[idx],
++						  REQ_OP_READ,
++						  rdev->data_offset);
+ 			rdev_dec_pending(rdev, mddev);
+ 			if (success)
+ 				break;
 
