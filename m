@@ -1,61 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.3
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798783512;
-	b=4CYz1LigUvLlezpE3bOKy9sQHoeJpUkM69wg0FBwrVUMieXXQzVL49Nen5QEkFEhr3hs
-	 cvv/FnpeB+eXYnys3E2LfcZWjCg4bPiZZLTktvbbOd4MsdhOUrtSCqbmCSwHYiakfkkbY
-	 Ejtpr/AKnL9agI11iYgEIHSOJc4J3GU0yIStr+e+3MJQ3+gj0S4re9Lg+tEh4jgJ+yGLS
-	 9aF2PZiO9F5aDT02c+mo/VzBSNudPabLJqqF+TBvPsttxkMnFZvw17xAbTI4bsR/5gpjo
-	 EK3LU/StCrRI5jnf5KX+Y3NKQrwc6D7tdWfMUviRr9kKs30hU/tnDzUEQqgZ6WrghyA==
+	t=1798793677;
+	b=j+OCVWZUDJLtoUG25DgBY1fzVjRqPmYgFQ/OqjGuf3UMfOmhL3Jvr5pe9v1huOFAkvov
+	 zRz0H5b3lfxK8aY58sw+y3NeMcO2zpuj+0qb2eWydlcebnKd/bu+YbvcRv9FonAtW5qUj
+	 zgh+kmyl/lvqMSCRXlbulJpU133nUNDaAMa32ue6WxefM5sRP5qVGkxL6pqEKhfobzkLM
+	 N3GxuoQ02Oui/SlZYYiSq+FG3tdTA2ozN5b8k3ZJvN8kGeR79otKvjQ5248qK/NWZ+NsL
+	 BPFEQ5EoZG92w5SpGhbWlhLrgtqTczOp57FpNPRiDIkJDP+mA5Xb0M/XtsXYNleIFFQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798783512;
-	h=DMARC-Filter:DKIM-Signature:Date:From:To:Cc:Subject:X-Priority:
-	 X-Mailer:In-Reply-To:References:X-NTES-SC:Content-Transfer-Encoding:
-	 Content-Type:MIME-Version:Message-ID:X-Coremail-Locale:X-CM-TRANSID:
-	 X-CM-SenderInfo:X-Coremail-Antispam;
-	bh=JaDIwASioE+Yizh2f9c5wgDeU+2n2LInlKYhgaZWuHA=;
-	b=KBn60QGeeUU1yMHhz8Nrg2JeuY6C1WUJhKE9/Rfx99OgOKiEb1P/HgBbpx2RGgTXxo0y
-	 QhQkUiMq0KnWuIPjDccOh/w9LI1TLmkqw+jfguIgP1ocPro+ASvBO5sZRvhcxCIyf1150
-	 3427xDvqdXij83l3g3mowO+YD70MJWqklkg9geagkn9cm5ouB6PEMc/0bGoA9+08Mk8x5
-	 AVhOWtbk8f2By1IQCAo38224kAynDU94IWte1yjUpI8TR2kvkmjjydjLYAJUp0U+g9A2z
-	 e18gSGdu3gNQ64P13qRe/hfireqXFCfnb1qVtnSUsLaQjDKi8v4zy4UXoNAerZM/yhA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798793677;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=uySBKBmqiNOrZQ7TEF4TY0C+JoTpqJUanBkSmQeXtUo=;
+	b=h/+hf9Fa3X3pNOHfW/XJLWGliNUGYiaequVRqnTB4rsk5/HakCwPIJECJXmsRdxbraw9
+	 wO/IZN8vaIJMAHzT2zhqZdJDiwMYxhIuccQZ9VtgjNXqbh5F2M6RPfHBknB0xW0pEijJL
+	 BcFy1lF4Tp+eIfByoIvYuysY4n/Q8SuARQ4eExw7MbIgJh2ZWeWxujQqkNaTpRyrwqglv
+	 rgMFAQ/wyUE5tIdTIR9qukgTX1I48ANiu1OKNL5yCsU4fmmvKgHI+f1mAQSfAzgn4wzkr
+	 b2VOgbPckgqDadgsyfOh9szBSOwcTipA94GBndo/gktkVtQDJ5UHLFQd2DEwpZMBvuA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=gRBYrLlw;
-	arc=none smtp.remote-ip=117.135.210.3
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.3])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="UBfM//85";
+	arc=none smtp.remote-ip=74.125.82.170
+Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com [74.125.82.170])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D3F3606A31F
-	for <linux-raid@vger.kernel.org>; Fri,  1 Jan 2027 06:05:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5D3F3606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E76F3606A683
+	for <linux-raid@vger.kernel.org>; Fri,  1 Jan 2027 08:54:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E76F3606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=gRBYrLlw
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=Date:From:To:Subject:Content-Type:MIME-Version:
-	Message-ID; bh=JaDIwASioE+Yizh2f9c5wgDeU+2n2LInlKYhgaZWuHA=; b=g
-	RBYrLlwQhuGqV4dA6DhMFxABgxuXJP86N3RQyeByrgHvOIFbi41+vIVdxOdLvoom
-	ldZQxyafxg/G5RMl3y+OtciWAI7olQ5hLof9V5D5nKlxGaliOBuQik6eyPsPN811
-	z5fYtdWV1YRUMLiYIvSW9foEL4MUudIftly1083ro8=
-Date: Fri, 1 Jan 2027 14:04:48 +0800 (CST)
-From: =?GBK?B?wO7T07roIA==?= <dayou5941@163.com>
-To: sashiko-reviews@lists.linux.dev
-Cc: linux-raid@vger.kernel.org, yukuai@fygo.io
-Subject: Re:Re: [PATCH v6 3/12] md/raid10: checkpoint reshape before write
- when reshape is frozen
-X-Priority: 3
-X-Mailer: Coremail Webmail Server Version 2023.4-cmXT build
- 20260511(2e539873) Copyright (c) 2002-2027 www.mailtech.cn 163com
-In-Reply-To: <sashiko-outbox-294475@kernel.org>
-References: <20270101015837.38477-1-dayou5941@163.com>
- <20270101015837.38477-4-dayou5941@163.com>
- <sashiko-outbox-294475@kernel.org>
-X-NTES-SC: AL_Qu2SCvuTvEwj7ieeZekckk4Wjug8Wcexufwj34NTc+MGpTvx3AAGeV9YE0nd8eCMMj+jsDqZVTle1O9jZLB4uKDnZUK2bs+yLYmJwbCXyg==
-Content-Transfer-Encoding: base64
-Content-Type: text/plain; charset=GBK
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UBfM//85
+Received: by mail-dy1-f170.google.com with SMTP id 5a478bee46e88-387486ad5abso16470381eec.0
+        for <linux-raid@vger.kernel.org>; Fri, 01 Jan 2027 00:54:36 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798793676; x=1799398476; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=uySBKBmqiNOrZQ7TEF4TY0C+JoTpqJUanBkSmQeXtUo=;
+        b=UBfM//85s8IdPsUC6ZmTERYPCfXW/sJ6l6+RaiR8OpiAy3teq708DnsAtD35Lf7PCh
+         3jJiTAMjxa5iNGWivAWar8FqPzqiUAs769mJEg+irZ8BEEm0lmX8KhyKrIE0EtZY0FQQ
+         QQ1RP/vww3XlP3okKx09NFXOoOHjSqTwao/6FJlUwXdFMrB6JC2N0aysWw8OiWo4rnNm
+         hN8C3Ozv/GdNmJ5KhQ3B16taleDk//BajOEI7RNuOD0FmbWNqKF3ZYsESovEU5BLbHA7
+         1mzR1pyi/01FPIgbMNHkOiUfoISJutA0wXFYex2WpquvZwCYnZr6XhumZwD4bu3/1Qcm
+         8JLw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798793676; x=1799398476;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=uySBKBmqiNOrZQ7TEF4TY0C+JoTpqJUanBkSmQeXtUo=;
+        b=hH77Gc6O9dHHVBGkiXEu0s10TAxNvdb0a4HzhJKMwCy9dE0743jWCNpVfDo9atcr0z
+         yghp1P6QEShAQB9oK+O+kNCDbJpv5zmYpvoht5N5MCnaCZ6/wmgGDQXnxWHTLLV01yd9
+         GsTmKS5UAkXqG/vkFqNHSGLVPbgvGerM+C5W82Sc0b+OhPuNVKgeq/jt800RTM68J1To
+         cfttw4KAW2EUEyC8yiRDQanXoPpVXlQcuRX5fPJzXnwaHESkr9eKt0yt+pdRwjuuGJAR
+         CdpSMCSFFmYZ3iP/Z6SDlTFLjHM1lxXPhEv7Z/rAdnjuZIFd/qY5CO5FhUVLBdxFXAgY
+         hFyA==
+X-Forwarded-Encrypted: i=1; AL+hErHmGJXUBRiaoPNEtE92HFWUyOktMCU7RmvxxNpXP5g0/f8eHlxOZq/vxjDLZdClht8MVHMl6QiYqRXs@vger.kernel.org
+X-Gm-Message-State: AB4q+uF9mRG8OSrgNI4zbRQMcMI75zQX9fahBxm/hbLFncF3ahhfCFae
+	cvvXq3LAE3l/KLBU81GIfCp6urLh1margRC8zCWWm+SMMLd0MJupYX/P
+X-Gm-Gg: AZFdTZeWzLLZnajY52CwrGTTrm72ptIu1fM4pYuRwfqP0tR/5p4vUrD8prSwPY8Wh1N
+	CgEhTAMh/7iK0TQ9ZnvibtVXo/NxrWiHmPkMhYsNfxDerYqeIYYYwjA8TGdcluPvWd+pHDTNk84
+	72Ed+6NuWX9BQS5pbtfJd6+ehZ6ZywSvsT1cK5il6vCiIeamKnzV1pEcNmUpXlX549fXA5p3D9p
+	adsEJQBOS59GHfwZXm4yg/GJ0UJJyTsYsrT8hQJCGHTC4D37FzKzpBzpN18CHKVqGYH2bcLgeeR
+	Z+vwQ4tyapYoxfeHVe3YobNBANGOpxF3C4WRe5ZW9WmtUlx7tx95yVIlIGFrIKJPpU/cZhDfgET
+	94J2OyegyIDjeeaaAXnE4z6qA85r5Osm5/hrLAAultWJJoaegccKIdJ34RbP1xEAb3TbRyHVgW6
+	G9pC4nvHXf8helmJUzgGz7hmaNnENNhahzNJ2Npd3sT5U0OgpPRK0EDi/CxjHlPNMteyMLTWlaC
+	WrmWrgf+7iRlWD3hLBfWEnsrPSPi96pCAxe5edl9EHwJrWc8rRwmpzO7atFAbz9gb4FrpPsKgv7
+	3YrM/92gNDjyKEgspPv1IQRArC+E6EertytS6K7vb2NPW9IKnwiq1kMIEWm8lHxZD40ZBiw=
+X-Received: by 2002:a05:7300:30c7:b0:387:2fe5:907b with SMTP id 5a478bee46e88-38b2783196amr45736263eec.21.1798793675831;
+        Fri, 01 Jan 2027 00:54:35 -0800 (PST)
+Received: from LAPTOP-D7M84332.localdomain ([104.28.232.97])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d1f6b7ad0sm94719591eec.12.2027.01.01.00.54.32
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 01 Jan 2027 00:54:35 -0800 (PST)
+From: Prapti Patra <prpatra1782@gmail.com>
+To: song@kernel.org,
+	yukuai@fygo.io
+Cc: magiclinan@didiglobal.com,
+	nixiao@fygo.io,
+	linux-raid@vger.kernel.org,
+	Prapti Patra <prpatra1782@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH] md: move the bad block log when a v1.0 superblock moves
+Date: Fri,  1 Jan 2027 08:54:20 +0000
+Message-ID: <20270101085420.27847-1-prpatra1782@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-raid@vger.kernel.org
 List-Id: <linux-raid.vger.kernel.org>
 List-Post: <mailto:linux-raid@vger.kernel.org>
@@ -65,81 +98,88 @@ List-Unsubscribe: <mailto:linux-raid+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-raid+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-ID: <3a0b0c6a.a85.1a2cfd9d300.Coremail.dayou5941@163.com>
-X-Coremail-Locale: zh_CN
-X-CM-TRANSID:lSgvCgD3l1ABQjdrQPWOAA--.31951W
-X-CM-SenderInfo: 5gd103ivzuiqqrwthudrp/xtbC+gE552s3QgGnRwAA3a
-X-Coremail-Antispam: 1U5529EdanIXcx71UUUUU7vcSsGvfC2KfnxnUU==
+Content-Transfer-Encoding: 8bit
 
-CgoKCgoKCgoKCgoKCgoKCgpBdCAyMDI3LTAxLTAxIDEwOjI4OjA4LCBzYXNoaWtvLWJvdEBrZXJu
-ZWwub3JnIHdyb3RlOgo+VGhhbmsgeW91IGZvciB5b3VyIGNvbnRyaWJ1dGlvbiEgU2FzaGlrbyBB
-SSByZXZpZXcgZm91bmQgMSBwb3RlbnRpYWwKPmlzc3VlIHRvIGNvbnNpZGVyOgo+LSBbSGlnaF0g
-bWQvcmFpZDEwOiBBQi1CQSBkZWFkbG9jayB3YWl0aW5nIG9uIHNiX3dhaXQgd2hpbGUgaG9sZGlu
-Zwo+ICB3YWl0X2JhcnJpZXIoKQo+LS0KPgo+Y29tbWl0IGQwODEzNGJhOGZjYjllMDlmZTI2YjZh
-ZWNjYWVhZmQwN2I1YzcyMTIKPkF1dGhvcjogTGkgWW91aG9uZyA8bGl5b3Vob25nQGt5bGlub3Mu
-Y24+Cj4KPm1kL3JhaWQxMDogY2hlY2twb2ludCByZXNoYXBlIGJlZm9yZSB3cml0ZSB3aGVuIHJl
-c2hhcGUgaXMgZnJvemVuCj4KPlRoaXMgY29tbWl0IHVwZGF0ZXMgcmFpZDEwX3dyaXRlX3JlcXVl
-c3QoKSB0byBjaGVjayBjb25mLT5yZXNoYXBlX3Byb2dyZXNzCj5hbmQgY29uZi0+cmVzaGFwZV9z
-YWZlIGluc3RlYWQgb2YgTURfUkVDT1ZFUllfUkVTSEFQRSBzbyB0aGF0IHdyaXRlcyB0byB0aGUK
-PnJlc2hhcGVkIHJlZ2lvbiBzdGlsbCBjaGVja3BvaW50IHJlc2hhcGVfcG9zaXRpb24gd2hlbiBy
-ZXNoYXBlIGlzIGZyb3plbi4KPgo+PiBkaWZmIC0tZ2l0IGEvZHJpdmVycy9tZC9yYWlkMTAuYyBi
-L2RyaXZlcnMvbWQvcmFpZDEwLmMKPj4gaW5kZXggOGEzYmZkMDQyMWQzNy4uNjJiYTg0NDI3Mjdh
-ZiAxMDA2NDQKPj4gLS0tIGEvZHJpdmVycy9tZC9yYWlkMTAuYwo+PiArKysgYi9kcml2ZXJzL21k
-L3JhaWQxMC5jCj4+IEBAIC0xMzQ0LDcgKzEzNDQsOCBAQCBzdGF0aWMgYm9vbCByYWlkMTBfd3Jp
-dGVfcmVxdWVzdChzdHJ1Y3QgbWRkZXYgKm1kZGV2LCBzdHJ1Y3QgYmlvICpiaW8sCj4+ICAJc2Vj
-dG9ycyA9IHIxMF9iaW8tPnNlY3RvcnM7Cj4+ICAJcmVndWxhcl9yZXF1ZXN0X3dhaXQobWRkZXYs
-IGNvbmYsIGJpbywgc2VjdG9ycyk7Cj4+ICAKPj4gLQlpZiAodGVzdF9iaXQoTURfUkVDT1ZFUllf
-UkVTSEFQRSwgJm1kZGV2LT5yZWNvdmVyeSkgJiYKPj4gKwlpZiAoY29uZi0+cmVzaGFwZV9wcm9n
-cmVzcyAhPSBNYXhTZWN0b3IgJiYKPj4gKwkgICAgY29uZi0+cmVzaGFwZV9zYWZlICE9IGNvbmYt
-PnJlc2hhcGVfcHJvZ3Jlc3MgJiYKPj4gIAkgICAgKG1kZGV2LT5yZXNoYXBlX2JhY2t3YXJkcwo+
-PiAgCSAgICAgPyAoYmlvLT5iaV9pdGVyLmJpX3NlY3RvciA8IGNvbmYtPnJlc2hhcGVfc2FmZSAm
-Jgo+PiAgCQliaW8tPmJpX2l0ZXIuYmlfc2VjdG9yICsgc2VjdG9ycyA+IGNvbmYtPnJlc2hhcGVf
-cHJvZ3Jlc3MpCj4KPltTZXZlcml0eTogSGlnaF0KPkNhbiB3YWl0aW5nIG9uIG1kZGV2LT5zYl93
-YWl0IHdoaWxlIGhvbGRpbmcgd2FpdF9iYXJyaWVyKGNvbmYpIGNhdXNlIGFuCj5BQi1CQSBkZWFk
-bG9jayB3aXRoIG1kX3NldF9yZWFkb25seSgpPwo+Cj5yZWd1bGFyX3JlcXVlc3Rfd2FpdCgpIGFj
-cXVpcmVzIHdhaXRfYmFycmllcihjb25mKSAoaW5jcmVtZW50aW5nCj5jb25mLT5ucl9wZW5kaW5n
-KSwgYW5kIHJhaWQxMF93cml0ZV9yZXF1ZXN0KCkga2VlcHMgaXQgaGVsZCB3aGlsZSBzbGVlcGlu
-Zwo+aW4gd2FpdF9ldmVudChtZGRldi0+c2Jfd2FpdCwgIXRlc3RfYml0KE1EX1NCX0NIQU5HRV9Q
-RU5ESU5HLCAuLi4pKS4KPkNsZWFyaW5nIE1EX1NCX0NIQU5HRV9QRU5ESU5HIHJlcXVpcmVzIHJh
-aWQxMGQgdG8gcnVuIG1kX2NoZWNrX3JlY292ZXJ5KCkgLT4KPm1kZGV2X3RyeWxvY2sobWRkZXYp
-IC0+IG1kX3VwZGF0ZV9zYigpLCB3aGljaCBuZWVkcyBtZGRldi0+cmVjb25maWdfbXV0ZXguCj4K
-PldpdGggdGhpcyBjaGFuZ2UsIFNUT1BfQVJSQVlfUk8gY2FuIGRlYWRsb2NrIHdpdGggYSBjb25j
-dXJyZW50IHdyaXRlCj5vdmVybGFwcGluZyBbcmVzaGFwZV9zYWZlLCByZXNoYXBlX3Byb2dyZXNz
-KS4gIG1kX3NldF9yZWFkb25seSgpIHN0b3BzIHRoZQo+c3luYyB0aHJlYWQgKGNsZWFyaW5nIE1E
-X1JFQ09WRVJZX1JFU0hBUEUgd2hpbGUgcmVzaGFwZV9wcm9ncmVzcyBhbmQKPnJlc2hhcGVfc2Fm
-ZSBzdGlsbCBkaWZmZXIpLCB0YWtlcyBtZGRldi0+cmVjb25maWdfbXV0ZXggd2l0aG91dCBzdXNw
-ZW5kaW5nCj5JL08sIGFuZCBjYWxscyBfX21kX3N0b3Bfd3JpdGVzKCkgLT4gcmFpZDEwX3F1aWVz
-Y2UobWRkZXYsIDEpIC0+Cj5yYWlzZV9iYXJyaWVyKGNvbmYsIDApOgo+Cj5DUFUwICh3cml0ZXIp
-ICAgICAgICAgICBDUFUxIChTVE9QX0FSUkFZX1JPKSAgICAgcmFpZDEwZAo+ICAgICAgICAgICAg
-ICAgICAgICAgICAgbWRfc2V0X3JlYWRvbmx5KCkKPiAgICAgICAgICAgICAgICAgICAgICAgICAg
-c3RvcF9zeW5jX3RocmVhZCgpCj4gICAgICAgICAgICAgICAgICAgICAgICAgIG1kZGV2X2xvY2tf
-bm9pbnRyKCkKPnJhaWQxMF93cml0ZV9yZXF1ZXN0KCkKPiAgd2FpdF9iYXJyaWVyKGNvbmYpCj4g
-ICAgICAgICAgICAgICAgICAgICAgICAgIF9fbWRfc3RvcF93cml0ZXMoKQo+ICAgICAgICAgICAg
-ICAgICAgICAgICAgICAgIHJhaXNlX2JhcnJpZXIoKQo+ICAgICAgICAgICAgICAgICAgICAgICAg
-ICAgIDwtLSB3YWl0cyBucl9wZW5kaW5nPT0wCj4gIHNldCBNRF9TQl9DSEFOR0VfUEVORElORwo+
-ICB3YWl0X2V2ZW50KHNiX3dhaXQsIC4uLikKPiAgPC0tIHdhaXRzIGZvciByYWlkMTBkCj4gICAg
-ICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgbWRfY2hlY2tfcmVj
-b3ZlcnkoKQo+ICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAg
-ICAgbWRkZXZfdHJ5bG9jaygpCj4gICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAg
-ICAgICAgICAgICAgICA8LS0gcmVjb25maWdfbXV0ZXgKPiAgICAgICAgICAgICAgICAgICAgICAg
-ICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICBoZWxkIGJ5IENQVTEKPgo+QmVmb3JlIHRo
-aXMgcGF0Y2gsIHN0b3Bfc3luY190aHJlYWQoKSBjbGVhcmluZyBNRF9SRUNPVkVSWV9SRVNIQVBF
-IGtlcHQKPndyaXRlcyBvdXQgb2YgdGhlIHNiX3dhaXQgcGF0aC4gIE5vdyB0aGUgYXJyYXkgZGVh
-ZGxvY2tzIHBlcm1hbmVudGx5IHdoaWxlCj5ob2xkaW5nIG1kZGV2LT5yZWNvbmZpZ19tdXRleCwg
-YmxvY2tpbmcgYWxsIHN1YnNlcXVlbnQgSS9PIGFuZCBhcnJheQo+bWFuYWdlbWVudC4KPgo+U2hv
-dWxkIHJhaWQxMF93cml0ZV9yZXF1ZXN0KCkgZHJvcCB0aGUgYmFycmllciB3aXRoIGFsbG93X2Jh
-cnJpZXIoY29uZikKPmJlZm9yZSB3YWl0aW5nIG9uIG1kZGV2LT5zYl93YWl0IGFuZCByZS1hY3F1
-aXJlIGl0IGFmdGVyd2FyZD8KCj4KClRoYW5rcyBmb3IgdGhlIHJldmlldy4KCldhaXRpbmcgZm9y
-IHRoZSBzdXBlcmJsb2NrIHVwZGF0ZSB3aGlsZSBob2xkaW5nIHRoZSBiYXJyaWVyCmlzIGFuIGV4
-aXN0aW5nIHByb2JsZW0gaW4gcmFpZDEwX3dyaXRlX3JlcXVlc3QoKS4gSG93ZXZlciwKdGhpcyBw
-YXRjaCBleHRlbmRzIHRoZSBjaGVja3BvaW50IHBhdGggdG8gd3JpdGVzIGFmdGVyIHJlc2hhcGUK
-aGFzIGJlZW4gaW50ZXJydXB0ZWQsIHdoaWNoIGNhbiBleHBvc2UgdGhlIGRlYWRsb2NrIHdpdGgK
-bWRfc2V0X3JlYWRvbmx5KCkgZGVzY3JpYmVkIGFib3ZlLgoKQSByZWxhdGVkIGRlYWRsb2NrIHdh
-cyBhZGRyZXNzZWQgYnkgcGF0Y2ggMTQgb2YgdjUsIHdoaWNoIHdhcwpkcm9wcGVkIGZyb20gdjYg
-YmVjYXVzZSB0aGUgcHJvcG9zZWQgZml4IHJlcXVpcmVzIGFkZGl0aW9uYWwKc3luY2hyb25pemF0
-aW9uIG9mIHJlc2hhcGUgY2hlY2twb2ludHMuCgpJIHdpbGwgZHJvcCB0aGlzIHBhdGNoIGZyb20g
-dGhlIG5leHQgcmV2aXNpb24gYW5kIGFkZHJlc3MKdGhlc2UgcmVsYXRlZCBjaGVja3BvaW50IGFu
-ZCBzeW5jaHJvbml6YXRpb24gaXNzdWVzIGluIGEKc2VwYXJhdGUgc2VyaWVzLgoKVGhhbmtzLApM
-aSBZb3Vob25nCgo+LS0gCj5TYXNoaWtvIEFJIHJldmlldyChpCBodHRwczovL3Nhc2hpa28uZGV2
-LyMvcGF0Y2hzZXQvMjAyNzAxMDEwMTU4MzcuMzg0NzctMS1kYXlvdTU5NDFAMTYzLmNvbT9wYXJ0
-PTMK
+With v1.0 metadata the superblock is at the end of the device, and the bad
+block log is at a fixed offset from it. When the devices get bigger and the
+array is grown, super_1_rdev_size_change() writes the superblock at its new
+location, but it doesn't write the bad block log there. md_update_sb()
+doesn't do it either, because it only writes the log when the list of bad
+blocks has changed.
+
+The superblock still has MD_FEATURE_BAD_BLOCKS set, so the next assembly
+reads the log from a place where it was never written. What happens then
+depends on what that part of the device contains:
+
+- Zeros, as on a newly extended thin volume or sparse file: the first
+  entry has a length of 0, badblocks_set() refuses it, and the device is
+  rejected with "does not have a valid v1.0 superblock". The array starts
+  degraded, or not at all if too many devices have a log.
+
+- 0xff: the log looks empty. The bad blocks are forgotten, and md returns
+  whatever these sectors contain instead of reading from another device.
+
+- Anything else: the real bad blocks are forgotten and random ones are
+  added.
+
+This needs nothing more than "mdadm --grow --size=max" on a RAID1 with
+--metadata=1.0, no internal bitmap and a recorded bad block, after its
+devices have been extended.
+
+Write the log at its new location before the superblock. bb_page always
+matches the superblock in sb_page, as both are only filled in when the
+metadata is loaded or synced.
+
+Tested in QEMU on loop devices grown from 32M to 64M, with a bad block
+added through sysfs on one leg of a RAID1 and different data in that
+leg's bad range. Without this patch, the leg is rejected when the new
+space is zeroed, and all reads of the range return the wrong data when it
+is filled with 0xff or with other data. If both legs have a bad block and
+the new space is zeroed, the array doesn't start. With this patch, both
+legs are kept, the bad block is still there after reassembly and all reads
+return the right data. Not tested on real disks.
+
+Fixes: 2699b67223ac ("md: load/store badblock list from v1.x metadata")
+Cc: stable@vger.kernel.org
+---
+ drivers/md/md.c | 16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
+
+diff --git a/drivers/md/md.c b/drivers/md/md.c
+index 73fe58cf261b..6a4aed960b98 100644
+--- a/drivers/md/md.c
++++ b/drivers/md/md.c
+@@ -2473,7 +2473,9 @@ static unsigned long long
+ super_1_rdev_size_change(struct md_rdev *rdev, sector_t num_sectors)
+ {
+ 	struct mdp_superblock_1 *sb;
++	sector_t old_sb_start = rdev->sb_start;
+ 	sector_t max_sectors;
++
+ 	if (num_sectors && num_sectors < rdev->mddev->dev_sectors)
+ 		return 0; /* component must fit device */
+ 	if (rdev->data_offset != rdev->new_data_offset)
+@@ -2507,6 +2509,20 @@ super_1_rdev_size_change(struct md_rdev *rdev, sector_t num_sectors)
+ 		rdev->sb_start = sb_start;
+ 	}
+ 	sb = page_address(rdev->sb_page);
++	if (rdev->sb_start != old_sb_start &&
++	    (le32_to_cpu(sb->feature_map) & MD_FEATURE_BAD_BLOCKS)) {
++		/*
++		 * The bad block log is located relative to the superblock, so
++		 * it has to move too.  Write it before the superblock that
++		 * will refer to it.
++		 */
++		do {
++			md_write_metadata(rdev->mddev, rdev, rdev->sb_start +
++					  (s32)le32_to_cpu(sb->bblog_offset),
++					  le16_to_cpu(sb->bblog_size) << 9,
++					  rdev->bb_page, 0);
++		} while (md_super_wait(rdev->mddev) < 0);
++	}
+ 	sb->data_size = cpu_to_le64(num_sectors);
+ 	sb->super_offset = cpu_to_le64(rdev->sb_start);
+ 	sb->sb_csum = calc_sb_1_csum(sb);
+-- 
+2.43.0
+
