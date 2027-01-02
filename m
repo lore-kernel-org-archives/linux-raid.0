@@ -1,85 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798851545;
-	b=d9/ypYVpRkRokR99OI/XOwgO1+DQ/tVI43Al97YAFLL4o4rw6KJbmwx3c3w01iQb79rN
-	 ebDkU1If1lBCgI2BNl9yzrKz8AcQ7F1IljdQJfWw3kxMS5W8b6cGi95en0Em5jLy4rMnM
-	 PSgnaAlLXTHknUFO8/3JqU1OQELcbnKpK4FgBoJBP1t7DGgR3wZN71wIoUXIWxlm8fuot
-	 T0HTQle4v8FqG8zaDeoTyf4v8PC1wwwykSZ1HQTdiBvWMxjvWCznrKHcTxIhUe4rlXT6i
-	 top7jERKy1KZnStrGrPUhQa/bQeQ+SuPJzBsVqh8ZUSWh61b1ZmkrmFoIlMdDW6blPQ==
+	t=1798880094;
+	b=gnAAjkkRL0Y6eqvV4fqPiDZOFVb+ebuxuITAnhwHyYEeHL1F0Lz5LxJ82sq8LSXxdeMP
+	 O5orVMlbqEEzwMQ0wZTomoJWJy26GOprwNVcu5JYNbmEM2ZVO90uSzESAgXF2RUL3IR42
+	 VA/z4ZlCcp4i3ei5OTv4xN+kiM90ttBzzG/i8upBl7B1d8Mi1kXSfxRhwXGC0hdFQXITv
+	 MsTh2C1/2aj+/wZYEBW2t93W5BYTH0Mm2QbsNw4xUXsaTlOGzKYgz8MVNgpPQqSgdgrld
+	 1knaqrT27IBSCfPDaoDdntV/QqhHrzhVpuAV20CVEaz3VrNxDTI7t5HtEDigj5F05ow==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798851545;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=uAPt7AifBkVC/mpFIG+w99ulqgK4eXr4fveTfHUvvHE=;
-	b=Ofmn6B7PcleUcbED9YB/sMegSeUxbT8ylT6oLkBmwLjJBCLZ58qHMV9vV9dyyUR9kurP
-	 T7h+njzmmKQbFdvL6MhSy2cJi0P4mBLagX0DoH1uA1Z0D4RFl6fgsBD1z7CuGhiE/nVD9
-	 Kpgt3QwpJon2r8MRcWkDqn4q9T348L5UNfA2YtRQ7FMNM6or6wIxDAI4YxW2JShjDmgh6
-	 jAYfK4VLKCnKUvdRieNySgIPf5VVB/KQzRQIXMF2lTe/bZ63msmqmEGNFI384BQ90Et+v
-	 d+9IFA5cBM5LrznEHe6wGfU0E5n+ThEWnoaW4UpEfhYKhVtTnlf2E+Lm3OVv3VzFWQQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798880094;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=B83+mzg4LwJMYtIDyeTSYEkZFRewttNCKO8m7FpwhnU=;
+	b=Y81MIeciacghqaSawmWILwORzQRZ4EZu0tnfJGgsXTu4F/cOqOZkZIhxFYl2qE+ZBupL
+	 h8szXa4gCLUo7BPsEEcqDu8Kd5mktTAb9/BD/MXzFULJmPVrmEXGysB9z1ZoKF0+xTtlu
+	 NOEz1ssi0msfNAu2WbBmk7iZnv5bFTIh0VjDNLUlVz2bMMl5crNThzSqqm3Rbzzs0kRyC
+	 n/7wJH2zkRo2qkvTLP8UgHx/nI2F9g5pd2jA0ylmXdjGpdY30XaSeFwLLrvB4eO4jRx3M
+	 ADFcU9D1/8EcgDgGt08B0hfOeWQGrUOtusGXgCrhZ9Mlyp1XZ/PkYUkmK+HZrqENdWw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=hQuo7Rqy;
-	arc=none smtp.remote-ip=192.198.163.18
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Qn2eUuAf;
+	arc=none smtp.remote-ip=74.125.82.177
+Received: from mail-dy1-f177.google.com (mail-dy1-f177.google.com [74.125.82.177])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3986E606A31F;
-	Sat,  2 Jan 2027 00:59:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3986E606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 207C1606A31F
+	for <linux-raid@vger.kernel.org>; Sat,  2 Jan 2027 08:54:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 207C1606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=hQuo7Rqy
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Qn2eUuAf
+Received: by mail-dy1-f177.google.com with SMTP id 5a478bee46e88-33fb4680717so510696eec.1
+        for <linux-raid@vger.kernel.org>; Sat, 02 Jan 2027 00:54:53 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798851543; x=1830387543;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=uAPt7AifBkVC/mpFIG+w99ulqgK4eXr4fveTfHUvvHE=;
-  b=hQuo7RqyPJ0SS/LQMlLGr3u5TNao3qIYVp8TelKz3up9Q01MRp4HmXiT
-   AX2ULZ6oVxrMYbw5aiQ6lkpBBYTc9UDDiNGTRH1X1HCYCORfmnqpFu9b3
-   0tof4MNJQLPon2Tv7gu8QFg2kT/9fDJjmaDRjiAUHx0eqFDcEAmBKGbUN
-   CS5xD6y6d1+bWQlX/F8JWDvshIF5A61jmZQL+7jnV8msVD7fblSzvWnnt
-   nKdhabQtI/tuVeayZmi5lpXsqrzOWZe6hP02G8vYY9oKPFDDZJ6l//gj8
-   JVJuhNmFF4dP4SQ/xFTokiG3iTeL6KwBufUKbP4tkXG4RYEMJdaNW76KB
-   A==;
-X-CSE-ConnectionGUID: ycG+I77sSLyalsFPkWUUgQ==
-X-CSE-MsgGUID: 4FO2Sst2QMqku4kFw0ATsw==
-X-IronPort-AV: E=McAfee;i="6800,10657,12012"; a="7694612"
-X-IronPort-AV: E=Sophos;i="6.29,141,1794902400"; 
-   d="scan'208";a="7694612"
-Received: from fmviesa006.fm.intel.com ([10.60.135.146])
-  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Jan 2027 16:59:02 -0800
-X-CSE-ConnectionGUID: JFP+NNnwRKqDVSQGfCyOgA==
-X-CSE-MsgGUID: zrnvZx43RleUhWd5XbAZlQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,141,1794902400"; 
-   d="scan'208";a="21641140"
-Received: from igk-lkp-server01.igk.intel.com (HELO 1c8c54a0c63c) ([10.211.93.152])
-  by fmviesa006.fm.intel.com with ESMTP; 01 Jan 2027 16:59:00 -0800
-Received: from kbuild by 1c8c54a0c63c with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xjnST-0000000016F-0O1i;
-	Sat, 02 Jan 2027 00:58:57 +0000
-Date: Sat, 2 Jan 2027 01:58:44 +0100
-From: kernel test robot <lkp@intel.com>
-To: Coly Li <colyli@fygo.io>, linux-block@vger.kernel.org,
-	linux-raid@vger.kernel.org, nvdimm@lists.linux.dev
-Cc: oe-kbuild-all@lists.linux.dev, Jens Axboe <axboe@kernel.dk>,
-	NeilBrown <neil@brown.name>, Yu Kuai <yukuai@fygo.io>,
-	Li Nan <magiclinan@didiglobal.com>, Ni Xiao <nixiao@fygo.io>,
-	Zheng Qixing <zhengqixing@huawei.com>,
-	Vishal Verma <vishal@kernel.org>,
-	Shin'ichiro Kawasaki <shinichiro.kawasaki@wdc.com>,
-	Hannes Reinecke <hare@kernel.org>
-Subject: Re: [PATCH v2 06/32] badblocks: fix sector length overflow in
- badblocks_show()
-Message-ID: <20270102015759.KVgZF3Pd-lkp@intel.com>
-References: <20270101181141.463524-7-colyli@fygo.io>
+        d=gmail.com; s=20260707; t=1798880093; x=1799484893; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:content-type:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=B83+mzg4LwJMYtIDyeTSYEkZFRewttNCKO8m7FpwhnU=;
+        b=Qn2eUuAfUP8rOeNvjUfQ5SWEBjGE5cnqXugzUYwZK56ivcL0Bdp+r5i1/S72jKUc4a
+         W/3eda2AcV+A1vLlzrblTIclsZ86PtCpbQ1ZBw6/vxtXDuuPvbNyqyDn2pG9m2YfBapK
+         9bGj8T8/IcN+6522FkjxdKV3k8yRJFhyOlr0ggBcYtpfcNcIziGtNgsN1fKSbhGt4mJN
+         SrxxiaQNCNSCKF9nuGncLSRgB7rmcSlFHP4JgsXAlhEZmpfnFGj5GccehseuWfrautzh
+         kXdUkDdHPIiH5E1iG0t/r6t4i+44/o1mUNv26sVy69hG5KnkSzaELAwjJxVx33amQjFV
+         MIqw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798880093; x=1799484893;
+        h=mime-version:content-transfer-encoding:content-type:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=B83+mzg4LwJMYtIDyeTSYEkZFRewttNCKO8m7FpwhnU=;
+        b=pOZPc4S7JmJfT3Jie89TglqF39T8yWK6y9jByeo+JZwtvrtWCM65lPjV5dFCfKeZby
+         tIjUwvBEhIAf9yXDi/twMxSfy0JgdevI41/8HUG3XGUZ3Azne+HsVyDjinktHktEr2d+
+         ZmH8yuvloCUvIoS4ye3Cpi1SxYltoYcXwUazElx1j3MdEjcWs4OgezcunzGFDd7yDBZx
+         UUnsilB6AaJ/dbLb9tWOMIz31/z8kfLBiOCUY9Yl2Ys9l8TKNXwkhfsooVmHn/QQt3Ta
+         +Ay12f8pq5WM/Yj5Rls/UhsfxhHc9q8FS9A6k0S++0633pMh6gVV089HyQX3UkyRTgN+
+         sMdg==
+X-Forwarded-Encrypted: i=1; AL+hErFPH+UdPNhshoT75jblChX9OH+8+33xm8bxPgIUEaxlRxsCDNDVLXH186jKcfc0snAxdbxJyk+RVCvY@vger.kernel.org
+X-Gm-Message-State: AB4q+uGvp1aPe7zZ/+GzWCnclnS8G0fhLrJItl1bSSJw4QVoZhoNXHoo
+	BfjorH9t/uM9+KNFAtO4SA2kXe4H0t5GDEO4THmfu+akuTEnLcq9D1U5
+X-Gm-Gg: AZFdTZc++ixmqdsZukWVHlKiyKewYmGaQPQu+Lotuo89hHQcliFHgtyF0DiQYfZUlNk
+	GjOu/F/pRv3bvwio7pG7LGlJlDZCGtaxFRbBtB4w502SwvwscV/gMRit9Gg4nI522xi8Ca97nTU
+	+sXaE+RPJUtB0qj1XXMMKEyscu7RzRj04fvRyg7AfyamVKMiNQxyiKxJ24EgdhSYVRe6S8HA0ut
+	m9Vid4z+63PBkKQKHfD6cmL9n4RuEI+nZIVmfnig3J53v7c1FjgSMf3TvQaO5UeqA2s+hJlJbXr
+	6h24uyW81F24GFxFBXKH/faV/suylbf3WQlZOV4DkLKqJj0lWY7uStk1XKnHbOK+/ED2sjzhaZL
+	mwdvt/lwJgllN6pRC0FeqOL2+GIImyn5QOf9YqjATNSJNHKmptzNuhcrXqRL82DCSXbId82OKDf
+	GZiPDGEMtX2uRLhgnzveYGE5J+KJ5vAh8MtEKHmm9wAKJHdo3CLXDspwu4DH8DjRpTIUjP0whhR
+	XJPxN8KnfSaNpTtV+llrujJQ6+fVHPzR9FDrt7LiJjUHQofUem9hS7KJN0WjnC/8LRrna4IJLGE
+	gozxE3e61h/EtR91wNogxdK4KrzSq2dNcE0h9P36gAI5zVsLvJitxB4jMqI=
+X-Received: by 2002:a05:7300:434b:b0:38a:7059:7c67 with SMTP id 5a478bee46e88-38b2790a7efmr50215232eec.12.1798880093166;
+        Sat, 02 Jan 2027 00:54:53 -0800 (PST)
+Received: from [192.168.1.199] ([167.179.65.117])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d4f4535c9sm53716034eec.5.2027.01.02.00.54.50
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 02 Jan 2027 00:54:52 -0800 (PST)
+From: Taiqi Ding <yinshibai114@gmail.com>
+To: Song Liu <song@kernel.org>, Yu Kuai <yukuai@fygo.io>
+Cc: Li Nan <magiclinan@didiglobal.com>, Xiao Ni <xiao@kernel.org>,
+ linux-raid@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: [PATCH] md/raid1: reject reshape while recovery is running
+Date: Sat, 02 Jan 2027 08:54:43 -0000
+Message-ID: <179888008305.13276.1007385877179502969@gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-raid@vger.kernel.org
 List-Id: <linux-raid.vger.kernel.org>
 List-Post: <mailto:linux-raid@vger.kernel.org>
@@ -89,117 +96,51 @@ List-Unsubscribe: <mailto:linux-raid+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-raid+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20270101181141.463524-7-colyli@fygo.io>
 
-Hi Coly,
+layout_store() and chunk_size_store() invoke mddev->pers->check_reshape()
+without checking whether a sync or recovery thread is active, unlike
+update_raid_disks() and raid10_check_reshape().  In raid1_reshape(),
+freeze_array() can return while raid1d is still processing queued sync
+r1bios because reschedule_retry() increments conf->nr_queued for sync
+bios, allowing raid1_reshape() to free conf->mirrors and r1bio_pool
+concurrently with process_checks() and sync_request_write() in raid1d,
+causing a slab-use-after-free.
 
-kernel test robot noticed the following build warnings:
+Reject raid1_reshape() with -EBUSY when MD_RECOVERY_RUNNING or
+MD_RESYNCING_REMOTE is set.  Since md_reap_sync_thread() runs under
+mddev_lock() only after all sync r1bios complete via md_done_sync(),
+this prevents freeing conf->mirrors while raid1d still uses it.
 
-[auto build test WARNING on axboe/for-next]
-[also build test WARNING on linus/master next-20261229]
-[cannot apply to linux-review/Coly-Li/badblocks-convert-sectors-to-block-units-in-_badblocks_set/20261229-213319 nvdimm/libnvdimm-for-next nvdimm/dax-misc v7.4]
-[If your patch is applied to the wrong git tree, kindly drop us a note.
-And when submitting patch, we suggest to use '--base' as documented in
-https://git-scm.com/docs/git-format-patch#_base_tree_information]
+Fixes: 50ac168a6e0a ("md: merge reconfig and check_reshape methods.")
+Reported-by: syzbot+cca8e7b69dbd337f4e89@syzkaller.appspotmail.com
+Closes: https://lore.kernel.org/all/16173f25-110d-4055-b76c-e8f00b9aef3c@mail.kernel.org/T/
+Signed-off-by: Taiqi Ding <yinshibai114@gmail.com>
+---
+AI assistance: Antigravity/Gemini assisted with root-cause analysis,
+reproducing the KASAN slab-use-after-free in QEMU x86_64 with the syzbot
+C reproducer, writing the fix and changelog, and verifying the patch
+before and after the change.
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Coly-Li/badblocks-convert-sectors-to-block-units-in-_badblocks_set/20270102-021110
-base:   https://git.kernel.org/pub/scm/linux/kernel/git/axboe/linux.git for-next
-patch link:    https://lore.kernel.org/r/20270101181141.463524-7-colyli%40fygo.io
-patch subject: [PATCH v2 06/32] badblocks: fix sector length overflow in badblocks_show()
-config: sparc64-randconfig-2200-20270102 (https://download.01.org/0day-ci/archive/20270102/20270102015759.KVgZF3Pd-lkp@intel.com/config)
-compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project 485b3a68b5d0ba37f4ac754eb6e55f1223025ddb)
-smatch: v0.5.0-9187-g5189e3fb
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20270102/20270102015759.KVgZF3Pd-lkp@intel.com/reproduce)
+ drivers/md/raid1.c | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20270102015759.KVgZF3Pd-lkp@intel.com/
+diff --git a/drivers/md/raid1.c b/drivers/md/raid1.c
+index 894efb50c..a8c31c5ee 100644
+--- a/drivers/md/raid1.c
++++ b/drivers/md/raid1.c
+@@ -3313,6 +3313,10 @@ static int raid1_reshape(struct mddev *mddev)
+ 		return -EINVAL;
+ 	}
+ 
++	if (test_bit(MD_RECOVERY_RUNNING, &mddev->recovery) ||
++	    test_bit(MD_RESYNCING_REMOTE, &mddev->recovery))
++		return -EBUSY;
++
+ 	if (!mddev_is_clustered(mddev))
+ 		md_allow_write(mddev);
+ 
 
-All warnings (new ones prefixed by >>):
-
->> block/badblocks.c:1497:9: warning: expecting seqlock 'bb->lock' to be held at start of each loop [-Wthread-safety-analysis]
-    1497 |         while (len < PAGE_SIZE && i < bb->count) {
-         |                ^
-   block/badblocks.c:1487:8: note: seqlock acquired here
-    1487 |         seq = read_seqbegin(&bb->lock);
-         |               ^
-   1 warning generated.
-
-
-vim +1497 block/badblocks.c
-
-9e0e252a048b0b Vishal Verma 2015-12-24  1469  
-9e0e252a048b0b Vishal Verma 2015-12-24  1470  /**
-9e0e252a048b0b Vishal Verma 2015-12-24  1471   * badblocks_show() - sysfs access to bad-blocks list
-9e0e252a048b0b Vishal Verma 2015-12-24  1472   * @bb:		the badblocks structure that holds all badblock information
-9e0e252a048b0b Vishal Verma 2015-12-24  1473   * @page:	buffer received from sysfs
-9e0e252a048b0b Vishal Verma 2015-12-24  1474   * @unack:	weather to show unacknowledged badblocks
-9e0e252a048b0b Vishal Verma 2015-12-24  1475   *
-9e0e252a048b0b Vishal Verma 2015-12-24  1476   * Return:
-9e0e252a048b0b Vishal Verma 2015-12-24  1477   *  Length of returned data
-9e0e252a048b0b Vishal Verma 2015-12-24  1478   */
-9e0e252a048b0b Vishal Verma 2015-12-24  1479  ssize_t badblocks_show(struct badblocks *bb, char *page, int unack)
-9e0e252a048b0b Vishal Verma 2015-12-24  1480  {
-9e0e252a048b0b Vishal Verma 2015-12-24  1481  	size_t len;
-9e0e252a048b0b Vishal Verma 2015-12-24  1482  	int i;
-9e0e252a048b0b Vishal Verma 2015-12-24  1483  	u64 *p = bb->page;
-9e0e252a048b0b Vishal Verma 2015-12-24  1484  	unsigned seq;
-9e0e252a048b0b Vishal Verma 2015-12-24  1485  
-9e0e252a048b0b Vishal Verma 2015-12-24  1486  retry:
-9e0e252a048b0b Vishal Verma 2015-12-24  1487  	seq = read_seqbegin(&bb->lock);
-69ac6de4ac8179 Coly Li      2027-01-02  1488  	if (bb->shift < 0) {
-69ac6de4ac8179 Coly Li      2027-01-02  1489  		if (read_seqretry(&bb->lock, seq))
-69ac6de4ac8179 Coly Li      2027-01-02  1490  			goto retry;
-69ac6de4ac8179 Coly Li      2027-01-02  1491  		return 0;
-69ac6de4ac8179 Coly Li      2027-01-02  1492  	}
-9e0e252a048b0b Vishal Verma 2015-12-24  1493  
-9e0e252a048b0b Vishal Verma 2015-12-24  1494  	len = 0;
-9e0e252a048b0b Vishal Verma 2015-12-24  1495  	i = 0;
-9e0e252a048b0b Vishal Verma 2015-12-24  1496  
-9e0e252a048b0b Vishal Verma 2015-12-24 @1497  	while (len < PAGE_SIZE && i < bb->count) {
-69ac6de4ac8179 Coly Li      2027-01-02  1498  		sector_t bb_start = BB_OFFSET(p[i]);
-69ac6de4ac8179 Coly Li      2027-01-02  1499  		sector_t bb_length = BB_LEN(p[i]);
-69ac6de4ac8179 Coly Li      2027-01-02  1500  		sector_t start_sect, len_sect;
-9e0e252a048b0b Vishal Verma 2015-12-24  1501  		int ack = BB_ACK(p[i]);
-9e0e252a048b0b Vishal Verma 2015-12-24  1502  
-9e0e252a048b0b Vishal Verma 2015-12-24  1503  		i++;
-9e0e252a048b0b Vishal Verma 2015-12-24  1504  
-9e0e252a048b0b Vishal Verma 2015-12-24  1505  		if (unack && ack)
-9e0e252a048b0b Vishal Verma 2015-12-24  1506  			continue;
-9e0e252a048b0b Vishal Verma 2015-12-24  1507  
-69ac6de4ac8179 Coly Li      2027-01-02  1508  		/*
-69ac6de4ac8179 Coly Li      2027-01-02  1509  		 * Skip records whose sector offset or length would wrap
-69ac6de4ac8179 Coly Li      2027-01-02  1510  		 * when converting from blocks.
-69ac6de4ac8179 Coly Li      2027-01-02  1511  		 */
-69ac6de4ac8179 Coly Li      2027-01-02  1512  		if (check_shl_overflow(bb_start, bb->shift, &start_sect) ||
-69ac6de4ac8179 Coly Li      2027-01-02  1513  		    check_shl_overflow(bb_length, bb->shift, &len_sect)) {
-69ac6de4ac8179 Coly Li      2027-01-02  1514  			if (read_seqretry(&bb->lock, seq))
-69ac6de4ac8179 Coly Li      2027-01-02  1515  				goto retry;
-69ac6de4ac8179 Coly Li      2027-01-02  1516  
-69ac6de4ac8179 Coly Li      2027-01-02  1517  			pr_err("%s: corrupt record: bb_start=%llu, bb_length=%llu\n",
-69ac6de4ac8179 Coly Li      2027-01-02  1518  			       __func__, (unsigned long long)bb_start,
-69ac6de4ac8179 Coly Li      2027-01-02  1519  			       (unsigned long long)bb_length);
-69ac6de4ac8179 Coly Li      2027-01-02  1520  			continue;
-69ac6de4ac8179 Coly Li      2027-01-02  1521  		}
-69ac6de4ac8179 Coly Li      2027-01-02  1522  
-69ac6de4ac8179 Coly Li      2027-01-02  1523  		len += snprintf(page + len, PAGE_SIZE - len, "%llu %llu\n",
-69ac6de4ac8179 Coly Li      2027-01-02  1524  				(unsigned long long)start_sect,
-69ac6de4ac8179 Coly Li      2027-01-02  1525  				(unsigned long long)len_sect);
-9e0e252a048b0b Vishal Verma 2015-12-24  1526  	}
-9e0e252a048b0b Vishal Verma 2015-12-24  1527  	if (unack && len == 0)
-9e0e252a048b0b Vishal Verma 2015-12-24  1528  		bb->unacked_exist = 0;
-9e0e252a048b0b Vishal Verma 2015-12-24  1529  
-9e0e252a048b0b Vishal Verma 2015-12-24  1530  	if (read_seqretry(&bb->lock, seq))
-9e0e252a048b0b Vishal Verma 2015-12-24  1531  		goto retry;
-9e0e252a048b0b Vishal Verma 2015-12-24  1532  
-9e0e252a048b0b Vishal Verma 2015-12-24  1533  	return len;
-9e0e252a048b0b Vishal Verma 2015-12-24  1534  }
-9e0e252a048b0b Vishal Verma 2015-12-24  1535  EXPORT_SYMBOL_GPL(badblocks_show);
-9e0e252a048b0b Vishal Verma 2015-12-24  1536  
-
+base-commit: 87b69755cfd30f028f8f8822a7f1ea88036f7d88
 -- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+2.47.3
+
